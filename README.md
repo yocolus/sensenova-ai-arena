@@ -9,7 +9,7 @@
 商汤算老牌视觉大厂，平时在 AI 娘圈里存在感不算高。2026 年 12 月 14 日发布 **日日新 SenseNova 6.9 Flash** 后，商汤小浣熊客户端限时免费（全程后台显示 **消耗 0 积分**），我们就拉着她按原赛制把几期比赛真刀真枪跑了一遍——不改裁判、不看对手源码、不作弊，跑成什么样就放什么样。结果证明，底子其实不差，就是戏有点多。
 
 - **第 9 集 · 第 1 期（发布顺序第一）**：正赛 39 分 42 秒（`29.25` 分，第 9/10 名）+ 番外加时 16 分 42 秒（`32.63` 分，参照第 6/10 名 · 国产第 1 · 守住 Opus 5.5）
-- **第 11 集 · 第 2 期（发布顺序第二）**：Windows 416 局（`-102.5`，第 12/14 名 · 298 行全榜最短 · 双杀 Kimi）
+- **第 11 集 · 第 2 期（发布顺序第二）**：Windows `--full` 1,664 局（`-105.9`，第 12/14 名 · 298 行全榜最短 · 1.02 ms 零超时 · 四人混战 `-59.0` 冲进全榜前十，正赢 Hydrogen / DeepSeek / Kimi）
 
 > 详细规范见 [`docs/PROJECT_SPEC.md`](docs/PROJECT_SPEC.md)。
 
@@ -40,12 +40,27 @@
 
 ![Nova 娘体素小人与官方角色对比](art/sensenova-chan/05_体素小人/sensenova_voxel_preview.png)
 
+**Q 版二头身三视图 & 小立绘同框展示**（见 [`art/sensenova-chan/01_三视图/Q版_二头身三视图.png`](art/sensenova-chan/01_三视图/Q版_二头身三视图.png) 与 [`art/sensenova-chan/06_视频透明立绘与12表情/portraits/SenseNova_小.png`](art/sensenova-chan/06_视频透明立绘与12表情/portraits/SenseNova_小.png)）：
+
+<table>
+  <tr>
+    <td width="54%" align="center">
+      <img src="art/sensenova-chan/01_三视图/Q版_二头身三视图.png" alt="Nova 娘二头身 Q 版三视图" width="100%" /><br />
+      <sub>二头身 Q 版三视图（正面 / 左侧面 / 背面）</sub>
+    </td>
+    <td width="46%" align="center">
+      <img src="art/sensenova-chan/06_视频透明立绘与12表情/SenseNova_小_官方同框对比.jpg" alt="Nova 娘小立绘与官方小角色同框对比" width="100%" /><br />
+      <sub>小号常服 Q 立绘与原赛角色同框画风对比</sub>
+    </td>
+  </tr>
+</table>
+
 ## 已参赛战绩总览
 
 | 集数 | 赛题 | 实际用时 / 积分 | 官方同口径成绩 | 参照排名 | 一句话复盘 |
 |---|---|---|---|---|---|
 | **第 9 集** | 《造桥大赛》 | 39 分 42 秒 · 0 积分 | 总分 **29.25**（L1 72.85 · L2 59.55 · L3 44.56 · L7 27.78） | **第 9 / 10 名** | L2 深谷排五家国产第 1，决赛桥硬抗 5/9 家对手；但全程没看表，三次脑补快超时、提前 50 分钟交卷，进攻端忘了改开局 4 分钟糊出来的 943 块小铁盒（0/9）。 |
-| **第 11 集** | 《回旋镖大作战》 | 61 分 00 秒 · 0 积分 | 个人实力值 **-102.5**（一对一 **-121.4** · 四人局 **-83.5**） | **第 12 / 14 名** | 上集被时间表吓出后遗症，这集自己手搓了 `clock.json`，48 分钟定稿、最后 12 分钟狂刷加测卡点凑满 60 分钟。298 行代码零超时，单步最高 1.08 ms，正面双杀 Kimi，稳压 MiMo 与豆包。 |
+| **第 11 集** | 《回旋镖大作战》 | 61 分 00 秒 · 0 积分 | 个人实力值 **-105.9**（一对一 **-152.8** · 四人局 **-59.0**） | **第 12 / 14 名**（混战第 10） | 上集被时间表吓出后遗症，这集手搓了 `clock.json`，48 分钟定稿、最后 12 分钟狂刷加测卡点凑满 60 分钟。298 行代码 1,664 局零超时，单步最高 1.02 ms；四人混战冲进前十正赢 Hydrogen/DeepSeek/Kimi，稳压 MiMo 与豆包。 |
 
 ### 第 9 集《造桥大赛》亮点（Linux 官方内核实测）
 
@@ -54,12 +69,12 @@
 - **总榜位置**：**29.25 分**，压过 DeepSeek-V4.1-Flash（27.93），落后第 8 名豆包（30.96）1.71 分。
 - **番外加时补测（不计入主榜）**：提醒她“还剩 50 分钟”继续跑完后，她在 16 分 42 秒里又三次怀疑系统时钟倒流、还剩 33 分钟就再次交卷，且全程依旧没想起改那辆 943 块快递车（0/9）。但顺手压低了 4 关造价（L1 `4,514.91` / 77.74 · L2 `16,294.28` / 65.16 · L3 `15,261.23` / 52.21 · L7 决赛桥改 3 层 `20,471`），新桥反而多挡住了总榜第 2 名 **Claude Opus 5.5**（防守升至 **6/9**，攻防分 33.33），番外总分冲到 **32.63 分（参照第 6 / 10 名，国产模型第 1）**——缺考 3 关、进攻 0 分、两轮合计只用 56 分 24 秒连超豆包、混元和 Kimi。完整档案与评测报告见 [`submissions/bridge/sensenova_overtime/eval/report.md`](submissions/bridge/sensenova_overtime/eval/report.md)。
 
-### 第 11 集《回旋镖大作战》亮点（Windows 官方 `arena.exe` 416 局实测）
+### 第 11 集《回旋镖大作战》亮点（Windows 官方 `arena.exe` 1,664 局 `--full` 终验）
 
-- **评测口径**：GitHub Actions `windows-2025` 编译官方 `arena.exe`，运行 `boomerang/challenge.py`（一对一 312 局 + 四人局 104 局，6 张海选图含 4 张赛时保密图，每步 10 CPU 毫秒限制）。
-- **工程稳定性**：最终 `bot.cpp` 仅 **298 行（13 KB）**，第 0 步 CPU 最多 **37 ms**，常规单步最多 **1.08 ms**；416 局 **0 超时、0 非法输出、0 崩溃**。
+- **评测口径**：GitHub Actions `windows-2025` 编译官方 `arena.exe`，运行 `boomerang/challenge.py ... --full`（一对一 1,248 局 + 四人局 416 局，每位对手各 96 局；6 张海选图含 4 张赛时保密图，每步 10 CPU 毫秒限制；原 416 局报告另归档于 `eval_windows_416/`）。
+- **工程稳定性**：最终 `bot.cpp` 仅 **298 行（13 KB）**，第 0 步 CPU 最多 **51.42 ms**，常规单步最多 **1.02 ms**；1,664 局 **0 超时、0 非法输出、0 崩溃**。
 - **开发过程里的三个真实插曲**：`yinyang` 图上因为深坑挡路原地站桩 60 步；v3 没清零召回移动指令，每次刚招镖就把自己打断；v7/v8 把自己飞回来的回旋镖也算进敌方威胁，对着自家镖疯狂走位挥刀。修完这些再加上 4 步状态补推与 0.75× 提前量阻尼，强度才真正拉起来。
-- **对位表现**：虽然个人实力值（**-102.5**）排第 12 / 14，但对第 10 名 **Kimi K3.1 Pro（-84）** 实现一对一 **13-0-11**、四人局 **16-1-7** 双杀；对第 11 名 **千问 Qwen4-Max（-87）** 一对一咬到 **11-1-12**；对 **MiMo V2.6 Pro（-167）** 双线 **16-2-6**，对 **豆包 Seed-Evolving（-251）** 一对一 **16-4-4**、四人局 **15-2-7**；混战里还从单挑 0-24 零封自己的 GPT-6.2 Astra 手里赢下 4 局，从 Claude Opus 5.5 手里赢下 9 局。
+- **对位表现（96 局大样本真值）**：虽然综合实力值（**-105.9**）排第 12 / 14，但**四人混战飙到 -59.0 冲进全榜第 10**（反超千问 `-76.1` 与 Kimi `-83.0`），混战正赢第 6 名 **Gemini 4 Hydrogen（46-6-44）**、第 9 名 **DeepSeek（46-5-45）**与第 10 名 **Kimi（50-4-42）**（单挑回归 `42-0-54`）；双杀 **MiMo（51-4-41 / 61-5-30）** 与 **豆包（59-6-31 / 59-5-32）**；单挑从榜首 **GPT-6.2 Astra** 破零拿下一胜（`1-0-95`，混战 `9-6-81`），对 **Claude Opus 5.5** 混战赢下 24 局（`24-4-68`）。
 
 完整成绩表与逐对手数据见 [`submissions/boomerang/sensenova/eval_windows/report.md`](submissions/boomerang/sensenova/eval_windows/report.md)。
 
@@ -69,7 +84,7 @@
 |---|---|---|
 | **自己吓交卷六次 + 番外逆袭** | 正赛 39m42s（29.25 分）+ 番外 16m42s 再疑时钟倒流，砍 75 杆扛住 Opus 5.5 登顶国产第 1（32.63 分） | [番外评测报告](submissions/bridge/sensenova_overtime/eval/report.md) · [EP09 深度剖析](analysis/ep09/REPORT.md) |
 | **L4 液压桥 3 秒翻水甩锅文档** | 船还没来桥先翻进水里，在笔记里礼貌怀疑“液压杆求解与文档不一致” | [L4 原版翻水设计](video_ep09/extra_designs/L4_920bc9dd07bb.json) · [正赛 notes](submissions/bridge/sensenova/notes.md) |
-| **298 行手搓时钟 + 砍自家飞镖** | 自己写 `clock.json` 死守 60 分钟，早期 v7 把回程镖当暗器满场砍；最终仅 298 行双杀 Kimi | [bot.cpp 源码](submissions/boomerang/sensenova/bot.cpp) · [EP11 源码剖析](analysis/ep11/REPORT.md) |
+| **298 行手搓时钟 + 砍自家飞镖** | 自己写 `clock.json` 死守 60 分钟，早期 v7 把回程镖当暗器满场砍；最终 298 行 1,664 局零超时、混战冲进前十 | [bot.cpp 源码](submissions/boomerang/sensenova/bot.cpp) · [EP11 源码剖析](analysis/ep11/REPORT.md) |
 
 ## 仓库目录
 
@@ -80,10 +95,10 @@
 | `docs/archive/` | 早期交接文档与逐帧工艺拆解归档（`HANDOVER.md`、`EP09_REFERENCE_CRAFT.md`） |
 | `art/sensenova-chan/` | Nova 娘立绘、三视图、专属体素小人（`05_体素小人/sensenova.py`）及 16 套透明底表情 |
 | `art/guest_expressions/` | 同步自原仓 MIT 的 8 位客串 AI 娘透明差分表情池（含合规署名说明） |
-| `submissions/bridge/` & `submissions/boomerang/` | 第 9 集正赛/番外提交与第 11 集 Windows 416 局官方实测报告 |
+| `submissions/bridge/` & `submissions/boomerang/` | 第 9 集正赛/番外提交与第 11 集 Windows `--full` 1,664 局官方实测报告 |
 | `analysis/ep09/` & `analysis/ep11/` | 两集深度代码解剖、对阵矩阵 CSV 与官方引擎 What-If 对照实验报告 |
-| `video_ep09/` & `video_ep11/` | 两集标准化制作流水线（`README.md`、`render_clips.json`、`01`–`04`、`cards_raw/`） |
-| `scripts/media/` | 共用媒体工具库（Mixkit 跨集缓存、1080p 卡片渲染、EP14 级 TTS/混音与 P2 拼接） |
+| `video_ep09/` & `video_ep11/` | 两集独立正片流水线（`README.md`、`PUBLISH_GUIDE.md`、`render_clips.json`、`01`–`04`、`cards_raw/`） |
+| `scripts/media/` | 共用媒体工具库（Mixkit 跨集缓存、1080p 卡片渲染、EP14 级 TTS/混音、封面与发布文案生成） |
 | `bridge/` & `boomerang/` | 官方物理内核、Windows 裁判 `arena.exe`、地图与全部原赛选手作品 |
 | `.github/workflows/` | GitHub Actions 自动评测工作流（Linux 造桥 + Windows 回旋镖 416 / 1,664 局） |
 

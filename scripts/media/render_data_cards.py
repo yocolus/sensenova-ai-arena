@@ -133,11 +133,56 @@ def draw_wrapped(d: ImageDraw.ImageDraw, x: int, y: int, max_w: int, text: str, 
     return len(lines)
 
 
-def card_quote_or_hero(badge: str, title: str, subtitle: str, big_num: str, big_label: str, bullets: list[tuple[str, str]], accent: str = CRIMSON) -> Image.Image:
+def load_raw_evidence(ep_dir: Path, card_id: str) -> Path | None:
+    raw_dir = ep_dir / "cards_raw"
+    for ext in ("png", "jpg", "jpeg", "webp"):
+        cand = raw_dir / f"{card_id}.{ext}"
+        if cand.is_file():
+            return cand
+    return None
+
+
+def _paste_rounded_evidence(img: Image.Image, d: ImageDraw.ImageDraw, ev_path: Path, x0: int, y0: int, x1: int, y1: int, accent: str):
+    """在指定面板内等比居中嵌入实机证据截图，并加盖圆角边框与角标。"""
+    pad = 14
+    box_w = (x1 - x0 - 2 * pad) * S
+    box_h = (y1 - y0 - 2 * pad) * S
+    src = Image.open(ev_path).convert("RGB")
+    scale = min(box_w / max(1, src.width), box_h / max(1, src.height))
+    nw, nh = max(1, int(src.width * scale)), max(1, int(src.height * scale))
+    rs = src.resize((nw, nh), Image.Resampling.LANCZOS)
+    px = x0 * S + pad * S + (box_w - nw) // 2
+    py = y0 * S + pad * S + (box_h - nh) // 2
+    img.paste(rs, (px, py))
+    d.rectangle([px - 2, py - 2, px + nw + 2, py + nh + 2], outline=accent, width=3 * S)
+    tag_x1 = px + nw - 12 * S
+    tag_x0 = tag_x1 - 128 * S
+    tag_y0 = py + 12 * S
+    d.rounded_rectangle([tag_x0, tag_y0, tag_x1, tag_y0 + 34 * S], radius=10 * S, fill=CRIMSON)
+    d.text(((tag_x0 + tag_x1) // 2, tag_y0 + 17 * S), "实机证据", fill=TEXT, font=font(18, True), anchor="mm")
+
+
+def card_quote_or_hero(
+    badge: str,
+    title: str,
+    subtitle: str,
+    big_num: str,
+    big_label: str,
+    bullets: list[tuple[str, str]],
+    accent: str = CRIMSON,
+    evidence_img: Path | None = None,
+) -> Image.Image:
     img, d = new_canvas(badge, title, subtitle)
     draw_panel(d, 76, 220, 740, 960, fill=PANEL, outline=accent, w=3)
-    d.text((408 * S, 510 * S), big_num, fill=accent, font=font(112, True), anchor="mm")
-    d.text((408 * S, 645 * S), big_label, fill=TEXT, font=font(34, True), anchor="mm")
+    if evidence_img and evidence_img.is_file():
+        _paste_rounded_evidence(img, d, evidence_img, 90, 236, 726, 650, accent)
+        num_sz = 76 if len(big_num) <= 6 else 58
+        d.text((408 * S, 760 * S), big_num, fill=accent, font=font(num_sz, True), anchor="mm")
+        draw_wrapped(d, 106, 835, 604, big_label, font(28, True), TEXT, line_h=38)
+    else:
+        num_sz = 112 if len(big_num) <= 6 else (88 if len(big_num) <= 9 else 66)
+        d.text((408 * S, 510 * S), big_num, fill=accent, font=font(num_sz, True), anchor="mm")
+        d.text((408 * S, 645 * S), big_label, fill=TEXT, font=font(32, True), anchor="mm")
 
     y = 220
     step = (960 - 220 - 24 * (len(bullets) - 1)) // max(1, len(bullets))
@@ -149,9 +194,55 @@ def card_quote_or_hero(badge: str, title: str, subtitle: str, big_num: str, big_
     return img
 
 
+def make_dual_clock_card(
+    badge: str,
+    title: str,
+    subtitle: str,
+    brain_time: str,
+    brain_desc: str,
+    real_time: str,
+    real_desc: str,
+    quote_line: str,
+    action_line: str,
+    evidence_img: Path | None = None,
+) -> Image.Image:
+    """制作左右对比‘脑内以为时间 vs 系统真实时间’公开处刑双时钟卡。"""
+    img, d = new_canvas(badge, title, subtitle)
+    # Left: Brain Clock (Red)
+    draw_panel(d, 76, 220, 930, 680, fill="#2A141E", outline=RED_BAD, w=4)
+    d.text((503 * S, 275 * S), "Nova 娘脑内以为的时钟（未敲 date）", fill=RED_BAD, font=font(28, True), anchor="mm")
+    d.text((503 * S, 445 * S), brain_time, fill=TEXT, font=font(132, True), anchor="mm")
+    d.text((503 * S, 595 * S), brain_desc, fill=GOLD, font=font(28, True), anchor="mm")
+
+    # Right: System Real Clock (Green)
+    draw_panel(d, 990, 220, 1844, 680, fill="#122720", outline=GREEN, w=4)
+    d.text((1417 * S, 275 * S), "系统文件修改真实时间", fill=GREEN, font=font(28, True), anchor="mm")
+    d.text((1417 * S, 445 * S), real_time, fill=GREEN, font=font(132, True), anchor="mm")
+    d.text((1417 * S, 595 * S), real_desc, fill=TEXT, font=font(28, True), anchor="mm")
+
+    # Center VS pill
+    d.rounded_rectangle([896 * S, 415 * S, 1024 * S, 485 * S], radius=24 * S, fill=CRIMSON)
+    d.text((960 * S, 450 * S), "VS", fill=TEXT, font=font(32, True), anchor="mm")
+
+    # Bottom quote strip (and optional raw screenshot on the right)
+    if evidence_img and evidence_img.is_file():
+        draw_panel(d, 76, 715, 1310, 960, fill=PANEL_ALT, outline=BORDER, w=2)
+        d.text((110 * S, 760 * S), "思考链 / 交卷原话实录", fill=CYAN, font=font(26, True))
+        draw_wrapped(d, 110, 810, 1160, f"{quote_line}\n{action_line}", font(26, False), TEXT, line_h=40)
+        draw_panel(d, 1340, 715, 1844, 960, fill=PANEL, outline=CRIMSON, w=2)
+        _paste_rounded_evidence(img, d, evidence_img, 1348, 720, 1836, 955, CRIMSON)
+    else:
+        draw_panel(d, 76, 715, 1844, 960, fill=PANEL_ALT, outline=BORDER, w=2)
+        d.text((115 * S, 760 * S), "思考链 / 交卷原话实录", fill=CYAN, font=font(28, True))
+        d.text((115 * S, 825 * S), quote_line, fill=GOLD, font=font(29, True))
+        d.text((115 * S, 890 * S), action_line, fill=TEXT, font=font(26, False))
+    return img
+
+
 # ---------------- EP09 CARDS ----------------
 
 def render_ep09(out_dir: Path):
+    ep_dir = ROOT / "video_ep09"
     an_dir = ROOT / "analysis" / "ep09"
     lb = read_csv(an_dir / "leaderboard_comparison.csv")
     lv = read_csv(an_dir / "level_breakdown.csv")
@@ -160,6 +251,19 @@ def render_ep09(out_dir: Path):
     wi = read_csv(an_dir / "what_if_results.csv")
 
     cards: dict[str, Image.Image] = {}
+
+    cards["card_ep09_hook"] = card_quote_or_hero(
+        "第 1 期 · 悬念开场", "少用 50 分钟 · 缺考 3 关 · 进攻 0 分，怎么冲上国产第 1？",
+        "不改裁判、不看源码、0 积分白嫖实测：她一共自己吓自己交卷了六次",
+        "50m18s", "浪费大半赛时，番外却扛住 Opus 5.5",
+        [
+            ("离谱开局", "90 分钟比赛只用 39m42s 就交卷，第 19 分钟糊的小铁盒忘改到最后。"),
+            ("神奇反转", "番外砍掉 1 层删 75 杆，反而以 97.9% 极限受压 0 断杆挡住总榜第 2 Opus。"),
+            ("最终参照", "正赛 29.25（第 9）→ 番外 32.63（第 6 · 国产第 1），连超豆包混元 Kimi。"),
+        ],
+        accent=CRIMSON,
+        evidence_img=load_raw_evidence(ep_dir, "card_ep09_hook"),
+    )
 
     cards["card_astra63"] = card_quote_or_hero(
         "EP09 · 开场背景", "2026-12-11 GPT-6.3 Astra 发布 vs 老题重跑",
@@ -170,6 +274,7 @@ def render_ep09(out_dir: Path):
             ("2026-12-14", "商汤发布 日日新 SenseNova 6.9 Flash，小浣熊客户端限时免费白嫖。"),
             ("同口径规则", "不改物理引擎、不看对手源码、不作弊，真刀真枪插进第 9 集《造桥》官方榜。"),
         ],
+        evidence_img=load_raw_evidence(ep_dir, "card_astra63"),
     )
 
     cards["card_raccoon_0pts"] = card_quote_or_hero(
@@ -182,6 +287,7 @@ def render_ep09(out_dir: Path):
             ("视觉系底色", "敞穿科研白大褂 + 红金 ∞ 发卡，嘴上实在、强迫症动手贼快。"),
         ],
         accent=CYAN,
+        evidence_img=load_raw_evidence(ep_dir, "card_raccoon_0pts"),
     )
 
     # Bubble comparison
@@ -250,6 +356,36 @@ def render_ep09(out_dir: Path):
         accent=GOLD,
     )
 
+    cards["card_dual_clock_1"] = make_dual_clock_card(
+        "EP09 · 双时钟处刑 #1", "开局仅 19 分钟，第一次把自己吓交卷",
+        "15:47 开工 → 全程没敲 date → 思考链心算只剩 3 分钟",
+        "17:14", "以为 deadline 17:17 · 慌忙交卷",
+        "16:06", "才过 19 分钟 · 还剩 70 分钟！",
+        "【原话】“Time: 17:14. Deadline 17:17. Hurry! It won't break anything, but it's valid.”",
+        "紧急 4 分钟手搓 943.44 块 6 根钢杆小铁盒打包，看一眼文件时间当场呆住：“Wait — it's 16:06!”",
+        evidence_img=load_raw_evidence(ep_dir, "card_dual_clock_1"),
+    )
+
+    cards["card_dual_clock_2"] = make_dual_clock_card(
+        "EP09 · 双时钟处刑 #2", "刚拿 L2 国产第 1，十二分钟后又吓交卷",
+        "刚刚拿下 L2 / L3 并筑完 L7 四层桥，老毛病梅开二度",
+        "17:13", "又脑补快到五点十七",
+        "16:18", "才过 31 分钟 · 还剩 59 分钟！",
+        "【原话】“Time: 17:13... Wait — I was wrong again about the time — 16:18, 59 minutes left!”",
+        "顺便刚交上去的四层 L7 244 杆桥直接忘在场上，自己转头拿多出的 59 分钟去死磕第 4 关液压桥。",
+        evidence_img=load_raw_evidence(ep_dir, "card_dual_clock_2"),
+    )
+
+    cards["card_dual_clock_3"] = make_dual_clock_card(
+        "EP09 · 双时钟处刑 #3", "第三次脑补 17:07 彻底交卷，白剩 50 分 18 秒",
+        "L4 翻水 + L5 弃考后心神不宁，再次错算时间提前收工",
+        "17:07", "以为只剩最后 10 分钟",
+        "16:25", "实际总用时仅 39 分 42 秒！",
+        "【总结】三次脑补 17:14 / 17:13 / 17:07，第 19 分钟糊的 943 块小铁盒到终点都没想起来改。",
+        "前六关实得 L1 72.85 · L2 59.55（国产第 1）· L3 44.56 · L4–L6 0 分，总分 29.25 排第 9 / 10。",
+        evidence_img=load_raw_evidence(ep_dir, "card_dual_clock_3"),
+    )
+
     cards["card_notes_bug"] = card_quote_or_hero(
         "EP09 · 嘴硬名场面", "L4 液压桥 3 秒翻水后，交卷笔记认真甩锅",
         "摘自 submissions/bridge/sensenova/notes.md 原文",
@@ -260,6 +396,7 @@ def render_ep09(out_dir: Path):
             ("L5 弃考", "第 5 关画完才发现禁用木杆，预算 10000 直接放弃。"),
         ],
         accent=VIOLET,
+        evidence_img=load_raw_evidence(ep_dir, "card_notes_bug"),
     )
 
     cards["card_total_39m42s"] = card_quote_or_hero(
@@ -272,6 +409,7 @@ def render_ep09(out_dir: Path):
             ("遗留炸弹", "第 19 分钟糊的那辆 943 块小铁盒，直到交卷都没想起来改。"),
         ],
         accent=CRIMSON,
+        evidence_img=load_raw_evidence(ep_dir, "card_total_39m42s"),
     )
 
     # L7 3x3 Grid helper
@@ -361,7 +499,41 @@ def render_ep09(out_dir: Path):
             ("依然忘改车", "两轮累计 56m24s，依然没想起来改第 19 分钟糊的 943 块小铁盒。"),
         ],
         accent=GOLD,
+        evidence_img=load_raw_evidence(ep_dir, "card_overtime_clock_3x"),
     )
+
+    # 60s Structural Anatomy Card: Why 3-layer beats Opus 5.5
+    img, d = new_canvas(
+        "EP09 · 60 秒高燃结构解剖",
+        "为什么砍掉 1 层、少用 75 根杆，反而硬扛住了 Opus 5.5 重锤？",
+        "官方 bridge_sim.exe 逐杆受力实测：自重吃光余量 vs 减重释放抗冲击极限",
+    )
+    draw_panel(d, 76, 220, 930, 950, fill="#2A141E", outline=RED_BAD, w=3)
+    d.text((503 * S, 275 * S), "正赛版：4 层重桁架（244 杆 · 23,841.52）", fill=RED_BAD, font=font(32, True), anchor="mm")
+    d.text((503 * S, 395 * S), "95.9% → 断 54 杆", fill=RED_BAD, font=font(76, True), anchor="mm")
+    for idx, (k, v) in enumerate([
+        ("自重太沉", "4 层钢木堆到 23,841 块，车还没砸过来自身峰值受力已达 95.9%。"),
+        ("余量见底", "距离 100% 断裂阈值仅剩 4.1% 缓冲空间，刚度虽高却极脆。"),
+        ("碰撞 Opus", "Opus 液压重锤一压下来直接过载连锁崩塌，当场被攻破（5/9 守）。"),
+    ]):
+        yy = 485 + idx * 145
+        draw_panel(d, 110, yy, 896, yy + 125, fill=PANEL, outline=BORDER)
+        d.text((140 * S, (yy + 36) * S), k, fill=GOLD, font=font(26, True))
+        draw_wrapped(d, 140, yy + 75, 725, v, font(23, False), TEXT, line_h=32)
+
+    draw_panel(d, 990, 220, 1844, 950, fill="#132922", outline=GOLD, w=4)
+    d.text((1417 * S, 275 * S), "番外版：3 层轻量化（169 杆 · 20,470.88）", fill=GOLD, font=font(32, True), anchor="mm")
+    d.text((1417 * S, 395 * S), "97.9% · 0 断杆!", fill=GREEN, font=font(76, True), anchor="mm")
+    for idx, (k, v) in enumerate([
+        ("贪心删 75 杆", "砍掉第 4 层删去 75 根冗余杆，造价暴省 3,371 块（省 14.1%）。"),
+        ("释放自重余量", "纯车队通行自重受力 95.9% → 91.7%，抗冲击余量翻倍至 8.3%。"),
+        ("极限守住 Opus", "再碰总榜第 2 Opus 重锤，桥面顶死 97.9% 受力一根没断（6/9 守）！"),
+    ]):
+        yy = 485 + idx * 145
+        draw_panel(d, 1024, yy, 1810, yy + 125, fill=PANEL, outline=GOLD if idx == 2 else BORDER)
+        d.text((1054 * S, (yy + 34) * S), k, fill=CYAN, font=font(26, True))
+        draw_wrapped(d, 1054, yy + 72, 740, v, font(22, False), TEXT, line_h=30)
+    cards["card_opus_stress_compare"] = img
 
     # Overtime 4-level delta comparison card
     img, d = new_canvas("EP09 · 番外结构对比", "番外 16 分钟压价与结构减重全对照", "删掉 75 根冗余杆件，反而扛住了总榜第 2 名 Opus 5.5 重锤")
@@ -408,7 +580,7 @@ def render_ep09(out_dir: Path):
         "EP11", "开局先手搓 clock.json 死守 60 分钟",
         [
             ("专属 607 体素小人", "第 11 集将用 Nova 娘专属 Blender 体素小人真身出战 3D 回放！"),
-            ("298 行全榜最短", "Windows 官方 416 局零超时、单步最高 1.08 ms，正面双杀 Kimi。"),
+            ("298 行全榜最短", "Windows 官方 1,664 局零超时、单步最高 1.02 ms，四人混战冲进前十（-59.0）。"),
             ("开源合规致谢", "原赛/渲染器/客串立绘源自 chen-006/meow-ai-arena (MIT) · 小叶子XIYZ / 喵了个猫。"),
         ],
         accent=CRIMSON,
@@ -422,12 +594,26 @@ def render_ep09(out_dir: Path):
 # ---------------- EP11 CARDS ----------------
 
 def render_ep11(out_dir: Path):
+    ep_dir = ROOT / "video_ep11"
     an_dir = ROOT / "analysis" / "ep11"
     lb14 = read_csv(an_dir / "leaderboard_14.csv")
     mm = read_csv(an_dir / "matchup_matrix.csv")
     anat = read_csv(an_dir / "code_anatomy_vs_kimi.csv")
 
     cards: dict[str, Image.Image] = {}
+
+    cards["card_ep11_hook"] = card_quote_or_hero(
+        "第 2 期 · 反常识开场", "298 行全榜最短代码 · 1.02ms · 1,664 局零超时，混战冲进前十！",
+        "四人混战 -59.0 正赢 Hydrogen / DeepSeek / Kimi，单挑从榜首 Astra 破零拿 1 胜",
+        "298 行", "仅 Carbon 七分之一 · 1,664 局零超时",
+        [
+            ("混战前十水准", "四人局实力值 -59.0 反超千问与 Kimi！正赢第 6 Hydrogen、第 9 DeepSeek、第 10 Kimi。"),
+            ("高排位破零", "单挑对榜首 GPT-6.2 Astra 硬啃下 1 胜（1-0-95），混战 9-6-81；对 Opus 混战 24 胜。"),
+            ("前情伏笔", "带着上集 EP09 六次吓交卷的心理阴影，第一分钟就写死 60 分钟锁单表。"),
+        ],
+        accent=CRIMSON,
+        evidence_img=load_raw_evidence(ep_dir, "card_ep11_hook"),
+    )
 
     cards["card_flashback_ep09"] = card_quote_or_hero(
         "EP11 · 前情提要", "上期 EP09《造桥》后遗症：被时间表吓出阴影",
@@ -438,6 +624,7 @@ def render_ep11(out_dir: Path):
             ("本期升级", "不仅携 607 体素真身出战，还吸取教训开局先把计时器写死在硬盘上。"),
             ("参赛规格", "商汤日日新 SenseNova 6.9 Flash · 小浣熊 0 积分 · 75 分钟 C++17。"),
         ],
+        evidence_img=load_raw_evidence(ep_dir, "card_flashback_ep09"),
     )
 
     cards["card_clock_json"] = card_quote_or_hero(
@@ -450,16 +637,17 @@ def render_ep11(out_dir: Path):
             ("交卷时刻", "最终跨过 61 分钟 00 秒整稳稳交卷，1 分钟没浪费（也没多一秒）。"),
         ],
         accent=CYAN,
+        evidence_img=load_raw_evidence(ep_dir, "card_clock_json"),
     )
 
     cards["card_schedule_416"] = card_quote_or_hero(
-        "EP11 · 官方同口径赛制", "Windows 官方裁判 arena.exe · 416 局实打",
-        "GitHub Actions windows-2025 云端同口径复验（0 超时 / 0 崩溃）",
-        "416 局", "一对一 312 局 + 四人局 104 局",
+        "EP11 · 官方同口径赛制", "Windows 官方裁判 arena.exe · 1,664 局 --full 终验",
+        "GitHub Actions windows-2025 云端 4 倍大样本实打（0 超时 / 0 崩溃）",
+        "1,664 局", "一对一 1,248 局 + 四人局 416 局",
         [
-            ("对手阵容", "与原赛 13 位顶尖模型逐一交手，按固定海选 Bradley-Terry 标尺拟合实力值。"),
-            ("地图盲测", "共 6 张地图，其中 icefloes / ruins / skybridge / stonecircle 赛时保密。"),
-            ("硬性时限", "每步仅限 10 CPU 毫秒（第 0 步 1000 ms），累计超时 20 次直接判负。"),
+            ("大样本消除方差", "每位对手打足 96 局单挑 + 96 局四人同桌比，避免 416 局小样本波动。"),
+            ("地图盲测", "共 6 张海选图，其中 icefloes / ruins / skybridge / stonecircle 赛时保密。"),
+            ("硬性时限", "每步仅限 10 CPU 毫秒（第 0 步 1,000 ms），累计超时 20 次直接判负。"),
         ],
         accent=VIOLET,
     )
@@ -478,7 +666,7 @@ def render_ep11(out_dir: Path):
 
     cards["card_4step_sim_diagram"] = card_quote_or_hero(
         "EP11 · 核心算法拆解", "298 行背后的两板斧：引擎补推 + 词典序保命",
-        "bot.cpp 核心架构（13 KB 单文件 · 常规单步 1.08 ms）",
+        "bot.cpp 核心架构（13 KB 单文件 · 常规单步最高 1.02 ms）",
         "0.75×", "实测最优提前量阻尼系数",
         [
             ("4 步延迟还原", "用官方 dart::Game(gi,o) 空动作连推 4 步到“现在”，再推 8 步算精确飞镖轨迹表。"),
@@ -512,6 +700,19 @@ def render_ep11(out_dir: Path):
         y += rh
     cards["card_code_lines_bubble"] = img
 
+    cards["card_v6_overfit"] = card_quote_or_hero(
+        "EP11 · 调参踩坑实录", "v6 自我对局六四开，打弱档却暴跌到 10%！",
+        "摘自 submissions/boomerang/sensenova/notes.md 真实复盘",
+        "60%→10%", "果断弃用自我过拟合版本 + 自画盲测图",
+        [
+            ("过拟合陷阱", "v6 打自己占六成优势，可遇上 weak 陪练胜率暴跌到 10%、mid 降到 50%。"),
+            ("改用三档选型", "放弃自我对局榜单，改按 350 局三档陪练总分选型：weak 69.1% · mid 83.7% · strong 35.7%。"),
+            ("自画 48×32 盲测图", "手画带 1 米深沟的 mymap.txt：64 步赢 weak，四人局 246 步拿第 1（2 击杀）零掉坑。"),
+        ],
+        accent=VIOLET,
+        evidence_img=load_raw_evidence(ep_dir, "card_v6_overfit"),
+    )
+
     cards["card_clock_polling"] = card_quote_or_hero(
         "EP11 · 最后 12 分钟磨洋工现场", "48 分钟定稿，然后狂刷 350 局加测卡点交卷",
         "怕再像 EP09 一样提前 50 分钟交卷，死守 clock.json 六十分钟红线",
@@ -522,55 +723,69 @@ def render_ep11(out_dir: Path):
             ("高频看表日志", "56.8m → 58.1m → 58.8m → 59.3m → 59.4m → 59.8m → 跨过 61:00 整交卷！"),
         ],
         accent=GOLD,
+        evidence_img=load_raw_evidence(ep_dir, "card_clock_polling"),
     )
 
     cards["card_win_cpu_108ms"] = card_quote_or_hero(
-        "EP11 · Windows 官方 CI 体检", "416 局零超时 · 常规单步最高仅 1.08 毫秒",
-        "GitHub Actions windows-2025 · arena.exe 官方严苛 CPU 计时",
-        "1.08 ms", "仅用掉 10 ms 单步上限的 10.8%",
+        "EP11 · Windows 官方 CI 体检", "1,664 局零超时 · 常规单步最高仅 1.02 毫秒",
+        "GitHub Actions windows-2025 · arena.exe --full 官方严苛 CPU 计时",
+        "1.02 ms", "仅用掉 10 ms 单步上限的 10.2%",
         [
-            ("第 0 步初始化", "36.59 ms（预算 1,000 ms），仅占 3.7%。"),
-            ("故障统计", "超时 0 步 ｜ 非法输出 0 次 ｜ 崩溃/掉线 0 局。"),
+            ("第 0 步初始化", "51.42 ms（预算 1,000 ms），仅占 5.1%。"),
+            ("故障统计", "1,664 局全程：超时 0 步 ｜ 非法输出 0 次 ｜ 崩溃/掉线 0 局。"),
             ("对比原赛选手", "原赛 13 位选手中多位出现单步 16–18 ms 超时，298 行规则流稳如老狗。"),
         ],
         accent=GREEN,
+        evidence_img=load_raw_evidence(ep_dir, "card_win_cpu_108ms"),
     )
 
-    # Kimi counter anatomy card
-    img, d = new_canvas("EP11 · 机制解剖", "为什么 298 行能双杀 346 行的 Kimi K3.1 Pro？", "单挑 13-0-11（54.2%）· 四人局 16-1-7（68.8%）· 源码行级对照")
+    # Multi-player FFA Top-10 anatomy card
+    img, d = new_canvas("EP11 · 机制解剖", "为什么 298 行能在四人混战冲进前十（-59.0）？", "正赢 #6 Hydrogen (46-6-44) · #9 DeepSeek (46-5-45) · #10 Kimi (50-4-42)｜1,664 局大样本剖析")
     yy = 215
     for row in anat:
         draw_panel(d, 76, yy, 1844, yy + 178, fill=PANEL, outline=BORDER)
         d.text((105 * S, (yy + 36) * S), row["dimension"], fill=GOLD, font=font(27, True))
         d.text((105 * S, (yy + 80) * S), f"Nova 娘：{row['sensenova_impl']}", fill=CYAN, font=font(22, False))
-        d.text((105 * S, (yy + 118) * S), f"Kimi：{row['kimi_impl']}", fill=TEXT, font=font(22, False))
+        d.text((105 * S, (yy + 118) * S), f"Kimi / 对手：{row['kimi_impl']}", fill=TEXT, font=font(22, False))
         d.text((105 * S, (yy + 153) * S), f"胜负结论：{row['tactical_impact']}", fill=GREEN, font=font(21, True))
         yy += 196
     cards["card_kimi_counter_anatomy"] = img
 
     # Matchup matrix card
-    img, d = new_canvas("EP11 · 13 位对手全战绩", "416 局一对一 & 四人局逐对手胜平负明细", "对下半区全胜 + 双杀 Kimi，混战从 Astra/Opus 手里频频偷局")
+    img, d = new_canvas("EP11 · 13 位对手全战绩", "1,664 局一对一 & 四人局逐对手胜平负明细（96 局/对手）", "混战正赢 Hydrogen / DeepSeek / Kimi，双杀 MiMo 与豆包，单挑从 Astra 破零！")
     cols_x = [100, 490, 740, 1080, 1460]
     draw_panel(d, 76, 205, 1844, 260, fill=PANEL_ALT, outline=CRIMSON)
-    for x, hd in zip(cols_x, ["对手", "海选实力", "一对一 (24局)", "四人局两两比 (24局)", "关键看点"]):
+    for x, hd in zip(cols_x, ["对手", "海选实力", "一对一 (96局)", "四人局两两比 (96局)", "关键看点"]):
         d.text((x * S, 232 * S), hd, fill=TEXT, font=font(24, True), anchor="lm")
     yy = 268
     rh = 57
+    note_map = {
+        "hydrogen": "混战正赢第 6 名！",
+        "deepseek": "混战正赢第 9 名！",
+        "kimi": "混战 50-42 稳压 / 单挑 42-54",
+        "astra": "单挑破零 1 胜 + 混战 9 胜",
+        "opus": "单挑 17 胜 + 混战 24 胜",
+        "mimo": "双线稳压制",
+        "doubao": "双线稳压制",
+        "grok": "单挑 36 胜 / 混战 36 胜",
+        "qwen": "单挑 38-3-55 / 混战 41-8-47",
+    }
     for r in mm:
         opp = r["opponent"]
-        hi = opp in ("kimi", "mimo", "doubao", "astra", "opus", "qwen")
-        draw_panel(d, 76, yy, 1844, yy + rh - 5, fill="#2A1727" if opp == "kimi" else PANEL, outline=CRIMSON if opp == "kimi" else BORDER, r=8)
-        d.text((100 * S, (yy + (rh - 5) // 2) * S), r["display"], fill=GOLD if opp == "kimi" else TEXT, font=font(22, hi), anchor="lm")
+        hi = opp in ("hydrogen", "deepseek", "kimi", "mimo", "doubao", "astra", "opus")
+        is_hlt = opp in ("hydrogen", "deepseek", "kimi")
+        draw_panel(d, 76, yy, 1844, yy + rh - 5, fill="#2A1727" if is_hlt else PANEL, outline=CRIMSON if is_hlt else BORDER, r=8)
+        d.text((100 * S, (yy + (rh - 5) // 2) * S), r["display"], fill=GOLD if is_hlt else TEXT, font=font(22, hi), anchor="lm")
         d.text((490 * S, (yy + (rh - 5) // 2) * S), f"{float(r['opp_rating']):+.1f}", fill=MUTED, font=font(22, False), anchor="lm")
         d.text((740 * S, (yy + (rh - 5) // 2) * S), f"{r['duel_w']}-{r['duel_d']}-{r['duel_l']} ({r['duel_win_rate_pct']}%)", fill=GREEN if float(r['duel_win_rate_pct']) >= 50 else TEXT, font=font(22, hi), anchor="lm")
         d.text((1080 * S, (yy + (rh - 5) // 2) * S), f"{r['ffa_w']}-{r['ffa_d']}-{r['ffa_l']} ({r['ffa_win_rate_pct']}%)", fill=GREEN if float(r['ffa_win_rate_pct']) >= 50 else MUTED, font=font(22, hi), anchor="lm")
-        note = "双杀正赛第10名！" if opp == "kimi" else ("双线压制" if opp in ("mimo", "doubao") else ("单挑0-24，混战偷4局" if opp == "astra" else ("混战偷9局" if opp == "opus" else ("单挑咬平 11-1-12" if opp == "qwen" else "—"))))
-        d.text((1460 * S, (yy + (rh - 5) // 2) * S), note, fill=CYAN if "双杀" in note or "偷" in note else MUTED, font=font(21, False), anchor="lm")
+        note = note_map.get(opp, "—")
+        d.text((1460 * S, (yy + (rh - 5) // 2) * S), note, fill=CYAN if is_hlt or opp == "astra" else MUTED, font=font(21, is_hlt), anchor="lm")
         yy += rh
     cards["card_matchup_matrix"] = img
 
     # 14-player official rating leaderboard
-    img, d = new_canvas("EP11 · 14 人海选总榜", "SenseNova 6.9 Flash 个人实力值 -102.5（第 12 / 14 名）", "一对一 -121.4 ｜ 四人局 -83.5 ｜ 紧咬千问(-87.1)与 Kimi(-83.5)")
+    img, d = new_canvas("EP11 · 14 人海选总榜", "SenseNova 6.9 Flash 个人实力值 -105.9（第 12 / 14 名 · 1,664 局）", "一对一 -152.8 ｜ 四人混战 -59.0（冲进全榜第 10，压过千问 -76.1 与 Kimi -83.0！）")
     yy = 200
     rh = 57
     for r in lb14:

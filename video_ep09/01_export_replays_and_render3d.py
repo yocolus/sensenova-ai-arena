@@ -102,7 +102,7 @@ def find_renderer() -> Path | None:
 
 def render_clips(renderer_script: Path, fps: int = 30, ss: int = 2, dry_run: bool = False):
     RENDER_DIR.mkdir(parents=True, exist_ok=True)
-    cfg = json.loads((OUT_DIR / "render_3d_clips.json").read_text(encoding="utf-8"))
+    cfg = json.loads((OUT_DIR / "render_clips.json").read_text(encoding="utf-8"))
     for clip in cfg["clips"]:
         replay_name = Path(clip["file"]).name
         replay_path = (REPLAY_DIR / replay_name).resolve()

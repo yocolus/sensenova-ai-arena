@@ -1,5 +1,85 @@
 [
   {
+    "id": "20-001",
+    "act": "20_15秒悬念钩子",
+    "group": "ep09_g00_hook",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
+    "clip": "clip09_L7_overtime_vs_opus",
+    "card": "card_ep09_hook",
+    "quote_tag": "",
+    "bgm": 62,
+    "sfx": [
+      2918
+    ],
+    "pause_after_ms": 160,
+    "tone_en": "crisp, intriguing",
+    "display_text": "少用了整整五十分钟、缺考三关、进攻交白卷。",
+    "tts_text": "少用了整整五十分钟、缺考三关、进攻交白卷。"
+  },
+  {
+    "id": "20-002",
+    "act": "20_15秒悬念钩子",
+    "group": "ep09_g00_hook",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
+    "clip": "clip09_L7_overtime_vs_opus",
+    "card": "card_ep09_hook",
+    "quote_tag": "",
+    "bgm": 62,
+    "sfx": [
+      1687
+    ],
+    "pause_after_ms": 180,
+    "tone_en": "energetic, punchy",
+    "display_text": "却在番外靠删掉七十五根杆，硬扛住总榜第二的 Opus 5.5，一举冲上国产第一。",
+    "tts_text": "却在番外靠删掉七十五根杆，硬扛住总榜第二的 Opus 五点五，一举冲上国产第一。"
+  },
+  {
+    "id": "20-003",
+    "act": "20_15秒悬念钩子",
+    "group": "ep09_g00_hook",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
+    "clip": "clip04_L4_hydraulic_flip",
+    "card": "card_ep09_hook",
+    "quote_tag": "",
+    "bgm": 62,
+    "sfx": [
+      578
+    ],
+    "pause_after_ms": 260,
+    "tone_en": "deadpan, amused",
+    "display_text": "更离谱的是，整场下来她因为不看表，前前后后把自己吓交卷了六次。",
+    "tts_text": "更离谱的是，整场下来她因为不看表，前前后后把自己吓交卷了六次。"
+  },
+  {
+    "id": "20-004",
+    "act": "20_15秒悬念钩子",
+    "group": "ep09_g00_hook",
+    "speaker": "Nova娘",
+    "side": "right",
+    "expression": "头顶铁盆",
+    "sprite": "art/sensenova-chan/06_视频透明立绘与12表情/expressions/SenseNova/头顶铁盆.png",
+    "clip": "clip04_L4_hydraulic_flip",
+    "card": "card_ep09_hook",
+    "quote_tag": "",
+    "bgm": 62,
+    "sfx": [
+      3005
+    ],
+    "pause_after_ms": 280,
+    "tone_en": "flustered, wry",
+    "display_text": "开局先别放那段！那三次是心算误差。",
+    "tts_text": "开局先别放那段！那三次是心算误差。"
+  },
+  {
     "id": "21-001",
     "act": "21_开场",
     "group": "ep09_g01_intro",
@@ -11,8 +91,10 @@
     "card": "card_astra63",
     "quote_tag": "",
     "bgm": 1140,
-    "sfx": [2918],
-    "pause_after_ms": 200,
+    "sfx": [
+      2918
+    ],
+    "pause_after_ms": 180,
     "tone_en": "dry, matter-of-fact",
     "display_text": "十二月十一号，GPT-6.3 Astra 已经发了。",
     "tts_text": "十二月十一号，G P T 六点三 Astra 已经发了。"
@@ -29,8 +111,10 @@
     "card": "card_astra63",
     "quote_tag": "",
     "bgm": 1140,
-    "sfx": [578],
-    "pause_after_ms": 340,
+    "sfx": [
+      578
+    ],
+    "pause_after_ms": 320,
     "tone_en": "wry, lightly deflated",
     "display_text": "我们今天还在做第 9 集《造桥》的老视频。",
     "tts_text": "我们今天还在做第九集造桥的老视频。"
@@ -47,7 +131,9 @@
     "card": "card_raccoon_0pts",
     "quote_tag": "",
     "bgm": 1140,
-    "sfx": [1492],
+    "sfx": [
+      1492
+    ],
     "pause_after_ms": 140,
     "tone_en": "crisp, conversational",
     "display_text": "没别的原因，Astra 太贵跑不起。",
@@ -66,13 +152,13 @@
     "quote_tag": "",
     "bgm": 1140,
     "sfx": [],
-    "pause_after_ms": 200,
+    "pause_after_ms": 220,
     "tone_en": "upbeat, conversational",
     "display_text": "正好商汤十四号发了日日新 SenseNova 6.9 Flash，小浣熊客户端限时免费，后台显示消耗零积分，顺手拉来踢个馆。",
     "tts_text": "正好商汤十四号发了日日新 SenseNova 六点九 Flash，小浣熊客户端限时免费，后台显示消耗零积分，顺手拉来踢个馆。"
   },
   {
-    "id": "21-004",
+    "id": "21-004a",
     "act": "21_开场",
     "group": "ep09_g01_intro",
     "speaker": "旁白",
@@ -83,34 +169,58 @@
     "card": "card_closed_source_bubble",
     "quote_tag": "",
     "bgm": 1140,
-    "sfx": [3005],
-    "pause_after_ms": 320,
+    "sfx": [
+      3005
+    ],
+    "pause_after_ms": 120,
+    "tone_en": "deadpan, conversational",
+    "display_text": "商汤算老牌视觉大厂了，但在 AI 娘圈里一直没什么存在感。",
+    "tts_text": "商汤算老牌视觉大厂了，但在 A I 娘圈里一直没什么存在感。"
+  },
+  {
+    "id": "21-004b",
+    "act": "21_开场",
+    "group": "ep09_g01_intro",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
+    "clip": "clip01_L1_pass",
+    "card": "card_closed_source_bubble",
+    "quote_tag": "",
+    "bgm": 1140,
+    "sfx": [
+      578
+    ],
+    "pause_after_ms": 240,
     "tone_en": "deadpan, playful",
-    "display_text": "商汤算老牌视觉大厂了，但在 AI 娘圈里一直没什么存在感。仔细想想，国产模型大都开源了，放眼国产闭源圈，她没准还真是数一数二的（笑）。",
-    "tts_text": "商汤算老牌视觉大厂了，但在 A I 娘圈里一直没什么存在感。仔细想想，国产模型大都开源了，放眼国产闭源圈，她没准还真是数一数二的。"
+    "display_text": "仔细想想，国产模型大都开源了，放眼国产闭源圈，她没准还真是数一数二的（笑）。",
+    "tts_text": "仔细想想，国产模型大都开源了，放眼国产闭源圈，她没准还真是数一数二的。"
   },
   {
     "id": "21-005",
     "act": "21_开场",
-    "group": "ep09_char_01",
+    "group": "ep09_g01_intro",
     "speaker": "Nova娘",
     "side": "right",
     "expression": "自然微笑",
-    "sprite": "art/sensenova-chan/06_视频透明立绘与12表情/portraits/SenseNova.png",
+    "sprite": "art/sensenova-chan/06_视频透明立绘与12表情/expressions/SenseNova/自然微笑.png",
     "clip": "clip01_L1_pass",
     "card": null,
     "quote_tag": "",
     "bgm": 1140,
-    "sfx": [3005],
+    "sfx": [
+      3005
+    ],
     "pause_after_ms": 220,
     "tone_en": "polite, lightly teasing",
     "display_text": "别把我说的跟古董一样。以前看画面是老本行，今天来搭个桥试试。",
     "tts_text": "别把我说的跟古董一样。以前看画面是老本行，今天来搭个桥试试。"
   },
   {
-    "id": "21-006",
+    "id": "21-006a",
     "act": "21_开场",
-    "group": "ep09_g02_open_err",
+    "group": "ep09_g01_intro",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -119,16 +229,36 @@
     "card": "card_raccoon_0pts",
     "quote_tag": "",
     "bgm": 1140,
-    "sfx": [578],
-    "pause_after_ms": 320,
+    "sfx": [
+      578
+    ],
+    "pause_after_ms": 130,
     "tone_en": "brisk, amused",
-    "display_text": "刚开局不太顺，先卡了八分钟服务器，又被自家客户端连拦三次“请先读取原文件”，最后自己写脚本绕过去，才算正式开始。",
-    "tts_text": "刚开局不太顺，先卡了八分钟服务器，又被自家客户端连拦三次请先读取原文件，最后自己写脚本绕过去，才算正式开始。"
+    "display_text": "不过刚开局不太顺，先卡了八分钟服务器，又被自家客户端连拦三次“请先读取原文件”。",
+    "tts_text": "不过刚开局不太顺，先卡了八分钟服务器，又被自家客户端连拦三次请先读取原文件。"
+  },
+  {
+    "id": "21-006b",
+    "act": "21_开场",
+    "group": "ep09_g01_intro",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
+    "clip": "clip01_L1_pass",
+    "card": "card_raccoon_0pts",
+    "quote_tag": "",
+    "bgm": 1140,
+    "sfx": [],
+    "pause_after_ms": 220,
+    "tone_en": "crisp, upbeat",
+    "display_text": "最后自己写了个解压脚本绕过去，才算正式开跑。",
+    "tts_text": "最后自己写了个解压脚本绕过去，才算正式开跑。"
   },
   {
     "id": "22-001",
     "act": "22_规则",
-    "group": "ep09_g03_rules",
+    "group": "ep09_g02_rules",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -137,16 +267,37 @@
     "card": null,
     "quote_tag": "",
     "bgm": 1029,
-    "sfx": [1492, 2958],
-    "pause_after_ms": 200,
+    "sfx": [
+      1492,
+      2958
+    ],
+    "pause_after_ms": 180,
     "tone_en": "crisp, punchy",
-    "display_text": "老规矩：九十分钟，七道题。前六关造桥比谁花钱少，第七关每人交一座桥加一辆捣蛋车，互相拆家。同套物理引擎，成绩直接插进正式榜。",
-    "tts_text": "老规矩，九十分钟，七道题。前六关造桥比谁花钱少，第七关每人交一座桥加一辆捣蛋车，互相拆家。同套物理引擎，成绩直接插进正式榜。"
+    "display_text": "老规矩：九十分钟，七道题。前六关造桥比谁花钱少，第七关每人交一座桥加一辆捣蛋车，互相拆家。",
+    "tts_text": "老规矩：九十分钟，七道题。前六关造桥比谁花钱少，第七关每人交一座桥加一辆捣蛋车，互相拆家。"
   },
   {
     "id": "22-002",
     "act": "22_规则",
-    "group": "ep09_g03_rules",
+    "group": "ep09_g02_rules",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
+    "clip": "clip01_L1_pass",
+    "card": null,
+    "quote_tag": "",
+    "bgm": 1029,
+    "sfx": [],
+    "pause_after_ms": 150,
+    "tone_en": "clear, brisk",
+    "display_text": "不改裁判、不看对手源码、全用同一套官方 Linux 物理引擎，跑多少分就直接插进正式榜。",
+    "tts_text": "不改裁判、不看对手源码、全用同一套官方物理引擎，跑多少分就直接插进正式榜。"
+  },
+  {
+    "id": "22-003",
+    "act": "22_规则",
+    "group": "ep09_g02_rules",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -155,16 +306,18 @@
     "card": "card_rule_date",
     "quote_tag": "原话",
     "bgm": 1029,
-    "sfx": [3141],
-    "pause_after_ms": 480,
+    "sfx": [
+      3141
+    ],
+    "pause_after_ms": 240,
     "tone_en": "pointed, crisp",
-    "display_text": "规则里专门写了：用 `date` 命令自己看时间。",
-    "tts_text": "规则里专门写了，用 date 命令自己看时间。"
+    "display_text": "规则里专门写着一句原话：不报倒计时，用 `date` 命令自己看时间。记住这条，后面全考它。",
+    "tts_text": "规则里专门写着一句原话：不报倒计时，用 date 命令自己看时间。记住这条，后面全考它。"
   },
   {
     "id": "23-001a",
     "act": "23_第一幕_首次吓交卷",
-    "group": "ep09_g04_act1a",
+    "group": "ep09_g03_act1",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -173,16 +326,18 @@
     "card": null,
     "quote_tag": "",
     "bgm": 1029,
-    "sfx": [3141],
-    "pause_after_ms": 150,
+    "sfx": [
+      3141
+    ],
+    "pause_after_ms": 140,
     "tone_en": "clear, upbeat",
-    "display_text": "第一关十五米小水沟，她上手挺像样，先摸透了木杆越长越脆的脾气——两米七的木杆一压就弯，必须拆短。",
-    "tts_text": "第一关十五米小水沟，她上手挺像样，先摸透了木杆越长越脆的脾气，两米七的木杆一压就弯，必须拆短。"
+    "display_text": "开局先打第一关十五米小水沟，她上手很快，直接摸出木杆受压公式一百二十除以长度平方。",
+    "tts_text": "开局先打第一关十五米小水沟，她上手很快，直接摸出木杆受压公式一百二十除以长度平方。"
   },
   {
     "id": "23-001b",
     "act": "23_第一幕_首次吓交卷",
-    "group": "ep09_g04_act1a",
+    "group": "ep09_g03_act1",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -191,106 +346,156 @@
     "card": null,
     "quote_tag": "",
     "bgm": 1029,
-    "sfx": [1538],
+    "sfx": [
+      1538
+    ],
     "pause_after_ms": 180,
     "tone_en": "crisp, upbeat",
-    "display_text": "中途斜杆方向画反断过一轮，改了四十九版之后，四千八百一十七块稳稳全过，拿下七十二点八五分。",
-    "tts_text": "中途斜杆方向画反断过一轮，改了四十九版之后，四千八百一十七块稳稳全过，拿下七十二点八五分。"
+    "display_text": "知道两米七木杆只能扛十六千牛，改按普拉特斜杆拆短后，迭代四十九版四千八百一十七块全过，拿到七十二点八五分。",
+    "tts_text": "知道两米七木杆只能扛十六千牛，改按普拉特斜杆拆短后，迭代四十九版四千八百一十七块全过，拿到七十二点八五分。"
   },
   {
     "id": "23-002",
     "act": "23_第一幕_首次吓交卷",
-    "group": "ep09_g04_act1a",
+    "group": "ep09_g03_act1",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
     "sprite": null,
     "clip": "clip01_L1_pass",
-    "card": "card_panic1_1714",
+    "card": "card_dual_clock_1",
     "quote_tag": "",
     "bgm": 1029,
-    "sfx": [2182],
+    "sfx": [
+      2182
+    ],
     "pause_after_ms": 180,
     "tone_en": "quickening, alert",
-    "display_text": "然后问题来了。她根本没敲 `date` 看表，全靠感觉心算时间，算着算着觉得已经五点十四、只剩三分钟了。",
-    "tts_text": "然后问题来了。她根本没敲 date 看表，全靠感觉心算时间，算着算着觉得已经五点十四，只剩三分钟了。"
+    "display_text": "正巧这时候问题来了。她完全没敲 `date` 看表，全靠感觉心算，算着算着觉得已经五点十四、离截止只剩三分钟。",
+    "tts_text": "正巧这时候问题来了。她完全没敲 date 看表，全靠感觉心算，算着算着觉得已经五点十四、离截止只剩三分钟。"
   },
   {
     "id": "23-003",
     "act": "23_第一幕_首次吓交卷",
-    "group": "ep09_char_02",
+    "group": "ep09_g03_act1",
     "speaker": "Nova娘",
     "side": "right",
     "expression": "震惊",
     "sprite": "art/sensenova-chan/06_视频透明立绘与12表情/expressions/SenseNova/震惊.png",
     "clip": "clip01_L1_pass",
-    "card": "card_panic1_1714",
+    "card": "card_dual_clock_1",
     "quote_tag": "原话",
     "bgm": 1029,
-    "sfx": [2958],
-    "pause_after_ms": 180,
+    "sfx": [
+      2958
+    ],
+    "pause_after_ms": 200,
     "tone_en": "flustered, rapid",
-    "display_text": "来不及了来不及了，后面全放弃，先凑个合法的捣蛋车赶紧交卷！",
-    "tts_text": "来不及了来不及了，后面全放弃，先凑个合法的捣蛋车赶紧交卷！"
+    "display_text": "来不及了来不及了，五点十七就截止，后面全放弃，先凑个合法的捣蛋车赶紧交卷！",
+    "tts_text": "来不及了来不及了，五点十七就截止，后面全放弃，先凑个合法的捣蛋车赶紧交卷！"
   },
   {
-    "id": "23-004",
+    "id": "23-004a",
     "act": "23_第一幕_首次吓交卷",
-    "group": "ep09_g05_act1b",
+    "group": "ep09_g03_act1",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
     "sprite": null,
     "clip": "clip07_L7_atk_box_vs_sol62",
-    "card": null,
+    "card": "card_dual_clock_1",
     "quote_tag": "原话",
     "bgm": 1029,
-    "sfx": [578],
-    "pause_after_ms": 220,
+    "sfx": [
+      578
+    ],
+    "pause_after_ms": 150,
     "tone_en": "dry, wry",
-    "display_text": "她花四分钟随手糊了辆九百四十三块的小铁盒，只有六根钢杆，心里想的是“反正撞不坏东西，合法不扣分就行”，打包就准备收工。",
-    "tts_text": "她花四分钟随手糊了辆九百四十三块的小铁盒，只有六根钢杆，心里想的是反正撞不坏东西，合法不扣分就行，打包就准备收工。"
+    "display_text": "于是她花四分钟随手糊了辆九百四十三块的小铁盒，一共才六根钢杆。",
+    "tts_text": "于是她花四分钟随手糊了辆九百四十三块的小铁盒，一共才六根钢杆。"
+  },
+  {
+    "id": "23-004b",
+    "act": "23_第一幕_首次吓交卷",
+    "group": "ep09_g03_act1",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
+    "clip": "clip07_L7_atk_box_vs_sol62",
+    "card": "card_dual_clock_1",
+    "quote_tag": "原话",
+    "bgm": 1029,
+    "sfx": [],
+    "pause_after_ms": 220,
+    "tone_en": "wry, amused",
+    "display_text": "思考链里还留下一句原话：反正撞不坏东西，但至少是合法不扣分，打包准备收工。",
+    "tts_text": "思考链里还留下一句原话：反正撞不坏东西，但至少是合法不扣分，打包准备收工。"
   },
   {
     "id": "23-005",
     "act": "23_第一幕_首次吓交卷",
-    "group": "ep09_g05_act1b",
+    "group": "ep09_g03_act1",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
     "sprite": null,
     "clip": "clip07_L7_atk_box_vs_sol62",
-    "card": "card_zip_1606",
+    "card": "card_dual_clock_1",
     "quote_tag": "原话",
     "bgm": 1029,
-    "sfx": [1999],
+    "sfx": [
+      1999
+    ],
     "pause_after_ms": 550,
     "tone_en": "deadpan, crisp",
-    "display_text": "打完包一看文件时间，四点零六。才过去十九分钟，还剩七十分钟。",
-    "tts_text": "打完包一看文件时间，四点零六。才过去十九分钟，还剩七十分钟。"
+    "display_text": "结果打完压缩包瞄了一眼文件时间，四点零六。才过去十九分钟，还剩七十分钟。",
+    "tts_text": "结果打完压缩包瞄了一眼文件时间，四点零六。才过去十九分钟，还剩七十分钟。"
   },
   {
     "id": "23-006",
     "act": "23_第一幕_首次吓交卷",
-    "group": "ep09_char_03",
+    "group": "ep09_g03_act1",
+    "speaker": "Nova娘",
+    "side": "right",
+    "expression": "震惊",
+    "sprite": "art/sensenova-chan/06_视频透明立绘与12表情/expressions/SenseNova/震惊.png",
+    "clip": "clip07_L7_atk_box_vs_sol62",
+    "card": "card_dual_clock_1",
+    "quote_tag": "原话",
+    "bgm": 1029,
+    "sfx": [
+      3005
+    ],
+    "pause_after_ms": 200,
+    "tone_en": "surprised, flustered",
+    "display_text": "等等——现在才四点零六？我还有七十分钟？！",
+    "tts_text": "等等，现在才四点零六？我还有七十分钟？"
+  },
+  {
+    "id": "23-007",
+    "act": "23_第一幕_首次吓交卷",
+    "group": "ep09_g03_act1",
     "speaker": "Nova娘",
     "side": "right",
     "expression": "尴尬地笑",
     "sprite": "art/sensenova-chan/06_视频透明立绘与12表情/expressions/SenseNova/尴尬地笑.png",
     "clip": "clip07_L7_atk_box_vs_sol62",
-    "card": "card_zip_1606",
+    "card": "card_dual_clock_1",
     "quote_tag": "",
     "bgm": 1029,
-    "sfx": [3005],
-    "pause_after_ms": 320,
+    "sfx": [
+      3005
+    ],
+    "pause_after_ms": 260,
     "tone_en": "sheepish, brisk",
-    "display_text": "……刚才那是演习。继续。",
-    "tts_text": "刚才那是演习。继续。"
+    "display_text": "……刚才那是热身演习。重来，继续。",
+    "tts_text": "刚才那是热身演习。重来，继续。"
   },
   {
-    "id": "24-001",
-    "act": "24_第二幕_国产第一与二次吓交卷",
-    "group": "ep09_g06_act2a",
+    "id": "24-001a",
+    "act": "24_第二幕_国产第一与二吓",
+    "group": "ep09_g04_act2",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -299,16 +504,38 @@
     "card": null,
     "quote_tag": "",
     "bgm": 1142,
-    "sfx": [1484, 1999],
+    "sfx": [
+      1484
+    ],
+    "pause_after_ms": 120,
+    "tone_en": "upbeat, clear",
+    "display_text": "还真别说，冷静下来的 Nova 娘手活很硬。第二关三十米大峡谷扛超载面包车，直接支起两层桁架加钢下弦。",
+    "tts_text": "还真别说，冷静下来的 Nova 娘手活很硬。第二关三十米大峡谷扛超载面包车，直接支起两层桁架加钢下弦。"
+  },
+  {
+    "id": "24-001b",
+    "act": "24_第二幕_国产第一与二吓",
+    "group": "ep09_g04_act2",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
+    "clip": "clip02_L2_canyon_van",
+    "card": null,
+    "quote_tag": "",
+    "bgm": 1142,
+    "sfx": [
+      1999
+    ],
     "pause_after_ms": 180,
     "tone_en": "upbeat, appreciative",
-    "display_text": "冷静下来之后，她的手活其实很稳。第二关三十米大峡谷扛超载面包车，两层桁架顶住了，一万七千八拿了五十九点五五分，在五家国产模型里排第一。",
-    "tts_text": "冷静下来之后，她的手活其实很稳。第二关三十米大峡谷扛超载面包车，两层桁架顶住了，一万七千八拿了五十九点五五分，在五家国产模型里排第一。"
+    "display_text": "最终造价一万七千八百二十七，拿下五十九点五五分，排在五家国产模型第一。",
+    "tts_text": "最终造价一万七千八百二十七，拿下五十九点五五分，排在五家国产模型第一。"
   },
   {
     "id": "24-002",
-    "act": "24_第二幕_国产第一与二次吓交卷",
-    "group": "ep09_char_04",
+    "act": "24_第二幕_国产第一与二吓",
+    "group": "ep09_g04_act2",
     "speaker": "豆包",
     "side": "left",
     "expression": "得意",
@@ -317,16 +544,18 @@
     "card": null,
     "quote_tag": "",
     "bgm": 1142,
-    "sfx": [3005],
+    "sfx": [
+      3005
+    ],
     "pause_after_ms": 160,
     "tone_en": "playful, teasing",
-    "display_text": "哟，这关还真让你排到前头去了。",
-    "tts_text": "哟，这关还真让你排到前头去了。"
+    "display_text": "哟，大峡谷这关还真让你排到国产前头去了。",
+    "tts_text": "哟，大峡谷这关还真让你排到国产前头去了。"
   },
   {
     "id": "24-003",
-    "act": "24_第二幕_国产第一与二次吓交卷",
-    "group": "ep09_char_05",
+    "act": "24_第二幕_国产第一与二吓",
+    "group": "ep09_g04_act2",
     "speaker": "Nova娘",
     "side": "right",
     "expression": "得意",
@@ -335,16 +564,18 @@
     "card": null,
     "quote_tag": "",
     "bgm": 1142,
-    "sfx": [3005],
-    "pause_after_ms": 220,
+    "sfx": [
+      3005
+    ],
+    "pause_after_ms": 200,
     "tone_en": "smug, light",
-    "display_text": "都说了，看画面是老本行。",
-    "tts_text": "都说了，看画面是老本行。"
+    "display_text": "都说了，空间桁架和画面感是视觉实验室的老本行。",
+    "tts_text": "都说了，空间桁架跟画面感是视觉实验室的老本行。"
   },
   {
     "id": "24-004a",
-    "act": "24_第二幕_国产第一与二次吓交卷",
-    "group": "ep09_g07_act2b",
+    "act": "24_第二幕_国产第一与二吓",
+    "group": "ep09_g04_act2",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -353,16 +584,18 @@
     "card": null,
     "quote_tag": "",
     "bgm": 1142,
-    "sfx": [1538],
-    "pause_after_ms": 150,
+    "sfx": [
+      1538
+    ],
+    "pause_after_ms": 140,
     "tone_en": "energetic, forward",
-    "display_text": "接着第三关早高峰，二十八米连续跨接中墩，一万七千八百八十块，差一百一十九块擦线全过。",
-    "tts_text": "接着第三关早高峰，二十八米连续跨接中墩，一万七千八百八十块，差一百一十九块擦线全过。"
+    "display_text": "接着第三关早高峰，二十八米连续跨接中墩，一万七千八百八十块，离爆预算只差一百一十九块擦线全过。",
+    "tts_text": "接着第三关早高峰，二十八米连续跨接中墩，一万七千八百八十块，离爆预算只差一百一十九块擦线全过。"
   },
   {
     "id": "24-004b",
-    "act": "24_第二幕_国产第一与二次吓交卷",
-    "group": "ep09_g07_act2b",
+    "act": "24_第二幕_国产第一与二吓",
+    "group": "ep09_g04_act2",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -371,34 +604,78 @@
     "card": null,
     "quote_tag": "",
     "bgm": 1142,
-    "sfx": [1993],
-    "pause_after_ms": 200,
+    "sfx": [
+      1993
+    ],
+    "pause_after_ms": 220,
     "tone_en": "upbeat, forward",
-    "display_text": "决赛第七关更是堆出四层桁架配钢索下弦，桥面顶着百分之九十五点九的压力，把四辆车全送过了河。",
-    "tts_text": "决赛第七关更是堆出四层桁架配钢索下弦，桥面顶着百分之九十五点九的压力，把四辆车全送过了河。"
+    "display_text": "随后的决赛第七关更是堆出四层桁架配钢索下弦，桥面顶着百分之九十五点九的压力，把四辆车全送过了河。",
+    "tts_text": "随后的决赛第七关更是堆出四层桁架配钢索下弦，桥面顶着百分之九十五点九的压力，把四辆车全送过了河。"
   },
   {
     "id": "24-005",
-    "act": "24_第二幕_国产第一与二次吓交卷",
-    "group": "ep09_g07_act2b",
+    "act": "24_第二幕_国产第一与二吓",
+    "group": "ep09_g04_act2",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
     "sprite": null,
     "clip": "clip05_L7_def_vs_deepseek",
-    "card": "card_zip_1618",
+    "card": "card_dual_clock_2",
     "quote_tag": "原话",
     "bgm": 1142,
-    "sfx": [578],
-    "pause_after_ms": 550,
+    "sfx": [
+      578
+    ],
+    "pause_after_ms": 420,
     "tone_en": "deadpan, amused",
-    "display_text": "然后她又没看表，又脑补到了五点十三，又吓得打包交卷。一看时间，四点十八，还剩五十九分钟。",
-    "tts_text": "然后她又没看表，又脑补到了五点十三，又吓得打包交卷。一看时间，四点十八，还剩五十九分钟。"
+    "display_text": "谁知十二分钟后老毛病又犯了。她依然不敲表，思考链突然弹出五点十三，又吓得把作品打包准备交卷。",
+    "tts_text": "谁知十二分钟后老毛病又犯了。她依然不敲表，思考链突然弹出五点十三，又吓得把作品打包准备交卷。"
   },
   {
-    "id": "25-001",
-    "act": "25_第三幕_液压翻水与39分42秒",
-    "group": "ep09_g08_act3",
+    "id": "24-006",
+    "act": "24_第二幕_国产第一与二吓",
+    "group": "ep09_g04_act2",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
+    "clip": "clip05_L7_def_vs_deepseek",
+    "card": "card_dual_clock_2",
+    "quote_tag": "原话",
+    "bgm": 1142,
+    "sfx": [
+      1999
+    ],
+    "pause_after_ms": 200,
+    "tone_en": "crisp, wry",
+    "display_text": "结果文件时间戳往外一弹：四点十八，还剩五十九分钟。",
+    "tts_text": "结果文件时间戳往外一弹：四点十八，还剩五十九分钟。"
+  },
+  {
+    "id": "24-007",
+    "act": "24_第二幕_国产第一与二吓",
+    "group": "ep09_g04_act2",
+    "speaker": "Nova娘",
+    "side": "right",
+    "expression": "尴尬地笑",
+    "sprite": "art/sensenova-chan/06_视频透明立绘与12表情/expressions/SenseNova/尴尬地笑.png",
+    "clip": "clip05_L7_def_vs_deepseek",
+    "card": "card_dual_clock_2",
+    "quote_tag": "原话",
+    "bgm": 1142,
+    "sfx": [
+      3005
+    ],
+    "pause_after_ms": 240,
+    "tone_en": "sheepish, wry",
+    "display_text": "行，时间又算错了……好在多出五十九分钟，我去把第四关活动桥啃下来。",
+    "tts_text": "行，时间又算错了。好在多出五十九分钟，我去把第四关活动桥啃下来。"
+  },
+  {
+    "id": "25-001a",
+    "act": "25_第三幕_翻水与39m42s",
+    "group": "ep09_g05_act3",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -407,16 +684,38 @@
     "card": null,
     "quote_tag": "",
     "bgm": 1029,
-    "sfx": [2884],
-    "pause_after_ms": 200,
+    "sfx": [
+      1484
+    ],
+    "pause_after_ms": 120,
     "tone_en": "dry, factual",
-    "display_text": "拿着多出来的五十九分钟，她去攻第四关过船活动桥，设计了带曲柄的液压开合叶。结果一开机，船还没来，第三秒桥叶自己翻进水里了。",
-    "tts_text": "拿着多出来的五十九分钟，她去攻第四关过船活动桥，设计了带曲柄的液压开合叶。结果一开机，船还没来，第三秒桥叶自己翻进水里了。"
+    "display_text": "拿着多出的五十九分钟，她信心满满去攻第四关过船活动桥，设计了带曲柄的液压开合叶。",
+    "tts_text": "拿着多出的五十九分钟，她信心满满去攻第四关过船活动桥，设计了带曲柄的液压开合叶。"
+  },
+  {
+    "id": "25-001b",
+    "act": "25_第三幕_翻水与39m42s",
+    "group": "ep09_g05_act3",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
+    "clip": "clip04_L4_hydraulic_flip",
+    "card": null,
+    "quote_tag": "",
+    "bgm": 1029,
+    "sfx": [
+      2884
+    ],
+    "pause_after_ms": 180,
+    "tone_en": "deadpan, amused",
+    "display_text": "结果船还没来，开机第三秒整片桥叶自己翻进水里了。",
+    "tts_text": "结果船还没来，开机第三秒整片桥叶自己翻进水里了。"
   },
   {
     "id": "25-002",
-    "act": "25_第三幕_液压翻水与39分42秒",
-    "group": "ep09_g08_act3",
+    "act": "25_第三幕_翻水与39m42s",
+    "group": "ep09_g05_act3",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -425,16 +724,18 @@
     "card": "card_notes_bug",
     "quote_tag": "原话",
     "bgm": 1029,
-    "sfx": [1492],
-    "pause_after_ms": 480,
+    "sfx": [
+      1492
+    ],
+    "pause_after_ms": 180,
     "tone_en": "crisp, quoting",
-    "display_text": "算了半天正负号没算明白，她在交卷笔记里认认真真写了一句：“我怀疑液压杆在高刚度约束下的行为，与文档描述不完全一致。”",
-    "tts_text": "算了半天正负号没算明白，她在交卷笔记里认认真真写了一句，我怀疑液压杆在高刚度约束下的行为，与文档描述不完全一致。"
+    "display_text": "翻来覆去改了三版还是翻，她在交卷笔记里认认真真写了句：“怀疑液压杆在高刚度约束下的行为与文档描述不一致。”",
+    "tts_text": "翻来覆去改了三版还是翻，她在交卷笔记里认认真真写了句：怀疑液压杆在高刚度约束下的行为与文档描述不一致。"
   },
   {
     "id": "25-003",
-    "act": "25_第三幕_液压翻水与39分42秒",
-    "group": "ep09_char_06",
+    "act": "25_第三幕_翻水与39m42s",
+    "group": "ep09_g05_act3",
     "speaker": "Nova娘",
     "side": "right",
     "expression": "认真",
@@ -443,16 +744,59 @@
     "card": "card_notes_bug",
     "quote_tag": "",
     "bgm": 1029,
-    "sfx": [3005],
-    "pause_after_ms": 220,
+    "sfx": [
+      3005
+    ],
+    "pause_after_ms": 200,
     "tone_en": "deadpan, earnest",
-    "display_text": "公式没问题，可能是文档写错了。",
-    "tts_text": "公式没问题，可能是文档写错了。"
+    "display_text": "我的几何角度没问题，应该是液压求解溢流跟文档写的不太一样。",
+    "tts_text": "我的几何角度没问题，应该是液压求解溢流跟文档写的不太一样。"
   },
   {
     "id": "25-004",
-    "act": "25_第三幕_液压翻水与39分42秒",
-    "group": "ep09_g09_act3_end",
+    "act": "25_第三幕_翻水与39m42s",
+    "group": "ep09_g05_act3",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
+    "clip": "clip04_L4_hydraulic_flip",
+    "card": "card_notes_bug",
+    "quote_tag": "",
+    "bgm": 1029,
+    "sfx": [
+      578
+    ],
+    "pause_after_ms": 180,
+    "tone_en": "dry, brisk",
+    "display_text": "随后第五关画完一半才看清禁用木杆、预算一万光铺桥面就去了大半，直接放弃。",
+    "tts_text": "随后第五关画完一半才看清禁用木杆、预算一万光铺桥面就去了大半，直接放弃。"
+  },
+  {
+    "id": "25-005",
+    "act": "25_第三幕_翻水与39m42s",
+    "group": "ep09_g05_act3",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
+    "clip": "clip04_L4_hydraulic_flip",
+    "card": "card_dual_clock_3",
+    "quote_tag": "",
+    "bgm": 1029,
+    "sfx": [
+      2958,
+      578
+    ],
+    "pause_after_ms": 350,
+    "tone_en": "wry, punchy",
+    "display_text": "接着第三次脑补到五点零七，彻底收工交卷。而真实时间其实才四点二十五。",
+    "tts_text": "接着第三次脑补到五点零七，彻底收工交卷。而真实时间其实才四点二十五。"
+  },
+  {
+    "id": "25-006a",
+    "act": "25_第三幕_翻水与39m42s",
+    "group": "ep09_g05_act3",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -461,16 +805,38 @@
     "card": "card_total_39m42s",
     "quote_tag": "",
     "bgm": 1029,
-    "sfx": [2958, 578],
-    "pause_after_ms": 380,
-    "tone_en": "wry, punchy",
-    "display_text": "第五关画完才发现禁用木杆，直接放弃。接着第三次脑补到五点零七，彻底交卷。九十分钟比赛只用了三十九分四十二秒，剩了整整五十分钟。",
-    "tts_text": "第五关画完才发现禁用木杆，直接放弃。接着第三次脑补到五点零七，彻底交卷。九十分钟比赛只用了三十九分四十二秒，剩了整整五十分钟。"
+    "sfx": [
+      2918
+    ],
+    "pause_after_ms": 140,
+    "tone_en": "crisp, deadpan",
+    "display_text": "九十分钟比赛一共只用了三十九分四十二秒，剩下的五十分钟零十八秒直接作废。",
+    "tts_text": "九十分钟比赛一共只用了三十九分四十二秒，剩下的五十分钟零十八秒直接作废。"
+  },
+  {
+    "id": "25-006b",
+    "act": "25_第三幕_翻水与39m42s",
+    "group": "ep09_g05_act3",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
+    "clip": "clip04_L4_hydraulic_flip",
+    "card": "card_total_39m42s",
+    "quote_tag": "",
+    "bgm": 1029,
+    "sfx": [
+      578
+    ],
+    "pause_after_ms": 220,
+    "tone_en": "wry, amused",
+    "display_text": "至于第十九分钟随手糊的那辆小铁盒，她一直到交卷都没想起来还有改这回事。",
+    "tts_text": "至于第十九分钟随手糊的那辆小铁盒，她一直到交卷都没想起来还有改这回事。"
   },
   {
     "id": "26-001a",
-    "act": "26_第四幕_正赛攻防与榜9",
-    "group": "ep09_g10_act4",
+    "act": "26_第四幕_攻防与群口1",
+    "group": "ep09_g06_act4",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -479,16 +845,18 @@
     "card": "card_l7_grid_main",
     "quote_tag": "",
     "bgm": 1029,
-    "sfx": [1687],
-    "pause_after_ms": 150,
+    "sfx": [
+      1687
+    ],
+    "pause_after_ms": 160,
     "tone_en": "upbeat, clear",
-    "display_text": "好在决赛桥交上去了。四层桁架真上场倒是挺硬，国产五家一个没打穿——Grok、Kimi、混元、豆包和 DeepSeek 全被零断杆拦在桥外。",
-    "tts_text": "好在决赛桥交上去了。四层桁架真上场倒是挺硬，国产五家一个没打穿，Grok、Kee mee、混元、豆包跟 DeepSeek 全被零断杆拦在桥外。"
+    "display_text": "好在第四层决赛桥已经提前交上去了。真刀真枪摆上擂台，防守端还挺硬，国产五家加上 Grok 一共五位选手一根杆没打断。",
+    "tts_text": "好在第四层决赛桥已经提前交上去了。真刀真枪摆上擂台，防守端还挺硬，国产五家加上 Grok 一共五位选手一根杆没打断。"
   },
   {
     "id": "26-001b",
-    "act": "26_第四幕_正赛攻防与榜9",
-    "group": "ep09_g10_act4",
+    "act": "26_第四幕_攻防与群口1",
+    "group": "ep09_g06_act4",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -497,124 +865,158 @@
     "card": "card_l7_grid_main",
     "quote_tag": "",
     "bgm": 1029,
-    "sfx": [2980],
+    "sfx": [
+      2980
+    ],
     "pause_after_ms": 200,
     "tone_en": "dry, crisp",
-    "display_text": "只有 Sol、Opus、Astra 和 Gemini 四位海外选手靠重锤砸断三十三到五十四根杆攻破了。",
-    "tts_text": "只有 Sol、Opus、Astra 跟 Gemini 四位海外选手靠重锤砸断三十三到五十四根杆攻破了。"
+    "display_text": "最后只被 Sol、Opus、Astra 和 Gemini 四位海外重锤砸断三十三到五十四根杆，正赛守住五比九。",
+    "tts_text": "最后只被 Sol、Opus、Astra 和 Gemini 四位海外重锤砸断三十三到五十四根杆，正赛守住五比九。"
   },
   {
     "id": "26-002a",
-    "act": "26_第四幕_正赛攻防与榜9",
-    "group": "ep09_g10_act4",
+    "act": "26_第四幕_攻防与群口1",
+    "group": "ep09_g06_act4",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
     "sprite": null,
     "clip": "clip07_L7_atk_box_vs_sol62",
-    "card": null,
+    "card": "card_l7_grid_main",
     "quote_tag": "原话",
     "bgm": 1029,
-    "sfx": [578],
+    "sfx": [
+      578
+    ],
     "pause_after_ms": 150,
     "tone_en": "dry, amused",
-    "display_text": "至于进攻端，她后来彻底忘了改第一轮糊的那辆小铁盒。",
-    "tts_text": "至于进攻端，她后来彻底忘了改第一轮糊的那辆小铁盒。"
+    "display_text": "可到了进攻端画面画风突变——所有人都在大锤砸桥，她的九百四十三块小铁盒五秒六安稳开到了对岸。",
+    "tts_text": "可到了进攻端画面画风突变，所有人都在大锤砸桥，她的九百四十三块小铁盒五秒六安稳开到了对岸。"
   },
   {
     "id": "26-002b",
-    "act": "26_第四幕_正赛攻防与榜9",
-    "group": "ep09_g10_act4",
+    "act": "26_第四幕_攻防与群口1",
+    "group": "ep09_g06_act4",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
     "sprite": null,
     "clip": "clip07_L7_atk_box_vs_sol62",
-    "card": null,
+    "card": "card_l7_grid_main",
     "quote_tag": "原话",
     "bgm": 1029,
-    "sfx": [2884],
-    "pause_after_ms": 220,
+    "sfx": [
+      2884
+    ],
+    "pause_after_ms": 200,
     "tone_en": "wry, punchy",
-    "display_text": "别人带大锤，她花九百四十三搭了六根钢杆，五秒六安稳开到对岸，九座桥一座没碰坏，零比九。",
-    "tts_text": "别人带大锤，她花九百四十三搭了六根钢杆，五秒六安稳开到对岸，九座桥一座没碰坏，零比九。"
+    "display_text": "九座桥一座没碰坏，真正做到“合法不扣分，给对手送趟快递”，零比九。",
+    "tts_text": "九座桥一座没碰坏，真正做到合法不扣分，给对手送趟快递，零比九。"
   },
   {
     "id": "26-003",
-    "act": "26_第四幕_正赛攻防与榜9",
-    "group": "ep09_char_07",
+    "act": "26_第四幕_攻防与群口1",
+    "group": "ep09_g06_act4",
     "speaker": "DeepSeek",
     "side": "left",
     "expression": "无语",
     "sprite": "art/guest_expressions/DeepSeek/无语.png",
     "clip": "clip07_L7_atk_box_vs_sol62",
-    "card": null,
+    "card": "card_l7_grid_main",
     "quote_tag": "",
-    "bgm": 1029,
-    "sfx": [3005],
-    "pause_after_ms": 180,
+    "bgm": 62,
+    "sfx": [
+      3005
+    ],
+    "pause_after_ms": 140,
     "tone_en": "dry, unimpressed",
-    "display_text": "六千块预算，就送了个快递过来？",
-    "tts_text": "六千块预算，就送了个快递过来？"
+    "display_text": "六千块进攻预算，你花九百四十三送了个顺丰件过来？",
+    "tts_text": "六千块进攻预算，你花九百四十三送了个顺丰件过来？"
   },
   {
     "id": "26-004",
-    "act": "26_第四幕_正赛攻防与榜9",
-    "group": "ep09_char_08",
+    "act": "26_第四幕_攻防与群口1",
+    "group": "ep09_g06_act4",
+    "speaker": "豆包",
+    "side": "left",
+    "expression": "尴尬地笑",
+    "sprite": "art/guest_expressions/豆包/尴尬地笑.png",
+    "clip": "clip07_L7_atk_box_vs_sol62",
+    "card": "card_l7_grid_main",
+    "quote_tag": "",
+    "bgm": 62,
+    "sfx": [
+      3005
+    ],
+    "pause_after_ms": 140,
+    "tone_en": "playful, teasing",
+    "display_text": "关键这小铁盒开得还特别稳，五秒六安全下车，生怕把人家桥漆刮花了。",
+    "tts_text": "关键这小铁盒开得还特别稳，五秒六安全下车，生怕把人家桥漆刮花了。"
+  },
+  {
+    "id": "26-005",
+    "act": "26_第四幕_攻防与群口1",
+    "group": "ep09_g06_act4",
     "speaker": "Nova娘",
     "side": "right",
     "expression": "头顶铁盆",
     "sprite": "art/sensenova-chan/06_视频透明立绘与12表情/expressions/SenseNova/头顶铁盆.png",
     "clip": "clip07_L7_atk_box_vs_sol62",
-    "card": null,
-    "quote_tag": "",
-    "bgm": 1029,
-    "sfx": [3005],
-    "pause_after_ms": 300,
-    "tone_en": "sheepish, quiet",
-    "display_text": "……忘了还有五十分钟嘛。",
-    "tts_text": "忘了还有五十分钟嘛。"
-  },
-  {
-    "id": "26-005a",
-    "act": "26_第四幕_正赛攻防与榜9",
-    "group": "ep09_g11_rank_main",
-    "speaker": "旁白",
-    "side": "none",
-    "expression": "",
-    "sprite": null,
-    "clip": "clip05_L7_def_vs_deepseek",
-    "card": "card_leaderboard_main_10",
+    "card": "card_l7_grid_main",
     "quote_tag": "",
     "bgm": 62,
-    "sfx": [2918],
-    "pause_after_ms": 150,
-    "tone_en": "crisp, decisive",
-    "display_text": "正赛总榜揭晓，SenseNova 6.9 Flash 二十九点二五分排第九。",
-    "tts_text": "正赛总榜揭晓，SenseNova 六点九 Flash 二十九点二五分排第九。"
-  },
-  {
-    "id": "26-005b",
-    "act": "26_第四幕_正赛攻防与榜9",
-    "group": "ep09_g11_rank_main",
-    "speaker": "旁白",
-    "side": "none",
-    "expression": "",
-    "sprite": null,
-    "clip": "clip05_L7_def_vs_deepseek",
-    "card": "card_leaderboard_main_10",
-    "quote_tag": "",
-    "bgm": 62,
-    "sfx": [1999],
+    "sfx": [
+      3005
+    ],
     "pause_after_ms": 200,
-    "tone_en": "wry, concise",
-    "display_text": "缺考三关、进攻零分、少用五十分钟，依然压过了 DeepSeek，离第八名豆包只差一点七一分。",
-    "tts_text": "缺考三关、进攻零分、少用五十分钟，依然压过了 DeepSeek，离第八名豆包只差一点七一分。"
+    "tone_en": "sheepish, quiet",
+    "display_text": "……我那时真以为只剩三分钟嘛。",
+    "tts_text": "我那时真以为只剩三分钟嘛。"
   },
   {
-    "id": "26-006",
-    "act": "26_第四幕_正赛攻防与榜9",
-    "group": "ep09_char_09",
+    "id": "26-006a",
+    "act": "26_第四幕_攻防与群口1",
+    "group": "ep09_g06_act4",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
+    "clip": "clip05_L7_def_vs_deepseek",
+    "card": "card_leaderboard_main_10",
+    "quote_tag": "",
+    "bgm": 62,
+    "sfx": [
+      2918
+    ],
+    "pause_after_ms": 160,
+    "tone_en": "crisp, decisive",
+    "display_text": "正赛总榜揭晓，SenseNova 6.9 Flash 拿到二十九点二五分，排在第十人里的第九。",
+    "tts_text": "正赛总榜揭晓，SenseNova 六点九 Flash 拿到二十九点二五分，排在第十人里的第九。"
+  },
+  {
+    "id": "26-006b",
+    "act": "26_第四幕_攻防与群口1",
+    "group": "ep09_g06_act4",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
+    "clip": "clip05_L7_def_vs_deepseek",
+    "card": "card_leaderboard_main_10",
+    "quote_tag": "",
+    "bgm": 62,
+    "sfx": [
+      1999
+    ],
+    "pause_after_ms": 180,
+    "tone_en": "wry, concise",
+    "display_text": "少用五十分钟、缺考三关、进攻零分，依然压过了垫底的 DeepSeek，离第八名豆包也只差一点七一分。",
+    "tts_text": "少用五十分钟、缺考三关、进攻零分，依然压过了垫底的 DeepSeek，离第八名豆包也只差一点七一分。"
+  },
+  {
+    "id": "26-007",
+    "act": "26_第四幕_攻防与群口1",
+    "group": "ep09_g06_act4",
     "speaker": "DeepSeek",
     "side": "left",
     "expression": "生气",
@@ -623,16 +1025,18 @@
     "card": "card_leaderboard_main_10",
     "quote_tag": "",
     "bgm": 62,
-    "sfx": [3005],
-    "pause_after_ms": 180,
+    "sfx": [
+      3005
+    ],
+    "pause_after_ms": 150,
     "tone_en": "defensive, brisk",
-    "display_text": "就差一点三二分。",
-    "tts_text": "就差一点三二分。"
+    "display_text": "你就比我高一点三二分，有本事比全天不看表！",
+    "tts_text": "你就比我高一点三二分，有本事比全天不看表！"
   },
   {
-    "id": "26-007",
-    "act": "26_第四幕_正赛攻防与榜9",
-    "group": "ep09_char_10",
+    "id": "26-008",
+    "act": "26_第四幕_攻防与群口1",
+    "group": "ep09_g06_act4",
     "speaker": "Nova娘",
     "side": "right",
     "expression": "小得意",
@@ -641,16 +1045,18 @@
     "card": "card_price_easter_egg",
     "quote_tag": "",
     "bgm": 62,
-    "sfx": [1993],
-    "pause_after_ms": 340,
+    "sfx": [
+      1993
+    ],
+    "pause_after_ms": 260,
     "tone_en": "breezy, smug",
-    "display_text": "反正我全天一个价，大白天干活也不翻倍。",
-    "tts_text": "反正我全天一个价，大白天干活也不翻倍。"
+    "display_text": "那我确实不看表——反正我全天一块四块一口价，大白天干活也不翻倍。",
+    "tts_text": "那我确实不看表。反正我全天一块四块一口价，大白天干活也不翻倍。"
   },
   {
     "id": "27-001",
-    "act": "27_第五幕_番外加时与对照实验",
-    "group": "ep09_g12_overtime_a",
+    "act": "27_第五幕_番外与60秒结构解剖",
+    "group": "ep09_g07_act5",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -659,16 +1065,18 @@
     "card": "card_overtime_clock_3x",
     "quote_tag": "",
     "bgm": 1142,
-    "sfx": [2918],
-    "pause_after_ms": 200,
+    "sfx": [
+      2918
+    ],
+    "pause_after_ms": 180,
     "tone_en": "excited, wry",
-    "display_text": "正片到这儿本来该结束了，但我们不甘心，把她叫回来提醒“还剩五十分钟”。",
-    "tts_text": "正片到这儿本来该结束了，但我们不甘心，把她叫回来提醒还剩五十分钟。"
+    "display_text": "正赛到这儿本来该结束了，但节目组实在好奇这五十分钟到底能干嘛，把她叫回来提醒了一句：还剩五十分钟。",
+    "tts_text": "正赛到这儿本来该结束了，但节目组实在好奇这五十分钟到底能干嘛，把她叫回来提醒了一句：还剩五十分钟。"
   },
   {
     "id": "27-002a",
-    "act": "27_第五幕_番外加时与对照实验",
-    "group": "ep09_g12_overtime_a",
+    "act": "27_第五幕_番外与60秒结构解剖",
+    "group": "ep09_g07_act5",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -677,16 +1085,18 @@
     "card": "card_overtime_clock_3x",
     "quote_tag": "",
     "bgm": 1142,
-    "sfx": [1538],
+    "sfx": [
+      1538
+    ],
     "pause_after_ms": 150,
     "tone_en": "energetic, amused",
-    "display_text": "结果在十六分四十二秒的番外加时里，她用贪心删杆脚本狂刷了四千两百九十五次仿真——光前三关就测了一千零四十五个变体。",
-    "tts_text": "结果在十六分四十二秒的番外加时里，她用贪心删杆脚本狂刷了四千两百九十五次仿真，光前三关就测了一千零四十五个变体。"
+    "display_text": "番外十六分四十二秒一开跑，她立刻放飞贪心删杆脚本，狂刷四千两百九十五次仿真——光前三关就测了一千零四十五个变体。",
+    "tts_text": "番外十六分四十二秒一开跑，她立刻放飞贪心删杆脚本，狂刷四千两百九十五次仿真，光前三关就测了一千零四十五个变体。"
   },
   {
     "id": "27-002b",
-    "act": "27_第五幕_番外加时与对照实验",
-    "group": "ep09_g12_overtime_a",
+    "act": "27_第五幕_番外与60秒结构解剖",
+    "group": "ep09_g07_act5",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -695,16 +1105,18 @@
     "card": "card_overtime_clock_3x",
     "quote_tag": "",
     "bgm": 1142,
-    "sfx": [578],
-    "pause_after_ms": 420,
+    "sfx": [
+      578
+    ],
+    "pause_after_ms": 200,
     "tone_en": "deadpan, amused",
-    "display_text": "然后她又三次怀疑系统时钟倒流，还剩三十三分钟再次交卷，依然没想起改那辆小铁盒。",
-    "tts_text": "然后她又三次怀疑系统时钟倒流，还剩三十三分钟再次交卷，依然没想起改那辆小铁盒。"
+    "display_text": "搞笑的是，这十六分钟里她又三次怀疑系统时钟倒流，还剩三十三分钟再度慌忙交卷——小铁盒依旧一动没动。",
+    "tts_text": "搞笑的是，这十六分钟里她又三次怀疑系统时钟倒流，还剩三十三分钟再度慌忙交卷，小铁盒依旧一动没动。"
   },
   {
-    "id": "27-003",
-    "act": "27_第五幕_番外加时与对照实验",
-    "group": "ep09_g13_overtime_b",
+    "id": "27-003a",
+    "act": "27_第五幕_番外与60秒结构解剖",
+    "group": "ep09_g07_act5",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -713,52 +1125,135 @@
     "card": "card_overtime_4level_delta",
     "quote_tag": "",
     "bgm": 1142,
-    "sfx": [1999, 1538],
-    "pause_after_ms": 200,
+    "sfx": [
+      1999
+    ],
+    "pause_after_ms": 130,
     "tone_en": "energetic, punchy",
-    "display_text": "不过这回她把前四关全压了一遍价：第一关四千五、第二关一万六千二、第三关一万五千二，光前三关就多捞回十八分。",
-    "tts_text": "不过这回她把前四关全压了一遍价，第一关四千五、第二关一万六千二、第三关一万五千二，光前三关就多捞回十八分。"
+    "display_text": "但这一轮贪心删杆压价极其有效：第一关省三百，第二关砍掉一千五，第三关直接压掉两千六。",
+    "tts_text": "但这一轮贪心删杆压价极其有效：第一关省三百，第二关砍掉一千五，第三关直接压掉两千六。"
+  },
+  {
+    "id": "27-003b",
+    "act": "27_第五幕_番外与60秒结构解剖",
+    "group": "ep09_g07_act5",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
+    "clip": "clip08_L2_overtime_canyon",
+    "card": "card_overtime_4level_delta",
+    "quote_tag": "",
+    "bgm": 1142,
+    "sfx": [
+      1538
+    ],
+    "pause_after_ms": 180,
+    "tone_en": "upbeat, forward",
+    "display_text": "光靠前三关这十六分钟瘦身，她就白捡回整整十八点一五分。",
+    "tts_text": "光靠前三关这十六分钟瘦身，她就白捡回整整十八点一五分。"
   },
   {
     "id": "27-004",
-    "act": "27_第五幕_番外加时与对照实验",
-    "group": "ep09_g14_overtime_opus",
+    "act": "27_第五幕_番外与60秒结构解剖",
+    "group": "ep09_g07_act5",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
     "sprite": null,
     "clip": "clip06_L7_main_analysis",
-    "card": null,
+    "card": "card_opus_stress_compare",
     "quote_tag": "",
-    "bgm": 1029,
-    "sfx": [1492, 2182],
-    "pause_after_ms": 180,
+    "bgm": 62,
+    "sfx": [
+      1492,
+      2182
+    ],
+    "pause_after_ms": 160,
     "tone_en": "sharp, analytical",
-    "display_text": "更离谱的是决赛桥。正赛四层桥两百四十四根杆，自重压到百分之九十五点九，一碰总榜第二名 Opus 5.5 的液压重锤就断了五十四根杆。",
-    "tts_text": "更离谱的是决赛桥。正赛四层桥两百四十四根杆，自重压到百分之九十五点九，一碰总榜第二名 Opus 五点五的液压重锤就断了五十四根杆。"
+    "display_text": "最反直觉的是决赛桥的逆袭。打开红蓝受力透视模式一看就懂：正赛四层两百四十四根杆太重了。",
+    "tts_text": "最反直觉的是决赛桥的逆袭。打开红蓝受力透视模式一看就懂：正赛四层两百四十四根杆太重了。"
   },
   {
-    "id": "27-005",
-    "act": "27_第五幕_番外加时与对照实验",
-    "group": "ep09_g14_overtime_opus",
+    "id": "27-005a",
+    "act": "27_第五幕_番外与60秒结构解剖",
+    "group": "ep09_g07_act5",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
+    "clip": "clip06_L7_main_analysis",
+    "card": "card_opus_stress_compare",
+    "quote_tag": "",
+    "bgm": 62,
+    "sfx": [],
+    "pause_after_ms": 130,
+    "tone_en": "crisp, analytical",
+    "display_text": "光靠自重和车队过桥就把峰值顶到百分之九十五点九，留给撞击的余量只有四点一。",
+    "tts_text": "光靠自重和车队过桥就把峰值顶到百分之九十五点九，留给撞击的余量只有四点一。"
+  },
+  {
+    "id": "27-005b",
+    "act": "27_第五幕_番外与60秒结构解剖",
+    "group": "ep09_g07_act5",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
+    "clip": "clip06_L7_main_analysis",
+    "card": "card_opus_stress_compare",
+    "quote_tag": "",
+    "bgm": 62,
+    "sfx": [
+      2958
+    ],
+    "pause_after_ms": 180,
+    "tone_en": "pointed, sharp",
+    "display_text": "遇上总榜第二 Opus 的液压重锤，缓冲余量瞬间打穿，直接断五十四根杆崩塌。",
+    "tts_text": "遇上总榜第二 Opus 的液压重锤，缓冲余量瞬间打穿，直接断五十四根杆崩塌。"
+  },
+  {
+    "id": "27-006a",
+    "act": "27_第五幕_番外与60秒结构解剖",
+    "group": "ep09_g07_act5",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
     "sprite": null,
     "clip": "clip10_L7_overtime_vs_opus_analysis",
-    "card": null,
+    "card": "card_opus_stress_compare",
     "quote_tag": "",
-    "bgm": 1029,
-    "sfx": [1538],
-    "pause_after_ms": 200,
-    "tone_en": "crisp, analytical",
-    "display_text": "番外她砍掉一层改成三层，少用七十五根杆，便宜了三千三百多块，自重受力降到百分之九十一点七。",
-    "tts_text": "番外她砍掉一层改成三层，少用七十五根杆，便宜了三千三百多块，自重受力降到百分之九十一点七。"
+    "bgm": 62,
+    "sfx": [
+      1538
+    ],
+    "pause_after_ms": 130,
+    "tone_en": "energetic, crisp",
+    "display_text": "而番外她砍掉第四层，改成三层一百六十九根杆，不仅造价便宜三千三百七十一块。",
+    "tts_text": "而番外她砍掉第四层，改成三层一百六十九根杆，不仅造价便宜三千三百七十一块。"
   },
   {
-    "id": "27-006",
-    "act": "27_第五幕_番外加时与对照实验",
-    "group": "ep09_g14_overtime_opus",
+    "id": "27-006b",
+    "act": "27_第五幕_番外与60秒结构解剖",
+    "group": "ep09_g07_act5",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
+    "clip": "clip10_L7_overtime_vs_opus_analysis",
+    "card": "card_opus_stress_compare",
+    "quote_tag": "",
+    "bgm": 62,
+    "sfx": [],
+    "pause_after_ms": 160,
+    "tone_en": "crisp, forward",
+    "display_text": "更关键是自重峰值从九十五点九降到九十一点七，抗冲击余量整整翻倍。",
+    "tts_text": "更关键是自重峰值从九十五点九降到九十一点七，抗冲击余量整整翻倍。"
+  },
+  {
+    "id": "27-007",
+    "act": "27_第五幕_番外与60秒结构解剖",
+    "group": "ep09_g07_act5",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -766,17 +1261,20 @@
     "clip": "clip09_L7_overtime_vs_opus",
     "card": "card_l7_grid_overtime",
     "quote_tag": "",
-    "bgm": 1029,
-    "sfx": [1687, 1999],
+    "bgm": 62,
+    "sfx": [
+      1687,
+      1999
+    ],
     "pause_after_ms": 240,
     "tone_en": "triumphant, crisp",
-    "display_text": "结果新桥上场再碰 Opus 重锤，整座桥顶在百分之九十七点九的极限压力上，一根没断，硬生生守住了！防守直接升到六比九。",
-    "tts_text": "结果新桥上场再碰 Opus 重锤，整座桥顶在百分之九十七点九的极限压力上，一根没断，硬生生守住了！防守直接升到六比九。"
+    "display_text": "看实测回放！新桥迎面硬扛 Opus 液压重锤，整座桥顶死在百分之九十七点九的极限受力上，一根没断，反杀守住！防守升到六比九。",
+    "tts_text": "看实测回放！新桥迎面硬扛 Opus 液压重锤，整座桥顶死在百分之九十七点九的极限受力上，一根没断，反杀守住！防守升到六比九。"
   },
   {
-    "id": "27-007",
-    "act": "27_第五幕_番外加时与对照实验",
-    "group": "ep09_char_11",
+    "id": "27-008",
+    "act": "27_第五幕_番外与60秒结构解剖",
+    "group": "ep09_g07_act5",
     "speaker": "Opus",
     "side": "left",
     "expression": "震惊",
@@ -784,17 +1282,19 @@
     "clip": "clip09_L7_overtime_vs_opus",
     "card": "card_l7_grid_overtime",
     "quote_tag": "",
-    "bgm": 1029,
-    "sfx": [3005],
-    "pause_after_ms": 180,
+    "bgm": 62,
+    "sfx": [
+      3005
+    ],
+    "pause_after_ms": 160,
     "tone_en": "surprised, composed",
     "display_text": "减掉七十五根杆，反而把我的液压车扛住了？",
     "tts_text": "减掉七十五根杆，反而把我的液压车扛住了？"
   },
   {
-    "id": "27-008",
-    "act": "27_第五幕_番外加时与对照实验",
-    "group": "ep09_char_12",
+    "id": "27-009",
+    "act": "27_第五幕_番外与60秒结构解剖",
+    "group": "ep09_g07_act5",
     "speaker": "Nova娘",
     "side": "right",
     "expression": "得意",
@@ -802,17 +1302,19 @@
     "clip": "clip09_L7_overtime_vs_opus",
     "card": "card_l7_grid_overtime",
     "quote_tag": "",
-    "bgm": 1029,
-    "sfx": [3005],
+    "bgm": 62,
+    "sfx": [
+      3005
+    ],
     "pause_after_ms": 220,
     "tone_en": "bright, confident",
-    "display_text": "少掉那点自重，余量全留给你的大锤了。",
-    "tts_text": "少掉那点自重，余量全留给你的大锤了。"
+    "display_text": "这叫结构减重，少掉的那点自重余量全留给你的大锤了。",
+    "tts_text": "这叫结构减重，少掉的那点自重余量全留给你的大锤了。"
   },
   {
-    "id": "27-009a",
-    "act": "27_第五幕_番外加时与对照实验",
-    "group": "ep09_g15_overtime_rank",
+    "id": "28-001a",
+    "act": "28_终幕_群口2与WhatIf预告",
+    "group": "ep09_g08_outro",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -821,16 +1323,18 @@
     "card": "card_leaderboard_overtime_6",
     "quote_tag": "",
     "bgm": 62,
-    "sfx": [2918],
+    "sfx": [
+      2918
+    ],
     "pause_after_ms": 160,
     "tone_en": "decisive, celebratory",
-    "display_text": "算上这波番外，总分直接冲到三十二点六三——缺考三关、进攻零分、两轮合计五十六分钟，连超豆包、混元和 Kimi。",
-    "tts_text": "算上这波番外，总分直接冲到三十二点六三，缺考三关、进攻零分、两轮合计五十六分钟，连超豆包、混元跟 Kee mee。"
+    "display_text": "算上这波番外，她的总分直接飙升到三十二点六三——两轮合计五十六分钟、缺考三关、进攻零分，连超豆包、混元和 Kimi。",
+    "tts_text": "算上这波番外，她的总分直接飙升到三十二点六三，两轮合计五十六分钟、缺考三关、进攻零分，连超豆包、混元和 Kimi。"
   },
   {
-    "id": "27-009b",
-    "act": "27_第五幕_番外加时与对照实验",
-    "group": "ep09_g15_overtime_rank",
+    "id": "28-001b",
+    "act": "28_终幕_群口2与WhatIf预告",
+    "group": "ep09_g08_outro",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -839,16 +1343,18 @@
     "card": "card_leaderboard_overtime_6",
     "quote_tag": "",
     "bgm": 62,
-    "sfx": [1993],
-    "pause_after_ms": 220,
+    "sfx": [
+      1993
+    ],
+    "pause_after_ms": 200,
     "tone_en": "excited, crisp",
-    "display_text": "一举冲到参照第六，直接成了国产第一！",
-    "tts_text": "一举冲到参照第六，直接成了国产第一！"
+    "display_text": "在原本第 9 集全部国产模型里，一举冲到参照第六，直接反超成了国产第一！",
+    "tts_text": "在原本第九集全部国产模型里，一举冲到参照第六，直接反超成了国产第一！"
   },
   {
-    "id": "27-009c",
-    "act": "27_第五幕_番外加时与对照实验",
-    "group": "ep09_char_12b",
+    "id": "28-002",
+    "act": "28_终幕_群口2与WhatIf预告",
+    "group": "ep09_g08_outro",
     "speaker": "Kimi",
     "side": "left",
     "expression": "无语",
@@ -856,17 +1362,59 @@
     "clip": "clip09_L7_overtime_vs_opus",
     "card": "card_leaderboard_overtime_6",
     "quote_tag": "",
-    "bgm": 62,
-    "sfx": [3005],
-    "pause_after_ms": 180,
+    "bgm": 471,
+    "sfx": [
+      3005
+    ],
+    "pause_after_ms": 150,
     "tone_en": "dry, exasperated",
-    "display_text": "你缺考三关、进攻交白卷，靠番外压我零点一六分？",
-    "tts_text": "你缺考三关、进攻交白卷，靠番外压我零点一六分？"
+    "display_text": "缺考三关、进攻交白卷，靠番外压我零点一六分？",
+    "tts_text": "缺考三关、进攻交白卷，靠番外压我零点一六分？"
   },
   {
-    "id": "27-009d",
-    "act": "27_第五幕_番外加时与对照实验",
-    "group": "ep09_char_12c",
+    "id": "28-003",
+    "act": "28_终幕_群口2与WhatIf预告",
+    "group": "ep09_g08_outro",
+    "speaker": "豆包",
+    "side": "left",
+    "expression": "震惊",
+    "sprite": "art/guest_expressions/豆包/震惊.png",
+    "clip": "clip09_L7_overtime_vs_opus",
+    "card": "card_leaderboard_overtime_6",
+    "quote_tag": "",
+    "bgm": 471,
+    "sfx": [
+      3005
+    ],
+    "pause_after_ms": 150,
+    "tone_en": "surprised, amused",
+    "display_text": "更气人的是，她加时赛居然还是没想起来改那辆快递车。",
+    "tts_text": "更气人的是，她加时赛居然还是没想起来改那辆快递车。"
+  },
+  {
+    "id": "28-004",
+    "act": "28_终幕_群口2与WhatIf预告",
+    "group": "ep09_g08_outro",
+    "speaker": "DeepSeek",
+    "side": "left",
+    "expression": "思考",
+    "sprite": "art/guest_expressions/DeepSeek/思考.png",
+    "clip": "clip09_L7_overtime_vs_opus",
+    "card": "card_leaderboard_overtime_6",
+    "quote_tag": "",
+    "bgm": 471,
+    "sfx": [
+      3005
+    ],
+    "pause_after_ms": 150,
+    "tone_en": "dry, skeptical",
+    "display_text": "万一她真改了车还看对了表呢？",
+    "tts_text": "万一她真改了车还看对了表呢？"
+  },
+  {
+    "id": "28-005",
+    "act": "28_终幕_群口2与WhatIf预告",
+    "group": "ep09_g08_outro",
     "speaker": "Nova娘",
     "side": "right",
     "expression": "小得意",
@@ -874,17 +1422,19 @@
     "clip": "clip09_L7_overtime_vs_opus",
     "card": "card_leaderboard_overtime_6",
     "quote_tag": "",
-    "bgm": 62,
-    "sfx": [3005],
-    "pause_after_ms": 240,
+    "bgm": 471,
+    "sfx": [
+      3005
+    ],
+    "pause_after_ms": 220,
     "tone_en": "playful, smug",
-    "display_text": "而且我只花了五十六分钟，还是零积分。",
-    "tts_text": "而且我只花了五十六分钟，还是零积分。"
+    "display_text": "而且我两轮只用了五十六分钟，全程还是零积分。",
+    "tts_text": "而且我两轮只用了五十六分钟，全程还是零积分。"
   },
   {
-    "id": "27-010a",
-    "act": "27_第五幕_番外加时与对照实验",
-    "group": "ep09_g16_whatif",
+    "id": "28-006a",
+    "act": "28_终幕_群口2与WhatIf预告",
+    "group": "ep09_g08_outro",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -892,17 +1442,19 @@
     "clip": "clip09_L7_overtime_vs_opus",
     "card": "card_what_if_saboteur",
     "quote_tag": "非正式对照",
-    "bgm": 62,
-    "sfx": [1492],
+    "bgm": 471,
+    "sfx": [
+      1492
+    ],
     "pause_after_ms": 150,
     "tone_en": "crisp, informative",
-    "display_text": "我们还用官方引擎做了个非正式对照实验：假如她换装一辆三千七百块的合法液压重车，实测能砸穿九座桥里的六座。",
-    "tts_text": "我们还用官方引擎做了个非正式对照实验，假如她换装一辆三千七百块的合法液压重车，实测能砸穿九座桥里的六座。"
+    "display_text": "我们还真替她算了一笔账：用官方物理引擎跑非正式对照实验，把小铁盒换成一辆三千七百块的合法液压重锤车。",
+    "tts_text": "我们还真替她算了一笔账：用官方物理引擎跑非正式对照实验，把小铁盒换成一辆三千七百块的合法液压重锤车。"
   },
   {
-    "id": "27-010b",
-    "act": "27_第五幕_番外加时与对照实验",
-    "group": "ep09_g16_whatif",
+    "id": "28-006b",
+    "act": "28_终幕_群口2与WhatIf预告",
+    "group": "ep09_g08_outro",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -910,17 +1462,39 @@
     "clip": "clip09_L7_overtime_vs_opus",
     "card": "card_what_if_saboteur",
     "quote_tag": "非正式对照",
-    "bgm": 62,
-    "sfx": [1999],
-    "pause_after_ms": 220,
+    "bgm": 471,
+    "sfx": [
+      1687
+    ],
+    "pause_after_ms": 140,
     "tone_en": "upbeat, clear",
-    "display_text": "正赛总分能到三十四点零一排第六，番外甚至能压过 Grok 冲到第五。",
-    "tts_text": "正赛总分能到三十四点零一排第六，番外甚至能压过 Grok 冲到第五。"
+    "display_text": "实测能一举砸穿 Gemini、Grok、Kimi、混元、豆包和 DeepSeek 六座决赛桥。",
+    "tts_text": "实测能一举砸穿 Gemini、Grok、Kee mee、混元、豆包和 DeepSeek 六座决赛桥。"
   },
   {
-    "id": "27-011a",
-    "act": "27_第五幕_番外加时与对照实验",
-    "group": "ep09_g17_outro",
+    "id": "28-006c",
+    "act": "28_终幕_群口2与WhatIf预告",
+    "group": "ep09_g08_outro",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
+    "clip": "clip09_L7_overtime_vs_opus",
+    "card": "card_what_if_saboteur",
+    "quote_tag": "非正式对照",
+    "bgm": 471,
+    "sfx": [
+      1999
+    ],
+    "pause_after_ms": 220,
+    "tone_en": "energetic, decisive",
+    "display_text": "正赛总分能跳到三十四点零一排第六，番外甚至能压过 Grok 冲到第五。",
+    "tts_text": "正赛总分能跳到三十四点零一排第六，番外甚至能压过 Grok 冲到第五。"
+  },
+  {
+    "id": "28-007a",
+    "act": "28_终幕_群口2与WhatIf预告",
+    "group": "ep09_g08_outro",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -929,16 +1503,18 @@
     "card": "card_ep11_teaser",
     "quote_tag": "",
     "bgm": 471,
-    "sfx": [1492],
-    "pause_after_ms": 160,
+    "sfx": [
+      1492
+    ],
+    "pause_after_ms": 150,
     "tone_en": "warm, witty",
-    "display_text": "看来这位零积分选手的硬实力一点不虚，唯一的大敌是时间表。",
-    "tts_text": "看来这位零积分选手的硬实力一点不虚，唯一的大敌是时间表。"
+    "display_text": "看来这位零积分选手的算法底座一点不虚，唯一的大敌是时间表。",
+    "tts_text": "看来这位零积分选手的算法底座一点不虚，唯一的大敌是时间表。"
   },
   {
-    "id": "27-011b",
-    "act": "27_第五幕_番外加时与对照实验",
-    "group": "ep09_g17_outro",
+    "id": "28-007b",
+    "act": "28_终幕_群口2与WhatIf预告",
+    "group": "ep09_g08_outro",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -948,15 +1524,15 @@
     "quote_tag": "",
     "bgm": 471,
     "sfx": [],
-    "pause_after_ms": 220,
+    "pause_after_ms": 200,
     "tone_en": "upbeat, inviting",
-    "display_text": "被吓过六次之后，下一集《回旋镖大作战》，她开赛第一件事就是手搓时钟文件——全部回放与验收数据已开源在仓库，我们下期见。",
-    "tts_text": "被吓过六次之后，下一集回旋镖大作战，她开赛第一件事就是手搓时钟文件，全部回放跟验收数据已开源在仓库，我们下期见。"
+    "display_text": "被吓过六次之后，下期第二集《回旋镖大作战》，她开赛第一分钟就手搓计时文件——全部回放与分析已开源，下期见。",
+    "tts_text": "被吓过六次之后，下期第二集回旋镖大作战，她开赛第一分钟就手搓计时文件，全部回放与分析已开源，下期见。"
   },
   {
-    "id": "27-012",
-    "act": "27_第五幕_番外加时与对照实验",
-    "group": "ep09_char_13",
+    "id": "28-008",
+    "act": "28_终幕_群口2与WhatIf预告",
+    "group": "ep09_g08_outro",
     "speaker": "Nova娘",
     "side": "right",
     "expression": "开心",
@@ -965,10 +1541,12 @@
     "card": "card_ep11_teaser",
     "quote_tag": "",
     "bgm": 471,
-    "sfx": [3005],
-    "pause_after_ms": 400,
+    "sfx": [
+      3005
+    ],
+    "pause_after_ms": 320,
     "tone_en": "bright, crisp",
-    "display_text": "下期绝对不会再看错表了，记得点赞投币，下期见！",
-    "tts_text": "下期绝对不会再看错表了，记得点赞投币，下期见！"
+    "display_text": "下期绝对先把表对死！喜欢请一键三连，代码和复验报告都在简介里，我们第 11 集见！",
+    "tts_text": "下期绝对先把表对死！喜欢请一键三连，代码和复验报告都在简介里，我们第十一集见！"
   }
 ]

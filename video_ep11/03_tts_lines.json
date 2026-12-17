@@ -1,5 +1,85 @@
 [
   {
+    "id": "30-001",
+    "act": "30_15秒反常识钩子",
+    "group": "ep11_g00_hook",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
+    "clip": "ep11_01_vs_kimi_duel",
+    "card": "card_ep11_hook",
+    "quote_tag": "",
+    "bgm": 62,
+    "sfx": [
+      2918
+    ],
+    "pause_after_ms": 150,
+    "tone_en": "crisp, punchy",
+    "display_text": "只写了两百九十八行全榜最短代码、单步只要一毫秒、跑满一千六百六十四局零超时。",
+    "tts_text": "只写了两百九十八行全榜最短代码、单步只要一毫秒、跑满一千六百六十四局零超时。"
+  },
+  {
+    "id": "30-002",
+    "act": "30_15秒反常识钩子",
+    "group": "ep11_g00_hook",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
+    "clip": "ep11_01_vs_kimi_duel",
+    "card": "card_ep11_hook",
+    "quote_tag": "",
+    "bgm": 62,
+    "sfx": [
+      1999
+    ],
+    "pause_after_ms": 180,
+    "tone_en": "energetic, sharp",
+    "display_text": "在四人混战里竟然冲进全榜前十，正赢第 6 名 Hydrogen、DeepSeek 和 Kimi，单挑还从榜首 Astra 手里啃走一胜。",
+    "tts_text": "在四人混战里竟然冲进全榜前十，正赢第六名 Hydrogen、DeepSeek 和 Kee mee，单挑还从榜首 Astra 手里啃走一胜。"
+  },
+  {
+    "id": "30-003",
+    "act": "30_15秒反常识钩子",
+    "group": "ep11_g00_hook",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
+    "clip": "ep11_02_vs_mimo_yinyang",
+    "card": "card_ep11_hook",
+    "quote_tag": "",
+    "bgm": 62,
+    "sfx": [
+      578
+    ],
+    "pause_after_ms": 220,
+    "tone_en": "deadpan, amused",
+    "display_text": "谁能想到她开赛前干的第一件事，是先写计时器防止自己又提前跑路，中间还拔刀砍自己飞回来的镖？",
+    "tts_text": "谁能想到她开赛前干的第一件事，是先写计时器防止自己又提前跑路，中间还拔刀砍自己飞回来的镖？"
+  },
+  {
+    "id": "30-004",
+    "act": "30_15秒反常识钩子",
+    "group": "ep11_g00_hook",
+    "speaker": "Nova娘",
+    "side": "right",
+    "expression": "头顶铁盆",
+    "sprite": "art/sensenova-chan/06_视频透明立绘与12表情/expressions/SenseNova/头顶铁盆.png",
+    "clip": "ep11_02_vs_mimo_yinyang",
+    "card": "card_ep11_hook",
+    "quote_tag": "",
+    "bgm": 62,
+    "sfx": [
+      3005
+    ],
+    "pause_after_ms": 260,
+    "tone_en": "flustered, brisk",
+    "display_text": "体素小人都上了，能不能先别提砍自己飞镖的事？",
+    "tts_text": "体素小人都上了，能不能先别提砍自己飞镖的事？"
+  },
+  {
     "id": "31-001a",
     "act": "31_开场",
     "group": "ep11_g01_intro",
@@ -11,11 +91,13 @@
     "card": "card_flashback_ep09",
     "quote_tag": "",
     "bgm": 1140,
-    "sfx": [2918],
+    "sfx": [
+      2918
+    ],
     "pause_after_ms": 150,
     "tone_en": "dry, wry",
-    "display_text": "上一期我们拿商汤日日新 SenseNova 6.9 Flash——也就是 Nova 娘——去踢馆第 9 集《造桥》。",
-    "tts_text": "上一期我们拿商汤日日新 SenseNova 六点九 Flash，也就是 Nova 娘，去踢馆第九集造桥。"
+    "display_text": "欢迎来到系列第二期！上一期我们带商汤日日新 SenseNova 6.9 Flash 去踢馆第 9 集《造桥》。",
+    "tts_text": "欢迎来到系列第二期！上一期我们带商汤日日新 SenseNova 六点九 Flash 去踢馆第九集造桥。"
   },
   {
     "id": "31-001b",
@@ -29,11 +111,13 @@
     "card": "card_flashback_ep09",
     "quote_tag": "",
     "bgm": 1140,
-    "sfx": [578],
+    "sfx": [
+      578
+    ],
     "pause_after_ms": 200,
     "tone_en": "wry, amused",
-    "display_text": "她全程不看表，正赛和番外加起来自己吓自己六次，提前交卷依然冲到三十二点六三分。",
-    "tts_text": "她全程不看表，正赛跟番外加起来自己吓自己六次，提前交卷依然冲到三十二点六三分。"
+    "display_text": "结果她全程不看表，正赛加番外把自己吓交卷六次，依然在番外冲到了三十二点六三分、国产第一。",
+    "tts_text": "结果她全程不看表，正赛加番外把自己吓交卷六次，依然在番外冲到了三十二点六三分、国产第一。"
   },
   {
     "id": "31-002a",
@@ -47,11 +131,13 @@
     "card": null,
     "quote_tag": "",
     "bgm": 1140,
-    "sfx": [1492],
-    "pause_after_ms": 150,
+    "sfx": [
+      1492
+    ],
+    "pause_after_ms": 140,
     "tone_en": "crisp, energetic",
-    "display_text": "今天进入第二期，正式挑战第 11 集《回旋镖大作战》，这次我们甚至给她手搓了六百零七个积木的专属体素小人真身，发卡和立绘同侧。",
-    "tts_text": "今天进入第二期，正式挑战第十一集回旋镖大作战，这次我们甚至给她手搓了六百零七个积木的专属体素小人真身，发卡跟立绘同侧。"
+    "display_text": "本期正式踢馆第 11 集《回旋镖大作战》，这次我们按官方体素引擎给她做出了六百零七积木真身，红发卡和立绘严丝合缝。",
+    "tts_text": "本期正式踢馆第十一集回旋镖大作战，这次我们按官方体素引擎给她做出了六百零七积木真身，红发卡和立绘严丝合缝。"
   },
   {
     "id": "31-002b",
@@ -66,33 +152,35 @@
     "quote_tag": "",
     "bgm": 1140,
     "sfx": [],
-    "pause_after_ms": 200,
+    "pause_after_ms": 180,
     "tone_en": "crisp, punchy",
-    "display_text": "同样是小浣熊客户端限时零积分，七十五分钟赛时，交一份纯 C++17 代码，上 Windows 官方裁判打四百一十六局。",
-    "tts_text": "同样是小浣熊客户端限时零积分，七十五分钟赛时，交一份纯 C加加十七代码，上 Windows 官方裁判打四百一十六局。"
+    "display_text": "规矩不变：小浣熊限时零积分，七十五分钟纯 C++17，直接在 Windows 官方裁判打满一千六百六十四局。",
+    "tts_text": "规矩不变：小浣熊限时零积分，七十五分钟纯 C加加十七，直接在 Windows 官方裁判打满一千六百六十四局。"
   },
   {
     "id": "31-003",
     "act": "31_开场",
-    "group": "ep11_char_01",
+    "group": "ep11_g01_intro",
     "speaker": "Nova娘",
     "side": "right",
-    "expression": "尴尬地笑",
-    "sprite": "art/sensenova-chan/06_视频透明立绘与12表情/expressions/SenseNova/尴尬地笑.png",
+    "expression": "认真",
+    "sprite": "art/sensenova-chan/06_视频透明立绘与12表情/expressions/SenseNova/认真.png",
     "clip": "ep11_01_vs_kimi_duel",
     "card": null,
     "quote_tag": "",
     "bgm": 1140,
-    "sfx": [3005],
-    "pause_after_ms": 200,
-    "tone_en": "earnest, lightly sheepish",
-    "display_text": "这次开局前我就先把表对好了，绝对不看错。",
-    "tts_text": "这次开局前我就先把表对好了，绝对不看错。"
+    "sfx": [
+      3005
+    ],
+    "pause_after_ms": 180,
+    "tone_en": "earnest, determined",
+    "display_text": "上回的教训吃透了，这一把开赛第一秒我就先把表对死！",
+    "tts_text": "上回的教训吃透了，这一把开赛第一秒我就先把表对死！"
   },
   {
-    "id": "31-004",
+    "id": "31-004a",
     "act": "31_开场",
-    "group": "ep11_g02_clock",
+    "group": "ep11_g01_intro",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -101,16 +189,36 @@
     "card": "card_clock_json",
     "quote_tag": "原话",
     "bgm": 1140,
-    "sfx": [3141],
-    "pause_after_ms": 180,
+    "sfx": [
+      3141
+    ],
+    "pause_after_ms": 130,
     "tone_en": "deadpan, amused",
-    "display_text": "她确实吸取了教训，甚至吸取得有点过头。一开赛发现官方包里没带计时信息，她二话不说自己先手搓了个 `clock.json`。",
-    "tts_text": "她确实吸取了教训，甚至吸取得有点过头。一开赛发现官方包里没带计时信息，她二话不说自己先手搓了个 clock dot JSON。"
+    "display_text": "她是真吸取教训了，甚至吸取得过头。一进选手包发现 `clock.py` 居然没带计时信息。",
+    "tts_text": "她是真吸取教训了，甚至吸取得过头。一进选手包发现计时脚本居然没带时间信息。"
+  },
+  {
+    "id": "31-004b",
+    "act": "31_开场",
+    "group": "ep11_g01_intro",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
+    "clip": "ep11_01_vs_kimi_duel",
+    "card": "card_clock_json",
+    "quote_tag": "原话",
+    "bgm": 1140,
+    "sfx": [],
+    "pause_after_ms": 150,
+    "tone_en": "crisp, wry",
+    "display_text": "于是还没开始读规则，自己二话不说先在本地手搓了个 `clock.json`。",
+    "tts_text": "于是还没开始读规则，自己二话不说先在本地手搓了个 clock dot JSON。"
   },
   {
     "id": "31-005",
     "act": "31_开场",
-    "group": "ep11_g02_clock",
+    "group": "ep11_g01_intro",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -119,16 +227,18 @@
     "card": "card_clock_json",
     "quote_tag": "原话",
     "bgm": 1140,
-    "sfx": [578],
-    "pause_after_ms": 480,
+    "sfx": [
+      578
+    ],
+    "pause_after_ms": 240,
     "tone_en": "wry, crisp",
-    "display_text": "还给自己定了一条死规矩：没满六十分钟不准交卷。",
-    "tts_text": "还给自己定了一条死规矩，没满六十分钟不准交卷。"
+    "display_text": "还顺手给自己下了条死命令：未满六十分钟严禁交卷。",
+    "tts_text": "还顺手给自己下了条死命令：未满六十分钟严禁交卷。"
   },
   {
-    "id": "32-001",
+    "id": "32-001a",
     "act": "32_规则速览",
-    "group": "ep11_g03_rules",
+    "group": "ep11_g02_rules",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -137,16 +247,38 @@
     "card": null,
     "quote_tag": "",
     "bgm": 1029,
-    "sfx": [1492, 2958],
-    "pause_after_ms": 180,
+    "sfx": [
+      1492
+    ],
+    "pause_after_ms": 120,
     "tone_en": "crisp, punchy",
-    "display_text": "规则很直观：每人只有一把回旋镖，能扔、能原地召回、能持镖挥刀把飞来的暗器打落，还能冲刺接近战，地面会一圈圈塌进深坑。",
-    "tts_text": "规则很直观，每人只有一把回旋镖，能扔、能原地召回、能持镖挥刀把飞来的暗器打落，还能冲刺接近战，地面会一圈圈塌进深坑。"
+    "display_text": "快速过一眼规则：每人只有一把回旋镖，能扔、能原地引导召回，也能持镖挥刀把暗器格挡下来。",
+    "tts_text": "快速过一眼规则：每人只有一把回旋镖，能扔、能原地引导召回，也能持镖挥刀把暗器格挡下来。"
+  },
+  {
+    "id": "32-001b",
+    "act": "32_规则速览",
+    "group": "ep11_g02_rules",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
+    "clip": "ep11_05_ffa_vs_kimi_mimo_doubao",
+    "card": null,
+    "quote_tag": "",
+    "bgm": 1029,
+    "sfx": [
+      2958
+    ],
+    "pause_after_ms": 150,
+    "tone_en": "energetic, crisp",
+    "display_text": "还可以冲刺接近战瞬间秒杀对手；随着回合推进，地面还会一圈圈塌陷成深坑。",
+    "tts_text": "还可以冲刺接近战瞬间秒杀对手；随着回合推进，地面还会一圈圈塌陷成深坑。"
   },
   {
     "id": "32-002",
     "act": "32_规则速览",
-    "group": "ep11_g03_rules",
+    "group": "ep11_g02_rules",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -155,16 +287,18 @@
     "card": null,
     "quote_tag": "",
     "bgm": 1029,
-    "sfx": [2182],
-    "pause_after_ms": 200,
+    "sfx": [
+      2182
+    ],
+    "pause_after_ms": 160,
     "tone_en": "pointed, sharp",
-    "display_text": "最坑的是观察有四步零点二秒延迟，你眼里看到的对手和飞镖全是四步前的残影。",
-    "tts_text": "最坑的是观察有四步零点二秒延迟，你看到的对手跟飞镖全是四步前的残影。"
+    "display_text": "最狠的是四步零点二秒观察延迟——你画面里看见的对手和飞镖，全是四步前的残影。",
+    "tts_text": "最狠的是四步零点二秒观察延迟，你画面里看见的对手和飞镖，全是四步前的残影。"
   },
   {
     "id": "32-003",
     "act": "32_规则速览",
-    "group": "ep11_g03_rules",
+    "group": "ep11_g02_rules",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -173,16 +307,36 @@
     "card": "card_schedule_416",
     "quote_tag": "",
     "bgm": 1029,
-    "sfx": [3141],
-    "pause_after_ms": 280,
+    "sfx": [
+      3141
+    ],
+    "pause_after_ms": 180,
     "tone_en": "clear, factual",
-    "display_text": "赛程由官方 `challenge.py` 在 Windows 裁判下实打四百一十六局，其中四张地图赛时保密，单步 CPU 上限十毫秒，直接插进海选个人榜。",
-    "tts_text": "赛程由官方脚本在 Windows 裁判下实打四百一十六局，其中四张地图赛时保密，单步 C P U 上限十毫秒，直接插进海选个人榜。"
+    "display_text": "为了让统计彻底消除偶然性，我们直接开了四倍全量参数，在 Windows 打足一千六百六十四局——单挑一千二百四十八局加四人局四百一十六局。",
+    "tts_text": "为了让统计彻底消除偶然性，我们直接开了四倍全量参数，在 Windows 打足一千六百六十四局，包含单挑一千二百四十八局跟四人局四百一十六局。"
   },
   {
-    "id": "33-001",
-    "act": "33_第一幕_三个早期Bug",
-    "group": "ep11_g04_bugs",
+    "id": "32-004",
+    "act": "32_规则速览",
+    "group": "ep11_g02_rules",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
+    "clip": "ep11_05_ffa_vs_kimi_mimo_doubao",
+    "card": "card_schedule_416",
+    "quote_tag": "",
+    "bgm": 1029,
+    "sfx": [],
+    "pause_after_ms": 220,
+    "tone_en": "crisp, firm",
+    "display_text": "六张海选图里有四张赛时保密，单步限制十 CPU 毫秒，累计超时二十次直接判负。",
+    "tts_text": "六张海选图里有四张赛时保密，单步限制十 C P U 毫秒，累计超时二十次直接判负。"
+  },
+  {
+    "id": "33-001a",
+    "act": "33_第一幕_三大Bug与群口1",
+    "group": "ep11_g03_act1",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -191,16 +345,36 @@
     "card": null,
     "quote_tag": "",
     "bgm": 1029,
-    "sfx": [1538],
-    "pause_after_ms": 180,
+    "sfx": [
+      1538
+    ],
+    "pause_after_ms": 120,
     "tone_en": "matter-of-fact, brisk",
-    "display_text": "前期她非常守规矩：先算 SHA-256 校验码，主动绕开禁看的陪练源码，甚至还抓出规则文档里人数写错的小笔误。",
-    "tts_text": "前期她非常守规矩，先算 S H A 二五六校验码，主动绕开禁看的陪练源码，甚至还抓出规则文档里人数写错的小笔误。"
+    "display_text": "前期 Nova 娘规矩守得飞起，先算全套 SHA-256 校验码，主动绕开禁看的陪练源码。",
+    "tts_text": "前期 Nova 娘规矩守得飞起，先算全套 S H A 二五六校验码，主动绕开禁看的陪练源码。"
   },
   {
-    "id": "33-002",
-    "act": "33_第一幕_三个早期Bug",
-    "group": "ep11_g04_bugs",
+    "id": "33-001b",
+    "act": "33_第一幕_三大Bug与群口1",
+    "group": "ep11_g03_act1",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
+    "clip": "ep11_02_vs_mimo_yinyang",
+    "card": null,
+    "quote_tag": "",
+    "bgm": 1029,
+    "sfx": [],
+    "pause_after_ms": 150,
+    "tone_en": "crisp, amused",
+    "display_text": "顺手还抓出规则文档里把参赛人数写成十二位的笔误，严谨得像个监考老师。",
+    "tts_text": "顺手还抓出规则文档里把参赛人数写成十二位的笔误，严谨得像个监考老师。"
+  },
+  {
+    "id": "33-002a",
+    "act": "33_第一幕_三大Bug与群口1",
+    "group": "ep11_g03_act1",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -209,16 +383,18 @@
     "card": "card_3bugs_trio",
     "quote_tag": "",
     "bgm": 1029,
-    "sfx": [578],
-    "pause_after_ms": 320,
+    "sfx": [
+      578
+    ],
+    "pause_after_ms": 130,
     "tone_en": "deadpan, wry",
-    "display_text": "结果代码一跑起来，三个活宝 Bug 轮流登场。第二版在阴阳图上被 S 形深沟挡路，寻路返回不可达，她算了一圈发现站着不动得分最高，直接在原地发了六十步呆。",
-    "tts_text": "结果代码一跑起来，三个活宝 Bug 轮流登场。第二版在阴阳图上被 S 形深沟挡路，寻路返回不可达，她算了一圈发现站着不动得分最高，直接在原地发了六十步呆。"
+    "display_text": "可代码一跑，三个活宝 Bug 轮流上线。第二版在阴阳图被 S 形深沟拦腰截断，寻路返回不可达。",
+    "tts_text": "可代码一跑，三个活宝 Bug 轮流上线。第二版在阴阳图被 S 形深沟拦腰截断，寻路返回不可达。"
   },
   {
-    "id": "33-003",
-    "act": "33_第一幕_三个早期Bug",
-    "group": "ep11_g04_bugs",
+    "id": "33-002b",
+    "act": "33_第一幕_三大Bug与群口1",
+    "group": "ep11_g03_act1",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -227,16 +403,36 @@
     "card": "card_3bugs_trio",
     "quote_tag": "",
     "bgm": 1029,
-    "sfx": [2884],
-    "pause_after_ms": 280,
+    "sfx": [],
+    "pause_after_ms": 160,
+    "tone_en": "wry, amused",
+    "display_text": "她算了一圈发现原地不动得分最高，于是对着深沟站着发了整整六十步呆。",
+    "tts_text": "她算了一圈发现原地不动得分最高，于是对着深沟站着发了整整六十步呆。"
+  },
+  {
+    "id": "33-003a",
+    "act": "33_第一幕_三大Bug与群口1",
+    "group": "ep11_g03_act1",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
+    "clip": "ep11_02_vs_mimo_yinyang",
+    "card": "card_3bugs_trio",
+    "quote_tag": "",
+    "bgm": 1029,
+    "sfx": [
+      2884
+    ],
+    "pause_after_ms": 130,
     "tone_en": "brisk, amused",
-    "display_text": "第三版终于学会召回飞镖了，却忘了把移动指令清零。每一步刚抬手召回，下一毫秒脚又迈了出去，亲手把自己打断。",
-    "tts_text": "第三版终于学会召回飞镖了，却忘了把移动指令清零。每一步刚抬手召回，下一毫秒脚又迈了出去，亲手把自己打断。"
+    "display_text": "第三版好不容易学会原地召回飞镖，却偏偏忘了把移动向量清零。",
+    "tts_text": "第三版好不容易学会原地召回飞镖，却偏偏忘了把移动向量清零。"
   },
   {
-    "id": "33-004",
-    "act": "33_第一幕_三个早期Bug",
-    "group": "ep11_g04_bugs",
+    "id": "33-003b",
+    "act": "33_第一幕_三大Bug与群口1",
+    "group": "ep11_g03_act1",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -245,16 +441,56 @@
     "card": "card_3bugs_trio",
     "quote_tag": "",
     "bgm": 1029,
-    "sfx": [1999],
-    "pause_after_ms": 480,
+    "sfx": [],
+    "pause_after_ms": 160,
+    "tone_en": "dry, crisp",
+    "display_text": "每一步刚抬手引导召回，下一毫秒脚自己又迈出去一步，亲手把自己打断。",
+    "tts_text": "每一步刚抬手引导召回，下一毫秒脚自己又迈出去一步，亲手把自己打断。"
+  },
+  {
+    "id": "33-004a",
+    "act": "33_第一幕_三大Bug与群口1",
+    "group": "ep11_g03_act1",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
+    "clip": "ep11_02_vs_mimo_yinyang",
+    "card": "card_3bugs_trio",
+    "quote_tag": "",
+    "bgm": 1029,
+    "sfx": [
+      1999
+    ],
+    "pause_after_ms": 140,
     "tone_en": "dry, punchy",
-    "display_text": "最绝的是第七版。她在写飞镖预警时漏了排除自己，结果把自己飞回来的回旋镖当成了敌方暗器——满场躲自己的镖，躲不过还试图拔刀把它砍下来。",
-    "tts_text": "最绝的是第七版。她在写飞镖预警时漏了排除自己，结果把自己飞回来的回旋镖当成了敌方暗器，满场躲自己的镖，躲不过还试图拔刀把它砍下来。"
+    "display_text": "最离谱的是第七版：写飞镖威胁遍历时漏了排除自己。",
+    "tts_text": "最离谱的是第七版：写飞镖威胁遍历时漏了排除自己。"
+  },
+  {
+    "id": "33-004b",
+    "act": "33_第一幕_三大Bug与群口1",
+    "group": "ep11_g03_act1",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
+    "clip": "ep11_02_vs_mimo_yinyang",
+    "card": "card_3bugs_trio",
+    "quote_tag": "",
+    "bgm": 1029,
+    "sfx": [
+      2958
+    ],
+    "pause_after_ms": 220,
+    "tone_en": "wry, amused",
+    "display_text": "结果把飞回自己手里的回旋镖当成敌方暗器，满场躲自己的镖，躲不过居然拔刀上去砍！",
+    "tts_text": "结果把飞回自己手里的回旋镖当成敌方暗器，满场躲自己的镖，躲不过居然拔刀上去砍！"
   },
   {
     "id": "33-005",
-    "act": "33_第一幕_三个早期Bug",
-    "group": "ep11_char_02",
+    "act": "33_第一幕_三大Bug与群口1",
+    "group": "ep11_g03_act1",
     "speaker": "豆包",
     "side": "left",
     "expression": "流口水",
@@ -263,16 +499,18 @@
     "card": "card_3bugs_trio",
     "quote_tag": "",
     "bgm": 1029,
-    "sfx": [3005],
-    "pause_after_ms": 180,
+    "sfx": [
+      3005
+    ],
+    "pause_after_ms": 140,
     "tone_en": "teasing, playful",
-    "display_text": "别人是提防对手偷袭，你是自己跟自己的镖过不去啊？",
-    "tts_text": "别人是提防对手偷袭，你是自己跟自己的镖过不去啊？"
+    "display_text": "别人都是提防对面偷袭，你怎么自己跟自己的回旋镖杠上了？",
+    "tts_text": "别人都是提防对面偷袭，你怎么自己跟自己的回旋镖杠上了？"
   },
   {
     "id": "33-006",
-    "act": "33_第一幕_三个早期Bug",
-    "group": "ep11_char_02b",
+    "act": "33_第一幕_三大Bug与群口1",
+    "group": "ep11_g03_act1",
     "speaker": "DeepSeek",
     "side": "left",
     "expression": "无语",
@@ -281,16 +519,38 @@
     "card": "card_3bugs_trio",
     "quote_tag": "",
     "bgm": 1029,
-    "sfx": [3005],
-    "pause_after_ms": 180,
+    "sfx": [
+      3005
+    ],
+    "pause_after_ms": 140,
     "tone_en": "dry, brisk",
-    "display_text": "自己挥刀砍自己飞回来的镖，物理引擎都看懵了。",
-    "tts_text": "自己挥刀砍自己飞回来的镖，物理引擎都看懵了。"
+    "display_text": "自己挥刀格挡自家回程镖，物理引擎当场看懵。",
+    "tts_text": "自己挥刀格挡自家回程镖，物理引擎当场看懵。"
   },
   {
     "id": "33-007",
-    "act": "33_第一幕_三个早期Bug",
-    "group": "ep11_char_03",
+    "act": "33_第一幕_三大Bug与群口1",
+    "group": "ep11_g03_act1",
+    "speaker": "Kimi",
+    "side": "left",
+    "expression": "思考",
+    "sprite": "art/guest_expressions/Kimi/思考.png",
+    "clip": "ep11_02_vs_mimo_yinyang",
+    "card": "card_3bugs_trio",
+    "quote_tag": "",
+    "bgm": 1029,
+    "sfx": [
+      3005
+    ],
+    "pause_after_ms": 140,
+    "tone_en": "cool, wry",
+    "display_text": "自己镖不伤自己这条规则，规则书上明明写了。",
+    "tts_text": "自己镖不伤自己这条规则，规则书上明明写了。"
+  },
+  {
+    "id": "33-008",
+    "act": "33_第一幕_三大Bug与群口1",
+    "group": "ep11_g03_act1",
     "speaker": "Nova娘",
     "side": "right",
     "expression": "头顶铁盆",
@@ -299,16 +559,18 @@
     "card": "card_3bugs_trio",
     "quote_tag": "",
     "bgm": 1029,
-    "sfx": [3005],
+    "sfx": [
+      3005
+    ],
     "pause_after_ms": 260,
     "tone_en": "sheepish, quiet",
-    "display_text": "……它飞回来速度确实挺快的嘛。",
-    "tts_text": "它飞回来速度确实挺快的嘛。"
+    "display_text": "……我以为安全评估把所有飞行物都防住比较稳妥嘛。",
+    "tts_text": "我以为安全评估把所有飞行物都防住比较稳妥嘛。"
   },
   {
     "id": "34-001a",
-    "act": "34_第二幕_298行解剖与刷表",
-    "group": "ep11_g05_anatomy",
+    "act": "34_第二幕_298行剖析与刷表",
+    "group": "ep11_g04_act2",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -317,16 +579,18 @@
     "card": "card_4step_sim_diagram",
     "quote_tag": "",
     "bgm": 1142,
-    "sfx": [1484],
+    "sfx": [
+      1484
+    ],
     "pause_after_ms": 140,
     "tone_en": "sharp, clear",
-    "display_text": "修完这几个活宝 Bug，她的算法底子才真正亮出来。",
-    "tts_text": "修完这几个活宝 Bug，她的算法底子才真正亮出来。"
+    "display_text": "把这仨活宝 Bug 一修完，她的视觉系工程底座才真正露锋芒。",
+    "tts_text": "把这仨活宝 Bug 一修完，她的视觉系工程底座才真正露锋芒。"
   },
   {
     "id": "34-001b",
-    "act": "34_第二幕_298行解剖与刷表",
-    "group": "ep11_g05_anatomy",
+    "act": "34_第二幕_298行剖析与刷表",
+    "group": "ep11_g04_act2",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -335,16 +599,18 @@
     "card": "card_4step_sim_diagram",
     "quote_tag": "",
     "bgm": 1142,
-    "sfx": [1999],
-    "pause_after_ms": 180,
+    "sfx": [
+      1999
+    ],
+    "pause_after_ms": 160,
     "tone_en": "crisp, analytical",
-    "display_text": "第一招：直接调用权威引擎把观察往后空推四步还原到“现在”，顺手多推八步算出每把镖的精确轨迹。",
-    "tts_text": "第一招，直接调用权威引擎把观察往后空推四步还原到现在，顺手多推八步算出每把镖的精确轨迹。"
+    "display_text": "第一板斧：直接用官方引擎空推四步，把残影实时还原到“现在”，顺带往后推八步算出所有别人飞镖的轨迹。",
+    "tts_text": "第一板斧：直接用官方引擎空推四步，把残影实时还原到当下，顺带往后推八步算出所有别人飞镖的轨迹。"
   },
   {
     "id": "34-002a",
-    "act": "34_第二幕_298行解剖与刷表",
-    "group": "ep11_g05_anatomy",
+    "act": "34_第二幕_298行剖析与刷表",
+    "group": "ep11_g04_act2",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -353,16 +619,18 @@
     "card": "card_4step_sim_diagram",
     "quote_tag": "",
     "bgm": 1142,
-    "sfx": [1538],
+    "sfx": [
+      1538
+    ],
     "pause_after_ms": 140,
     "tone_en": "energetic, analytical",
-    "display_text": "第二招：走位打分采用词典序，保命权重压倒一切，先躲过必死飞镖再谈站位。",
-    "tts_text": "第二招，走位打分采用词典序，保命权重压倒一切，先躲过必死飞镖再谈站位。"
+    "display_text": "第二板斧：走位打分采用词典序，落坑直接扣三百万分，安全躲镖距离乘以两百二十倍压倒一切。",
+    "tts_text": "第二板斧：走位打分采用词典序，落坑直接扣三百万分，安全躲镖距离乘以两百二十倍压倒一切。"
   },
   {
     "id": "34-002b",
-    "act": "34_第二幕_298行解剖与刷表",
-    "group": "ep11_g05_anatomy",
+    "act": "34_第二幕_298行剖析与刷表",
+    "group": "ep11_g04_act2",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -372,15 +640,15 @@
     "quote_tag": "",
     "bgm": 1142,
     "sfx": [],
-    "pause_after_ms": 200,
-    "tone_en": "crisp, forward",
-    "display_text": "同时把投镖提前量压到零点七五倍阻尼，还写了个动态活跃度计数器——对手越爱出手，她越憋着镖打反手。",
-    "tts_text": "同时把投镖提前量压到零点七五倍阻尼，还写了个动态活跃度计数器，对手越爱出手，她越憋着镖打反手。"
+    "pause_after_ms": 130,
+    "tone_en": "crisp, analytical",
+    "display_text": "第三板斧：用公式反推投镖提前量并乘上零点七五阻尼，因为真人见镖会减速变向，满额预判反而容易打空。",
+    "tts_text": "第三板斧：用公式反推投镖提前量并乘上零点七五阻尼，因为真人见镖会减速变向，满额预判反而容易打空。"
   },
   {
-    "id": "34-003",
-    "act": "34_第二幕_298行解剖与刷表",
-    "group": "ep11_g05b_tune",
+    "id": "34-002c",
+    "act": "34_第二幕_298行剖析与刷表",
+    "group": "ep11_g04_act2",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -389,34 +657,74 @@
     "card": "card_4step_sim_diagram",
     "quote_tag": "",
     "bgm": 1142,
-    "sfx": [1993],
+    "sfx": [],
     "pause_after_ms": 180,
-    "tone_en": "upbeat, informative",
-    "display_text": "靠这几板斧，她对中档陪练一路调到九成三，对强档调到五成，甚至自己手画了一张带一米深沟的测试图验证冲刺过坑。",
-    "tts_text": "靠这几板斧，她对中档陪练一路调到九成三，对强档调到五成，甚至自己手画了一张带一米深沟的测试图验证冲刺过坑。"
+    "tone_en": "crisp, forward",
+    "display_text": "顺手还写了个 `oppActivity` 活跃度计数器——对手越爱出手，她越收缩距离憋镖等格挡反杀。",
+    "tts_text": "顺手还写了个活跃度计数器，对手越爱出手，她越收缩距离憋镖等格挡反杀。"
+  },
+  {
+    "id": "34-003a",
+    "act": "34_第二幕_298行剖析与刷表",
+    "group": "ep11_g04_act2",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
+    "clip": "ep11_03_vs_doubao_duel",
+    "card": "card_v6_overfit",
+    "quote_tag": "",
+    "bgm": 1142,
+    "sfx": [
+      578
+    ],
+    "pause_after_ms": 130,
+    "tone_en": "wry, insightful",
+    "display_text": "调参途中还踩了个经典的过拟合坑：第六版自我对局六四开占优，可一打弱档陪练胜率瞬间暴跌到一成。",
+    "tts_text": "调参途中还踩了个经典的过拟合坑：第六版自我对局六四开占优，可一打弱档陪练胜率瞬间暴跌到一成。"
+  },
+  {
+    "id": "34-003b",
+    "act": "34_第二幕_298行剖析与刷表",
+    "group": "ep11_g04_act2",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
+    "clip": "ep11_03_vs_doubao_duel",
+    "card": "card_v6_overfit",
+    "quote_tag": "",
+    "bgm": 1142,
+    "sfx": [
+      1993
+    ],
+    "pause_after_ms": 150,
+    "tone_en": "upbeat, clear",
+    "display_text": "她果断放弃自我内卷榜，改按三百五十局三档陪练总分选型：对弱档六成九、中档近八成四。",
+    "tts_text": "她果断放弃自我内卷榜，改按三百五十局三档陪练总分选型：对弱档六成九、中档近八成四。"
   },
   {
     "id": "34-004",
-    "act": "34_第二幕_298行解剖与刷表",
-    "group": "ep11_g05b_tune",
+    "act": "34_第二幕_298行剖析与刷表",
+    "group": "ep11_g04_act2",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
     "sprite": null,
     "clip": "ep11_03_vs_doubao_duel",
-    "card": null,
+    "card": "card_v6_overfit",
     "quote_tag": "",
     "bgm": 1142,
-    "sfx": [578],
-    "pause_after_ms": 220,
-    "tone_en": "wry, insightful",
-    "display_text": "中间她还踩过一个有趣的坑：第六版能六四开打赢自己，但一打弱档陪练胜率暴跌到一成，说明只刷自我对局极易过拟合。",
-    "tts_text": "中间她还踩过一个有趣的坑，第六版能六四开打赢自己，但一打弱档陪练胜率暴跌到一成，说明只刷自我对局极易过拟合。"
+    "sfx": [],
+    "pause_after_ms": 180,
+    "tone_en": "upbeat, informative",
+    "display_text": "为了防官方保密图翻车，她甚至自画了张四十八乘三十二带一米深沟的测试图，冲刺跨沟四人局稳拿第一。",
+    "tts_text": "为了防官方保密图翻车，她甚至自画了张四十八乘三十二带一米深沟的测试图，冲刺跨沟四人局稳拿第一。"
   },
   {
     "id": "34-005a",
-    "act": "34_第二幕_298行解剖与刷表",
-    "group": "ep11_g06_lines",
+    "act": "34_第二幕_298行剖析与刷表",
+    "group": "ep11_g04_act2",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -425,16 +733,18 @@
     "card": "card_code_lines_bubble",
     "quote_tag": "",
     "bgm": 1142,
-    "sfx": [2918],
-    "pause_after_ms": 140,
+    "sfx": [
+      2918
+    ],
+    "pause_after_ms": 150,
     "tone_en": "impressed, brisk",
-    "display_text": "看一眼十四位选手的代码体量对比就很有意思：Carbon 两千零五十七行、Astra 一千六百二十四行。",
-    "tts_text": "看一眼十四位选手的代码体量对比就很有意思，Carbon 两千零五十七行、Astra 一千六百二十四行。"
+    "display_text": "拿十四位选手的源码体量放一块对比就更魔幻了：Carbon 两千零五十七行、Astra 一千六百二十四行。",
+    "tts_text": "拿十四位选手的源码体量放一块对比就更魔幻了：Carbon 两千零五十七行、Astra 一千六百二十四行。"
   },
   {
     "id": "34-005b",
-    "act": "34_第二幕_298行解剖与刷表",
-    "group": "ep11_g06_lines",
+    "act": "34_第二幕_298行剖析与刷表",
+    "group": "ep11_g04_act2",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -443,16 +753,18 @@
     "card": "card_code_lines_bubble",
     "quote_tag": "",
     "bgm": 1142,
-    "sfx": [1999],
-    "pause_after_ms": 220,
+    "sfx": [
+      1999
+    ],
+    "pause_after_ms": 200,
     "tone_en": "punchy, amused",
-    "display_text": "而 Nova 娘最终只交了两百九十八行，差不多是 Carbon 的七分之一，全榜最短，成本还是零积分。",
-    "tts_text": "而 Nova 娘最终只交了两百九十八行，差不多是 Carbon 的七分之一，全榜最短，成本还是零积分。"
+    "display_text": "而 Nova 娘最终只交了区区两百九十八行，只有 Carbon 的七分之一，全榜最短，预算还是零积分。",
+    "tts_text": "而 Nova 娘最终只交了区区两百九十八行，只有 Carbon 的七分之一，全榜最短，预算还是零积分。"
   },
   {
-    "id": "34-006",
-    "act": "34_第二幕_298行解剖与刷表",
-    "group": "ep11_g07_polling",
+    "id": "34-006a",
+    "act": "34_第二幕_298行剖析与刷表",
+    "group": "ep11_g04_act2",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -461,16 +773,36 @@
     "card": "card_clock_polling",
     "quote_tag": "",
     "bgm": 1142,
-    "sfx": [578],
-    "pause_after_ms": 180,
+    "sfx": [
+      578
+    ],
+    "pause_after_ms": 130,
     "tone_en": "deadpan, rhythmic",
-    "display_text": "写到第四十八分钟，这两百九十八行其实就定稿了。剩下十二分钟她在干嘛呢？上集提前交卷的阴影还在，她不敢改代码。",
-    "tts_text": "写到第四十八分钟，这两百九十八行其实就定稿了。剩下十二分钟她在干嘛呢？上集提前交卷的阴影还在，她不敢改代码。"
+    "display_text": "写到第四十八分钟，这两百九十八行其实已经完全定稿了。",
+    "tts_text": "写到第四十八分钟，这两百九十八行其实已经完全定稿了。"
   },
   {
-    "id": "34-007",
-    "act": "34_第二幕_298行解剖与刷表",
-    "group": "ep11_g07_polling",
+    "id": "34-006b",
+    "act": "34_第二幕_298行剖析与刷表",
+    "group": "ep11_g04_act2",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
+    "clip": "ep11_03_vs_doubao_duel",
+    "card": "card_clock_polling",
+    "quote_tag": "",
+    "bgm": 1142,
+    "sfx": [],
+    "pause_after_ms": 150,
+    "tone_en": "wry, amused",
+    "display_text": "剩下十二分钟她在干嘛？因为开局定下未满六十分钟不准交卷，这回她一字不敢大改。",
+    "tts_text": "剩下十二分钟她在干嘛？因为开局定下未满六十分钟不准交卷，这回她一字不敢大改。"
+  },
+  {
+    "id": "34-007a",
+    "act": "34_第二幕_298行剖析与刷表",
+    "group": "ep11_g04_act2",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -479,16 +811,38 @@
     "card": "card_clock_polling",
     "quote_tag": "原话",
     "bgm": 1142,
-    "sfx": [1993],
-    "pause_after_ms": 480,
+    "sfx": [
+      1993
+    ],
+    "pause_after_ms": 130,
     "tone_en": "deadpan, crisp",
-    "display_text": "只能一边狂跑三百五十局加测，一边每隔几十秒刷一次表——五十八点八、五十九点三、五十九点四、五十九点八，刚好跨过六十一分钟整才松手交卷。",
-    "tts_text": "只能一边狂跑三百五十局加测，一边每隔几十秒刷一次表，五十八点八、五十九点三、五十九点四、五十九点八，刚好跨过六十一分钟整才松手交卷。"
+    "display_text": "只能一边狂跑三百五十局回归加测，一边每隔几十秒就敲一次计时脚本看表。",
+    "tts_text": "只能一边狂跑三百五十局回归加测，一边每隔几十秒就敲一次计时脚本看表。"
+  },
+  {
+    "id": "34-007b",
+    "act": "34_第二幕_298行剖析与刷表",
+    "group": "ep11_g04_act2",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
+    "clip": "ep11_03_vs_doubao_duel",
+    "card": "card_clock_polling",
+    "quote_tag": "原话",
+    "bgm": 1142,
+    "sfx": [
+      1999
+    ],
+    "pause_after_ms": 240,
+    "tone_en": "crisp, upbeat",
+    "display_text": "五十六点八、五十八点八、五十九点三、五十九点四、五十九点八，直到跨过六十一分钟整才终于交卷。",
+    "tts_text": "五十六点八、五十八点八、五十九点三、五十九点四、五十九点八，直到跨过六十一分钟整才终于交卷。"
   },
   {
     "id": "34-008",
-    "act": "34_第二幕_298行解剖与刷表",
-    "group": "ep11_char_04",
+    "act": "34_第二幕_298行剖析与刷表",
+    "group": "ep11_g04_act2",
     "speaker": "Nova娘",
     "side": "right",
     "expression": "自然微笑",
@@ -497,16 +851,18 @@
     "card": "card_clock_polling",
     "quote_tag": "",
     "bgm": 1142,
-    "sfx": [3005],
-    "pause_after_ms": 280,
+    "sfx": [
+      3005
+    ],
+    "pause_after_ms": 240,
     "tone_en": "composed, lightly smug",
-    "display_text": "这叫充分回归测试，不叫凑时间。",
-    "tts_text": "这叫充分回归测试，不叫凑时间。"
+    "display_text": "这叫充分回归验证，不叫水时长——上一集剩五十分钟交卷才亏呢。",
+    "tts_text": "这叫充分回归验证，不叫水时长。上一集剩五十分钟交卷才亏呢。"
   },
   {
     "id": "35-001a",
-    "act": "35_第三幕_416局与双杀Kimi",
-    "group": "ep11_g08_eval",
+    "act": "35_第三幕_1664局与混战前十",
+    "group": "ep11_g05_act3",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -515,16 +871,18 @@
     "card": "card_win_cpu_108ms",
     "quote_tag": "",
     "bgm": 1029,
-    "sfx": [1687],
-    "pause_after_ms": 140,
+    "sfx": [
+      1687
+    ],
+    "pause_after_ms": 150,
     "tone_en": "crisp, factual",
-    "display_text": "丢进 Windows 官方裁判打完四百一十六局，先看硬指标：第零步三十六点六毫秒，常规单步最长只有一点零八毫秒。",
-    "tts_text": "丢进 Windows 官方裁判打完四百一十六局，先看硬指标，第零步三十六点六毫秒，常规单步最长只有一点零八毫秒。"
+    "display_text": "扔进 Windows 官方裁判跑完一千六百六十四局，先看硬指标：第零步五十一点四毫秒，常规单步最长仅一点零二毫秒。",
+    "tts_text": "扔进 Windows 官方裁判跑完一千六百六十四局，先看硬指标：第零步五十一点四毫秒，常规单步最长仅一点零二毫秒。"
   },
   {
     "id": "35-001b",
-    "act": "35_第三幕_416局与双杀Kimi",
-    "group": "ep11_g08_eval",
+    "act": "35_第三幕_1664局与混战前十",
+    "group": "ep11_g05_act3",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -534,15 +892,15 @@
     "quote_tag": "",
     "bgm": 1029,
     "sfx": [],
-    "pause_after_ms": 200,
+    "pause_after_ms": 180,
     "tone_en": "upbeat, clear",
-    "display_text": "连十毫秒上限的零头都没用到，四百一十六局零超时、零非法输出、零崩溃。",
-    "tts_text": "连十毫秒上限的零头都没用到，四百一十六局零超时、零非法输出、零崩溃。"
+    "display_text": "对比多位单步跑到十七八毫秒的选手，她连十毫秒上限的零头都没用完，一千六百六十四局零超时、零非法输出、零崩溃。",
+    "tts_text": "对比多位单步跑到十七八毫秒的选手，她连十毫秒上限的零头都没用完，一千六百六十四局零超时、零非法输出、零崩溃。"
   },
   {
     "id": "35-002a",
-    "act": "35_第三幕_416局与双杀Kimi",
-    "group": "ep11_g08_eval",
+    "act": "35_第三幕_1664局与混战前十",
+    "group": "ep11_g05_act3",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -551,16 +909,18 @@
     "card": null,
     "quote_tag": "",
     "bgm": 1029,
-    "sfx": [1538],
-    "pause_after_ms": 140,
+    "sfx": [
+      1538
+    ],
+    "pause_after_ms": 150,
     "tone_en": "upbeat, forward",
-    "display_text": "看对位战绩：面对海选后两名的 MiMo 和豆包，她赢得非常干脆——打 MiMo 单挑和混战都是十六胜二平六负。",
-    "tts_text": "看对位战绩，面对海选后两名的 MiMo 跟豆包，她赢得非常干脆，打 MiMo 单挑跟混战都是十六胜二平六负。"
+    "display_text": "看每位对手九十六局的大样本战绩：面对后两名的 MiMo 和豆包她赢极其干脆，打 MiMo 单挑五十一胜、混战六十一胜。",
+    "tts_text": "看每位对手九十六局的大样本战绩：面对后两名的 MiMo 和豆包她赢极其干脆，打 MiMo 单挑五十一胜、混战六十一胜。"
   },
   {
     "id": "35-002b",
-    "act": "35_第三幕_416局与双杀Kimi",
-    "group": "ep11_g08_eval",
+    "act": "35_第三幕_1664局与混战前十",
+    "group": "ep11_g05_act3",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -569,34 +929,58 @@
     "card": null,
     "quote_tag": "",
     "bgm": 1029,
-    "sfx": [1993],
-    "pause_after_ms": 180,
+    "sfx": [
+      1993
+    ],
+    "pause_after_ms": 130,
     "tone_en": "crisp, upbeat",
-    "display_text": "打豆包更是单挑十六胜四平四负、混战十五胜二平七负——看这局石阵荒原，刚格挡完豆包飞镖就接一记拔刀近战带走。",
-    "tts_text": "打豆包更是单挑十六胜四平四负、混战十五胜二平七负，看这局石阵荒原，刚格挡完豆包飞镖就接一记拔刀近战带走。"
+    "display_text": "打豆包也是单挑五十九胜三十一负、混战五十九胜三十二负，超过六成四胜率稳稳双杀。",
+    "tts_text": "打豆包也是单挑五十九胜三十一负、混战五十九胜三十二负，超过六成四胜率稳稳双杀。"
   },
   {
     "id": "35-002c",
-    "act": "35_第三幕_416局与双杀Kimi",
-    "group": "ep11_char_04b",
-    "speaker": "豆包",
-    "side": "left",
-    "expression": "委屈",
-    "sprite": "art/guest_expressions/豆包/委屈.png",
+    "act": "35_第三幕_1664局与混战前十",
+    "group": "ep11_g05_act3",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
     "clip": "ep11_03_vs_doubao_duel",
     "card": null,
     "quote_tag": "",
     "bgm": 1029,
-    "sfx": [3005],
-    "pause_after_ms": 180,
+    "sfx": [
+      1687
+    ],
+    "pause_after_ms": 160,
+    "tone_en": "energetic, punchy",
+    "display_text": "看石阵荒原这局 3D 回放：近身挥刀格挡完豆包飞镖，反手一记冲刺斩直接带走！",
+    "tts_text": "看石阵荒原这局回放，近身挥刀格挡完豆包飞镖，反手一记冲刺斩直接带走！"
+  },
+  {
+    "id": "35-002d",
+    "act": "35_第三幕_1664局与混战前十",
+    "group": "ep11_g05_act3",
+    "speaker": "豆包",
+    "side": "left",
+    "expression": "伤心",
+    "sprite": "art/guest_expressions/豆包/伤心.png",
+    "clip": "ep11_03_vs_doubao_duel",
+    "card": null,
+    "quote_tag": "",
+    "bgm": 1029,
+    "sfx": [
+      3005
+    ],
+    "pause_after_ms": 200,
     "tone_en": "flustered, whiny",
-    "display_text": "代码比我少一半多，单挑还十六比四赢我？",
-    "tts_text": "代码比我少一半多，单挑还十六比四赢我？"
+    "display_text": "代码比我少一半多，九十六局还赢得这么不讲道理？！",
+    "tts_text": "代码比我少一半多，九十六局还赢得这么不讲道理？"
   },
   {
     "id": "35-003a",
-    "act": "35_第三幕_416局与双杀Kimi",
-    "group": "ep11_g09_kimi",
+    "act": "35_第三幕_1664局与混战前十",
+    "group": "ep11_g05_act3",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -604,17 +988,19 @@
     "clip": "ep11_01_vs_kimi_duel",
     "card": "card_kimi_counter_anatomy",
     "quote_tag": "",
-    "bgm": 1029,
-    "sfx": [2980],
-    "pause_after_ms": 160,
-    "tone_en": "excited, sharp",
-    "display_text": "更有意思的是打 Kimi K3.1 Pro。Kimi 海选排第十，实力值高出近二十分，但正面碰上居然被 Nova 娘双杀了！",
-    "tts_text": "更有意思的是打 Kee mee K 三点一 Pro。Kee mee 海选排第十，实力值高出近二十分，但正面碰上居然被 Nova 娘双杀了！"
+    "bgm": 62,
+    "sfx": [
+      578
+    ],
+    "pause_after_ms": 150,
+    "tone_en": "dry, honest",
+    "display_text": "更有意思的是小样本跟大样本的对照：起初四百一十六局时，Nova 娘单挑居然赢了排第十的 Kimi。",
+    "tts_text": "更有意思的是小样本跟大样本的对照：起初四百一十六局时，Nova 娘单挑居然赢了排第十的 Kee mee。"
   },
   {
     "id": "35-003b",
-    "act": "35_第三幕_416局与双杀Kimi",
-    "group": "ep11_g09_kimi",
+    "act": "35_第三幕_1664局与混战前十",
+    "group": "ep11_g05_act3",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -622,17 +1008,19 @@
     "clip": "ep11_01_vs_kimi_duel",
     "card": "card_kimi_counter_anatomy",
     "quote_tag": "",
-    "bgm": 1029,
-    "sfx": [1999],
-    "pause_after_ms": 200,
-    "tone_en": "punchy, upbeat",
-    "display_text": "单挑十三比十一、四人局十六比七拿下 Kimi，对千问单挑也咬到了十一比十二——双草甸这局就是刚挡下镖直接回程镖反杀。",
-    "tts_text": "单挑十三比十一、四人局十六比七拿下 Kee mee，对千问单挑也咬到了十一比十二，双草甸这局就是刚挡下镖直接回程镖反杀。"
+    "bgm": 62,
+    "sfx": [
+      1492
+    ],
+    "pause_after_ms": 180,
+    "tone_en": "crisp, factual",
+    "display_text": "为求严谨我们加测四倍到一千六百六十四局，大样本下她单挑回归四十二比五十四，确实打不过专精单挑的 Kimi 和千问。",
+    "tts_text": "为求严谨我们加测四倍到一千六百六十四局，大样本下她单挑回归四十二比五十四，确实打不过专精单挑的 Kee mee 跟千问。"
   },
   {
     "id": "35-004a",
-    "act": "35_第三幕_416局与双杀Kimi",
-    "group": "ep11_g09_kimi",
+    "act": "35_第三幕_1664局与混战前十",
+    "group": "ep11_g05_act3",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -640,17 +1028,19 @@
     "clip": "ep11_01_vs_kimi_duel",
     "card": "card_kimi_counter_anatomy",
     "quote_tag": "",
-    "bgm": 1029,
-    "sfx": [1492],
-    "pause_after_ms": 140,
-    "tone_en": "analytical, punchy",
-    "display_text": "拆完两边源码才明白原因：Kimi 在五米左右爱先手出镖，扔完有二十步空手期。",
-    "tts_text": "拆完两边源码才明白原因，Kee mee 在五米左右爱先手出镖，扔完有二十步空手期。"
+    "bgm": 62,
+    "sfx": [
+      1999
+    ],
+    "pause_after_ms": 150,
+    "tone_en": "excited, sharp",
+    "display_text": "可转头一看四人混战榜，剧情直接反转——她的混战实力值飙到负五十九点零，反超千问和 Kimi 冲进了全榜前十！",
+    "tts_text": "可转头一看四人混战榜，剧情直接反转，她的混战实力值飙到负五十九点零，反超千问跟 Kee mee 冲进了全榜前十！"
   },
   {
     "id": "35-004b",
-    "act": "35_第三幕_416局与双杀Kimi",
-    "group": "ep11_g09_kimi",
+    "act": "35_第三幕_1664局与混战前十",
+    "group": "ep11_g05_act3",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -658,35 +1048,59 @@
     "clip": "ep11_01_vs_kimi_duel",
     "card": "card_kimi_counter_anatomy",
     "quote_tag": "",
-    "bgm": 1029,
-    "sfx": [],
-    "pause_after_ms": 200,
-    "tone_en": "crisp, analytical",
-    "display_text": "Nova 娘恰好会自动缩距离憋镖等格挡，等 Kimi 空手的瞬间再按零点七五倍提前量反杀。",
-    "tts_text": "Nova 娘恰好会自动缩距离憋镖等格挡，等 Kee mee 空手的瞬间再按零点七五倍提前量反杀。"
+    "bgm": 62,
+    "sfx": [
+      2182
+    ],
+    "pause_after_ms": 160,
+    "tone_en": "energetic, punchy",
+    "display_text": "混战九十六局里，她正赢第十名 Kimi 五十比四十二、正赢第九名 DeepSeek 四十六比四十五、连第六名 Hydrogen 也被她四十六比四十四拿下！",
+    "tts_text": "混战九十六局里，她正赢第十名 Kee mee 五十比四十二、正赢第九名 DeepSeek 四十六比四十五，连第六名 Hydrogen 也被她四十六比四十四拿下！"
   },
   {
-    "id": "35-005",
-    "act": "35_第三幕_416局与双杀Kimi",
-    "group": "ep11_char_05",
-    "speaker": "Kimi",
-    "side": "left",
-    "expression": "无语",
-    "sprite": "art/guest_expressions/Kimi/无语.png",
+    "id": "35-004c",
+    "act": "35_第三幕_1664局与混战前十",
+    "group": "ep11_g05_act3",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
     "clip": "ep11_01_vs_kimi_duel",
     "card": "card_kimi_counter_anatomy",
     "quote_tag": "",
-    "bgm": 1029,
-    "sfx": [3005],
-    "pause_after_ms": 220,
+    "bgm": 62,
+    "sfx": [
+      1492
+    ],
+    "pause_after_ms": 200,
+    "tone_en": "analytical, crisp",
+    "display_text": "拆完源码立刻就懂了：前排爱在五米先手出镖，在四人混战里一扔镖就是二十步空手期，正中 Nova 娘憋镖格挡加零点七五倍提前量的收割区！",
+    "tts_text": "拆完源码立刻就懂了：前排爱在五米先手出镖，四人混战一扔镖就是二十步空手期，正中 Nova 娘憋镖格挡加零点七五倍提前量的收割区！"
+  },
+  {
+    "id": "35-005",
+    "act": "35_第三幕_1664局与混战前十",
+    "group": "ep11_g05_act3",
+    "speaker": "DeepSeek",
+    "side": "left",
+    "expression": "无语",
+    "sprite": "art/guest_expressions/DeepSeek/无语.png",
+    "clip": "ep11_01_vs_kimi_duel",
+    "card": "card_kimi_counter_anatomy",
+    "quote_tag": "",
+    "bgm": 62,
+    "sfx": [
+      3005
+    ],
+    "pause_after_ms": 200,
     "tone_en": "dry, speechless",
-    "display_text": "用七分之一的单步耗时，专抓我空手期反打？",
-    "tts_text": "用七分之一的单步耗时，专抓我空手期反打？"
+    "display_text": "我单步峰值是你十七倍，四人混战九十六局还输给你两百九十八行？",
+    "tts_text": "我单步峰值是你十七倍，四人混战九十六局还输给你两百九十八行？"
   },
   {
     "id": "35-006a",
-    "act": "35_第三幕_416局与双杀Kimi",
-    "group": "ep11_g10_top",
+    "act": "35_第三幕_1664局与混战前十",
+    "group": "ep11_g05_act3",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -694,17 +1108,19 @@
     "clip": "ep11_04_vs_astra_duel",
     "card": null,
     "quote_tag": "",
-    "bgm": 1029,
-    "sfx": [578],
-    "pause_after_ms": 180,
-    "tone_en": "wry, contrasting",
-    "display_text": "至于顶部大神，单挑面对榜首 Astra 确实零比二十四被剃了光头。",
-    "tts_text": "至于顶部大神，单挑面对榜首 Astra 确实零比二十四被剃了光头。"
+    "bgm": 62,
+    "sfx": [
+      1999
+    ],
+    "pause_after_ms": 150,
+    "tone_en": "upbeat, wry",
+    "display_text": "至于榜首大模型 GPT-6.2 Astra，单挑虽然一比九十五大比分落败，但她硬是在九十六局里破零啃下了宝贵一胜。",
+    "tts_text": "至于榜首 G P T 六点二 Astra，单挑虽然一比九十五大比分落败，但她硬是在九十六局里破零啃下了宝贵一胜。"
   },
   {
     "id": "35-006b",
-    "act": "35_第三幕_416局与双杀Kimi",
-    "group": "ep11_g10_top",
+    "act": "35_第三幕_1664局与混战前十",
+    "group": "ep11_g05_act3",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -712,17 +1128,39 @@
     "clip": "ep11_06_ffa_vs_top_models",
     "card": null,
     "quote_tag": "",
-    "bgm": 1029,
-    "sfx": [1999],
-    "pause_after_ms": 240,
+    "bgm": 62,
+    "sfx": [
+      1538
+    ],
+    "pause_after_ms": 140,
     "tone_en": "upbeat, amused",
-    "display_text": "但一进四人混战，看冰原这局：开局先远程一镖狙杀 Grok、又熬走 Opus 拿到第二——混战里她从 Astra 偷了四局、从 Opus 赢了九局。",
-    "tts_text": "但一进四人混战，看冰原这局，开局先远程一镖狙杀 Grok，又熬走 Opus 拿到第二，混战里她从 Astra 偷了四局，从 Opus 赢了九局。"
+    "display_text": "一进四人混战她更敢浑水摸鱼——看冰原这局，开局先一镖狙杀 Grok、再熬走 Opus 拿到第二。",
+    "tts_text": "一进四人混战她更敢浑水摸鱼，看冰原这局，开局先一镖狙杀 Grok、再熬走 Opus 拿到第二。"
+  },
+  {
+    "id": "35-006c",
+    "act": "35_第三幕_1664局与混战前十",
+    "group": "ep11_g05_act3",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
+    "clip": "ep11_06_ffa_vs_top_models",
+    "card": null,
+    "quote_tag": "",
+    "bgm": 62,
+    "sfx": [
+      1999
+    ],
+    "pause_after_ms": 180,
+    "tone_en": "crisp, upbeat",
+    "display_text": "全场混战下来，她从 Astra 手里抢了九胜六平，从 Opus 手里更是赢下整整二十四局。",
+    "tts_text": "全场混战下来，她从 Astra 手里抢了九胜六平，从 Opus 手里更是赢下整整二十四局。"
   },
   {
     "id": "35-007",
-    "act": "35_第三幕_416局与双杀Kimi",
-    "group": "ep11_char_06a",
+    "act": "35_第三幕_1664局与混战前十",
+    "group": "ep11_g05_act3",
     "speaker": "Astra",
     "side": "left",
     "expression": "得意",
@@ -730,17 +1168,19 @@
     "clip": "ep11_06_ffa_vs_top_models",
     "card": null,
     "quote_tag": "",
-    "bgm": 1029,
-    "sfx": [3005],
-    "pause_after_ms": 180,
+    "bgm": 62,
+    "sfx": [
+      3005
+    ],
+    "pause_after_ms": 140,
     "tone_en": "poised, amused",
-    "display_text": "一对一没让过一分，混战倒被她偷走四局。",
-    "tts_text": "一对一没让过一分，混战倒被她偷走四局。"
+    "display_text": "九十六局单挑还真让你抓住一次失误摸走一分，混战也偷了九局。",
+    "tts_text": "九十六局单挑还真让你抓住一次失误摸走一分，混战也偷了九局。"
   },
   {
     "id": "35-008",
-    "act": "35_第三幕_416局与双杀Kimi",
-    "group": "ep11_char_06b",
+    "act": "35_第三幕_1664局与混战前十",
+    "group": "ep11_g05_act3",
     "speaker": "Opus",
     "side": "left",
     "expression": "思考",
@@ -748,17 +1188,59 @@
     "clip": "ep11_06_ffa_vs_top_models",
     "card": null,
     "quote_tag": "",
-    "bgm": 1029,
-    "sfx": [3005],
-    "pause_after_ms": 240,
+    "bgm": 62,
+    "sfx": [
+      3005
+    ],
+    "pause_after_ms": 140,
     "tone_en": "composed, wry",
-    "display_text": "在乱战里最怕这种只蹲不冲、专门等别人空手的。",
-    "tts_text": "在乱战里最怕这种只蹲不冲、专门等别人空手的。"
+    "display_text": "乱战里最怕这种只蹲不冲、专等别人空手的。",
+    "tts_text": "乱战里最怕这种只蹲不冲、专等别人空手的。"
   },
   {
-    "id": "36-001",
-    "act": "36_终幕_榜单与预告",
-    "group": "ep11_g11_rank",
+    "id": "35-009",
+    "act": "35_第三幕_1664局与混战前十",
+    "group": "ep11_g05_act3",
+    "speaker": "Kimi",
+    "side": "left",
+    "expression": "无语",
+    "sprite": "art/guest_expressions/Kimi/无语.png",
+    "clip": "ep11_06_ffa_vs_top_models",
+    "card": null,
+    "quote_tag": "",
+    "bgm": 62,
+    "sfx": [
+      3005
+    ],
+    "pause_after_ms": 140,
+    "tone_en": "dry, exasperated",
+    "display_text": "好家伙，合着加测完只有我在混战里依然五十比四十二输她？",
+    "tts_text": "好家伙，合着加测完只有我在混战里依然五十比四十二输她？"
+  },
+  {
+    "id": "35-010",
+    "act": "35_第三幕_1664局与混战前十",
+    "group": "ep11_g05_act3",
+    "speaker": "Nova娘",
+    "side": "right",
+    "expression": "得意",
+    "sprite": "art/sensenova-chan/06_视频透明立绘与12表情/expressions/SenseNova/得意.png",
+    "clip": "ep11_06_ffa_vs_top_models",
+    "card": null,
+    "quote_tag": "",
+    "bgm": 62,
+    "sfx": [
+      3005
+    ],
+    "pause_after_ms": 240,
+    "tone_en": "bright, smug",
+    "display_text": "两百九十八行主打一个精简省电，不拼手速专抓空手。",
+    "tts_text": "两百九十八行主打一个精简省电，不拼手速专抓空手。"
+  },
+  {
+    "id": "36-001a",
+    "act": "36_终幕_榜单与EP14预告",
+    "group": "ep11_g06_outro",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -766,17 +1248,39 @@
     "clip": "ep11_06_ffa_vs_top_models",
     "card": "card_leaderboard_14",
     "quote_tag": "",
-    "bgm": 62,
-    "sfx": [2918],
-    "pause_after_ms": 240,
+    "bgm": 471,
+    "sfx": [
+      2918
+    ],
+    "pause_after_ms": 130,
     "tone_en": "clear, grounded",
-    "display_text": "最终按海选同口径拟合，Nova 娘一对一负一百二十一点四，四人局负八十三点五，个人实力值负一百零二点五，在十四位选手里排第十二。",
-    "tts_text": "最终按海选同口径拟合，Nova 娘一对一负一百二十一点四，四人局负八十三点五，个人实力值负一百零二点五，在十四位选手里排第十二。"
+    "display_text": "最终一千六百六十四局完整口径拟合，Nova 娘单挑负一百五十二点八、四人混战负五十九点零冲进前十。",
+    "tts_text": "最终一千六百六十四局完整口径拟合，Nova 娘单挑负一百五十二点八、四人混战负五十九点零冲进前十。"
+  },
+  {
+    "id": "36-001b",
+    "act": "36_终幕_榜单与EP14预告",
+    "group": "ep11_g06_outro",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
+    "clip": "ep11_06_ffa_vs_top_models",
+    "card": "card_leaderboard_14",
+    "quote_tag": "",
+    "bgm": 471,
+    "sfx": [
+      1999
+    ],
+    "pause_after_ms": 160,
+    "tone_en": "crisp, grounded",
+    "display_text": "综合个人实力值负一百零五点九，在十四位模型里稳稳排在第十二，完全坐实实力坐标。",
+    "tts_text": "综合个人实力值负一百零五点九，在十四位模型里稳稳排在第十二，完全坐实实力坐标。"
   },
   {
     "id": "36-002",
-    "act": "36_终幕_榜单与预告",
-    "group": "ep11_g11_rank",
+    "act": "36_终幕_榜单与EP14预告",
+    "group": "ep11_g06_outro",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -784,17 +1288,19 @@
     "clip": "ep11_06_ffa_vs_top_models",
     "card": "card_matchup_matrix",
     "quote_tag": "",
-    "bgm": 62,
-    "sfx": [1999],
-    "pause_after_ms": 260,
+    "bgm": 471,
+    "sfx": [
+      1999
+    ],
+    "pause_after_ms": 180,
     "tone_en": "plain, concise",
-    "display_text": "离前面的千问和 Kimi 只差十几分，把身后的 MiMo 和豆包甩开了六十多分。",
-    "tts_text": "离前面的千问跟 Kee mee 只差十几分，把身后的 MiMo 跟豆包甩开了六十多分。"
+    "display_text": "距离身前的千问和 Kimi 只差不到二十分，同时把身后的 MiMo 和豆包甩开了六十到一百四十分以上。",
+    "tts_text": "距离身前的千问跟 Kee mee 只差不到二十分，同时把身后的 MiMo 跟豆包甩开了六十到一百四十分以上。"
   },
   {
     "id": "36-003",
-    "act": "36_终幕_榜单与预告",
-    "group": "ep11_g12_outro",
+    "act": "36_终幕_榜单与EP14预告",
+    "group": "ep11_g06_outro",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -803,16 +1309,18 @@
     "card": "card_ep14_teaser",
     "quote_tag": "",
     "bgm": 471,
-    "sfx": [1492],
-    "pause_after_ms": 200,
+    "sfx": [
+      1492
+    ],
+    "pause_after_ms": 160,
     "tone_en": "warm, witty",
-    "display_text": "连续两集看下来，这位零积分视觉学姐的代码极其干净、不爱崩溃、基本功扎实，只要把表看好，战斗力绝对在线。",
-    "tts_text": "连续两集看下来，这位零积分视觉学姐的代码极其干净、不爱崩溃、基本功扎实，只要把表看好，战斗力绝对在线。"
+    "display_text": "连续两期看下来，这位零积分视觉学姐代码非常干净、零崩溃、基本功扎实，只要把时间表看好，越打越稳。",
+    "tts_text": "连续两期看下来，这位零积分视觉学姐代码非常干净、零崩溃、基本功扎实，只要把时间表看好，越打越稳。"
   },
   {
-    "id": "36-004",
-    "act": "36_终幕_榜单与预告",
-    "group": "ep11_g12_outro",
+    "id": "36-004a",
+    "act": "36_终幕_榜单与EP14预告",
+    "group": "ep11_g06_outro",
     "speaker": "旁白",
     "side": "none",
     "expression": "",
@@ -821,16 +1329,36 @@
     "card": "card_ep14_teaser",
     "quote_tag": "",
     "bgm": 471,
-    "sfx": [1492],
-    "pause_after_ms": 220,
+    "sfx": [],
+    "pause_after_ms": 130,
     "tone_en": "upbeat, inviting",
-    "display_text": "下一期我们带她挑战纯 Python 的第 14 集《电梯埋雷》第二阶段——去给八份匿名屎山当一回“找雷大王”。",
-    "tts_text": "下一期我们带她挑战纯 Python 的第十四集电梯埋雷第二阶段，去给八份匿名屎山当一回找雷大王。"
+    "display_text": "所以下一期第三集，我们直接带她上最新的纯 Python 赛题：第 14 集《电梯埋雷》第二阶段。",
+    "tts_text": "所以下一期第三集，我们直接带她上最新的纯 Python 赛题：第十四集电梯埋雷第二阶段。"
+  },
+  {
+    "id": "36-004b",
+    "act": "36_终幕_榜单与EP14预告",
+    "group": "ep11_g06_outro",
+    "speaker": "旁白",
+    "side": "none",
+    "expression": "",
+    "sprite": null,
+    "clip": "ep11_01_vs_kimi_duel",
+    "card": "card_ep14_teaser",
+    "quote_tag": "",
+    "bgm": 471,
+    "sfx": [
+      2918
+    ],
+    "pause_after_ms": 180,
+    "tone_en": "energetic, punchy",
+    "display_text": "让她亲自去给八份匿名屎山做代码审计，抓出三十五颗真雷，跑完一百二十个隐藏写字楼场景！",
+    "tts_text": "让她亲自去给八份匿名屎山做代码审计，抓出三十五颗真雷，跑完一百二十个隐藏写字楼场景！"
   },
   {
     "id": "36-005",
-    "act": "36_终幕_榜单与预告",
-    "group": "ep11_char_07",
+    "act": "36_终幕_榜单与EP14预告",
+    "group": "ep11_g06_outro",
     "speaker": "Nova娘",
     "side": "right",
     "expression": "开心",
@@ -839,10 +1367,12 @@
     "card": "card_ep14_teaser",
     "quote_tag": "",
     "bgm": 471,
-    "sfx": [3005],
-    "pause_after_ms": 400,
+    "sfx": [
+      3005
+    ],
+    "pause_after_ms": 320,
     "tone_en": "bright, crisp",
-    "display_text": "代码和四百一十六局完整报告都在仓库里了，记得一键三连，我们第 14 集《电梯埋雷》见！",
-    "tts_text": "代码跟四百一十六局完整报告都在仓库里了，记得一键三连，我们第十四集电梯埋雷见！"
+    "display_text": "两百九十八行源码和一千六百六十四局完整报告都在仓库里了！记得一键三连支持一下，我们第 14 集《电梯埋雷》见！",
+    "tts_text": "两百九十八行源码和一千六百六十四局完整报告都在仓库里了！记得一键三连支持一下，我们第十四集电梯埋雷见！"
   }
 ]

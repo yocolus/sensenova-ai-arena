@@ -25,6 +25,7 @@ def probe_duration_s(media_path: Path) -> float:
 
 
 def build_p2(ep: str, dry_run: bool = False):
+    ep_tag = ep.upper()
     base_dir = ROOT / f"video_{ep}"
     renders_dir = base_dir / "renders"
     out_dir = base_dir / "output"
@@ -41,11 +42,11 @@ def build_p2(ep: str, dry_run: bool = False):
             bgm_files.append((bid, p))
             credits.append(f"- {title} ({bid}) — {author}, Mixkit")
 
-    credits_path = out_dir / "P2_Mixkit署名.txt"
+    credits_path = out_dir / f"{ep_tag}_P2_mixkit_credits.txt"
     credits_path.write_text("P2 纯享版背景音乐（Mixkit Stock Music Free License）：\n" + "\n".join(credits) + "\n", encoding="utf-8")
 
     if dry_run:
-        print(f"[DRY-RUN][P2 {ep}] 发现 {len(clips)} 段 3D 镜头，{len(bgm_files)} 首放克 BGM，署名已写入 {credits_path.name}")
+        print(f"[DRY-RUN][P2 {ep_tag}] 发现 {len(clips)} 段 3D 镜头，{len(bgm_files)} 首放克 BGM，署名已写入 {credits_path.name}")
         return
 
     if not clips:
@@ -100,7 +101,7 @@ def build_p2(ep: str, dry_run: bool = False):
         cmd += ["-filter_complex", ";".join(fc), "-map", "[aout]", "-t", f"{total_s:.3f}", str(bgm_mix)]
         subprocess.run(cmd, check=True)
 
-    p2_out = out_dir / "P2_完整对局纯享版.mp4"
+    p2_out = out_dir / f"{ep_tag}_P2_purecut.mp4"
     subprocess.run([
         "ffmpeg", "-y", "-v", "error",
         "-i", str(video_only), "-i", str(bgm_mix),

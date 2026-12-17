@@ -159,7 +159,7 @@ def synth_gemini_tts(tts_text: str, tone_en: str, speaker: str, out_wav: Path, a
         )
 
     client = genai.Client(api_key=api_key)
-    model = os.environ.get("GEMINI_TTS_MODEL", "gemini-2.5-flash-preview-tts")
+    model = os.environ.get("GEMINI_TTS_MODEL", "gemini-3.8-flash-tts")
     resp = client.models.generate_content(
         model=model,
         contents=prompt,
@@ -339,7 +339,7 @@ def normalize_audio(src: Path, dst_wav: Path, is_character: bool, target_syl_rat
     ], check=True)
 
 
-async def run_pipeline(base_dir: Path, dry_run: bool = False, limit: int = 0, preview_macos_say: bool = False, use_whisper: bool = True):
+async def run_pipeline(base_dir: Path, dry_run: bool = False, limit: int = 0, preview_macos_say: bool = False, use_whisper: bool = True, char_candidates: int = 3):
     lines_path = base_dir / "03_tts_lines.json"
     errs = validate_file(lines_path)
     if errs:
@@ -357,7 +357,7 @@ async def run_pipeline(base_dir: Path, dry_run: bool = False, limit: int = 0, pr
     if dry_run:
         has_gem = bool(os.environ.get("GEMINI_API_KEY"))
         has_brz = bool(os.environ.get("BREEZE_API_KEY"))
-        print(f"[DRY-RUN] {base_dir.name}: 校验通过 {len(rows)} 句 | GEMINI={has_gem} | BREEZE={has_brz}")
+        print(f"[DRY-RUN] {base_dir.name}: 校验通过 {len(rows)} 句 | GEMINI={has_gem} | BREEZE={has_brz} | CHAR_CANDIDATES={char_candidates}")
         for r in rows[:5]:
             spk = r["speaker"]
             vspec = VOICE_SPEC[spk]
@@ -400,25 +400,39 @@ async def run_pipeline(base_dir: Path, dry_run: bool = False, limit: int = 0, pr
                 src_to_norm, best_qc = cands[0]
                 best_qc["engine"] = "gemini_charon"
             else:
-                raw_wav = raw_dir / f"{lid}.wav"
-                raw_mp3 = raw_dir / f"{lid}.mp3"
-                ok = False
-                if spk == "豆包" and synth_volc_doubao(item["tts_text"], raw_wav):
-                    src_to_norm = raw_wav
-                    best_qc = {"engine": "volc_seed_tts_2"}
-                    ok = True
-                elif is_char and synth_breeze_tts(item["tts_text"], item["tone_en"], spk, raw_wav):
-                    src_to_norm = raw_wav
-                    best_qc = {"engine": f"breeze_{VOICE_SPEC[spk]['breeze_id']}"}
-                    ok = True
-                elif os.environ.get("GEMINI_API_KEY") and synth_gemini_tts(item["tts_text"], item["tone_en"], spk, raw_wav):
-                    src_to_norm = raw_wav
-                    best_qc = {"engine": f"gemini_{VOICE_SPEC[spk]['gemini']}"}
-                    ok = True
-                if not ok:
+                n_cand = max(1, char_candidates)
+                cands = []
+                used_engine = ""
+                for att in range(n_cand):
+                    cand_wav = raw_dir / f"{lid}_c{att}.wav"
+                    engine_tag = ""
+                    if spk == "豆包" and synth_volc_doubao(item["tts_text"], cand_wav):
+                        engine_tag = "volc_seed_tts_2"
+                    elif is_char and synth_breeze_tts(item["tts_text"], item["tone_en"], spk, cand_wav):
+                        engine_tag = f"breeze_{VOICE_SPEC[spk]['breeze_id']}"
+                    elif os.environ.get("GEMINI_API_KEY") and synth_gemini_tts(item["tts_text"], item["tone_en"], spk, cand_wav, attempt=att):
+                        engine_tag = f"gemini_{VOICE_SPEC[spk]['gemini']}"
+                    if not engine_tag:
+                        break
+                    used_engine = engine_tag
+                    qc = whisper_qc(cand_wav, item["tts_text"], run_asr=use_whisper)
+                    cands.append((cand_wav, qc))
+
+                if cands:
+                    cands_sorted = sorted(cands, key=lambda x: x[1]["qc_score"], reverse=True)
+                    src_to_norm, best_qc = cands_sorted[0]
+                    best_qc["engine"] = used_engine
+                    best_qc["candidates"] = [p.name for p, _ in cands]
+                    best_qc["chosen_candidate"] = src_to_norm.name
+                else:
+                    raw_mp3 = raw_dir / f"{lid}.mp3"
                     await synth_edge_tts(item["tts_text"], spk, raw_mp3)
                     src_to_norm = raw_mp3
-                    best_qc = {"engine": f"edge_{VOICE_SPEC[spk]['edge']}"}
+                    best_qc = {
+                        "engine": f"edge_{VOICE_SPEC[spk]['edge']}",
+                        "candidates": [raw_mp3.name],
+                        "chosen_candidate": raw_mp3.name,
+                    }
 
             pre_syl = best_qc.get("syl_per_s") if (not is_char and not preview_macos_say) else None
             normalize_audio(src_to_norm, norm_wav, is_character=is_char, target_syl_rate=pre_syl)
@@ -444,6 +458,7 @@ def cli_main(ep_dir: Path):
     ap.add_argument("--limit", type=int, default=0, help="仅处理前 N 句（用于试跑测试）")
     ap.add_argument("--preview-macos-say", action="store_true", help="离线零 Key 预览模式（macOS say）")
     ap.add_argument("--no-whisper", action="store_true", help="跳过 faster-whisper 复读检查")
+    ap.add_argument("--char-candidates", type=int, default=3, help="角色配音（Breeze/Gemini/火山）每句保存的候选数，自动挑最优并保留全部候选供人工试听")
     args = ap.parse_args()
     asyncio.run(run_pipeline(
         ep_dir,
@@ -451,4 +466,5 @@ def cli_main(ep_dir: Path):
         limit=args.limit,
         preview_macos_say=args.preview_macos_say,
         use_whisper=not args.no_whisper,
+        char_candidates=args.char_candidates,
     ))

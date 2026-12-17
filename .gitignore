@@ -1,3 +1,7 @@
+# 本地环境与私有参考图
+.venv/
+art/qban_refs/
+
 # 编译产物
 *.exe
 *.o
@@ -7,9 +11,10 @@ __pycache__/
 *.py[cod]
 
 # 运行输出与缓存
-out/
-archive/
-challenge-runs/
+/out/
+/archive/
+bridge/workspace/archive/
+/challenge-runs/
 .DS_Store
 Thumbs.db
 
@@ -23,4 +28,8 @@ video_ep*/audio_norm/
 video_ep*/output/
 video_ep*/_build/
 video_ep*/cards_rendered/
+video_ep*/cards_raw/*.png
+video_ep*/cards_raw/*.jpg
+video_ep*/cards_raw/*.jpeg
+video_ep*/cards_raw/*.webp
 art/guest_expressions/*/*.png

@@ -97,11 +97,10 @@ def validate_file(json_path: Path) -> list[str]:
                 errors.append(f"[{lid}] tts_text 建议将英文缩写拆开空格读（如 G P T / A P I）: {tts_text!r}")
 
         sprite = row.get("sprite") or ""
-        if spk == "Nova娘":
-            if not sprite:
-                errors.append(f"[{lid}] Nova娘 开口句必须提供 sprite 路径")
-            elif not (ROOT / sprite).is_file():
-                errors.append(f"[{lid}] Nova娘 立绘文件不存在: {sprite}")
+        if spk == "Nova娘" and not sprite:
+            errors.append(f"[{lid}] Nova娘 开口句必须提供 sprite 路径")
+        if sprite and not (ROOT / sprite).is_file():
+            errors.append(f"[{lid}] 立绘文件不存在 ({spk}): {sprite}")
 
     return errors
 

@@ -353,13 +353,18 @@ def main():
             print(f"[DRY-RUN] 将注入 Nova 娘体素并调用 {render_script}")
             return
         inject_sensenova_into_renderer(renderer_root)
-        blender = os.environ.get("DART_BLENDER") or shutil.which("blender")
+        blender = (
+            os.environ.get("DART_BLENDER")
+            or shutil.which("blender")
+            or next((p for p in ("/Applications/Blender.app/Contents/MacOS/Blender", "/opt/homebrew/bin/blender") if Path(p).is_file()), None)
+        )
         if not blender:
             raise SystemExit("⚠️ 未检测到 Blender 5.2+（或未配置 DART_BLENDER），无法执行 --render。")
         for c in clips:
             replay_path = REPLAY_DIR / f"{c['id']}.txt"
             mp4_out = RENDER_DIR / f"{c['id']}.mp4"
             env = os.environ.copy()
+            env["DART_BLENDER"] = blender
             env["DART_LABELS"] = c["labels"]
             subprocess.run([
                 sys.executable,

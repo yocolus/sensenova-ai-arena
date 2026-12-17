@@ -10,4 +10,4 @@
 
 - `DeepSeek/`、`Kimi/`、`Opus/`、`Grok/`、`MiMo/`、`Qwen/` 同步自原仓 `art/v2/expressions/`（已去掉文件名前的 `01_`–`12_` 序号前缀，方便按表情名直接索引）。
 - `Astra/`、`Sol/` 同步自原仓 `art/expressions/GPT_大_Astra/` 与 `GPT_小_Sol/`。
-- **关于豆包**：原仓 `art/` 未收录豆包表情包；如需在视频中展示豆包立绘，可将透明底 PNG（如 `得意.png`、`流口水.png`、`委屈.png`、`常态.png`）放入 `art/guest_expressions/豆包/`。若未提供，自动化粗剪管线会自动渲染橙色角色徽章占位，不影响流水线运行。
+- `豆包/` 同步自原仓 `art/outfits/elevator/豆包/格子衫/`（已去掉 `01_`–`12_` 前缀，齐套 12 表情透明底 PNG）。

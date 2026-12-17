@@ -113,7 +113,7 @@ def build_timeline_and_subtitles(manifest: list[dict], ep_tag: str, out_dir: Pat
         })
         cursor_ms = entry["slot_end_ms"]
 
-    srt_path = out_dir / f"{ep_tag}_Nova娘_字幕.srt"
+    srt_path = out_dir / f"{ep_tag}_subtitles.srt"
     srt_path.write_text("\n".join(srt_lines), encoding="utf-8")
 
     # Build ASS header + dual-color styles
@@ -143,10 +143,10 @@ def build_timeline_and_subtitles(manifest: list[dict], ep_tag: str, out_dir: Pat
         *ass_events,
         "",
     ])
-    ass_path = out_dir / f"{ep_tag}_Nova娘_双色字幕.ass"
+    ass_path = out_dir / f"{ep_tag}_subtitles_dual.ass"
     ass_path.write_text(ass_doc, encoding="utf-8")
 
-    csv_path = out_dir / f"{ep_tag}_剪辑轨对照表.csv"
+    csv_path = out_dir / f"{ep_tag}_timeline.csv"
     with open(csv_path, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(csv_rows[0].keys()))
         w.writeheader()
@@ -272,9 +272,9 @@ def build_sfx_stem(timeline: list[dict], base_dir: Path, stems_dir: Path, total_
     return sfx_out
 
 
-def build_master_audio(voice_wav: Path, bgm_wav: Path, sfx_wav: Path, out_dir: Path, total_ms: int) -> Path:
+def build_master_audio(voice_wav: Path, bgm_wav: Path, sfx_wav: Path, out_dir: Path, total_ms: int, ep_tag: str = "EP09") -> Path:
     """人声处 BGM 自动闪避 -12 dB（base -14 dB + sidechain 下潜），叠加 SFX，整轨 -14 LUFS。"""
-    master = out_dir / "master_audio.wav"
+    master = out_dir / f"{ep_tag}_master_audio.wav"
     fc = (
         "[0:a]asplit=2[v_main][v_sc];"
         "[1:a]volume=-14dB[bgm_base];"
@@ -385,7 +385,7 @@ def draw_subtitle_and_sprite_layer(canvas_rgba: Image.Image, item: dict):
 
     lines = _wrap_text(text, f_sub, max_sub_w)
     if len(lines) > 2:
-        f_sub = _load_font(40, bold=True)
+        f_sub = ImageFont.truetype(p_bold, 40, index=idx_bold) if p_bold else ImageFont.load_default()
         lines = _wrap_text(text, f_sub, 1600)
 
     line_h = 52
@@ -412,7 +412,7 @@ def draw_subtitle_and_sprite_layer(canvas_rgba: Image.Image, item: dict):
         d.text((W // 2, yy), ln, fill="#FFFFFF", font=f_sub, anchor="mm", stroke_width=5, stroke_fill=stroke_col)
 
 
-def build_roughcut_preview(timeline: list[dict], base_dir: Path, master_wav: Path, out_dir: Path, total_ms: int):
+def build_roughcut_preview(timeline: list[dict], base_dir: Path, master_wav: Path, out_dir: Path, total_ms: int, ep_tag: str = "EP09"):
     renders_dir = base_dir / "renders"
     cards_dir = base_dir / "cards_rendered"
     seg_dir = out_dir / "_video_segs"
@@ -492,9 +492,9 @@ def build_roughcut_preview(timeline: list[dict], base_dir: Path, master_wav: Pat
         "-c", "copy", str(raw_v),
     ], check=True)
 
-    preview_mp4 = out_dir / "roughcut_preview.mp4"
+    preview_mp4 = out_dir / f"{ep_tag}_final_preview.mp4"
     if use_libass:
-        ass_src = next(out_dir.glob("*_双色字幕.ass"))
+        ass_src = out_dir / f"{ep_tag}_subtitles_dual.ass"
         with tempfile.NamedTemporaryFile(suffix=".ass", delete=False) as tf:
             tmp_ass = Path(tf.name)
         shutil.copy2(ass_src, tmp_ass)
@@ -534,10 +534,10 @@ def run_mix_and_roughcut(base_dir: Path, ep_tag: str, skip_video: bool = False):
     voice_wav = build_voice_stem(timeline, stems_dir)
     bgm_wav = build_bgm_stem(timeline, base_dir, stems_dir, total_ms)
     sfx_wav = build_sfx_stem(timeline, base_dir, stems_dir, total_ms)
-    master_wav = build_master_audio(voice_wav, bgm_wav, sfx_wav, out_dir, total_ms)
+    master_wav = build_master_audio(voice_wav, bgm_wav, sfx_wav, out_dir, total_ms, ep_tag=ep_tag)
 
     if not skip_video:
-        build_roughcut_preview(timeline, base_dir, master_wav, out_dir, total_ms)
+        build_roughcut_preview(timeline, base_dir, master_wav, out_dir, total_ms, ep_tag=ep_tag)
 
 
 def cli_main(base_dir: Path, ep_tag: str):
