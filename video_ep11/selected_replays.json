@@ -1,0 +1,348 @@
+[
+  {
+    "id": "ep11_01_vs_kimi_duel",
+    "title": "单挑正面赢 Kimi（twinlakes 草甸）",
+    "map": "boomerang/workspace/maps/twinlakes.txt",
+    "seats": [
+      "sensenova",
+      "kimi"
+    ],
+    "scanned": 32,
+    "selected_seed": 61016,
+    "selected_summary": {
+      "seed": 61016,
+      "score": 216,
+      "steps": 122,
+      "duration_s": 6.1,
+      "nova_rank": 1,
+      "nova_kills": 1,
+      "blocks": 1,
+      "cuts": 0,
+      "hits": 1
+    },
+    "top3": [
+      {
+        "seed": 61016,
+        "score": 216,
+        "steps": 122,
+        "duration_s": 6.1,
+        "nova_rank": 1,
+        "nova_kills": 1,
+        "blocks": 1,
+        "cuts": 0,
+        "hits": 1
+      },
+      {
+        "seed": 61008,
+        "score": 212,
+        "steps": 248,
+        "duration_s": 12.4,
+        "nova_rank": 1,
+        "nova_kills": 1,
+        "blocks": 0,
+        "cuts": 0,
+        "hits": 1
+      },
+      {
+        "seed": 61009,
+        "score": 204,
+        "steps": 109,
+        "duration_s": 5.5,
+        "nova_rank": 1,
+        "nova_kills": 1,
+        "blocks": 0,
+        "cuts": 0,
+        "hits": 1
+      }
+    ]
+  },
+  {
+    "id": "ep11_02_vs_mimo_yinyang",
+    "title": "阴阳图单挑赢 MiMo（yinyang 春樱）",
+    "map": "boomerang/workspace/maps/yinyang.txt",
+    "seats": [
+      "sensenova",
+      "mimo"
+    ],
+    "scanned": 32,
+    "selected_seed": 61001,
+    "selected_summary": {
+      "seed": 61001,
+      "score": 196,
+      "steps": 267,
+      "duration_s": 13.3,
+      "nova_rank": 1,
+      "nova_kills": 1,
+      "blocks": 0,
+      "cuts": 0,
+      "hits": 1
+    },
+    "top3": [
+      {
+        "seed": 61001,
+        "score": 196,
+        "steps": 267,
+        "duration_s": 13.3,
+        "nova_rank": 1,
+        "nova_kills": 1,
+        "blocks": 0,
+        "cuts": 0,
+        "hits": 1
+      },
+      {
+        "seed": 61002,
+        "score": 196,
+        "steps": 310,
+        "duration_s": 15.5,
+        "nova_rank": 1,
+        "nova_kills": 1,
+        "blocks": 0,
+        "cuts": 0,
+        "hits": 1
+      },
+      {
+        "seed": 61004,
+        "score": 196,
+        "steps": 303,
+        "duration_s": 15.2,
+        "nova_rank": 1,
+        "nova_kills": 1,
+        "blocks": 0,
+        "cuts": 0,
+        "hits": 1
+      }
+    ]
+  },
+  {
+    "id": "ep11_03_vs_doubao_duel",
+    "title": "单挑压制豆包（stonecircle 石阵荒原）",
+    "map": "boomerang/tournament/hidden/stonecircle.txt",
+    "seats": [
+      "sensenova",
+      "doubao"
+    ],
+    "scanned": 32,
+    "selected_seed": 61028,
+    "selected_summary": {
+      "seed": 61028,
+      "score": 218,
+      "steps": 126,
+      "duration_s": 6.3,
+      "nova_rank": 1,
+      "nova_kills": 1,
+      "blocks": 1,
+      "cuts": 1,
+      "hits": 0
+    },
+    "top3": [
+      {
+        "seed": 61028,
+        "score": 218,
+        "steps": 126,
+        "duration_s": 6.3,
+        "nova_rank": 1,
+        "nova_kills": 1,
+        "blocks": 1,
+        "cuts": 1,
+        "hits": 0
+      },
+      {
+        "seed": 61030,
+        "score": 206,
+        "steps": 141,
+        "duration_s": 7.0,
+        "nova_rank": 1,
+        "nova_kills": 1,
+        "blocks": 0,
+        "cuts": 1,
+        "hits": 0
+      },
+      {
+        "seed": 61005,
+        "score": 204,
+        "steps": 96,
+        "duration_s": 4.8,
+        "nova_rank": 1,
+        "nova_kills": 1,
+        "blocks": 0,
+        "cuts": 0,
+        "hits": 1
+      }
+    ]
+  },
+  {
+    "id": "ep11_04_vs_astra_duel",
+    "title": "单挑被 Astra 压制对照（skybridge 晚霞）",
+    "map": "boomerang/tournament/hidden/skybridge.txt",
+    "seats": [
+      "sensenova",
+      "astra"
+    ],
+    "scanned": 32,
+    "selected_seed": 61006,
+    "selected_summary": {
+      "seed": 61006,
+      "score": 189.0,
+      "steps": 329,
+      "duration_s": 16.4,
+      "nova_rank": 2,
+      "nova_kills": 0,
+      "blocks": 1,
+      "cuts": 0,
+      "hits": 0
+    },
+    "top3": [
+      {
+        "seed": 61006,
+        "score": 189.0,
+        "steps": 329,
+        "duration_s": 16.4,
+        "nova_rank": 2,
+        "nova_kills": 0,
+        "blocks": 1,
+        "cuts": 0,
+        "hits": 0
+      },
+      {
+        "seed": 61008,
+        "score": 148.75,
+        "steps": 85,
+        "duration_s": 4.2,
+        "nova_rank": 2,
+        "nova_kills": 0,
+        "blocks": 0,
+        "cuts": 0,
+        "hits": 0
+      },
+      {
+        "seed": 61020,
+        "score": 141.35,
+        "steps": 89,
+        "duration_s": 4.5,
+        "nova_rank": 2,
+        "nova_kills": 0,
+        "blocks": 0,
+        "cuts": 0,
+        "hits": 0
+      }
+    ]
+  },
+  {
+    "id": "ep11_05_ffa_vs_kimi_mimo_doubao",
+    "title": "四人混战横扫下半区（ruins 古垣）",
+    "map": "boomerang/tournament/hidden/ruins.txt",
+    "seats": [
+      "sensenova",
+      "kimi",
+      "mimo",
+      "doubao"
+    ],
+    "scanned": 32,
+    "selected_seed": 62020,
+    "selected_summary": {
+      "seed": 62020,
+      "score": 196,
+      "steps": 254,
+      "duration_s": 12.7,
+      "nova_rank": 1,
+      "nova_kills": 1,
+      "blocks": 0,
+      "cuts": 0,
+      "hits": 1
+    },
+    "top3": [
+      {
+        "seed": 62020,
+        "score": 196,
+        "steps": 254,
+        "duration_s": 12.7,
+        "nova_rank": 1,
+        "nova_kills": 1,
+        "blocks": 0,
+        "cuts": 0,
+        "hits": 1
+      },
+      {
+        "seed": 62009,
+        "score": -74,
+        "steps": 271,
+        "duration_s": 13.6,
+        "nova_rank": 2,
+        "nova_kills": 1,
+        "blocks": 0,
+        "cuts": 0,
+        "hits": 1
+      },
+      {
+        "seed": 62002,
+        "score": -89,
+        "steps": 361,
+        "duration_s": 18.1,
+        "nova_rank": 3,
+        "nova_kills": 1,
+        "blocks": 0,
+        "cuts": 0,
+        "hits": 1
+      }
+    ]
+  },
+  {
+    "id": "ep11_06_ffa_vs_top_models",
+    "title": "四人混战硬碰前排大神（icefloes 冰原）",
+    "map": "boomerang/tournament/hidden/icefloes.txt",
+    "seats": [
+      "sensenova",
+      "astra",
+      "opus",
+      "grok"
+    ],
+    "scanned": 40,
+    "selected_seed": 62030,
+    "selected_summary": {
+      "seed": 62030,
+      "score": 120,
+      "steps": 241,
+      "duration_s": 12.1,
+      "nova_rank": 2,
+      "nova_kills": 1,
+      "blocks": 0,
+      "cuts": 0,
+      "hits": 1
+    },
+    "top3": [
+      {
+        "seed": 62030,
+        "score": 120,
+        "steps": 241,
+        "duration_s": 12.1,
+        "nova_rank": 2,
+        "nova_kills": 1,
+        "blocks": 0,
+        "cuts": 0,
+        "hits": 1
+      },
+      {
+        "seed": 62023,
+        "score": 96,
+        "steps": 241,
+        "duration_s": 12.1,
+        "nova_rank": 2,
+        "nova_kills": 1,
+        "blocks": 0,
+        "cuts": 0,
+        "hits": 1
+      },
+      {
+        "seed": 62040,
+        "score": 96,
+        "steps": 241,
+        "duration_s": 12.1,
+        "nova_rank": 2,
+        "nova_kills": 1,
+        "blocks": 0,
+        "cuts": 0,
+        "hits": 1
+      }
+    ]
+  }
+]

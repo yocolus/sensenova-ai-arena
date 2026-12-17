@@ -1,18 +1,23 @@
 #!/usr/bin/env python3
-"""第一步：导出第 11 集《回旋镖大作战》DART-REPLAY 2 回放文件，并按需调用 Blender 官方渲染器出 1080p MP4。
+"""第一步：导出第 11 集《回旋镖大作战》DART-REPLAY 2 回放文件，自动注入 Nova 娘专属体素小人与头像并按需调用 Blender 出片。
 
-说明：
-- 在 macOS / Linux 下，本脚本会用官方 `boomerang/workspace/dart.hpp` 自动编译轻量回放导出器，
-  生成标准 `DART-REPLAY 2` `.txt` 回放文件；可直接拖进 `boomerang/workspace/viewer.html` 预览或录屏。
-- 若本机已安装 Blender 5.2+（或配置了环境变量 `DART_BLENDER`），加 `--render` 参数即可自动调用
-  `boomerang/renderer/render_game.py` 渲染 1080p 30fps 体素 3D 成片。
+支持双平台：
+- macOS / Linux：编译轻量 `replay_exporter` 导出标准 `DART-REPLAY 2` `.txt` 回放；
+- Windows：调用官方 `boomerang/workspace/match.py` 的 `run_batch()` 导出标准回放。
+
+启用 `--render` 时支持通过环境变量 `MEOW_ARENA_DIR` 定位外部 `meow-ai-arena/boomerang/renderer/`，
+并幂等注入本仓 `art/sensenova-chan/05_体素小人/sensenova.py` 与顶栏头像 `头像_方.png`。
 """
+from __future__ import annotations
+
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -23,6 +28,9 @@ CLIPS_JSON = BASE_DIR / "render_clips.json"
 BUILD_DIR = BASE_DIR / "_build"
 REPLAY_DIR = BASE_DIR / "replays"
 RENDER_DIR = BASE_DIR / "renders"
+
+VOXEL_SRC = ROOT / "art/sensenova-chan/05_体素小人/sensenova.py"
+AVATAR_SRC = ROOT / "art/sensenova-chan/06_视频透明立绘与12表情/expressions/SenseNova/头像_方.png"
 
 BOT_PATHS = {
     "sensenova": ROOT / "submissions/boomerang/sensenova/bot.cpp",
@@ -118,7 +126,6 @@ struct BotProc {
 
 int main(int argc, char** argv) {
     signal(SIGPIPE, SIG_IGN);
-    // Usage: replay_exporter <mode> <seed> <map_path> <out_replay> <name0:exe0> <name1:exe1> ...
     if (argc < 7) return 1;
     int mode = std::atoi(argv[1]);
     dart::i64 seed = std::atoll(argv[2]);
@@ -181,31 +188,86 @@ int main(int argc, char** argv) {
 def compile_cpp(src: Path, out_bin: Path):
     if out_bin.exists() and out_bin.stat().st_mtime >= src.stat().st_mtime:
         return
-    cxx = os.environ.get("CXX", "g++")
+    cxx = os.environ.get("CXX") or "g++"
     subprocess.run([cxx, "-std=c++17", "-O2", f"-I{WS}", str(src), "-o", str(out_bin)], check=True)
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--render", action="store_true", help="同时调用 Blender 渲染 1080p MP4（需已安装 Blender 5.2+）")
-    ap.add_argument("--procs", type=int, default=3, help="Blender 并行进程数")
-    args = ap.parse_args()
+def find_renderer_script() -> Path | None:
+    candidates = [
+        Path(os.environ.get("MEOW_ARENA_DIR", "")) / "boomerang/renderer/render_game.py",
+        ROOT.parent / "meow-ai-arena/boomerang/renderer/render_game.py",
+        Path.home() / "Downloads/meow-ai-arena/boomerang/renderer/render_game.py",
+        BOOM / "renderer/render_game.py",
+    ]
+    return next((p for p in candidates if str(p) and p.is_file()), None)
 
-    BUILD_DIR.mkdir(parents=True, exist_ok=True)
-    REPLAY_DIR.mkdir(parents=True, exist_ok=True)
-    RENDER_DIR.mkdir(parents=True, exist_ok=True)
 
-    clips = json.loads(CLIPS_JSON.read_text(encoding="utf-8"))
-    if os.name == "nt":
-        print("Windows 环境请直接用 boomerang/workspace/match.py 导出回放，或直接调用 boomerang/renderer/render_game.py。")
+def inject_sensenova_into_renderer(renderer_root: Path):
+    """幂等注入 Nova 娘专属 607 体素小人与顶栏方形头像到外部 boomerang/renderer/。"""
+    vox_dst = renderer_root / "src/voxchars/sensenova.py"
+    init_py = renderer_root / "src/voxchars/__init__.py"
+    cast_py = renderer_root / "src/cast.py"
+    avatar_dst = renderer_root / "assets/avatars/SenseNova.png"
+
+    if VOXEL_SRC.is_file() and vox_dst.parent.is_dir():
+        shutil.copy2(VOXEL_SRC, vox_dst)
+    if AVATAR_SRC.is_file():
+        avatar_dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(AVATAR_SRC, avatar_dst)
+
+    if init_py.is_file():
+        txt = init_py.read_text(encoding="utf-8")
+        if '"sensenova"' not in txt and "'sensenova'" not in txt:
+            new_txt = re.sub(
+                r'(EXTRA\s*=\s*\[[^\]]*)\]',
+                lambda m: m.group(1) + (', "sensenova"]' if m.group(1).strip() != 'EXTRA = [' else '"sensenova"]'),
+                txt,
+                count=1,
+            )
+            if new_txt != txt:
+                init_py.write_text(new_txt, encoding="utf-8")
+
+    if cast_py.is_file():
+        ctxt = cast_py.read_text(encoding="utf-8")
+        changed = False
+        if '"sensenova"' not in ctxt and "'sensenova'" not in ctxt:
+            ctxt_new = re.sub(
+                r'(ART12\s*=\s*\{[^}]*)\}',
+                lambda m: m.group(1) + ', "sensenova": "SenseNova.png"}',
+                ctxt,
+                count=1,
+            )
+            ctxt_new = re.sub(
+                r'(ART_TWEAK12\s*=\s*\{[^}]*)\}',
+                lambda m: m.group(1) + ', "sensenova": (0.0, 0.06, 0.86)}',
+                ctxt_new,
+                count=1,
+            )
+            if ctxt_new != ctxt:
+                cast_py.write_text(ctxt_new, encoding="utf-8")
+                changed = True
+        print(f"[体素注入] 已同步 sensenova.py 与 SenseNova.png 至 {renderer_root}" + ("（已更新 cast.py）" if changed else "（配置已存在）"))
+
+
+def export_replays_posix(clips: list[dict], dry_run: bool = False):
+    needed_bots = sorted({seat for c in clips for seat in c["seats"]})
+    if dry_run:
+        for name in needed_bots:
+            if not BOT_PATHS[name].is_file():
+                raise FileNotFoundError(f"缺少 bot 源码: {BOT_PATHS[name]}")
+        for c in clips:
+            mp = ROOT / c["map"]
+            if not mp.is_file():
+                raise FileNotFoundError(f"缺少地图文件: {mp}")
+            print(f"[DRY-RUN][POSIX] {c['id']} seed={c['seed']} roster={c['roster']}")
         return
 
+    BUILD_DIR.mkdir(parents=True, exist_ok=True)
     exporter_src = BUILD_DIR / "replay_exporter.cpp"
     exporter_bin = BUILD_DIR / "replay_exporter"
     exporter_src.write_text(POSIX_REPLAY_EXPORTER, encoding="utf-8")
     compile_cpp(exporter_src, exporter_bin)
 
-    needed_bots = sorted({seat for c in clips for seat in c["seats"]})
     bot_bins = {}
     for name in needed_bots:
         src = BOT_PATHS[name]
@@ -225,28 +287,90 @@ def main():
             str(replay_path),
         ] + specs
         subprocess.run(cmd, check=True)
-        print(f"[回放] {c['id']} -> {replay_path.name}（可用 boomerang/workspace/viewer.html 打开预览）")
+        print(f"[回放] {c['id']} -> {replay_path.name}")
 
-        if args.render:
-            blender = os.environ.get("DART_BLENDER") or shutil.which("blender")
-            if not blender:
-                print("⚠️ 未检测到 Blender，跳过 3D 渲染；可将 replays/*.txt 拷贝到 Windows + Blender 环境运行 render_game.py。")
-                continue
+
+def export_replays_windows(clips: list[dict], dry_run: bool = False):
+    if dry_run:
+        for c in clips:
+            print(f"[DRY-RUN][Windows] {c['id']} seed={c['seed']} roster={c['roster']}")
+        return
+    sys.path.insert(0, str(WS))
+    import match as M  # noqa: E402
+
+    progs = [(name, str(BOT_PATHS[name])) for name in sorted({s for c in clips for s in c["seats"]})]
+    resolved = {name: M.resolve(path) for name, path in progs}
+    entries, _ = M.entries_for(list(resolved.values()))
+    entry_idx = {str(exe): i for i, (_, exe) in enumerate(entries)}
+
+    games = []
+    for idx, c in enumerate(clips, start=1):
+        seat_idxs = [entry_idx[str(resolved[s][1])] for s in c["seats"]]
+        mp = str((ROOT / c["map"]).resolve())
+        games.append((idx, int(c["seed"]), seat_idxs, int(c["mode"]), mp))
+
+    with tempfile.TemporaryDirectory(prefix="ep11_win_export_") as tmp:
+        tmp_dir = Path(tmp)
+        M.run_batch(entries, games, workers=min(4, os.cpu_count() or 2), extra=["--step-ms", "10", "--sandbox", "strict"], replay_dir=tmp_dir)
+        for idx, c in enumerate(clips, start=1):
+            src = tmp_dir / f"g{idx}.txt"
+            dst = REPLAY_DIR / f"{c['id']}.txt"
+            shutil.copy2(src, dst)
+            print(f"[回放] {c['id']} -> {dst.name}")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--render", action="store_true", help="同时注入 Nova 娘体素并调用 Blender 渲染 1080p MP4")
+    ap.add_argument("--skip-export", action="store_true", help="跳过回放导出，仅渲染现有 replays/*.txt")
+    ap.add_argument("--dry-run", action="store_true", help="仅检查文件、路径、roster 与参数，不编译或运行")
+    ap.add_argument("--procs", type=int, default=3, help="Blender 并行进程数")
+    args = ap.parse_args()
+
+    REPLAY_DIR.mkdir(parents=True, exist_ok=True)
+    RENDER_DIR.mkdir(parents=True, exist_ok=True)
+
+    clips = json.loads(CLIPS_JSON.read_text(encoding="utf-8"))
+    for c in clips:
+        if "sol," in c.get("roster", "") and "sol" not in c.get("seats", []):
+            raise ValueError(f"{c['id']} 仍在使用 sol 冒充 Nova 娘，请修正 render_clips.json")
+
+    if not args.skip_export:
+        if os.name == "nt":
+            export_replays_windows(clips, dry_run=args.dry_run)
+        else:
+            export_replays_posix(clips, dry_run=args.dry_run)
+        print(f"\n✅ 全部 {len(clips)} 份回放已就绪: {REPLAY_DIR}")
+
+    if args.render:
+        render_script = find_renderer_script()
+        if render_script is None:
+            raise SystemExit(
+                "❌ 未找到 boomerang/renderer/render_game.py；请克隆 chen-006/meow-ai-arena 并设置 MEOW_ARENA_DIR。"
+            )
+        renderer_root = render_script.parent
+        if args.dry_run:
+            print(f"[DRY-RUN] 将注入 Nova 娘体素并调用 {render_script}")
+            return
+        inject_sensenova_into_renderer(renderer_root)
+        blender = os.environ.get("DART_BLENDER") or shutil.which("blender")
+        if not blender:
+            raise SystemExit("⚠️ 未检测到 Blender 5.2+（或未配置 DART_BLENDER），无法执行 --render。")
+        for c in clips:
+            replay_path = REPLAY_DIR / f"{c['id']}.txt"
             mp4_out = RENDER_DIR / f"{c['id']}.mp4"
             env = os.environ.copy()
             env["DART_LABELS"] = c["labels"]
             subprocess.run([
                 sys.executable,
-                str(BOOM / "renderer/render_game.py"),
+                str(render_script),
                 str(replay_path),
                 "-o", str(mp4_out),
                 "--roster", c["roster"],
                 "--samples", str(c.get("samples", 6)),
                 "--procs", str(args.procs),
-            ], cwd=str(BOOM), env=env, check=True)
+            ], cwd=str(render_script.parent.parent), env=env, check=True)
             print(f"[3D成片] {mp4_out.name}")
-
-    print(f"\n✅ 全部 {len(clips)} 份回放已导出至 {REPLAY_DIR}")
 
 
 if __name__ == "__main__":

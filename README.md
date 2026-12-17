@@ -6,7 +6,10 @@
 
 商汤算老牌视觉大厂，平时在 AI 娘圈里存在感不算高。2026 年 12 月 14 日发布 **日日新 SenseNova 6.9 Flash** 后，商汤小浣熊客户端限时免费（全程后台显示 **消耗 0 积分**），我们就拉着她按原赛制把几期比赛真刀真枪跑了一遍——不改裁判、不看对手源码、不作弊，跑成什么样就放什么样。结果证明，底子其实不差，就是戏有点多。
 
-> 说明：模型本体为商汤 **日日新（SenseNova）**（官网：[sensenova.cn](https://www.sensenova.cn/)），视频与仓库中昵称 **Nova 娘**；商汤小浣熊仅是本次跑题使用的客户端之一，不与模型本体强绑定。
+- **第 9 集 · 第 1 期（发布顺序第一）**：正赛 39 分 42 秒（`29.25` 分，第 9/10 名）+ 番外加时 16 分 42 秒（`32.63` 分，参照第 6/10 名 · 国产第 1 · 守住 Opus 5.5）
+- **第 11 集 · 第 2 期（发布顺序第二）**：Windows 416 局（`-102.5`，第 12/14 名 · 298 行全榜最短 · 双杀 Kimi）
+
+> 详细规范见 [`docs/PROJECT_SPEC.md`](docs/PROJECT_SPEC.md)。
 
 ## Nova 娘角色设定集
 
@@ -84,4 +87,9 @@
 
 ## 开源基线与致谢
 
-比赛规则、物理内核、Windows 裁判 `arena.exe`、地图、渲染器与原赛选手作品均来自开源仓库 [`chen-006/meow-ai-arena`](https://github.com/chen-006/meow-ai-arena)。本仓库仅用于社区模型踢馆实测、结果公开复验与二创视频制作。
+比赛规则、物理内核、Windows 裁判 `arena.exe`、地图、渲染器与原赛选手/客串角色立绘均来自开源仓库 [`chen-006/meow-ai-arena`](https://github.com/chen-006/meow-ai-arena)（MIT License）。
+
+- **角色形象设计参考**：小叶子XIYZ（B 站）；**美术和制作**：喵了个猫了个咪了个猫（新形象参考自小叶子XIYZ的设计，由节目组制作）。
+- **背景音乐与音效**：全部来自 Mixkit Free License（[mixkit.co/license](https://mixkit.co/license/)），完整曲目与作者署名见 [`docs/PROJECT_SPEC.md`](docs/PROJECT_SPEC.md)。
+
+本仓库仅用于社区模型踢馆实测、结果公开复验与二创视频制作。

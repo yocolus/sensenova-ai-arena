@@ -12,3 +12,15 @@ archive/
 challenge-runs/
 .DS_Store
 Thumbs.db
+
+# 视频制作生成的重型临时媒体（保留脚本、配置、extra_designs 与分析报告）
+assets_shared/
+video_ep*/renders/
+video_ep*/replays/
+video_ep*/assets/
+video_ep*/audio_raw/
+video_ep*/audio_norm/
+video_ep*/output/
+video_ep*/_build/
+video_ep*/cards_rendered/
+art/guest_expressions/*/*.png

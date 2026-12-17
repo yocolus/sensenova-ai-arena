@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Nova 娘 / SenseNova（正式形象）：深紫棕渐绯红发尾长直发 + 头顶小呆毛，圆绒棕白浣熊耳，右侧绯红 ∞ 发卡；
+"""Nova 娘 / SenseNova（正式形象）：深紫棕渐绯红发尾长直发 + 头顶小呆毛，圆绒棕白浣熊耳，左额前（画面右侧）绯红 ∞ 发卡；
 红袖口纯白敞开式实验大褂（背后开衩）、白衬衫绯红领带、深紫蓝背带短裤（左侧垂青紫像素吊坠）；
 不对称腿饰（左腿透黑过膝袜配红袜圈、右腿白底红杠中筒袜）+ 绯红系带短靴；身后一条蓬松棕米环纹浣熊大尾。"""
 from voxkit import Model, head, face, legs, arms, hair_back, team_scarf, FRONT, PX, NX
@@ -96,10 +96,10 @@ def build(team=None):
         H.face(X(2), -1, hz + 8, FRONT, c["ear_rim"])
         H.face(X(3), -1, hz + 8, FRONT, c["ear_rim"])
 
-    # 右额前绯红 ∞ 发卡（-X 一侧）
-    H.slab(-3.15, -1.65, -3.22, -2.95, hz + 3.55, hz + 4.35, c["red"])
-    H.slab(-2.85, -2.50, -3.26, -3.18, hz + 3.78, hz + 4.12, c["hair"])
-    H.slab(-2.25, -1.90, -3.26, -3.18, hz + 3.78, hz + 4.12, c["hair"])
+    # 左额前（画面右侧 +X）绯红 ∞ 发卡，与 2D 基准立绘同侧
+    H.slab(1.65, 3.15, -3.22, -2.95, hz + 3.55, hz + 4.35, c["red"])
+    H.slab(1.90, 2.25, -3.26, -3.18, hz + 3.78, hz + 4.12, c["hair"])
+    H.slab(2.50, 2.85, -3.26, -3.18, hz + 3.78, hz + 4.12, c["hair"])
 
     # 脑后长发：深紫棕 → 暗红过渡 → 绯红发尾
     hair_back(M, c["hair"], -5, 5, z0=2, wavy=True, tip=c["hair_tip"], tip_rows=2, shade=c["hair_mid"], shade_rows=2)

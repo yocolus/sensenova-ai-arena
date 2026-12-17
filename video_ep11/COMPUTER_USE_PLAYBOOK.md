@@ -1,40 +1,43 @@
-# Ep11《回旋镖大作战》视频制作流水线与操作手册
+# Ep11《回旋镖大作战》代码化视频制作流水线与操作手册
 
-本目录对应脚本 [`../docs/EP11_Nova娘踢馆回旋镖_完整视频分镜脚本.md`](../docs/EP11_Nova娘踢馆回旋镖_完整视频分镜脚本.md)，沿用 Ep9 的音频响度与剪辑轨规格。
+本目录对应脚本 [`../docs/EP11_Nova娘踢馆回旋镖_完整视频分镜脚本.md`](../docs/EP11_Nova娘踢馆回旋镖_完整视频分镜脚本.md)，**作为本系列第 2 期发布**（承接第 1 期 EP09 造桥提前交卷后手搓 `clock.json` 的伏笔）。
 
-## 一键生成本地素材
+> 唯一真源规范与零撞车 TTS 音色见 [`../docs/PROJECT_SPEC.md`](../docs/PROJECT_SPEC.md)。
+
+## 一、一键代码化流水线
 
 ```bash
-cd ~/Downloads/sensenova-ai-arena/video_ep11
+cd /Users/zhoulin5/Downloads/sensenova-ai-arena
 
-# 1. 导出 6 场代表性对局的 DART-REPLAY 2 回放文件
-#    若已安装 Blender 5.2+，加上 --render 可直接出 1080p 体素 3D MP4
-python3 01_export_replays_and_render3d.py
+# 1. 自动扫描并筛选 6 场真正有高光操作/反杀/偷局的种子，写入 selected_replays.json 并更新 render_clips.json
+python3 video_ep11/00_select_highlight_seeds.py --apply
 
-# 2. 下载或直接复用 video_ep09 已下载的 Mixkit BGM 与音效
-python3 02_download_mixkit_audio.py
+# 2. 生成第 11 集深度代码剖析与数据 CSV（含 298 行全榜最短对比 & 双杀 Kimi 机制拆解）
+python3 analysis/ep11_boomerang_analysis.py
 
-# 3. 批量生成 26 句配音（配 GEMINI_API_KEY 用 Charon，否则自动回退 edge-tts）
-export GEMINI_API_KEY="你的Key"   # 可选
-python3 03_generate_tts_and_normalize.py
+# 3. 导出 6 场 DART-REPLAY 2 回放文件（支持 macOS/Linux 与 Windows 双平台）
+#    加上 --render 且设置 MEOW_ARENA_DIR 时，自动注入 Nova 娘专属 607 体素小人与顶栏头像并调用 Blender 出片
+python3 video_ep11/01_export_replays_and_render3d.py
+# MEOW_ARENA_DIR=/path/to/meow-ai-arena python3 video_ep11/01_export_replays_and_render3d.py --render --procs 3
 
-# 4. 生成整轨人声 WAV、SRT 字幕与剪映剪辑轨对照表 CSV
-python3 04_build_timeline_and_roughcut.py
+# 4. 复用 EP09 已下载的 Mixkit 共享音频 + 同步客串表情 + 渲染 1080p 数据卡片
+python3 video_ep11/02_download_mixkit_audio.py
+python3 scripts/media/sync_guest_expressions.py
+python3 scripts/media/render_data_cards.py --ep ep11
+
+# 5. 校验分镜与配音表 + EP14 级配音 + 全自动混音/双色 ASS 字幕/粗剪 + P2 纯享版
+python3 scripts/media/validate_tts_script.py video_ep11/03_tts_lines.json
+export GEMINI_API_KEY="你的Key"
+python3 video_ep11/03_generate_tts_and_normalize.py
+python3 video_ep11/04_build_timeline_and_roughcut.py
+python3 scripts/media/build_p2_purecut.py --ep ep11
 ```
 
-## 画面获取的两种方式
+## 二、关于 Nova 娘 Blender 体素小人自动注入
 
-1. **轻量方案（macOS 零 Blender）**：打开 `../boomerang/workspace/viewer.html`，将 `replays/*.txt` 拖进浏览器即可 60fps 播放全部 6 场对局，按需要录屏裁剪。
-2. **官方同款体素 3D 方案（Blender 5.2.4 LTS）**：在装有 Blender 的机器上（推荐 Windows + 独显，3 进程 6 采样约 3 分钟/局）执行：
-   ```bash
-   python3 01_export_replays_and_render3d.py --render --procs 3
-   ```
-   脚本会自动设置 `DART_LABELS="sol=SenseNova,..."` 替换顶部信息栏角色名。
+`01_export_replays_and_render3d.py` 在启用 `--render` 时会自动把 `art/sensenova-chan/05_体素小人/sensenova.py` 和 `06_视频透明立绘与12表情/expressions/SenseNova/头像_方.png` 幂等注入外部 `meow-ai-arena/boomerang/renderer/`（并在 `render_clips.json` 中全程使用 `"roster": "sensenova,..."` 和 `"labels": "sensenova=SenseNova,..."`），彻底不再借用绿发 `sol` 冒充。
 
-## 剪映 / PR 拼装轨道顺序
+## 三、Windows 云端终验与双 P 投稿
 
-- **A1 人声轨**：导入 `output/EP11_全片人声轨.wav`（已含冷幽默停顿气口与 `-16 LUFS` 标准化）。
-- **T1 字幕轨**：导入 `output/EP11_Nova娘_字幕.srt`。
-- **A2 BGM 轨**：按 `output/EP11_剪辑轨对照表.csv` 切入 `assets/bgm/`（开场 `1140` → 规则/第一幕 `1029` → 第二幕 `1142` → 第三幕 `1029` → 终幕 `62` → 片尾 `471`），人声出现时压到 `-22 dB`。
-- **A3 音效轨**：按 CSV 里的 SFX 编号在对应句首落点。
-- **V1 主画面 + V2 立绘/卡片**：按 CSV 摆放 6 段对局画面、小浣熊 61 分钟日志截图（`clock.json` 与 `58.8 → 59.3 → 59.8` 刷表片段）、Windows 官方成绩表与 `art/sensenova-chan/02_表情/` 立绘。
+- 建议在发布前于 GitHub Actions「评测第11集-回旋镖 (Windows)」手动勾选 `full: true` 跑一轮 1,664 局降低方差。
+- 剪映/DaVinci 精修 15 分钟后导出 `P1_正片.mp4`，与 `P2_完整对局纯享版.mp4` 双 P 投稿，简介附上 `docs/PROJECT_SPEC.md` 中的 MIT、小叶子XIYZ、喵喵与 Mixkit 署名。

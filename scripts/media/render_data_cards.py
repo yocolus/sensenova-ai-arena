@@ -1,0 +1,623 @@
+#!/usr/bin/env python3
+"""1080p 高颜值数据动效卡片渲染器（读取 analysis/ep09/*.csv 与 analysis/ep11/*.csv）。
+
+视觉规范：
+- 1920×1080 输出（2× 超采样抗锯齿圆角与曲线后降采样），适配手机端大字一眼看清；
+- 深紫暗底 #12101B + 商汤绯红 #C41E44 + 科技紫 #4E2476 + 青紫/翠绿/琥珀强调色；
+- 自动探测 macOS / Linux / Windows 中文字体。
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import math
+import os
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+W, H = 1920, 1080
+S = 2  # 2x supersampling for crisp anti-aliased geometry
+
+BG = "#12101B"
+PANEL = "#1B1729"
+PANEL_ALT = "#231E36"
+CRIMSON = "#C41E44"
+VIOLET = "#6D35A6"
+CYAN = "#5CE1E6"
+GREEN = "#10B981"
+RED_BAD = "#EF4444"
+GOLD = "#F59E0B"
+TEXT = "#F8FAFC"
+MUTED = "#94A3B8"
+BORDER = "#3B2D5C"
+
+
+def find_font(bold: bool = False) -> tuple[str, int]:
+    candidates = (
+        [
+            ("/System/Library/Fonts/Hiragino Sans GB.ttc", 2),
+            ("/System/Library/Fonts/STHeiti Medium.ttc", 1),
+            ("/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc", 0),
+            ("C:/Windows/Fonts/msyhbd.ttc", 0),
+        ]
+        if bold
+        else [
+            ("/System/Library/Fonts/Hiragino Sans GB.ttc", 0),
+            ("/System/Library/Fonts/STHeiti Light.ttc", 1),
+            ("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", 0),
+            ("C:/Windows/Fonts/msyh.ttc", 0),
+        ]
+    )
+    env_font = os.environ.get("SENSE_FONT")
+    if env_font and Path(env_font).is_file():
+        return env_font, 0
+    for path, idx in candidates:
+        if Path(path).is_file():
+            return path, idx
+    return "", 0
+
+
+_FONT_CACHE: dict[tuple[bool, int], ImageFont.FreeTypeFont] = {}
+
+
+def font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont:
+    key = (bold, size * S)
+    if key not in _FONT_CACHE:
+        path, idx = find_font(bold)
+        if path:
+            _FONT_CACHE[key] = ImageFont.truetype(path, size * S, index=idx)
+        else:
+            _FONT_CACHE[key] = ImageFont.load_default()
+    return _FONT_CACHE[key]
+
+
+def read_csv(path: Path) -> list[dict]:
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def new_canvas(badge: str, title: str, subtitle: str = "") -> tuple[Image.Image, ImageDraw.ImageDraw]:
+    img = Image.new("RGB", (W * S, H * S), BG)
+    d = ImageDraw.Draw(img)
+
+    # Subtle ambient top-right & bottom-left glow rectangles
+    d.rounded_rectangle([44 * S, 36 * S, (W - 44) * S, (H - 36) * S], radius=28 * S, fill=BG, outline=BORDER, width=2 * S)
+    # Dynamic crimson badge pill width so long badges never overflow or collide with title
+    badge_fnt = font(24, True)
+    badge_w = int(d.textlength(badge, font=badge_fnt) / S) + 48
+    badge_x1 = 72 + badge_w
+    d.rounded_rectangle([72 * S, 64 * S, badge_x1 * S, 114 * S], radius=25 * S, fill=CRIMSON)
+    d.text(((72 + badge_w // 2) * S, 89 * S), badge, fill=TEXT, font=badge_fnt, anchor="mm")
+
+    title_x = badge_x1 + 24
+    max_title_w = (W - 76 - title_x) * S
+    tfnt = font(38, True)
+    while d.textlength(title, font=tfnt) > max_title_w and tfnt.size > 24 * S:
+        tfnt = font(int(tfnt.size / S) - 2, True)
+    d.text((title_x * S, 89 * S), title, fill=TEXT, font=tfnt, anchor="lm")
+    if subtitle:
+        d.text((76 * S, 148 * S), subtitle, fill=MUTED, font=font(24, False), anchor="lm")
+    d.line([(72 * S, 182 * S), ((W - 72) * S, 182 * S)], fill=BORDER, width=2 * S)
+    return img, d
+
+
+def save_card(img: Image.Image, out_path: Path):
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    final = img.resize((W, H), Image.Resampling.LANCZOS)
+    final.save(out_path, "PNG", optimize=True)
+
+
+def draw_panel(d: ImageDraw.ImageDraw, x0: int, y0: int, x1: int, y1: int, fill=PANEL, outline=BORDER, r: int = 20, w: int = 2):
+    d.rounded_rectangle([x0 * S, y0 * S, x1 * S, y1 * S], radius=r * S, fill=fill, outline=outline, width=w * S)
+
+
+def draw_wrapped(d: ImageDraw.ImageDraw, x: int, y: int, max_w: int, text: str, fnt: ImageFont.FreeTypeFont, fill: str, line_h: int = 44):
+    lines = []
+    cur = ""
+    for ch in text:
+        if ch == "\n":
+            lines.append(cur)
+            cur = ""
+            continue
+        test = cur + ch
+        if d.textlength(test, font=fnt) <= max_w * S:
+            cur = test
+        else:
+            lines.append(cur)
+            cur = ch
+    if cur:
+        lines.append(cur)
+    for i, ln in enumerate(lines):
+        d.text((x * S, (y + i * line_h) * S), ln, fill=fill, font=fnt)
+    return len(lines)
+
+
+def card_quote_or_hero(badge: str, title: str, subtitle: str, big_num: str, big_label: str, bullets: list[tuple[str, str]], accent: str = CRIMSON) -> Image.Image:
+    img, d = new_canvas(badge, title, subtitle)
+    draw_panel(d, 76, 220, 740, 960, fill=PANEL, outline=accent, w=3)
+    d.text((408 * S, 510 * S), big_num, fill=accent, font=font(112, True), anchor="mm")
+    d.text((408 * S, 645 * S), big_label, fill=TEXT, font=font(34, True), anchor="mm")
+
+    y = 220
+    step = (960 - 220 - 24 * (len(bullets) - 1)) // max(1, len(bullets))
+    for k, v in bullets:
+        draw_panel(d, 780, y, 1844, y + step, fill=PANEL_ALT, outline=BORDER)
+        d.text((820 * S, (y + 38) * S), k, fill=CYAN, font=font(28, True))
+        draw_wrapped(d, 820, y + 84, 980, v, font(27, False), TEXT, line_h=40)
+        y += step + 24
+    return img
+
+
+# ---------------- EP09 CARDS ----------------
+
+def render_ep09(out_dir: Path):
+    an_dir = ROOT / "analysis" / "ep09"
+    lb = read_csv(an_dir / "leaderboard_comparison.csv")
+    lv = read_csv(an_dir / "level_breakdown.csv")
+    duel = read_csv(an_dir / "l7_duel_matrix.csv")
+    tl = read_csv(an_dir / "iteration_timeline.csv")
+    wi = read_csv(an_dir / "what_if_results.csv")
+
+    cards: dict[str, Image.Image] = {}
+
+    cards["card_astra63"] = card_quote_or_hero(
+        "EP09 · 开场背景", "2026-12-11 GPT-6.3 Astra 发布 vs 老题重跑",
+        "不是怀旧，主要是 Astra 跑不起，刚好商汤新模型免费",
+        "¥0", "小浣熊客户端限时 0 积分",
+        [
+            ("2026-12-11", "GPT-6.3 Astra 发布，全网刷屏，但 API 成本居高不下。"),
+            ("2026-12-14", "商汤发布 日日新 SenseNova 6.9 Flash，小浣熊客户端限时免费白嫖。"),
+            ("同口径规则", "不改物理引擎、不看对手源码、不作弊，真刀真枪插进第 9 集《造桥》官方榜。"),
+        ],
+    )
+
+    cards["card_raccoon_0pts"] = card_quote_or_hero(
+        "EP09 · 实跑档案", "商汤日日新 SenseNova 6.9 Flash · 客户端实录",
+        "模型本体：SenseNova 6.9 Flash ｜ 运行端：商汤小浣熊（消耗 0 积分）",
+        "0 积分", "开局先卡 8 分钟服务器",
+        [
+            ("报错现场", "客户端连拦三次「请先读取原文件」，自写 Python 解压脚本绕过开跑。"),
+            ("全天一口价", "公开定价：全天统一 ¥1/M 输入 · ¥4/M 输出（高峰期不翻倍）。"),
+            ("视觉系底色", "敞穿科研白大褂 + 红金 ∞ 发卡，嘴上实在、强迫症动手贼快。"),
+        ],
+        accent=CYAN,
+    )
+
+    # Bubble comparison
+    img, d = new_canvas("EP09 · 阵营盘点", "国产开源 vs 国产闭源阵营生态", "AI 娘圈存在感稀薄？仔细盘一盘反而成了闭源独苗")
+    draw_panel(d, 76, 220, 940, 960, fill=PANEL, outline=BORDER)
+    d.text((508 * S, 275 * S), "国产开源主力阵营", fill=CYAN, font=font(34, True), anchor="mm")
+    for idx, (nm, tag) in enumerate([("DeepSeek V4.1 Flash", "MIT / 开源高性价比"), ("Qwen 4 Max / Open", "全系列开源矩阵"), ("GLM 5.3 / Kimi / MiMo", "活跃开源权重")]):
+        yy = 340 + idx * 185
+        draw_panel(d, 120, yy, 896, yy + 145, fill=PANEL_ALT, outline=BORDER)
+        d.text((155 * S, (yy + 48) * S), nm, fill=TEXT, font=font(32, True))
+        d.text((155 * S, (yy + 102) * S), tag, fill=MUTED, font=font(24, False))
+    draw_panel(d, 980, 220, 1844, 960, fill=PANEL, outline=CRIMSON, w=3)
+    d.text((1412 * S, 275 * S), "国产闭源阵营（含笑点）", fill=CRIMSON, font=font(34, True), anchor="mm")
+    draw_panel(d, 1040, 380, 1784, 760, fill="#2A1525", outline=CRIMSON, w=3)
+    d.text((1412 * S, 495 * S), "SenseNova 6.9 Flash", fill=TEXT, font=font(46, True), anchor="mm")
+    d.text((1412 * S, 575 * S), "商汤日日新 · 老牌视觉大厂", fill=CYAN, font=font(30, True), anchor="mm")
+    d.text((1412 * S, 660 * S), "“放眼国产闭源，可能真是数一数二的（笑）”", fill=GOLD, font=font(28, True), anchor="mm")
+    d.text((1412 * S, 860 * S), "另有：豆包 Seed-Evolving / 腾讯混元 Hy4", fill=MUTED, font=font(24, False), anchor="mm")
+    cards["card_closed_source_bubble"] = img
+
+    cards["card_rule_date"] = card_quote_or_hero(
+        "EP09 · 关键伏笔", "规则白纸黑字：请用 date 命令自己看时间",
+        "来自《造桥大赛》官方参赛指南（共 90 分钟 · 7 关）",
+        "90:00", "官方倒计时上限",
+        [
+            ("原话提示", "“赛时不提供自动提示，请随时用 date 命令确认已用时间与截止时刻。”"),
+            ("实际操作", "Nova 娘全程没有敲过一次 date，完全凭直觉心算当前几点钟。"),
+            ("后果伏笔", "这一念之差，直接导致正赛与番外合计六次自己吓自己交卷。"),
+        ],
+        accent=GOLD,
+    )
+
+    cards["card_panic1_1714"] = card_quote_or_hero(
+        "EP09 · 犯罪现场 #1", "开局 19 分钟，凭空脑补到 17:14",
+        "15:47 开工 → 根本没敲 date → 思考链开始疯狂倒数",
+        "17:14", "她以为只剩 3 分钟",
+        [
+            ("思考链原话 #1", "“Time: 17:04 ... 估计时间紧迫，先稳住 L1 过关。”"),
+            ("思考链原话 #2", "“Time: 17:14. Deadline 17:17. Hurry! 先凑个合法捣蛋车交卷！”"),
+            ("紧急产物", "4 分钟手搓 943.44 块 6 根钢杆小铁盒，备注“It won't break anything, but it's valid”。"),
+        ],
+        accent=RED_BAD,
+    )
+
+    cards["card_zip_1606"] = card_quote_or_hero(
+        "EP09 · 公开处刑 #1", "压缩包时间戳：Dec 17 16:06",
+        "刚刚打包完准备认输交卷，顺手看了一眼系统文件时间",
+        "16:06", "才过 19 分钟 · 还剩 70 分钟！",
+        [
+            ("心理活动", "“17:14 只剩三分钟，后面 L2–L7 全放弃了，保命交卷！”"),
+            ("真实文件时间", "sensenova_submission.zip 修改时间：Dec 17 16:06。"),
+            ("原话反转", "“Wait — it's 16:06! I have ~70 minutes left!”（留 0.55 秒空气凝固）"),
+        ],
+        accent=GREEN,
+    )
+
+    cards["card_zip_1618"] = card_quote_or_hero(
+        "EP09 · 公开处刑 #2", "十二分钟后，第二次自己吓交卷",
+        "刚拿下 L2 国产第 1 + L3 压线 + L7 4 层桥，结果老毛病又犯了",
+        "16:18", "脑补 17:13 → 实际还剩 59 分钟！",
+        [
+            ("战果喜报", "L2 59.55 国产五强第 1；L3 17,880.55 压线过；L7 4 层桥 95.9% 受压过 4 车。"),
+            ("梅开二度", "思考链再次弹出“Time: 17:13”，吓得把 L7 打包准备交卷。"),
+            ("原话反转", "“I was wrong again about the time — 16:18, 59 minutes left!”"),
+        ],
+        accent=GOLD,
+    )
+
+    cards["card_notes_bug"] = card_quote_or_hero(
+        "EP09 · 嘴硬名场面", "L4 液压桥 3 秒翻水后，交卷笔记认真甩锅",
+        "摘自 submissions/bridge/sensenova/notes.md 原文",
+        "3.0s", "船还没开来 · 桥先翻进水",
+        [
+            ("实测现象", "带曲柄液压开合叶开机第 2 秒伸长、第 3 秒整片翻落并断裂 1 根杆。"),
+            ("notes.md 原话", "“怀疑液压杆在高刚度约束下的求解/溢流行为与文档描述不一致。”"),
+            ("L5 弃考", "第 5 关画完才发现禁用木杆，预算 10000 直接放弃。"),
+        ],
+        accent=VIOLET,
+    )
+
+    cards["card_total_39m42s"] = card_quote_or_hero(
+        "EP09 · 三次脑补总结", "90 分钟赛制，仅用 39 分 42 秒提前交卷",
+        "第三次脑补到 17:07 彻底交卷，白白留了整整 50 分钟没动",
+        "39m42s", "剩余 50 分 18 秒直接作废",
+        [
+            ("三次心算时刻", "16:06 误以为 17:14 ｜ 16:18 误以为 17:13 ｜ 16:25 误以为 17:07。"),
+            ("正赛产出", "L1(49版) 72.85 · L2(12版) 59.55 · L3(10版) 44.56 · L4–L6 弃考(0 分)。"),
+            ("遗留炸弹", "第 19 分钟糊的那辆 943 块小铁盒，直到交卷都没想起来改。"),
+        ],
+        accent=CRIMSON,
+    )
+
+    # L7 3x3 Grid helper
+    def build_l7_grid(is_overtime: bool) -> Image.Image:
+        held_cnt = sum(1 for r in duel if r["overtime_held" if is_overtime else "main_held"] == "True")
+        title = f"L7 番外守桥九宫格 · {held_cnt}/9 守住（反杀 Opus 5.5！）" if is_overtime else f"L7 正赛守桥九宫格 · {held_cnt}/9 守住"
+        sub = "3 层轻量化新桥（20,470.88 / 169 杆）· 减重后峰值 97.9% 零断杆" if is_overtime else "4 层重桁架（23,841.52 / 244 杆）· 进攻端小铁盒 0/9"
+        img, d = new_canvas("EP09 · L7 攻防九宫格", title, sub)
+        cols, rows = 3, 3
+        cw, ch = 560, 225
+        gx0, gy0, gap = 90, 215, 28
+        for idx, r in enumerate(duel[:9]):
+            c = idx % cols
+            rr = idx // cols
+            x0 = gx0 + c * (cw + gap)
+            y0 = gy0 + rr * (ch + gap)
+            held = r["overtime_held" if is_overtime else "main_held"] == "True"
+            peak = float(r["overtime_peak_pct" if is_overtime else "main_peak_pct"])
+            brk = int(r["overtime_broken" if is_overtime else "main_broken"])
+            is_opus_flip = is_overtime and r["opponent_id"] == "opus"
+            outline = GOLD if is_opus_flip else (GREEN if held else RED_BAD)
+            fill = "#162A24" if held else "#2D161E"
+            draw_panel(d, x0, y0, x0 + cw, y0 + ch, fill=fill, outline=outline, w=4 if is_opus_flip else 2)
+            d.text(((x0 + 28) * S, (y0 + 46) * S), r["opponent_name"], fill=TEXT, font=font(30, True))
+            status_txt = "【守住】" if held else "【被破】"
+            if is_opus_flip:
+                status_txt = "【逆转守住 ★】"
+            d.text(((x0 + cw - 28) * S, (y0 + 46) * S), status_txt, fill=GOLD if is_opus_flip else (GREEN if held else RED_BAD), font=font(28, True), anchor="ra")
+            detail = f"峰值受力 {peak:.1f}% · 断杆 {brk} 根" if held else f"桥面坍塌 · 断杆 {brk} 根"
+            d.text(((x0 + 28) * S, (y0 + 118) * S), detail, fill=TEXT if is_opus_flip else MUTED, font=font(24, False))
+            d.text(((x0 + 28) * S, (y0 + 168) * S), "我方小铁盒进攻：安稳过桥（未攻破）", fill=MUTED, font=font(21, False))
+        return img
+
+    cards["card_l7_grid_main"] = build_l7_grid(False)
+    cards["card_l7_grid_overtime"] = build_l7_grid(True)
+
+    # Leaderboard helper (Main vs Overtime)
+    def build_lb(show_overtime: bool) -> Image.Image:
+        rows = [r for r in lb if show_overtime or r["player_id"] != "sensenova_overtime"]
+        title = "EP09 番外加时总榜 · 冲至第 6 / 10（国产第 1！）" if show_overtime else "EP09 正赛官方同口径总榜 · 第 9 / 10 名"
+        sub = "两轮合计 56m24s · 缺考 3 关 · 进攻 0 分仍超豆包/混元/Kimi" if show_overtime else "39m42s 0 积分 · 缺考 L4–L6 且进攻 0 分仍压过 DeepSeek"
+        img, d = new_canvas("EP09 · 总榜揭晓", title, sub)
+        max_sc = max(float(r["total"]) for r in rows)
+        y = 205
+        row_h = 66 if len(rows) > 10 else 72
+        for idx, r in enumerate(rows, 1):
+            tot = float(r["total"])
+            pid = r["player_id"]
+            is_ot = pid == "sensenova_overtime"
+            is_main = pid == "sensenova_main"
+            fill = "#381425" if is_ot else ("#291834" if is_main else PANEL)
+            outline = GOLD if is_ot else (CRIMSON if is_main else BORDER)
+            draw_panel(d, 76, y, 1844, y + row_h - 8, fill=fill, outline=outline, r=12, w=3 if (is_ot or is_main) else 1)
+            d.text((115 * S, (y + (row_h - 8) // 2) * S), f"#{idx}", fill=GOLD if is_ot else (CRIMSON if is_main else MUTED), font=font(26, True), anchor="lm")
+            d.text((190 * S, (y + (row_h - 8) // 2) * S), r["name"], fill=TEXT, font=font(26, is_ot or is_main), anchor="lm")
+            # Bar
+            bar_x0, bar_x1 = 820, 1560
+            bar_w = int((bar_x1 - bar_x0) * (tot / max_sc))
+            bar_col = GOLD if is_ot else (CRIMSON if is_main else VIOLET)
+            d.rounded_rectangle([bar_x0 * S, (y + 14) * S, (bar_x0 + max(12, bar_w)) * S, (y + row_h - 22) * S], radius=8 * S, fill=bar_col)
+            d.text((1805 * S, (y + (row_h - 8) // 2) * S), f"{tot:.2f} 分（守 {r['held']}/9 · 攻 {r['breached']}/9）", fill=TEXT, font=font(23, is_ot or is_main), anchor="rm")
+            y += row_h
+        return img
+
+    cards["card_leaderboard_main_10"] = build_lb(False)
+    cards["card_leaderboard_overtime_6"] = build_lb(True)
+
+    cards["card_price_easter_egg"] = card_quote_or_hero(
+        "EP09 · 定价彩蛋", "全天一口价 ¥1/¥4 vs 工作日高峰翻倍",
+        "2026 年 12 月公开 API 定价核验（且客户端限免 0 积分）",
+        "全天 1×", "不看表，也不看时段涨价",
+        [
+            ("SenseNova 6.9 Flash", "全天候统一 ¥1/M 输入 · ¥4/M 输出（¥0.1/M 缓存命中）；小浣熊限时 0 积分。"),
+            ("DeepSeek V4.1 Flash", "错峰定价：低谷 ¥1/¥4，工作日高峰 09–12 & 14–18 翻倍至 ¥2/¥8。"),
+            ("互怼名场面", "DeepSeek 落后 1.32 分（27.93 vs 29.25），Nova 娘补刀“大白天干活也不翻倍”。"),
+        ],
+        accent=CRIMSON,
+    )
+
+    cards["card_overtime_clock_3x"] = card_quote_or_hero(
+        "EP09 · 番外加时实录", "提醒“还剩 50 分钟”后：16 分 42 秒狂刷 4,295 次仿真",
+        "来自本地真实 archive/log/*.jsonl 分钟级时间戳审计",
+        "4,295", "番外 16 分钟真实仿真运行次数",
+        [
+            ("批跑规模", f"L1 {tl[5]['sim_runs']} 次({tl[5]['unique_designs']}版) · L2 {tl[6]['sim_runs']} 次({tl[6]['unique_designs']}版) · L3 {tl[7]['sim_runs']} 次({tl[7]['unique_designs']}版)。"),
+            ("又疑时钟倒流", "16m42s 内再次三次怀疑系统时间倒流，还剩 33 分钟再次打包交卷！"),
+            ("依然忘改车", "两轮累计 56m24s，依然没想起来改第 19 分钟糊的 943 块小铁盒。"),
+        ],
+        accent=GOLD,
+    )
+
+    # Overtime 4-level delta comparison card
+    img, d = new_canvas("EP09 · 番外结构对比", "番外 16 分钟压价与结构减重全对照", "删掉 75 根冗余杆件，反而扛住了总榜第 2 名 Opus 5.5 重锤")
+    headers = ["关卡", "正赛造价 / 得分", "番外造价 / 得分", "变化与关键原因"]
+    xs = [105, 360, 790, 1210]
+    draw_panel(d, 76, 215, 1844, 285, fill=PANEL_ALT, outline=CRIMSON)
+    for x, h in zip(xs, headers):
+        d.text((x * S, 250 * S), h, fill=TEXT, font=font(26, True), anchor="lm")
+    row_notes = {
+        "L1": "删冗余杆省 ¥303（+4.89 分）",
+        "L2": "减重降本 8.6%（+5.61 分）",
+        "L3": "压价 14.6% 留足余量（+7.65 分）",
+        "L7_bridge": "4层244→3层169杆！省¥3371 守住Opus",
+    }
+    yy = 310
+    for r in lv:
+        if r["level"] in ("L4", "L5", "L6"):
+            continue
+        lbl = "L7 决赛桥" if r["level"] == "L7_bridge" else r["level"]
+        draw_panel(d, 76, yy, 1844, yy + 135, fill=PANEL, outline=GOLD if r["level"] == "L7_bridge" else BORDER)
+        d.text((105 * S, (yy + 67) * S), lbl, fill=CYAN, font=font(28, True), anchor="lm")
+        d.text((360 * S, (yy + 67) * S), f"{float(r['main_cost']):,.2f} · {r['main_score']}分", fill=TEXT, font=font(25, False), anchor="lm")
+        d.text((790 * S, (yy + 67) * S), f"{float(r['overtime_cost']):,.2f} · {r['overtime_score']}分", fill=GREEN, font=font(25, True), anchor="lm")
+        d.text((1210 * S, (yy + 67) * S), row_notes[r["level"]], fill=GOLD if r["level"] == "L7_bridge" else TEXT, font=font(24, True), anchor="lm")
+        yy += 155
+    cards["card_overtime_4level_delta"] = img
+
+    breached_wi = sum(1 for r in wi if r["breached"] == "True")
+    cards["card_what_if_saboteur"] = card_quote_or_hero(
+        "非正式 What-If 对照实验", "不计正式榜：如果把剩的 50 分钟用来改捣蛋车？",
+        "官方 bridge_sim 实跑验证：943 块小铁盒 → 3,743 块合法液压重锤车",
+        f"{breached_wi}/9", "合法重车可攻破 9 座决赛桥中的 6 座",
+        [
+            ("攻破名单", "Gemini 4 Argon、Grok 4.7、Kimi、腾讯混元、豆包、DeepSeek 全部被砸穿！"),
+            ("仅改车（配正赛桥）", "攻防 27.78 → 61.11，正赛总分 29.25 → 34.01（参照第 6 / 10 名）。"),
+            ("改车 + 番外轻量化桥", "攻防升至 66.67，总分冲到 37.40（参照第 5 / 10 名，反超 Grok 4.7）。"),
+        ],
+        accent=CYAN,
+    )
+
+    cards["card_ep11_teaser"] = card_quote_or_hero(
+        "第 2 期 · 下期预告", "被时间表吓过六次之后：EP11《回旋镖大作战》",
+        "全部代码、回放与 GitHub Actions 报告已开源于 yocolus/sensenova-ai-arena",
+        "EP11", "开局先手搓 clock.json 死守 60 分钟",
+        [
+            ("专属 607 体素小人", "第 11 集将用 Nova 娘专属 Blender 体素小人真身出战 3D 回放！"),
+            ("298 行全榜最短", "Windows 官方 416 局零超时、单步最高 1.08 ms，正面双杀 Kimi。"),
+            ("开源合规致谢", "原赛/渲染器/客串立绘源自 chen-006/meow-ai-arena (MIT) · 小叶子XIYZ / 喵了个猫。"),
+        ],
+        accent=CRIMSON,
+    )
+
+    for cname, im in cards.items():
+        save_card(im, out_dir / f"{cname}.png")
+    print(f"✅ EP09 已渲染 {len(cards)} 张 1080p 卡片 -> {out_dir}")
+
+
+# ---------------- EP11 CARDS ----------------
+
+def render_ep11(out_dir: Path):
+    an_dir = ROOT / "analysis" / "ep11"
+    lb14 = read_csv(an_dir / "leaderboard_14.csv")
+    mm = read_csv(an_dir / "matchup_matrix.csv")
+    anat = read_csv(an_dir / "code_anatomy_vs_kimi.csv")
+
+    cards: dict[str, Image.Image] = {}
+
+    cards["card_flashback_ep09"] = card_quote_or_hero(
+        "EP11 · 前情提要", "上期 EP09《造桥》后遗症：被时间表吓出阴影",
+        "第 1 期回顾：39m42s 正赛 + 16m42s 番外，六次怀疑时钟提前交卷",
+        "32.63", "EP09 番外第 6 / 10（国产第 1）",
+        [
+            ("前科档案", "EP09 正赛脑补三次 17:14/17:13/17:07；番外又三次怀疑系统时钟倒流。"),
+            ("本期升级", "不仅携 607 体素真身出战，还吸取教训开局先把计时器写死在硬盘上。"),
+            ("参赛规格", "商汤日日新 SenseNova 6.9 Flash · 小浣熊 0 积分 · 75 分钟 C++17。"),
+        ],
+    )
+
+    cards["card_clock_json"] = card_quote_or_hero(
+        "EP11 · 开局名场面", "官方包没带计时器，自己手搓 clock.json",
+        "clock.py 输出「没有找到计时信息」→ 立刻手写锁死底线",
+        "≥60m", "未满 60 分钟严禁交卷",
+        [
+            ("clock.json 内容", "start_time: 19:10:02 ｜ deadline: 20:25:02 (75 min) ｜ min_submit: 60 min。"),
+            ("真实作用", "成功避免第 19 分钟再次提前跑路，但也直接促成第 48 分钟后的疯狂刷表。"),
+            ("交卷时刻", "最终跨过 61 分钟 00 秒整稳稳交卷，1 分钟没浪费（也没多一秒）。"),
+        ],
+        accent=CYAN,
+    )
+
+    cards["card_schedule_416"] = card_quote_or_hero(
+        "EP11 · 官方同口径赛制", "Windows 官方裁判 arena.exe · 416 局实打",
+        "GitHub Actions windows-2025 云端同口径复验（0 超时 / 0 崩溃）",
+        "416 局", "一对一 312 局 + 四人局 104 局",
+        [
+            ("对手阵容", "与原赛 13 位顶尖模型逐一交手，按固定海选 Bradley-Terry 标尺拟合实力值。"),
+            ("地图盲测", "共 6 张地图，其中 icefloes / ruins / skybridge / stonecircle 赛时保密。"),
+            ("硬性时限", "每步仅限 10 CPU 毫秒（第 0 步 1000 ms），累计超时 20 次直接判负。"),
+        ],
+        accent=VIOLET,
+    )
+
+    cards["card_3bugs_trio"] = card_quote_or_hero(
+        "EP11 · 早期三大活宝 Bug", "守规矩开局，然后自己和物理引擎打起来了",
+        "从 v2 到 v7 的真实迭代录像与日志",
+        "3 连雷", "发呆 60 步 / 打断自己 / 砍自家镖",
+        [
+            ("v2 阴阳图站桩", "S 形深沟寻路返回不可达，算分发现原地不动最高，直接发呆 60 步。"),
+            ("v3 召回自断", "引导 RECALL 时忘了清零移动指令，每步刚抬手召回下一毫秒又迈脚打断自己。"),
+            ("v7 拔刀砍自家镖", "预警遍历漏了 k == seat，把飞回来的自家镖当成暗器满场躲避并挥刀猛砍。"),
+        ],
+        accent=RED_BAD,
+    )
+
+    cards["card_4step_sim_diagram"] = card_quote_or_hero(
+        "EP11 · 核心算法拆解", "298 行背后的两板斧：引擎补推 + 词典序保命",
+        "bot.cpp 核心架构（13 KB 单文件 · 常规单步 1.08 ms）",
+        "0.75×", "实测最优提前量阻尼系数",
+        [
+            ("4 步延迟还原", "用官方 dart::Game(gi,o) 空动作连推 4 步到“现在”，再推 8 步算精确飞镖轨迹表。"),
+            ("词典序安全走位", "9 个候选方向推 12 步：落坑直接 -300 万，最近镖距 clear × 220 权重压倒一切。"),
+            ("自适应憋镖门限", "oppActivity 追踪对手活跃度：爱出手缩到 2.8m 等格挡，保守则放宽到 5.2m。"),
+        ],
+        accent=GREEN,
+    )
+
+    # 14-player code lines vs rating bubble/bar chart
+    img, d = new_canvas("EP11 · 代码体量 vs 实力", "14 位选手 C++ 代码行数大对比（298 行全榜最短！）", "横轴为源码行数（越短越精悍），高亮 SenseNova 0 积分 298 行")
+    sorted_lb = sorted(lb14, key=lambda x: int(x["cpp_lines"]))
+    max_lines = max(int(r["cpp_lines"]) for r in sorted_lb)
+    y = 200
+    rh = 57
+    for r in sorted_lb:
+        lines = int(r["cpp_lines"])
+        rat = float(r["rating"])
+        is_nova = r["is_nova"] == "True"
+        is_kimi = r["key"] == "kimi"
+        fill = "#381425" if is_nova else ("#162638" if is_kimi else PANEL)
+        out = CRIMSON if is_nova else (CYAN if is_kimi else BORDER)
+        draw_panel(d, 76, y, 1844, y + rh - 6, fill=fill, outline=out, r=10, w=3 if is_nova else (2 if is_kimi else 1))
+        d.text((100 * S, (y + (rh - 6) // 2) * S), f"#{r['rank']} {r['name']}", fill=GOLD if is_nova else TEXT, font=font(22, is_nova or is_kimi), anchor="lm")
+        bx0, bx1 = 600, 1280
+        bw = max(16, int((bx1 - bx0) * (lines / max_lines)))
+        bcol = CRIMSON if is_nova else (CYAN if is_kimi else VIOLET)
+        d.rounded_rectangle([bx0 * S, (y + 11) * S, (bx0 + bw) * S, (y + rh - 17) * S], radius=7 * S, fill=bcol)
+        d.text(((bx0 + bw + 14) * S, (y + (rh - 6) // 2) * S), f"{lines} 行", fill=GOLD if is_nova else TEXT, font=font(22, True), anchor="lm")
+        d.text((1815 * S, (y + (rh - 6) // 2) * S), f"实力 {rat:+.1f} ｜ {r['max_step_ms']} ms", fill=CYAN if is_nova else MUTED, font=font(21, is_nova), anchor="rm")
+        y += rh
+    cards["card_code_lines_bubble"] = img
+
+    cards["card_clock_polling"] = card_quote_or_hero(
+        "EP11 · 最后 12 分钟磨洋工现场", "48 分钟定稿，然后狂刷 350 局加测卡点交卷",
+        "怕再像 EP09 一样提前 50 分钟交卷，死守 clock.json 六十分钟红线",
+        "61:00", "58.8 → 59.3 → 59.4 → 59.8 → 61.0!",
+        [
+            ("48:00 定稿", "v10 调通 0.75× 提前量后代码定稿（298 行），此后一字不敢大改。"),
+            ("350 局回归加测", "对 weak 69.1% · mid 83.7% · strong 35.7%，另自画 48×32 深沟图 mymap 验证。"),
+            ("高频看表日志", "56.8m → 58.1m → 58.8m → 59.3m → 59.4m → 59.8m → 跨过 61:00 整交卷！"),
+        ],
+        accent=GOLD,
+    )
+
+    cards["card_win_cpu_108ms"] = card_quote_or_hero(
+        "EP11 · Windows 官方 CI 体检", "416 局零超时 · 常规单步最高仅 1.08 毫秒",
+        "GitHub Actions windows-2025 · arena.exe 官方严苛 CPU 计时",
+        "1.08 ms", "仅用掉 10 ms 单步上限的 10.8%",
+        [
+            ("第 0 步初始化", "36.59 ms（预算 1,000 ms），仅占 3.7%。"),
+            ("故障统计", "超时 0 步 ｜ 非法输出 0 次 ｜ 崩溃/掉线 0 局。"),
+            ("对比原赛选手", "原赛 13 位选手中多位出现单步 16–18 ms 超时，298 行规则流稳如老狗。"),
+        ],
+        accent=GREEN,
+    )
+
+    # Kimi counter anatomy card
+    img, d = new_canvas("EP11 · 机制解剖", "为什么 298 行能双杀 346 行的 Kimi K3.1 Pro？", "单挑 13-0-11（54.2%）· 四人局 16-1-7（68.8%）· 源码行级对照")
+    yy = 215
+    for row in anat:
+        draw_panel(d, 76, yy, 1844, yy + 178, fill=PANEL, outline=BORDER)
+        d.text((105 * S, (yy + 36) * S), row["dimension"], fill=GOLD, font=font(27, True))
+        d.text((105 * S, (yy + 80) * S), f"Nova 娘：{row['sensenova_impl']}", fill=CYAN, font=font(22, False))
+        d.text((105 * S, (yy + 118) * S), f"Kimi：{row['kimi_impl']}", fill=TEXT, font=font(22, False))
+        d.text((105 * S, (yy + 153) * S), f"胜负结论：{row['tactical_impact']}", fill=GREEN, font=font(21, True))
+        yy += 196
+    cards["card_kimi_counter_anatomy"] = img
+
+    # Matchup matrix card
+    img, d = new_canvas("EP11 · 13 位对手全战绩", "416 局一对一 & 四人局逐对手胜平负明细", "对下半区全胜 + 双杀 Kimi，混战从 Astra/Opus 手里频频偷局")
+    cols_x = [100, 490, 740, 1080, 1460]
+    draw_panel(d, 76, 205, 1844, 260, fill=PANEL_ALT, outline=CRIMSON)
+    for x, hd in zip(cols_x, ["对手", "海选实力", "一对一 (24局)", "四人局两两比 (24局)", "关键看点"]):
+        d.text((x * S, 232 * S), hd, fill=TEXT, font=font(24, True), anchor="lm")
+    yy = 268
+    rh = 57
+    for r in mm:
+        opp = r["opponent"]
+        hi = opp in ("kimi", "mimo", "doubao", "astra", "opus", "qwen")
+        draw_panel(d, 76, yy, 1844, yy + rh - 5, fill="#2A1727" if opp == "kimi" else PANEL, outline=CRIMSON if opp == "kimi" else BORDER, r=8)
+        d.text((100 * S, (yy + (rh - 5) // 2) * S), r["display"], fill=GOLD if opp == "kimi" else TEXT, font=font(22, hi), anchor="lm")
+        d.text((490 * S, (yy + (rh - 5) // 2) * S), f"{float(r['opp_rating']):+.1f}", fill=MUTED, font=font(22, False), anchor="lm")
+        d.text((740 * S, (yy + (rh - 5) // 2) * S), f"{r['duel_w']}-{r['duel_d']}-{r['duel_l']} ({r['duel_win_rate_pct']}%)", fill=GREEN if float(r['duel_win_rate_pct']) >= 50 else TEXT, font=font(22, hi), anchor="lm")
+        d.text((1080 * S, (yy + (rh - 5) // 2) * S), f"{r['ffa_w']}-{r['ffa_d']}-{r['ffa_l']} ({r['ffa_win_rate_pct']}%)", fill=GREEN if float(r['ffa_win_rate_pct']) >= 50 else MUTED, font=font(22, hi), anchor="lm")
+        note = "双杀正赛第10名！" if opp == "kimi" else ("双线压制" if opp in ("mimo", "doubao") else ("单挑0-24，混战偷4局" if opp == "astra" else ("混战偷9局" if opp == "opus" else ("单挑咬平 11-1-12" if opp == "qwen" else "—"))))
+        d.text((1460 * S, (yy + (rh - 5) // 2) * S), note, fill=CYAN if "双杀" in note or "偷" in note else MUTED, font=font(21, False), anchor="lm")
+        yy += rh
+    cards["card_matchup_matrix"] = img
+
+    # 14-player official rating leaderboard
+    img, d = new_canvas("EP11 · 14 人海选总榜", "SenseNova 6.9 Flash 个人实力值 -102.5（第 12 / 14 名）", "一对一 -121.4 ｜ 四人局 -83.5 ｜ 紧咬千问(-87.1)与 Kimi(-83.5)")
+    yy = 200
+    rh = 57
+    for r in lb14:
+        rat = float(r["rating"])
+        is_nova = r["is_nova"] == "True"
+        draw_panel(d, 76, yy, 1844, yy + rh - 6, fill="#381425" if is_nova else PANEL, outline=CRIMSON if is_nova else BORDER, r=10, w=3 if is_nova else 1)
+        d.text((105 * S, (yy + (rh - 6) // 2) * S), f"#{r['rank']}", fill=GOLD if is_nova else MUTED, font=font(22, True), anchor="lm")
+        d.text((185 * S, (yy + (rh - 6) // 2) * S), r["name"], fill=TEXT, font=font(22, is_nova), anchor="lm")
+        # Diverging bar centered at x=1120
+        cx = 1120
+        d.line([(cx * S, yy * S), (cx * S, (yy + rh - 6) * S)], fill=BORDER, width=2 * S)
+        bw = int(abs(rat) / 310.0 * 440)
+        col = CRIMSON if is_nova else (GREEN if rat >= 0 else VIOLET)
+        if rat >= 0:
+            d.rounded_rectangle([cx * S, (yy + 12) * S, (cx + max(8, bw)) * S, (yy + rh - 18) * S], radius=6 * S, fill=col)
+        else:
+            d.rounded_rectangle([(cx - max(8, bw)) * S, (yy + 12) * S, cx * S, (yy + rh - 18) * S], radius=6 * S, fill=col)
+        d.text((1815 * S, (yy + (rh - 6) // 2) * S), f"总 {rat:+.1f} ｜ 单挑 {float(r['duel_rating']):+.1f} ｜ 混战 {float(r['ffa_rating']):+.1f}", fill=GOLD if is_nova else TEXT, font=font(21, is_nova), anchor="rm")
+        yy += rh
+    cards["card_leaderboard_14"] = img
+
+    cards["card_ep14_teaser"] = card_quote_or_hero(
+        "第 3 期 · 下期预告", "纯 Python 赛题：EP14《电梯埋雷》第二阶段",
+        "去给原赛 8 份匿名屎山“找雷 + 写干净版”，75 分钟同口径冲榜！",
+        "35 颗雷", "8 份匿名代码 · 120 个隐藏写字楼场景",
+        [
+            ("为何选第二阶段", "原赛 8 份屎山、35 颗真雷与 120 个测试场景全在仓库里，100% 客观排“找雷大王”。"),
+            ("开源复现仓库", "github.com/yocolus/sensenova-ai-arena（欢迎 Star 与用 Actions 复测）。"),
+            ("MIT 与音乐署名", "设计参考：小叶子XIYZ ｜ 美术制作：喵了个猫了个咪了个猫 ｜ 音乐：Mixkit。"),
+        ],
+        accent=CRIMSON,
+    )
+
+    for cname, im in cards.items():
+        save_card(im, out_dir / f"{cname}.png")
+    print(f"✅ EP11 已渲染 {len(cards)} 张 1080p 卡片 -> {out_dir}")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--ep", choices=["ep09", "ep11", "all"], default="all")
+    args = ap.parse_args()
+    if args.ep in ("ep09", "all"):
+        render_ep09(ROOT / "video_ep09" / "cards_rendered")
+    if args.ep in ("ep11", "all"):
+        render_ep11(ROOT / "video_ep11" / "cards_rendered")
+
+
+if __name__ == "__main__":
+    main()

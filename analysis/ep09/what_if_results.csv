@@ -1,0 +1,10 @@
+﻿opponent_id,opponent_name,breached,std_statuses,sab_cost,sab_status,sab_t,anomaly
+sol62,GPT-6.2 Sol,False,"2,2,2,2",3743.03,2,5.72,False
+opus,Claude Opus 5.5,False,"2,2,2,2",3743.03,2,5.72,False
+astra,GPT-6 Astra,False,"2,2,2,2",3743.03,2,5.72,False
+gemini,Gemini 4 Argon,True,"3,3,3,3",3743.03,2,5.72,False
+grok,Grok 4.7,True,"3,3,3,3",3743.03,3,5.03,False
+kimi,Kimi K3.1 Pro,True,"3,3,3,3",3743.03,3,6.2,False
+hunyuan,腾讯混元 Hy4,True,"3,3,3,3",3743.03,3,5.5,False
+doubao,豆包 Seed Evolving,True,"3,3,3,3",3743.03,3,5.33,False
+deepseek,DeepSeek V4.1 Flash,True,"3,3,3,3",3743.03,3,4.7,False

@@ -1,0 +1,15 @@
+﻿key,name,rating,duel_rating,ffa_rating,cpp_lines,max_step_ms,cost_tier,is_nova,rank
+astra,GPT-6.2 Astra,306.1,345.2,267.1,1624,5.765,原赛闭源/推理模型,False,1
+fable,Claude Fable 5.2,132.0,140.0,124.0,814,17.233,原赛闭源/推理模型,False,2
+opus,Claude Opus 5.5,76.3,82.3,70.3,1420,16.725,原赛闭源/推理模型,False,3
+carbon,Gemini 4 Carbon,51.0,36.7,65.2,2057,16.753,原赛闭源/推理模型,False,4
+sol,GPT-6.2 Sol,33.1,81.5,-15.3,2033,6.309,原赛闭源/推理模型,False,5
+hydrogen,Gemini 4 Hydrogen,29.8,51.1,8.6,1834,16.763,原赛闭源/推理模型,False,6
+grok,Grok 4.7,-0.9,4.5,-6.4,1500,17.614,原赛闭源/推理模型,False,7
+glm,GLM 5.3,-9.4,16.9,-35.8,912,17.188,原赛国产/开源模型,False,8
+deepseek,DeepSeek-V4.1-Flash,-30.0,-33.7,-26.3,645,18.481,原赛国产/开源模型,False,9
+kimi,Kimi K3.1 Pro,-83.5,-84.1,-83.0,346,17.267,原赛国产/开源模型,False,10
+qwen,千问 Qwen4-Max,-87.1,-98.0,-76.1,920,18.35,原赛国产/开源模型,False,11
+sensenova,SenseNova 6.9 Flash (Nova 娘),-102.5,-121.4,-83.5,298,1.08,限时免费 · 0 积分,True,12
+mimo,MiMo V2.6 Pro,-166.6,-212.2,-121.0,695,16.171,原赛国产/开源模型,False,13
+doubao,豆包 Seed-Evolving,-250.7,-330.3,-171.2,697,17.153,原赛国产/开源模型,False,14

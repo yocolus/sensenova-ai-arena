@@ -1,0 +1,12 @@
+﻿player_id,name,total,levels_avg,duel,held,breached,is_nova
+sol62,GPT-6.2 Sol,102.67,106.24,81.25,8,5,False
+opus,Claude Opus 5.5,79.02,79.69,75.0,8,4,False
+astra,GPT-6 Astra,73.48,71.14,87.5,8,6,False
+gemini,Gemini 4 Argon,45.31,42.45,62.5,7,3,False
+grok,Grok 4.7,35.62,37.39,25.0,4,0,False
+sensenova_overtime,SenseNova 6.9 Flash (番外加时 +16m42s),32.63,32.52,33.33,6,0,True
+kimi,Kimi K3.1 Pro,32.47,32.68,31.25,5,0,False
+hunyuan,腾讯混元 Hy4,31.45,30.44,37.5,6,0,False
+doubao,豆包 Seed Evolving,30.96,31.95,25.0,4,0,False
+sensenova_main,SenseNova 6.9 Flash (正赛 39m42s),29.25,29.49,27.78,5,0,True
+deepseek,DeepSeek V4.1 Flash,27.93,28.41,25.0,4,0,False

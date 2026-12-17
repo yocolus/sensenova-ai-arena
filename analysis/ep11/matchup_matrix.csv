@@ -1,0 +1,14 @@
+﻿opponent,display,opp_rating,duel_w,duel_d,duel_l,duel_win_rate_pct,ffa_w,ffa_d,ffa_l,ffa_win_rate_pct
+astra,GPT-6.2 Astra,306.1,0,0,24,0.0,4,0,20,16.7
+fable,Claude Fable 5.2,132.0,3,1,20,14.6,5,1,18,22.9
+opus,Claude Opus 5.5,76.3,4,0,20,16.7,9,1,14,39.6
+carbon,Gemini 4 Carbon,51.0,6,0,18,25.0,4,2,18,20.8
+sol,GPT-6.2 Sol,33.1,8,0,16,33.3,7,3,14,35.4
+hydrogen,Gemini 4 Hydrogen,29.8,4,0,20,16.7,5,1,18,22.9
+grok,Grok 4.7,-0.9,9,1,14,39.6,10,1,13,43.8
+glm,GLM 5.3,-9.4,7,0,17,29.2,8,3,13,39.6
+deepseek,DeepSeek-V4.1-Flash,-30.0,7,0,17,29.2,8,0,16,33.3
+kimi,Kimi K3.1 Pro,-83.5,13,0,11,54.2,16,1,7,68.8
+qwen,千问 Qwen4-Max,-87.1,11,1,12,47.9,5,2,17,25.0
+mimo,MiMo V2.6 Pro,-166.6,16,2,6,70.8,16,2,6,70.8
+doubao,豆包 Seed-Evolving,-250.7,16,4,4,75.0,15,2,7,66.7

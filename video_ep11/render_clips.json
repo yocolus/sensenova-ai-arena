@@ -4,12 +4,15 @@
     "title": "单挑正面赢 Kimi（twinlakes 草甸）",
     "mode": 0,
     "map": "boomerang/workspace/maps/twinlakes.txt",
-    "seed": 61001,
-    "seats": ["sensenova", "kimi"],
-    "roster": "sol,kimi",
-    "labels": "sol=SenseNova,kimi=Kimi",
+    "seed": 61016,
+    "seats": [
+      "sensenova",
+      "kimi"
+    ],
+    "roster": "sensenova,kimi",
+    "labels": "sensenova=SenseNova,kimi=Kimi",
     "samples": 6,
-    "notes": "双杀海选第 10 名 Kimi 的代表性单挑局"
+    "notes": "双杀海选第 10 名 Kimi 的代表性单挑局（00_select_highlight_seeds.py 筛选高亮局）"
   },
   {
     "id": "ep11_02_vs_mimo_yinyang",
@@ -17,33 +20,42 @@
     "mode": 0,
     "map": "boomerang/workspace/maps/yinyang.txt",
     "seed": 61001,
-    "seats": ["sensenova", "mimo"],
-    "roster": "sol,mimo",
-    "labels": "sol=SenseNova,mimo=MiMo",
+    "seats": [
+      "sensenova",
+      "mimo"
+    ],
+    "roster": "sensenova,mimo",
+    "labels": "sensenova=SenseNova,mimo=MiMo",
     "samples": 6,
-    "notes": "既展示阴阳图地形，也对比早期站桩 60 步 Bug 修完后的实战效果"
+    "notes": "展示阴阳图 S 形深沟地形，对比早期站桩 60 步 Bug 修完后的实战击杀"
   },
   {
     "id": "ep11_03_vs_doubao_duel",
     "title": "单挑压制豆包（stonecircle 石阵荒原）",
     "mode": 0,
     "map": "boomerang/tournament/hidden/stonecircle.txt",
-    "seed": 61001,
-    "seats": ["sensenova", "doubao"],
-    "roster": "sol,doubao",
-    "labels": "sol=SenseNova,doubao=豆包",
+    "seed": 61028,
+    "seats": [
+      "sensenova",
+      "doubao"
+    ],
+    "roster": "sensenova,doubao",
+    "labels": "sensenova=SenseNova,doubao=豆包",
     "samples": 6,
     "notes": "保密地图对阵豆包（单挑 16-4-4）"
   },
   {
     "id": "ep11_04_vs_astra_duel",
-    "title": "单挑被 Astra 碾压对比（skybridge 晚霞）",
+    "title": "单挑被 Astra 压制对照（skybridge 晚霞）",
     "mode": 0,
     "map": "boomerang/tournament/hidden/skybridge.txt",
-    "seed": 61001,
-    "seats": ["sensenova", "astra"],
-    "roster": "sol,astra",
-    "labels": "sol=SenseNova,astra=Astra",
+    "seed": 61006,
+    "seats": [
+      "sensenova",
+      "astra"
+    ],
+    "roster": "sensenova,astra",
+    "labels": "sensenova=SenseNova,astra=Astra",
     "samples": 6,
     "notes": "单挑 0-0-24 对照镜头，衬托混战偷局反差"
   },
@@ -52,23 +64,33 @@
     "title": "四人混战横扫下半区（ruins 古垣）",
     "mode": 1,
     "map": "boomerang/tournament/hidden/ruins.txt",
-    "seed": 62001,
-    "seats": ["sensenova", "kimi", "mimo", "doubao"],
-    "roster": "sol,kimi,mimo,doubao",
-    "labels": "sol=SenseNova,kimi=Kimi,mimo=MiMo,doubao=豆包",
+    "seed": 62020,
+    "seats": [
+      "sensenova",
+      "kimi",
+      "mimo",
+      "doubao"
+    ],
+    "roster": "sensenova,kimi,mimo,doubao",
+    "labels": "sensenova=SenseNova,kimi=Kimi,mimo=MiMo,doubao=豆包",
     "samples": 6,
-    "notes": "四人局实战节奏与击杀演示"
+    "notes": "四人局实战节奏与第 1 名击杀演示"
   },
   {
     "id": "ep11_06_ffa_vs_top_models",
     "title": "四人混战硬碰前排大神（icefloes 冰原）",
     "mode": 1,
     "map": "boomerang/tournament/hidden/icefloes.txt",
-    "seed": 62005,
-    "seats": ["sensenova", "astra", "opus", "grok"],
-    "roster": "sol,astra,opus,grok",
-    "labels": "sol=SenseNova,astra=Astra,opus=Opus,grok=Grok",
+    "seed": 62030,
+    "seats": [
+      "sensenova",
+      "astra",
+      "opus",
+      "grok"
+    ],
+    "roster": "sensenova,astra,opus,grok",
+    "labels": "sensenova=SenseNova,astra=Astra,opus=Opus,grok=Grok",
     "samples": 6,
-    "notes": "对应脚本 35-005 混战偷局段落"
+    "notes": "对应混战从 Astra / Opus / Grok 手里偷局的高光片段"
   }
 ]

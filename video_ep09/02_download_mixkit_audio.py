@@ -1,60 +1,29 @@
 #!/usr/bin/env python3
-"""第二步：按 meow-ai-arena/audio/music.md 的官方编号下载第 9 集所需 Mixkit BGM 与 SFX。"""
-import urllib.request
+"""第二步：使用共享 Mixkit 缓存下载第 9 集 BGM 与 SFX（含 P2 纯享版放克曲目）。"""
+from __future__ import annotations
+
+import sys
 from pathlib import Path
 
-OUT_DIR = Path(__file__).resolve().parent / "assets"
-BGM_DIR = OUT_DIR / "bgm"
-SFX_DIR = OUT_DIR / "sfx"
+BASE_DIR = Path(__file__).resolve().parent
+ROOT = BASE_DIR.parent
+sys.path.insert(0, str(ROOT / "scripts" / "media"))
+from mixkit_assets import ensure_mixkit_assets  # noqa: E402
 
-BGM_IDS = {
-    1140: "Funkee_Monkeee_intro",
-    1029: "Funky_Martian_main",
-    1142: "Gummies_main2",
-    62: "Bold_and_Brash_rank",
-    471: "Rising_Forest_outro",
-}
-
-SFX_IDS = {
-    2918: "whoosh_fast",
-    578: "joke_drums",
-    1492: "whoosh_soft",
-    3005: "pop_bubble",
-    2958: "collapse",
-    3141: "wood_drop",
-    1538: "car_pass",
-    2182: "tension_hit",
-    1999: "coin_win",
-    1484: "engine_rev",
-    1993: "coin_ding",
-    2884: "water_splash",
-    1687: "metal_impact",
-    2980: "metal_clang",
-}
-
-HEADERS = {"User-Agent": "Mozilla/5.0"}
-
-
-def download(url: str, dst: Path):
-    if dst.exists() and dst.stat().st_size > 1024:
-        print(f"[跳过] {dst.name}")
-        return
-    dst.parent.mkdir(parents=True, exist_ok=True)
-    req = urllib.request.Request(url, headers=HEADERS)
-    try:
-        with urllib.request.urlopen(req, timeout=30) as resp, open(dst, "wb") as f:
-            f.write(resp.read())
-        print(f"[完成] {dst.name} ({dst.stat().st_size // 1024} KB)")
-    except Exception as e:
-        print(f"[失败] {url} -> {e}")
+BGM_IDS = [1140, 1029, 1142, 62, 471, 140, 824, 1003]
+SFX_IDS = [2918, 578, 1492, 3005, 2958, 3141, 1538, 2182, 1999, 1484, 1993, 2884, 1687, 2980]
 
 
 def main():
-    for bid, label in BGM_IDS.items():
-        download(f"https://assets.mixkit.co/music/{bid}/{bid}.mp3", BGM_DIR / f"{bid}_{label}.mp3")
-    for sid, label in SFX_IDS.items():
-        download(f"https://assets.mixkit.co/active_storage/sfx/{sid}/{sid}-preview.mp3", SFX_DIR / f"{sid}_{label}.mp3")
-    print("\n✅ Mixkit 音频素材下载完毕。")
+    stats = ensure_mixkit_assets(
+        BASE_DIR / "assets",
+        BGM_IDS,
+        SFX_IDS,
+        peer_assets_dirs=[ROOT / "video_ep11" / "assets"],
+    )
+    print(f"\n✅ EP09 Mixkit 音频素材就绪: {stats}")
+    if stats["failed"]:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

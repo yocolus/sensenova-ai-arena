@@ -1,0 +1,10 @@
+﻿opponent_id,opponent_name,main_held,main_peak_pct,main_broken,overtime_held,overtime_peak_pct,overtime_broken,nova_box_breached
+sol62,GPT-6.2 Sol,False,900.0,42,False,900.0,51,False
+opus,Claude Opus 5.5,False,900.0,54,True,97.9,0,False
+astra,GPT-6 Astra,False,900.0,33,False,900.0,63,False
+gemini,Gemini 4 Argon,False,900.0,38,False,900.0,41,False
+grok,Grok 4.7,True,95.9,0,True,91.7,0,False
+kimi,Kimi K3.1 Pro,True,95.9,0,True,91.7,0,False
+hunyuan,腾讯混元 Hy4,True,95.9,0,True,91.7,0,False
+doubao,豆包 Seed Evolving,True,95.9,0,True,91.7,0,False
+deepseek,DeepSeek V4.1 Flash,True,95.9,0,True,91.7,0,False

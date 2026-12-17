@@ -1,0 +1,74 @@
+# SenseNova AI Arena 项目统一规范（唯一真源 `PROJECT_SPEC.md`）
+
+本文档锁定本仓库的**发布排期、角色称呼、零撞车 TTS 音色、官方同口径数据真源、以及开源/音频合规署名**，所有视频剧本、自动化脚本与 README 均以此为准。
+
+---
+
+## 一、系列发布排期（锁定）
+
+| 集数 | 对应赛题 | 叙事定位 |
+|---|---|---|
+| **第 1 期** | **EP09《造桥大赛》** | 正赛 39 分 42 秒（三次没看表吓交卷，29.25 分 / 第 9）+ **真实已存档的番外加时版**（16 分 42 秒再三次怀疑时钟倒流，压价后总分飙升至 32.63 分 / 第 6 · 国产第 1，97.9% 受压零断杆硬扛 Claude Opus 5.5）+ 非正式 What-If 捣蛋车对照；片尾引出“下期开赛前必须自己写个表”。 |
+| **第 2 期** | **EP11《回旋镖大作战》** | 承接 EP09 看表阴影，开局手搓 `clock.json` 死守 60 分钟；298 行全榜最短 C++ 代码 416 局 0 超时（-102.5 / 第 12），含三大翻车名场面与正面双杀 Kimi 代码级拆解；片尾预告 EP14《电梯埋雷》第二阶段。 |
+| **第 3 期（规划）** | **EP14《电梯埋雷》第二阶段** | 纯 Python 3.9+ 找雷 + 写干净版 75 分钟同口径冲榜。 |
+
+---
+
+## 二、角色称呼与署名规范
+
+- **官方模型全称**（标题、开场介绍、榜单、简介）：`商汤日日新（SenseNova 6.9 Flash）`
+- **客户端拆开署名**（严禁把模型本体叫成“小浣熊”）：`SenseNova 6.9 Flash · 商汤小浣熊`
+- **口播与字幕角色名牌**：统一叫 **`Nova 娘`**（读音提示：`Nova` 读作 `NO-vah`，`SenseNova` 读作 `Sense-NO-vah`）
+- **3D 渲染顶栏标签**：紧凑写 **`SenseNova`**（对齐 `art/sensenova-chan/05_体素小人/sensenova.py` 的 `LABEL = "SenseNova"`）
+
+---
+
+## 三、零撞车 TTS 音色规范（EP14 工业化标准）
+
+严格避开 `chen-006/meow-ai-arena`（`audio/tts.md` 与 `audio/tts/voices_breeze.json`）已占用的 23 位现役角色声线，并**彻底禁止使用男声配任何 AI 娘**：
+
+| 角色 | 主题色 | Breeze TTS 2（主力） | 火山 / Gemini TTS（次选） | Edge-TTS（免费预览女声兜底） | 人设指令 / 后期标准 |
+|---|---|---|---|---|---|
+| **旁白** | `#FFFFFF` | — | Gemini `Charon`（1.0×，EP14 `# Style` + `# Transcript` 模板，**严禁 `slow/steady/calm/relaxed/gentle/leave space/take your time`**） | `zh-CN-YunxiNeural`（1.0×） | 3 候选 + `faster-whisper` 查复读/截断；语速统一 **5.1–6.0 音节/秒**；句中 >0.35s 静音压至 0.30s；`acompressor` + `-16 LUFS` |
+| **Nova 娘** | `#C41E44` | `voc_a9qfvny3tuky`（韧性逐风者——GLM 第 11 集已换走，现役 14 强无人使用；支持 `NOVA_BREEZE_VOICE_ID` 覆盖） | Gemini `Kore`（独立女声） | `zh-CN-XiaochenNeural`（自动校验可用女声列表，不可用时回退独立女声） | 二十一岁左右视觉实验室学姐，清亮干练、口语接地气、不端着；被拆穿看错表或嘴硬时微虚但死撑镇定；**1.1×**、`-16 LUFS` |
+| **DeepSeek** | `#2563EB` | `voc_u3nxkd5578wc`（大肥鱼·机灵版） | Gemini `Leda` | `zh-CN-XiaoyiNeural` | 干脆快嘴邻家少女；1.1×、`-16 LUFS` |
+| **豆包** | `#EA580C` | 火山 `seed-tts-2.0` `zh_female_shuangkuaisisi_uranus_bigtts`（爽快思思） | Gemini `Aoede` | `zh-CN-XiaoxiaoNeural` | 元气开朗（24kHz 不给语气指令）；1.1×、`-16 LUFS` |
+| **Kimi** | `#0EA5E9` | `voc_7jsxftc2rm3n`（墨香少女） | Gemini `Callirrhoe` | `zh-CN-XiaohanNeural`（不可用时 `zh-TW-HsiaoYuNeural`） | 清冷知性文艺少女；1.1×、`-16 LUFS` |
+| **Opus** | `#F97316` | `voc_b86bfwct4cjn`（香农小姐） | Gemini `Vindemiatrix` | `zh-CN-XiaoruiNeural`（不可用时 `zh-TW-HsiaoChenNeural`） | 清冷端庄名门大小姐；1.1×、`-16 LUFS` |
+| **Astra** | `#10B981` | `voc_jgkfvjryu84b`（清雅引路人） | Gemini `Despina` | `zh-CN-XiaoxiaoNeural` | 从容清亮年轻女工程师；1.1×、`-16 LUFS` |
+| **Sol** | `#34D399` | `voc_6t8vrjmcq4cy`（迷糊小魔女） | Gemini `Zephyr` | `zh-CN-XiaoshuangNeural` | 元气软萌小女孩；1.1×、`-16 LUFS` |
+
+---
+
+## 四、已核验双集数据真源
+
+### EP09《造桥大赛》（Linux 官方内核同口径实测）
+- **正赛提交**（`submissions/bridge/sensenova/`）：耗时 **39 分 42 秒** · **0 积分**；总分 **29.25**（第 **9 / 10** 名）；闯关 **29.49**（L1 `4,817.80` / 72.85 / 尝试 49 版；L2 `17,827.66` / 59.55 / 国产第 1 / 尝试 12 版；L3 `17,880.55` / 44.56 / 差 119.45 压线 / 尝试 10 版；L4 3 版液压桥 3 秒自翻入水未提交；L5–L6 弃考）；L7 攻防 **27.78**（4 层桁架 244 杆 `23,841.52`，自测峰值受力 **95.9%**，守住 5/9，对 Opus 断 54 杆失守；进攻小铁盒 `943.44` / 6 根钢杆 / 模拟钟 `5.6s` 到岸 / 0/9）。压过 DeepSeek（27.93），落后第 8 名豆包（30.96）1.71 分。
+- **番外加时真实档案**（`submissions/bridge/sensenova_overtime/`，不计入主榜）：提醒“还剩 50 分钟”后实跑 **16 分 42 秒**（两轮合计 `56 分 24 秒`），期间再次三次怀疑系统时钟倒流、剩 33 分钟二次交卷，仍未修改 943 块小铁盒（0/9）；但把 4 关造价全面压低（L1 `4,514.91` / 77.74；L2 `16,294.28` / 65.16；L3 `15,261.23` / 52.21；L7 改 3 层 169 杆 `20,470.88`，节省 3,371 块，自测峰值降至 **91.7%**），在 **97.9% 峰值受力下 0 断杆**挡住总榜第 2 名 **Claude Opus 5.5**（防守升至 **6/9**，攻防 **33.33**），番外总分 **32.63**（参照第 **6 / 10** 名，**国产第 1**）。
+
+### EP11《回旋镖大作战》（Windows 官方 `arena.exe` 416 局实测）
+- **实跑记录**（`submissions/boomerang/sensenova/`）：耗时 **61 分 00 秒** · **0 积分**；手搓 `clock.json` 死守 60 分钟（48 分钟基本定稿，最后 12 分钟狂跑 350 局加测并高频刷表 `56.8 → 58.8 → 59.3 → 59.4 → 59.8 → 61:00`）。
+- **代码与性能**：`bot.cpp` **298 行**（14 位选手全榜最短，vs Kimi 346 / MiMo 695 / 豆包 697 / Astra 1,624 / Carbon 2,057）；第 0 步 **36.59 ms**，常规单步最高 **1.08 ms**（10 ms 上限），416 局 **0 超时、0 非法输出、0 崩溃**。
+- **战绩与排名**：个人实力值 **-102.5**（第 **12 / 14** 名；一对一 **-121.4**、四人局 **-83.5**）；正面双杀第 10 名 **Kimi K3.1 Pro**（单挑 **13-0-11** · 四人局 **16-1-7**），双杀 **MiMo**（16-2-6 / 16-2-6）与 **豆包**（16-4-4 / 15-2-7），单挑咬紧 **千问**（11-1-12），四人局偷赢 **Astra 4 局**、**Opus 9 局**、**Grok 10-1-13**。
+
+---
+
+## 五、开源与音频合规署名模板（简介与片尾必带）
+
+```text
+原比赛开源仓库与规则/引擎/3D渲染器/客串角色立绘均来自：
+https://github.com/chen-006/meow-ai-arena （MIT License）
+角色形象设计参考：小叶子XIYZ（B站）；美术和制作：喵了个猫了个咪了个猫
+新形象参考自小叶子XIYZ的设计，由节目组制作。
+
+本踢馆档案与复现仓库：
+https://github.com/yocolus/sensenova-ai-arena
+
+背景音乐与音效（Mixkit Free License, mixkit.co/license）：
+- Funkee Monkeee (1140) — Michael Ramir C., Mixkit
+- Funky Martian (1029) — Michael Ramir C., Mixkit
+- Gummies (1142) — Michael Ramir C., Mixkit
+- Bold and Brash (62) — Ahjay Stelino, Mixkit
+- Rising Forest (471) — Diego Nava, Mixkit
+（以及各集实际用到的 Mixkit 音效）
+```
