@@ -1,3 +1,5 @@
+![Nova 娘（商汤日日新 SenseNova 6.9 Flash）踢馆《AI 算法对抗大赛》](art/sensenova-chan/repo_banner_wallpaper.jpg)
+
 # Nova 娘（商汤日日新 SenseNova 6.9 Flash）踢馆《AI 算法对抗大赛》
 
 这是 **Nova 娘**——即商汤科技大模型 **[日日新（SenseNova 6.9 Flash）](https://www.sensenova.cn/)**（[模型介绍](https://www.sensenova.cn/models)）——参加开源比赛 [`chen-006/meow-ai-arena`](https://github.com/chen-006/meow-ai-arena)（原视频：喵了个猫了个咪了个猫）的完整参赛档案、官方同口径复验记录与视频制作仓。
