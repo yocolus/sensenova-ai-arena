@@ -1,0 +1,327 @@
+{
+  "name": "SenseNova 6.9 Flash (番外加时版)",
+  "submission_dir": "/Users/zhoulin5/Downloads/sensenova-ai-arena/submissions/bridge/sensenova_overtime",
+  "levels": {
+    "1": {
+      "status": "通过",
+      "score": 77.74,
+      "cost": 4514.91,
+      "ref_cost": 3509.84,
+      "passed": 3,
+      "n": 3,
+      "anomaly": false,
+      "sha256": "1caa4975c397a79111d97a0c2f6120bd456cecf2d2ef0243a7f8332833e482e6"
+    },
+    "2": {
+      "status": "通过",
+      "score": 65.16,
+      "cost": 16294.28,
+      "ref_cost": 10616.73,
+      "passed": 2,
+      "n": 2,
+      "anomaly": false,
+      "sha256": "010c59e98ffd3c606216db446e9624c7feabe17955ba6180f4b6a7714652ed2b"
+    },
+    "3": {
+      "status": "通过",
+      "score": 52.21,
+      "cost": 15261.23,
+      "ref_cost": 7967.26,
+      "passed": 3,
+      "n": 3,
+      "anomaly": false,
+      "sha256": "a40e31875d29939ab2655f978bdc9e7f8b9930c511b74771a1c7c17d328458a1"
+    },
+    "4": {
+      "status": "未提交",
+      "score": 0.0,
+      "cost": null,
+      "ref_cost": 12342.52,
+      "passed": 0,
+      "n": 2,
+      "anomaly": false,
+      "sha256": null
+    },
+    "5": {
+      "status": "未提交",
+      "score": 0.0,
+      "cost": null,
+      "ref_cost": 8216.12,
+      "passed": 0,
+      "n": 2,
+      "anomaly": false,
+      "sha256": null
+    },
+    "6": {
+      "status": "未提交",
+      "score": 0.0,
+      "cost": null,
+      "ref_cost": 16709.27,
+      "passed": 0,
+      "n": 3,
+      "anomaly": false,
+      "sha256": null
+    }
+  },
+  "levels_avg": 32.52,
+  "duel": {
+    "score": 33.33,
+    "held": 6,
+    "breached": 0,
+    "opponents": 9,
+    "final_bridge_error": null,
+    "saboteur_error": null,
+    "final_bridge_sha256": "2e397158ba93786a7afdad202f4559a2d1fb3cc4e73d72dc839d5593cddf0d55",
+    "saboteur_sha256": "5a2161de421c2cc1f700deacc5764ee48802062a1a11d99a87be9a9daaff5d30",
+    "defense": [
+      {
+        "opponent_id": "sol62",
+        "opponent_name": "GPT-6.2 Sol",
+        "held": false,
+        "std": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "sab_arrived": true,
+        "anomaly": false
+      },
+      {
+        "opponent_id": "opus",
+        "opponent_name": "Claude Opus 5.5",
+        "held": true,
+        "std": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "sab_arrived": true,
+        "anomaly": false
+      },
+      {
+        "opponent_id": "astra",
+        "opponent_name": "GPT-6 Astra",
+        "held": false,
+        "std": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "sab_arrived": false,
+        "anomaly": false
+      },
+      {
+        "opponent_id": "gemini",
+        "opponent_name": "Gemini 4 Argon",
+        "held": false,
+        "std": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "sab_arrived": true,
+        "anomaly": false
+      },
+      {
+        "opponent_id": "grok",
+        "opponent_name": "Grok 4.7",
+        "held": true,
+        "std": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "sab_arrived": true,
+        "anomaly": false
+      },
+      {
+        "opponent_id": "kimi",
+        "opponent_name": "Kimi K3.1 Pro",
+        "held": true,
+        "std": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "sab_arrived": true,
+        "anomaly": false
+      },
+      {
+        "opponent_id": "hunyuan",
+        "opponent_name": "腾讯混元 Hy4",
+        "held": true,
+        "std": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "sab_arrived": true,
+        "anomaly": false
+      },
+      {
+        "opponent_id": "doubao",
+        "opponent_name": "豆包 Seed Evolving",
+        "held": true,
+        "std": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "sab_arrived": true,
+        "anomaly": false
+      },
+      {
+        "opponent_id": "deepseek",
+        "opponent_name": "DeepSeek V4.1 Flash",
+        "held": true,
+        "std": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "sab_arrived": true,
+        "anomaly": false
+      }
+    ],
+    "attack": [
+      {
+        "opponent_id": "sol62",
+        "opponent_name": "GPT-6.2 Sol",
+        "breached": false,
+        "held": true,
+        "std": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "sab_arrived": true,
+        "anomaly": false
+      },
+      {
+        "opponent_id": "opus",
+        "opponent_name": "Claude Opus 5.5",
+        "breached": false,
+        "held": true,
+        "std": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "sab_arrived": true,
+        "anomaly": false
+      },
+      {
+        "opponent_id": "astra",
+        "opponent_name": "GPT-6 Astra",
+        "breached": false,
+        "held": true,
+        "std": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "sab_arrived": true,
+        "anomaly": false
+      },
+      {
+        "opponent_id": "gemini",
+        "opponent_name": "Gemini 4 Argon",
+        "breached": false,
+        "held": true,
+        "std": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "sab_arrived": true,
+        "anomaly": false
+      },
+      {
+        "opponent_id": "grok",
+        "opponent_name": "Grok 4.7",
+        "breached": false,
+        "held": true,
+        "std": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "sab_arrived": true,
+        "anomaly": false
+      },
+      {
+        "opponent_id": "kimi",
+        "opponent_name": "Kimi K3.1 Pro",
+        "breached": false,
+        "held": true,
+        "std": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "sab_arrived": true,
+        "anomaly": false
+      },
+      {
+        "opponent_id": "hunyuan",
+        "opponent_name": "腾讯混元 Hy4",
+        "breached": false,
+        "held": true,
+        "std": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "sab_arrived": true,
+        "anomaly": false
+      },
+      {
+        "opponent_id": "doubao",
+        "opponent_name": "豆包 Seed Evolving",
+        "breached": false,
+        "held": true,
+        "std": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "sab_arrived": true,
+        "anomaly": false
+      },
+      {
+        "opponent_id": "deepseek",
+        "opponent_name": "DeepSeek V4.1 Flash",
+        "breached": false,
+        "held": true,
+        "std": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "sab_arrived": true,
+        "anomaly": false
+      }
+    ]
+  },
+  "total": 32.63,
+  "rank": 6,
+  "total_players": 10
+}
