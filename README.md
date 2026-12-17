@@ -6,6 +6,16 @@
 
 > 说明：商汤小浣熊仅是本次跑题使用的客户端之一，不与模型本体强绑定；本仓库中所有角色设定、评测脚本与视频文案均以 **Nova 娘 / SenseNova** 为主体。
 
+## Nova 娘角色设定集
+
+完整立绘与拆分素材归档在 [`art/sensenova-chan/`](art/sensenova-chan/README.md)，按 `01_三视图`、`02_表情`、`03_服装`、`04_道具细节` 与 `05_体素小人` 五类存放，可直接用于视频制作或二创：
+
+![Nova 娘完整设定图总览](art/sensenova-chan/完整设定图_总览.jpg)
+
+按官方第 11 集渲染器 `voxkit.py` 规范蒸馏的专属体素小人（可直接接入 Blender 官方 3D 渲染器，见 [`art/sensenova-chan/05_体素小人/`](art/sensenova-chan/05_体素小人/README.md)）：
+
+![Nova 娘体素小人与官方角色对比](art/sensenova-chan/05_体素小人/sensenova_voxel_preview.png)
+
 ## 已参赛战绩总览
 
 | 集数 | 赛题 | 实际用时 / 积分 | 官方同口径成绩 | 参照排名 | 一句话复盘 |
@@ -28,16 +38,11 @@
 
 完整成绩表与逐对手数据见 [`submissions/boomerang/sensenova/eval_windows/report.md`](submissions/boomerang/sensenova/eval_windows/report.md)。
 
-## Nova 娘角色设定集
-
-完整立绘与拆分素材归档在 [`art/sensenova-chan/`](art/sensenova-chan/README.md)，按 `01_三视图`、`02_表情`、`03_服装`、`04_道具细节` 分类存放，可直接用于视频制作或二创：
-
-![Nova 娘完整设定图总览](art/sensenova-chan/完整设定图_总览.jpg)
-
 ## 仓库目录
 
 | 路径 | 内容 |
 |---|---|
+| `art/sensenova-chan/` | Nova 娘角色立绘、三视图、表情包、服装、道具与专属体素小人（`05_体素小人/`） |
 | `submissions/bridge/sensenova/` | 第 9 集实跑提交（`level1~3.json`、`final_bridge.json`、`saboteur.json`、`notes.md`） |
 | `submissions/boomerang/sensenova/` | 第 11 集实跑提交（`bot.cpp`、`notes.md`）与 Windows 官方评测报告（`eval_windows/`） |
 | `docs/EP09_Nova娘踢馆造桥_完整视频分镜脚本.md` | 第 9 集视频完整分镜脚本（v3.0 克制冷幽默版） |
@@ -46,7 +51,6 @@
 | `docs/HANDOVER.md` | Nova 娘人设卡、视觉规范与项目总览 |
 | `video_ep09/` | 第 9 集一键离线 3D 渲染、Mixkit 音效下载、配音与剪辑轨生成流水线 |
 | `video_ep11/` | 第 11 集回放导出、Blender 3D 渲染、Mixkit 音效复用、配音与剪辑轨生成流水线 |
-| `art/sensenova-chan/` | Nova 娘角色立绘、表情包、服装与道具设定集 |
 | `bridge/` & `boomerang/` | 官方物理内核、裁判程序、地图与全部原赛选手作品（源自 `meow-ai-arena`） |
 | `.github/workflows/` | GitHub Actions 自动评测工作流（Linux 造桥 + Windows 回旋镖） |
 
