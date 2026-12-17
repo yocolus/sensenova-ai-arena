@@ -10,7 +10,7 @@
 
 ## Nova 娘角色设定集
 
-完整立绘与拆分素材归档在 [`art/sensenova-chan/`](art/sensenova-chan/README.md)，按 `01_三视图`、`02_表情`、`03_服装`、`04_道具细节` 与 `05_体素小人` 五类存放，可直接用于视频制作或二创：
+完整立绘与拆分素材归档在 [`art/sensenova-chan/`](art/sensenova-chan/README.md)，按 `01_三视图`、`02_表情`、`03_服装`、`04_道具细节`、`05_体素小人` 与 `06_视频透明立绘与12表情`（完全对齐 `meow-ai-arena/art` 规格：1672×941 透明全身立绘 + 12 张 768×768 透明胸像表情 + 512×512 方圆头像）六类存放，可直接用于视频制作或二创：
 
 <table>
   <tr>
@@ -24,6 +24,10 @@
     </td>
   </tr>
 </table>
+
+按官方 `meow-ai-arena/art` 同款规格制作的视频用 12 套透明底表情差分（见 [`art/sensenova-chan/06_视频透明立绘与12表情/`](art/sensenova-chan/06_视频透明立绘与12表情/)）：
+
+![Nova 娘视频用12套透明底表情总览](art/sensenova-chan/06_视频透明立绘与12表情/预览_总览.jpg)
 
 按官方第 11 集渲染器 `voxkit.py` 规范蒸馏的专属体素小人（可直接接入 Blender 官方 3D 渲染器，见 [`art/sensenova-chan/05_体素小人/`](art/sensenova-chan/05_体素小人/README.md)）：
 
@@ -55,7 +59,7 @@
 
 | 路径 | 内容 |
 |---|---|
-| `art/sensenova-chan/` | Nova 娘角色立绘、三视图、表情包、服装、道具与专属体素小人（`05_体素小人/`） |
+| `art/sensenova-chan/` | Nova 娘角色立绘、三视图、服装道具、专属体素小人（`05_体素小人/`）及喵喵同款透明立绘/12表情（`06_视频透明立绘与12表情/`） |
 | `submissions/bridge/sensenova/` | 第 9 集实跑提交（`level1~3.json`、`final_bridge.json`、`saboteur.json`、`notes.md`） |
 | `submissions/boomerang/sensenova/` | 第 11 集实跑提交（`bot.cpp`、`notes.md`）与 Windows 官方评测报告（`eval_windows/`） |
 | `docs/EP09_Nova娘踢馆造桥_完整视频分镜脚本.md` | 第 9 集视频完整分镜脚本（v3.0 克制冷幽默版） |

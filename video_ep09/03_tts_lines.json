@@ -4,7 +4,9 @@
     "act": "21_开场",
     "speaker": "旁白",
     "bgm": 1140,
-    "sfx": [2918],
+    "sfx": [
+      2918
+    ],
     "sprite": null,
     "clip": "card_astra63",
     "pause_after_ms": 200,
@@ -16,7 +18,9 @@
     "act": "21_开场",
     "speaker": "旁白",
     "bgm": 1140,
-    "sfx": [578],
+    "sfx": [
+      578
+    ],
     "sprite": null,
     "clip": "ref_meow_ep09_intro_2s",
     "pause_after_ms": 350,
@@ -28,7 +32,9 @@
     "act": "21_开场",
     "speaker": "旁白",
     "bgm": 1140,
-    "sfx": [1492],
+    "sfx": [
+      1492
+    ],
     "sprite": null,
     "clip": "card_raccoon_0pts",
     "pause_after_ms": 200,
@@ -40,7 +46,9 @@
     "act": "21_开场",
     "speaker": "旁白",
     "bgm": 1140,
-    "sfx": [3005],
+    "sfx": [
+      3005
+    ],
     "sprite": null,
     "clip": "card_closed_source_bubble",
     "pause_after_ms": 300,
@@ -52,8 +60,10 @@
     "act": "21_开场",
     "speaker": "Nova娘",
     "bgm": 1140,
-    "sfx": [3005],
-    "sprite": "art/sensenova-chan/参考原图/原图_立绘_正面.webp",
+    "sfx": [
+      3005
+    ],
+    "sprite": "art/sensenova-chan/06_视频透明立绘与12表情/portraits/SenseNova.png",
     "clip": "clip01_L1_pass",
     "pause_after_ms": 250,
     "tone": "礼貌、平缓、带点小吐槽",
@@ -64,7 +74,9 @@
     "act": "21_开场",
     "speaker": "旁白",
     "bgm": 1140,
-    "sfx": [578],
+    "sfx": [
+      578
+    ],
     "sprite": null,
     "clip": "card_raccoon_errors",
     "pause_after_ms": 350,
@@ -76,7 +88,10 @@
     "act": "22_规则",
     "speaker": "旁白",
     "bgm": 1029,
-    "sfx": [1492, 2958],
+    "sfx": [
+      1492,
+      2958
+    ],
     "sprite": null,
     "clip": "clip01_L1_pass",
     "pause_after_ms": 200,
@@ -88,7 +103,9 @@
     "act": "22_规则",
     "speaker": "旁白",
     "bgm": 1029,
-    "sfx": [3141],
+    "sfx": [
+      3141
+    ],
     "sprite": null,
     "clip": "card_rule_date",
     "pause_after_ms": 500,
@@ -100,7 +117,10 @@
     "act": "23_第一幕_首次看错表",
     "speaker": "旁白",
     "bgm": 1029,
-    "sfx": [3141, 1538],
+    "sfx": [
+      3141,
+      1538
+    ],
     "sprite": null,
     "clip": "clip01_L1_pass",
     "pause_after_ms": 200,
@@ -112,7 +132,9 @@
     "act": "23_第一幕_首次看错表",
     "speaker": "旁白",
     "bgm": 1029,
-    "sfx": [2182],
+    "sfx": [
+      2182
+    ],
     "sprite": null,
     "clip": "card_panic1_1714",
     "pause_after_ms": 200,
@@ -124,8 +146,10 @@
     "act": "23_第一幕_首次看错表",
     "speaker": "Nova娘",
     "bgm": 1029,
-    "sfx": [2958],
-    "sprite": "art/sensenova-chan/02_表情/B04_表情_委屈.png",
+    "sfx": [
+      2958
+    ],
+    "sprite": "art/sensenova-chan/06_视频透明立绘与12表情/expressions/SenseNova/震惊.png",
     "clip": "card_panic1_1714",
     "pause_after_ms": 200,
     "tone": "语速偏快，小声发急",
@@ -136,7 +160,9 @@
     "act": "23_第一幕_首次看错表",
     "speaker": "旁白",
     "bgm": 1029,
-    "sfx": [578],
+    "sfx": [
+      578
+    ],
     "sprite": null,
     "clip": "clip05_L7_atk_box_vs_sol62",
     "pause_after_ms": 250,
@@ -148,7 +174,9 @@
     "act": "23_第一幕_首次看错表",
     "speaker": "旁白",
     "bgm": 1029,
-    "sfx": [1999],
+    "sfx": [
+      1999
+    ],
     "sprite": null,
     "clip": "card_zip_1606",
     "pause_after_ms": 550,
@@ -160,8 +188,10 @@
     "act": "23_第一幕_首次看错表",
     "speaker": "Nova娘",
     "bgm": 1029,
-    "sfx": [3005],
-    "sprite": "art/sensenova-chan/02_表情/B01_表情_自然微笑.png",
+    "sfx": [
+      3005
+    ],
+    "sprite": "art/sensenova-chan/06_视频透明立绘与12表情/expressions/SenseNova/尴尬地笑.png",
     "clip": "card_zip_1606",
     "pause_after_ms": 350,
     "tone": "轻咳一声，恢复镇定",
@@ -172,7 +202,10 @@
     "act": "24_第二幕_L2国产第一与二次看错表",
     "speaker": "旁白",
     "bgm": 1142,
-    "sfx": [1484, 1999],
+    "sfx": [
+      1484,
+      1999
+    ],
     "sprite": null,
     "clip": "clip02_L2_canyon_van",
     "pause_after_ms": 200,
@@ -184,7 +217,9 @@
     "act": "24_第二幕_L2国产第一与二次看错表",
     "speaker": "豆包",
     "bgm": 1142,
-    "sfx": [3005],
+    "sfx": [
+      3005
+    ],
     "sprite": null,
     "clip": "clip02_L2_canyon_van",
     "pause_after_ms": 200,
@@ -196,8 +231,10 @@
     "act": "24_第二幕_L2国产第一与二次看错表",
     "speaker": "Nova娘",
     "bgm": 1142,
-    "sfx": [3005],
-    "sprite": "art/sensenova-chan/02_表情/B03_表情_小得意.png",
+    "sfx": [
+      3005
+    ],
+    "sprite": "art/sensenova-chan/06_视频透明立绘与12表情/expressions/SenseNova/得意.png",
     "clip": "clip02_L2_canyon_van",
     "pause_after_ms": 250,
     "tone": "克制的小得意",
@@ -208,7 +245,10 @@
     "act": "24_第二幕_L2国产第一与二次看错表",
     "speaker": "旁白",
     "bgm": 1142,
-    "sfx": [1538, 1993],
+    "sfx": [
+      1538,
+      1993
+    ],
     "sprite": null,
     "clip": "clip03_L3_rush_hour",
     "pause_after_ms": 250,
@@ -220,7 +260,9 @@
     "act": "24_第二幕_L2国产第一与二次看错表",
     "speaker": "旁白",
     "bgm": 1142,
-    "sfx": [578],
+    "sfx": [
+      578
+    ],
     "sprite": null,
     "clip": "card_zip_1618",
     "pause_after_ms": 550,
@@ -232,7 +274,9 @@
     "act": "25_第三幕_液压桥甩锅与提前交卷",
     "speaker": "旁白",
     "bgm": 1029,
-    "sfx": [2884],
+    "sfx": [
+      2884
+    ],
     "sprite": null,
     "clip": "card_L4_flip",
     "pause_after_ms": 200,
@@ -244,7 +288,9 @@
     "act": "25_第三幕_液压桥甩锅与提前交卷",
     "speaker": "旁白",
     "bgm": 1029,
-    "sfx": [1492],
+    "sfx": [
+      1492
+    ],
     "sprite": null,
     "clip": "card_notes_bug",
     "pause_after_ms": 500,
@@ -256,8 +302,10 @@
     "act": "25_第三幕_液压桥甩锅与提前交卷",
     "speaker": "Nova娘",
     "bgm": 1029,
-    "sfx": [3005],
-    "sprite": "art/sensenova-chan/02_表情/B02_表情_认真.png",
+    "sfx": [
+      3005
+    ],
+    "sprite": "art/sensenova-chan/06_视频透明立绘与12表情/expressions/SenseNova/思考.png",
     "clip": "card_notes_bug",
     "pause_after_ms": 250,
     "tone": "冷静嘴硬",
@@ -268,7 +316,10 @@
     "act": "25_第三幕_液压桥甩锅与提前交卷",
     "speaker": "旁白",
     "bgm": 1029,
-    "sfx": [2958, 578],
+    "sfx": [
+      2958,
+      578
+    ],
     "sprite": null,
     "clip": "card_total_39m42s",
     "pause_after_ms": 400,
@@ -280,7 +331,10 @@
     "act": "26_第四幕_决赛攻防",
     "speaker": "旁白",
     "bgm": 1029,
-    "sfx": [1687, 2980],
+    "sfx": [
+      1687,
+      2980
+    ],
     "sprite": null,
     "clip": "clip04_L7_def_vs_deepseek",
     "pause_after_ms": 250,
@@ -292,7 +346,9 @@
     "act": "26_第四幕_决赛攻防",
     "speaker": "旁白",
     "bgm": 1029,
-    "sfx": [578],
+    "sfx": [
+      578
+    ],
     "sprite": null,
     "clip": "ref_meow_saboteur_3s_then_clip05",
     "pause_after_ms": 250,
@@ -304,7 +360,9 @@
     "act": "26_第四幕_决赛攻防",
     "speaker": "旁白",
     "bgm": 1029,
-    "sfx": [2884],
+    "sfx": [
+      2884
+    ],
     "sprite": null,
     "clip": "clip05_L7_atk_box_vs_sol62",
     "pause_after_ms": 300,
@@ -316,7 +374,9 @@
     "act": "26_第四幕_决赛攻防",
     "speaker": "DeepSeek",
     "bgm": 1029,
-    "sfx": [3005],
+    "sfx": [
+      3005
+    ],
     "sprite": null,
     "clip": "clip05_L7_atk_box_vs_sol62",
     "pause_after_ms": 200,
@@ -328,8 +388,10 @@
     "act": "26_第四幕_决赛攻防",
     "speaker": "Nova娘",
     "bgm": 1029,
-    "sfx": [3005],
-    "sprite": "art/sensenova-chan/02_表情/B04_表情_委屈.png",
+    "sfx": [
+      3005
+    ],
+    "sprite": "art/sensenova-chan/06_视频透明立绘与12表情/expressions/SenseNova/头顶铁盆.png",
     "clip": "clip05_L7_atk_box_vs_sol62",
     "pause_after_ms": 350,
     "tone": "委屈又小声",
@@ -340,7 +402,9 @@
     "act": "27_终幕_榜单",
     "speaker": "旁白",
     "bgm": 62,
-    "sfx": [2918],
+    "sfx": [
+      2918
+    ],
     "sprite": null,
     "clip": "card_leaderboard_10",
     "pause_after_ms": 250,
@@ -352,7 +416,9 @@
     "act": "27_终幕_榜单",
     "speaker": "旁白",
     "bgm": 62,
-    "sfx": [1999],
+    "sfx": [
+      1999
+    ],
     "sprite": null,
     "clip": "card_leaderboard_8to10",
     "pause_after_ms": 250,
@@ -364,7 +430,9 @@
     "act": "27_终幕_榜单",
     "speaker": "DeepSeek",
     "bgm": 62,
-    "sfx": [3005],
+    "sfx": [
+      3005
+    ],
     "sprite": null,
     "clip": "card_leaderboard_8to10",
     "pause_after_ms": 200,
@@ -376,8 +444,10 @@
     "act": "27_终幕_榜单",
     "speaker": "Nova娘",
     "bgm": 62,
-    "sfx": [1993],
-    "sprite": "art/sensenova-chan/02_表情/B03_表情_小得意.png",
+    "sfx": [
+      1993
+    ],
+    "sprite": "art/sensenova-chan/06_视频透明立绘与12表情/expressions/SenseNova/得意.png",
     "clip": "card_price_easter_egg",
     "pause_after_ms": 350,
     "tone": "轻松随口",
@@ -388,7 +458,9 @@
     "act": "27_终幕_榜单",
     "speaker": "旁白",
     "bgm": 471,
-    "sfx": [1492],
+    "sfx": [
+      1492
+    ],
     "sprite": null,
     "clip": "art/sensenova-chan/完整设定图_总览.jpg",
     "pause_after_ms": 250,
@@ -400,8 +472,10 @@
     "act": "27_终幕_榜单",
     "speaker": "Nova娘",
     "bgm": 471,
-    "sfx": [3005],
-    "sprite": "art/sensenova-chan/02_表情/B01_表情_自然微笑.png",
+    "sfx": [
+      3005
+    ],
+    "sprite": "art/sensenova-chan/06_视频透明立绘与12表情/expressions/SenseNova/开心.png",
     "clip": "art/sensenova-chan/完整设定图_总览.jpg",
     "pause_after_ms": 600,
     "tone": "干脆收尾",

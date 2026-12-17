@@ -31,7 +31,7 @@
     "id": "31-003",
     "act": "31 开场",
     "speaker": "Nova娘",
-    "sprite": "art/sensenova-chan/02_表情/B02_认真.png",
+    "sprite": "art/sensenova-chan/06_视频透明立绘与12表情/expressions/SenseNova/尴尬地笑.png",
     "clip": "ep11_01_vs_kimi_duel",
     "bgm": 1140,
     "sfx": [
@@ -144,7 +144,7 @@
     "id": "33-005",
     "act": "33 第一幕",
     "speaker": "Nova娘",
-    "sprite": "art/sensenova-chan/02_表情/B04_委屈.png",
+    "sprite": "art/sensenova-chan/06_视频透明立绘与12表情/expressions/SenseNova/头顶铁盆.png",
     "clip": "overlay_self_boomerang_bug",
     "bgm": 1029,
     "sfx": [
@@ -229,7 +229,7 @@
     "id": "34-006",
     "act": "34 第二幕",
     "speaker": "Nova娘",
-    "sprite": "art/sensenova-chan/02_表情/B01_自然微笑.png",
+    "sprite": "art/sensenova-chan/06_视频透明立绘与12表情/expressions/SenseNova/常态.png",
     "clip": "overlay_61m00s_submit",
     "bgm": 1142,
     "sfx": [
@@ -355,7 +355,7 @@
     "id": "36-004",
     "act": "36 终幕",
     "speaker": "Nova娘",
-    "sprite": "art/sensenova-chan/02_表情/B03_小得意.png",
+    "sprite": "art/sensenova-chan/06_视频透明立绘与12表情/expressions/SenseNova/得意.png",
     "clip": "outro_repo_readme",
     "bgm": 471,
     "sfx": [
