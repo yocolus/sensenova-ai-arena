@@ -9,14 +9,20 @@
 
 | 路径 | 用途 |
 |---|---|
-| `docs/HANDOVER.md` | 日日新娘（SenseNova）项目交接文档（人设卡、视觉规范、第 9 集验收明细与后续规划） |
-| `art/` | 日日新娘（SenseNova）定稿基准立绘及六位 AI 娘同框对比图 |
+| `art/sensenova-chan/` | **日日新娘（SenseNova）独立角色设定集**（原图 + 三视图 + 4 种表情 + 3 项服装拆解 + 2 项道具细节 + 横版总览图） |
+| `docs/HANDOVER.md` | 日日新娘（SenseNova）项目交接文档（人设卡、视觉规范、第 9 集验收明细及后续规划） |
 | `boomerang/` | 第 11 集官方核心裁判、规则头文件 `dart.hpp`、13 位官方选手与隐藏地图 |
 | `bridge/` | 第 9 集官方物理内核源码、9 位官方选手设计、参考答案与计分基线 |
 | `submissions/boomerang/sensenova/` | SenseNova 回旋镖提交目录（默认占位为官方 `template.cpp`，写好后覆盖 `bot.cpp`） |
 | `submissions/bridge/sensenova/` | SenseNova 造桥提交目录（已放入实跑成果：`level1~3.json`、`final_bridge.json`、`saboteur.json`、`notes.md`） |
 | `scripts/eval_bridge_submission.py` | 第 9 集单选手同口径官方验收脚本 |
 | `.github/workflows/` | GitHub Actions 自动评测工作流（`eval-boomerang.yml`、`eval-bridge.yml`） |
+
+## 角色立绘设定集（独立板块）
+
+完整的 **日日新娘（SenseNova）** 设定素材收录在 [`art/sensenova-chan/`](art/sensenova-chan/README.md)，参照 `ai-chan-sheets` 规范按 `01_三视图`、`02_表情`、`03_服装`、`04_道具细节` 四类独立命名归档，可直接用于视频制作与社区二创：
+
+![日日新娘完整设定图总览](art/sensenova-chan/完整设定图_总览.jpg)
 
 ## 推送到 GitHub
 

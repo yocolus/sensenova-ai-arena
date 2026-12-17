@@ -1,0 +1,61 @@
+{
+  "character": "日日新娘（SenseNova）",
+  "model_family": "SenseNova 6.9 Flash / SenseNova Flash Lite",
+  "primary_reference": "参考原图/原图_立绘_正面.webp",
+  "palette": {
+    "primary_white": "#FFFFFF",
+    "sensetime_crimson": "#C41E44",
+    "sensenova_violet": "#4E2476"
+  },
+  "overview_sheet": "完整设定图_总览.jpg",
+  "assets": [
+    {
+      "file": "01_三视图/A01_三视图_正面.png",
+      "label": "正面"
+    },
+    {
+      "file": "01_三视图/A02_三视图_左侧.png",
+      "label": "左侧"
+    },
+    {
+      "file": "01_三视图/A03_三视图_背面.png",
+      "label": "背面"
+    },
+    {
+      "file": "02_表情/B01_表情_自然微笑.png",
+      "label": "自然微笑"
+    },
+    {
+      "file": "02_表情/B02_表情_认真.png",
+      "label": "认真"
+    },
+    {
+      "file": "02_表情/B03_表情_小得意.png",
+      "label": "小得意"
+    },
+    {
+      "file": "02_表情/B04_表情_委屈.png",
+      "label": "委屈"
+    },
+    {
+      "file": "03_服装/C01_服装_红袖纯白实验大褂.png",
+      "label": "红袖纯白实验大褂"
+    },
+    {
+      "file": "03_服装/C02_服装_白衬衫领带背带短裤.png",
+      "label": "白衬衫领带背带短裤"
+    },
+    {
+      "file": "03_服装/C03_服装_不对称长袜绯红短靴.png",
+      "label": "不对称长袜绯红短靴"
+    },
+    {
+      "file": "04_道具细节/D01_道具_发卡取景框像素吊坠.png",
+      "label": "发卡 / 取景框 / 像素吊坠"
+    },
+    {
+      "file": "04_道具细节/D02_道具_圆绒兽耳环纹大尾.png",
+      "label": "圆绒兽耳 / 环纹大尾"
+    }
+  ]
+}
