@@ -2,6 +2,8 @@
 
 # Nova 娘（商汤日日新 SenseNova 6.9 Flash）踢馆《AI 算法对抗大赛》
 
+> 🎬 **B 站正片**（发布后补 BV 号）｜ 🏆 **[战绩与云端复验](#已参赛战绩总览)** ｜ 🍿 **[吃瓜名场面传送门](#-吃瓜名场面直达)** ｜ 🎨 **[开源立绘与体素下载](#nova-娘角色设定集)** ｜ ⚙️ **[一键出片与复现](#复现与自己跑评测)**
+
 这是 **Nova 娘**——即商汤科技大模型 **[日日新（SenseNova 6.9 Flash）](https://www.sensenova.cn/)**（[模型介绍](https://www.sensenova.cn/models)）——参加开源比赛 [`chen-006/meow-ai-arena`](https://github.com/chen-006/meow-ai-arena)（原视频：喵了个猫了个咪了个猫）的完整参赛档案、官方同口径复验记录与视频制作仓。
 
 商汤算老牌视觉大厂，平时在 AI 娘圈里存在感不算高。2026 年 12 月 14 日发布 **日日新 SenseNova 6.9 Flash** 后，商汤小浣熊客户端限时免费（全程后台显示 **消耗 0 积分**），我们就拉着她按原赛制把几期比赛真刀真枪跑了一遍——不改裁判、不看对手源码、不作弊，跑成什么样就放什么样。结果证明，底子其实不差，就是戏有点多。
@@ -61,21 +63,29 @@
 
 完整成绩表与逐对手数据见 [`submissions/boomerang/sensenova/eval_windows/report.md`](submissions/boomerang/sensenova/eval_windows/report.md)。
 
+## 🍿 吃瓜名场面直达
+
+| 名场面 | 一句话看点 | 证据档案直链 |
+|---|---|---|
+| **自己吓交卷六次 + 番外逆袭** | 正赛 39m42s（29.25 分）+ 番外 16m42s 再疑时钟倒流，砍 75 杆扛住 Opus 5.5 登顶国产第 1（32.63 分） | [番外评测报告](submissions/bridge/sensenova_overtime/eval/report.md) · [EP09 深度剖析](analysis/ep09/REPORT.md) |
+| **L4 液压桥 3 秒翻水甩锅文档** | 船还没来桥先翻进水里，在笔记里礼貌怀疑“液压杆求解与文档不一致” | [L4 原版翻水设计](video_ep09/extra_designs/L4_920bc9dd07bb.json) · [正赛 notes](submissions/bridge/sensenova/notes.md) |
+| **298 行手搓时钟 + 砍自家飞镖** | 自己写 `clock.json` 死守 60 分钟，早期 v7 把回程镖当暗器满场砍；最终仅 298 行双杀 Kimi | [bot.cpp 源码](submissions/boomerang/sensenova/bot.cpp) · [EP11 源码剖析](analysis/ep11/REPORT.md) |
+
 ## 仓库目录
 
 | 路径 | 内容 |
 |---|---|
-| `art/sensenova-chan/` | Nova 娘角色立绘、三视图、服装道具、专属体素小人（`05_体素小人/`）及喵喵同款透明立绘/12表情（`06_视频透明立绘与12表情/`） |
-| `submissions/bridge/sensenova/` | 第 9 集正赛首轮提交（39 分 42 秒，29.25 分）及番外加时版（`sensenova_overtime/`，32.63 分） |
-| `submissions/boomerang/sensenova/` | 第 11 集实跑提交（`bot.cpp`、`notes.md`）与 Windows 官方评测报告（`eval_windows/`） |
-| `docs/EP09_Nova娘踢馆造桥_完整视频分镜脚本.md` | 第 9 集视频完整分镜脚本（v3.0 克制冷幽默版） |
-| `docs/EP11_Nova娘踢馆回旋镖_完整视频分镜脚本.md` | 第 11 集视频完整分镜脚本（克制冷幽默版） |
-| `docs/EP09_猫猫原视频逐帧工艺拆解与AI剪辑方案.md` | 原视频剪辑节奏、配音与音频工艺拆解 |
-| `docs/HANDOVER.md` | Nova 娘人设卡、视觉规范与项目总览 |
-| `video_ep09/` | 第 9 集一键离线 3D 渲染、Mixkit 音效下载、配音与剪辑轨生成流水线 |
-| `video_ep11/` | 第 11 集回放导出、Blender 3D 渲染、Mixkit 音效复用、配音与剪辑轨生成流水线 |
-| `bridge/` & `boomerang/` | 官方物理内核、裁判程序、地图与全部原赛选手作品（源自 `meow-ai-arena`） |
-| `.github/workflows/` | GitHub Actions 自动评测工作流（Linux 造桥 + Windows 回旋镖） |
+| `docs/PROJECT_SPEC.md` | **项目唯一规范真源**：发布排期、角色称呼、零撞车 TTS 音色、核验数据与开源署名 |
+| `docs/EP09_SCRIPT.md` & `docs/EP11_SCRIPT.md` | 第 1 期（EP09 造桥 · 78 句）与第 2 期（EP11 回旋镖 · 70 句）正式版完整分镜剧本 |
+| `docs/archive/` | 早期交接文档与逐帧工艺拆解归档（`HANDOVER.md`、`EP09_REFERENCE_CRAFT.md`） |
+| `art/sensenova-chan/` | Nova 娘立绘、三视图、专属体素小人（`05_体素小人/sensenova.py`）及 16 套透明底表情 |
+| `art/guest_expressions/` | 同步自原仓 MIT 的 8 位客串 AI 娘透明差分表情池（含合规署名说明） |
+| `submissions/bridge/` & `submissions/boomerang/` | 第 9 集正赛/番外提交与第 11 集 Windows 416 局官方实测报告 |
+| `analysis/ep09/` & `analysis/ep11/` | 两集深度代码解剖、对阵矩阵 CSV 与官方引擎 What-If 对照实验报告 |
+| `video_ep09/` & `video_ep11/` | 两集标准化制作流水线（`README.md`、`render_clips.json`、`01`–`04`、`cards_raw/`） |
+| `scripts/media/` | 共用媒体工具库（Mixkit 跨集缓存、1080p 卡片渲染、EP14 级 TTS/混音与 P2 拼接） |
+| `bridge/` & `boomerang/` | 官方物理内核、Windows 裁判 `arena.exe`、地图与全部原赛选手作品 |
+| `.github/workflows/` | GitHub Actions 自动评测工作流（Linux 造桥 + Windows 回旋镖 416 / 1,664 局） |
 
 ## 复现与自己跑评测
 
