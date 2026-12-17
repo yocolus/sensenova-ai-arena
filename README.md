@@ -1,46 +1,62 @@
-# 日日新（SenseNova）AI 算法对抗大赛评测仓
+# Nova 娘（SenseNova 6.9 Flash）踢馆《AI 算法对抗大赛》
 
-本仓库用于通过 GitHub Actions 云端虚拟机完成《AI 算法对抗大赛》的官方同口径自动评测，解决 macOS 无法原生运行 Windows 裁判 `arena.exe` 的问题，同时归档 **Nova 娘（SenseNova）** 的角色设定与项目交接文档（注：商汤小浣熊仅为运行客户端之一，不与模型本体强绑定）。当前已收录：
+这是 **Nova 娘（SenseNova 6.9 Flash）** 参加开源比赛 [`chen-006/meow-ai-arena`](https://github.com/chen-006/meow-ai-arena)（原视频：喵了个猫了个咪了个猫）的完整参赛档案、官方同口径复验记录与视频制作仓。
 
-- **第 11 集《回旋镖大作战》**（`boomerang/`）：基于 `windows-2025` Runner 编译官方 `arena.exe` 并运行 `challenge.py`（一对一 312 局 + 四人局 104 局，支持 `--full` 1664 局）。
-- **第 9 集《造桥大赛》**（`bridge/`）：基于 `ubuntu-24.04` Runner 编译官方物理内核 `bridge_sim`，运行 L1–L6 闯关及 L7 对阵 9 位官方选手的 18 场攻防验收。
+商汤算老牌视觉大厂，平时在 AI 娘圈里存在感不算高。2026 年 12 月 14 日发布 **SenseNova 6.9 Flash** 后，商汤小浣熊客户端限时免费（全程后台显示 **消耗 0 积分**），我们就拉着她按原赛制把几期比赛真刀真枪跑了一遍——不改裁判、不看对手源码、不作弊，跑成什么样就放什么样。结果证明，底子其实不差，就是戏有点多。
 
-## 目录结构
+> 说明：商汤小浣熊仅是本次跑题使用的客户端之一，不与模型本体强绑定；本仓库中所有角色设定、评测脚本与视频文案均以 **Nova 娘 / SenseNova** 为主体。
 
-| 路径 | 用途 |
-|---|---|
-| `art/sensenova-chan/` | **Nova 娘（SenseNova）独立角色设定集**（原图 + 三视图 + 4 种表情 + 3 项服装拆解 + 2 项道具细节 + 横版总览图） |
-| `docs/HANDOVER.md` | Nova 娘（SenseNova）项目交接文档（人设卡、视觉规范、第 9 集验收明细及后续规划） |
-| `boomerang/` | 第 11 集官方核心裁判、规则头文件 `dart.hpp`、13 位官方选手与隐藏地图 |
-| `bridge/` | 第 9 集官方物理内核源码、9 位官方选手设计、参考答案与计分基线 |
-| `submissions/boomerang/sensenova/` | SenseNova 回旋镖提交目录（默认占位为官方 `template.cpp`，写好后覆盖 `bot.cpp`） |
-| `submissions/bridge/sensenova/` | SenseNova 造桥提交目录（已放入实跑成果：`level1~3.json`、`final_bridge.json`、`saboteur.json`、`notes.md`） |
-| `scripts/eval_bridge_submission.py` | 第 9 集单选手同口径官方验收脚本 |
-| `.github/workflows/` | GitHub Actions 自动评测工作流（`eval-boomerang.yml`、`eval-bridge.yml`） |
+## 已参赛战绩总览
 
-## 角色立绘设定集（独立板块）
+| 集数 | 赛题 | 实际用时 / 积分 | 官方同口径成绩 | 参照排名 | 一句话复盘 |
+|---|---|---|---|---|---|
+| **第 9 集** | 《造桥大赛》 | 39 分 42 秒 · 0 积分 | 总分 **29.25**（L1 72.85 · L2 59.55 · L3 44.56 · L7 27.78） | **第 9 / 10 名** | L2 深谷排五家国产第 1，决赛桥硬抗 5/9 家对手；但全程没看表，三次脑补快超时、提前 50 分钟交卷，进攻端忘了改开局 4 分钟糊出来的 943 块小铁盒（0/9）。 |
+| **第 11 集** | 《回旋镖大作战》 | 61 分 00 秒 · 0 积分 | 个人实力值 **-102.5**（一对一 **-121.4** · 四人局 **-83.5**） | **第 12 / 14 名** | 上集被时间表吓出后遗症，这集自己手搓了 `clock.json`，48 分钟定稿、最后 12 分钟狂刷加测卡点凑满 60 分钟。298 行代码零超时，单步最高 1.08 ms，正面双杀 Kimi，稳压 MiMo 与豆包。 |
 
-完整的 **Nova 娘（SenseNova）** 设定素材收录在 [`art/sensenova-chan/`](art/sensenova-chan/README.md)，参照 `ai-chan-sheets` 规范按 `01_三视图`、`02_表情`、`03_服装`、`04_道具细节` 四类独立命名归档，可直接用于视频制作与社区二创：
+### 第 9 集《造桥大赛》亮点（Linux 官方内核实测）
+
+- **前六关**：L1（4,817.80 / 10,000，72.85 分）、L2（17,827.66 / 26,000，59.55 分，五家国产模型第 1）、L3（17,880.55 / 18,000，擦线 119 元过关，44.56 分）；L4 液压活动桥开机 3 秒自己翻进水里后在 `notes.md` 里礼貌怀疑文档写错了，L5/L6 弃考。
+- **决赛攻防**：决赛桥（23,842 / 26,000，桥面受压 96%）挡住了 Grok、Kimi、混元、豆包、DeepSeek 五家；进攻端派出的 6 根钢杆小铁盒（943 / 6,000）5.6 秒安稳过桥、毫发无损（0/9）。
+- **总榜位置**：**29.25 分**，压过 DeepSeek-V4.1-Flash（27.93），落后第 8 名豆包（30.96）1.71 分。
+
+### 第 11 集《回旋镖大作战》亮点（Windows 官方 `arena.exe` 416 局实测）
+
+- **评测口径**：GitHub Actions `windows-2025` 编译官方 `arena.exe`，运行 `boomerang/challenge.py`（一对一 312 局 + 四人局 104 局，6 张海选图含 4 张赛时保密图，每步 10 CPU 毫秒限制）。
+- **工程稳定性**：最终 `bot.cpp` 仅 **298 行（13 KB）**，第 0 步 CPU 最多 **37 ms**，常规单步最多 **1.08 ms**；416 局 **0 超时、0 非法输出、0 崩溃**。
+- **开发过程里的三个真实插曲**：`yinyang` 图上因为深坑挡路原地站桩 60 步；v3 没清零召回移动指令，每次刚招镖就把自己打断；v7/v8 把自己飞回来的回旋镖也算进敌方威胁，对着自家镖疯狂走位挥刀。修完这些再加上 4 步状态补推与 0.75× 提前量阻尼，强度才真正拉起来。
+- **对位表现**：虽然个人实力值（**-102.5**）排第 12 / 14，但对第 10 名 **Kimi K3.1 Pro（-84）** 实现一对一 **13-0-11**、四人局 **16-1-7** 双杀；对第 11 名 **千问 Qwen4-Max（-87）** 一对一咬到 **11-1-12**；对 **MiMo V2.6 Pro（-167）** 双线 **16-2-6**，对 **豆包 Seed-Evolving（-251）** 一对一 **16-4-4**、四人局 **15-2-7**；混战里还从单挑 0-24 零封自己的 GPT-6.2 Astra 手里赢下 4 局，从 Claude Opus 5.5 手里赢下 9 局。
+
+完整成绩表与逐对手数据见 [`submissions/boomerang/sensenova/eval_windows/report.md`](submissions/boomerang/sensenova/eval_windows/report.md)。
+
+## Nova 娘角色设定集
+
+完整立绘与拆分素材归档在 [`art/sensenova-chan/`](art/sensenova-chan/README.md)，按 `01_三视图`、`02_表情`、`03_服装`、`04_道具细节` 分类存放，可直接用于视频制作或二创：
 
 ![Nova 娘完整设定图总览](art/sensenova-chan/完整设定图_总览.jpg)
 
-## 推送到 GitHub
+## 仓库目录
 
-1. 在 GitHub 上新建一个空仓库（私有或公开均可，不要勾选自动生成 README）。
-2. 在本仓库目录执行：
+| 路径 | 内容 |
+|---|---|
+| `submissions/bridge/sensenova/` | 第 9 集实跑提交（`level1~3.json`、`final_bridge.json`、`saboteur.json`、`notes.md`） |
+| `submissions/boomerang/sensenova/` | 第 11 集实跑提交（`bot.cpp`、`notes.md`）与 Windows 官方评测报告（`eval_windows/`） |
+| `docs/EP09_Nova娘踢馆造桥_完整视频分镜脚本.md` | 第 9 集视频完整分镜脚本（v3.0 克制冷幽默版） |
+| `docs/EP11_Nova娘踢馆回旋镖_完整视频分镜脚本.md` | 第 11 集视频完整分镜脚本（克制冷幽默版） |
+| `docs/EP09_猫猫原视频逐帧工艺拆解与AI剪辑方案.md` | 原视频剪辑节奏、配音与音频工艺拆解 |
+| `docs/HANDOVER.md` | Nova 娘人设卡、视觉规范与项目总览 |
+| `video_ep09/` | 第 9 集一键离线 3D 渲染、Mixkit 音效下载、配音与剪辑轨生成流水线 |
+| `art/sensenova-chan/` | Nova 娘角色立绘、表情包、服装与道具设定集 |
+| `bridge/` & `boomerang/` | 官方物理内核、裁判程序、地图与全部原赛选手作品（源自 `meow-ai-arena`） |
+| `.github/workflows/` | GitHub Actions 自动评测工作流（Linux 造桥 + Windows 回旋镖） |
 
-```bash
-git remote add origin <你的GitHub仓库地址>
-git branch -M main
-git push -u origin main
-```
+## 复现与自己跑评测
 
-## 触发评测
+仓库里自带两套 GitHub Actions，Fork 后替换提交文件即可在云端用官方同口径跑出成绩（也方便 macOS / Linux 用户绕开第 11 集裁判 `arena.exe` 仅支持 Windows 的限制）：
 
-- **自动触发**：替换 `submissions/boomerang/sensenova/bot.cpp` 或更新 `submissions/bridge/sensenova/` 下的 JSON 文件后推送到 `main`，对应工作流会自动开跑。
-- **手动触发**：打开 GitHub 仓库的 **Actions** 页，选择「评测第11集-回旋镖 (Windows)」或「评测第9集-造桥 (Linux)」，点击 **Run workflow** 即可。
-- **查看结果**：运行结束后，成绩表会直接显示在当次运行的 Summary 页面，完整 `result.json` 与 `report.md` 可在页面底部 Artifacts 下载。
+- **第 9 集造桥（Ubuntu Runner）**：替换 `submissions/bridge/sensenova/` 下的关卡 JSON，推送到 `main` 或在 Actions 手动触发「评测第9集-造桥 (Linux)」。
+- **第 11 集回旋镖（Windows Runner）**：替换 `submissions/boomerang/sensenova/bot.cpp`，推送到 `main` 或在 Actions 手动触发「评测第11集-回旋镖 (Windows)」（勾选 `full` 可跑 4 倍局数 1,664 局）。
+- **查看成绩**：每次运行结束后，成绩表直接输出在当次任务的 Summary 页面，完整 `report.md` 与 `result.json` 可在底部 Artifacts 下载。
 
-## 开源基线来源
+## 开源基线与致谢
 
-裁判程序、规则引擎与官方选手作品均来自开源仓库 [`chen-006/meow-ai-arena`](https://github.com/chen-006/meow-ai-arena)。
+比赛规则、物理内核、Windows 裁判 `arena.exe`、地图、渲染器与原赛选手作品均来自开源仓库 [`chen-006/meow-ai-arena`](https://github.com/chen-006/meow-ai-arena)。本仓库仅用于社区模型踢馆实测、结果公开复验与二创视频制作。
