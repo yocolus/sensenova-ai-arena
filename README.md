@@ -12,7 +12,18 @@
 
 完整立绘与拆分素材归档在 [`art/sensenova-chan/`](art/sensenova-chan/README.md)，按 `01_三视图`、`02_表情`、`03_服装`、`04_道具细节` 与 `05_体素小人` 五类存放，可直接用于视频制作或二创：
 
-![Nova 娘完整设定图总览](art/sensenova-chan/完整设定图_总览.jpg)
+<table>
+  <tr>
+    <td width="27%" align="center">
+      <img src="art/sensenova-chan/参考原图/原图_立绘_正面.webp" alt="Nova 娘参考原图" width="100%" /><br />
+      <sub>参考原图（正面立绘）</sub>
+    </td>
+    <td width="73%" align="center">
+      <img src="art/sensenova-chan/完整设定图_总览.jpg" alt="Nova 娘完整设定图总览（含三视图）" width="100%" /><br />
+      <sub>完整设定图总览（含三视图 / 表情 / 服装 / 道具）</sub>
+    </td>
+  </tr>
+</table>
 
 按官方第 11 集渲染器 `voxkit.py` 规范蒸馏的专属体素小人（可直接接入 Blender 官方 3D 渲染器，见 [`art/sensenova-chan/05_体素小人/`](art/sensenova-chan/05_体素小人/README.md)）：
 
