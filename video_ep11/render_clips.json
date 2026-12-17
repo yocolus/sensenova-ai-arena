@@ -1,0 +1,74 @@
+[
+  {
+    "id": "ep11_01_vs_kimi_duel",
+    "title": "单挑正面赢 Kimi（twinlakes 草甸）",
+    "mode": 0,
+    "map": "boomerang/workspace/maps/twinlakes.txt",
+    "seed": 61001,
+    "seats": ["sensenova", "kimi"],
+    "roster": "sol,kimi",
+    "labels": "sol=SenseNova,kimi=Kimi",
+    "samples": 6,
+    "notes": "双杀海选第 10 名 Kimi 的代表性单挑局"
+  },
+  {
+    "id": "ep11_02_vs_mimo_yinyang",
+    "title": "阴阳图单挑赢 MiMo（yinyang 春樱）",
+    "mode": 0,
+    "map": "boomerang/workspace/maps/yinyang.txt",
+    "seed": 61001,
+    "seats": ["sensenova", "mimo"],
+    "roster": "sol,mimo",
+    "labels": "sol=SenseNova,mimo=MiMo",
+    "samples": 6,
+    "notes": "既展示阴阳图地形，也对比早期站桩 60 步 Bug 修完后的实战效果"
+  },
+  {
+    "id": "ep11_03_vs_doubao_duel",
+    "title": "单挑压制豆包（stonecircle 石阵荒原）",
+    "mode": 0,
+    "map": "boomerang/tournament/hidden/stonecircle.txt",
+    "seed": 61001,
+    "seats": ["sensenova", "doubao"],
+    "roster": "sol,doubao",
+    "labels": "sol=SenseNova,doubao=豆包",
+    "samples": 6,
+    "notes": "保密地图对阵豆包（单挑 16-4-4）"
+  },
+  {
+    "id": "ep11_04_vs_astra_duel",
+    "title": "单挑被 Astra 碾压对比（skybridge 晚霞）",
+    "mode": 0,
+    "map": "boomerang/tournament/hidden/skybridge.txt",
+    "seed": 61001,
+    "seats": ["sensenova", "astra"],
+    "roster": "sol,astra",
+    "labels": "sol=SenseNova,astra=Astra",
+    "samples": 6,
+    "notes": "单挑 0-0-24 对照镜头，衬托混战偷局反差"
+  },
+  {
+    "id": "ep11_05_ffa_vs_kimi_mimo_doubao",
+    "title": "四人混战横扫下半区（ruins 古垣）",
+    "mode": 1,
+    "map": "boomerang/tournament/hidden/ruins.txt",
+    "seed": 62001,
+    "seats": ["sensenova", "kimi", "mimo", "doubao"],
+    "roster": "sol,kimi,mimo,doubao",
+    "labels": "sol=SenseNova,kimi=Kimi,mimo=MiMo,doubao=豆包",
+    "samples": 6,
+    "notes": "四人局实战节奏与击杀演示"
+  },
+  {
+    "id": "ep11_06_ffa_vs_top_models",
+    "title": "四人混战硬碰前排大神（icefloes 冰原）",
+    "mode": 1,
+    "map": "boomerang/tournament/hidden/icefloes.txt",
+    "seed": 62005,
+    "seats": ["sensenova", "astra", "opus", "grok"],
+    "roster": "sol,astra,opus,grok",
+    "labels": "sol=SenseNova,astra=Astra,opus=Opus,grok=Grok",
+    "samples": 6,
+    "notes": "对应脚本 35-005 混战偷局段落"
+  }
+]

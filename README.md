@@ -45,6 +45,7 @@
 | `docs/EP09_猫猫原视频逐帧工艺拆解与AI剪辑方案.md` | 原视频剪辑节奏、配音与音频工艺拆解 |
 | `docs/HANDOVER.md` | Nova 娘人设卡、视觉规范与项目总览 |
 | `video_ep09/` | 第 9 集一键离线 3D 渲染、Mixkit 音效下载、配音与剪辑轨生成流水线 |
+| `video_ep11/` | 第 11 集回放导出、Blender 3D 渲染、Mixkit 音效复用、配音与剪辑轨生成流水线 |
 | `art/sensenova-chan/` | Nova 娘角色立绘、表情包、服装与道具设定集 |
 | `bridge/` & `boomerang/` | 官方物理内核、裁判程序、地图与全部原赛选手作品（源自 `meow-ai-arena`） |
 | `.github/workflows/` | GitHub Actions 自动评测工作流（Linux 造桥 + Windows 回旋镖） |
