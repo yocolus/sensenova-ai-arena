@@ -1,0 +1,14 @@
+# 编译产物
+*.exe
+*.o
+*.obj
+*.out
+__pycache__/
+*.py[cod]
+
+# 运行输出与缓存
+out/
+archive/
+challenge-runs/
+.DS_Store
+Thumbs.db

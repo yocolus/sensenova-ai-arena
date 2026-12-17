@@ -1,0 +1,78 @@
+name: 评测第11集-回旋镖 (Windows)
+
+on:
+  workflow_dispatch:
+    inputs:
+      bot_path:
+        description: "选手 C++ 源码路径"
+        required: true
+        default: "submissions/boomerang/sensenova/bot.cpp"
+      full:
+        description: "是否跑 4 倍局数（1664 局，更稳但更慢）"
+        type: boolean
+        default: false
+  push:
+    paths:
+      - "submissions/boomerang/**"
+      - ".github/workflows/eval-boomerang.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  evaluate:
+    name: Windows 官方同口径评测
+    runs-on: windows-2025
+    timeout-minutes: 90
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 配置 Windows g++ 编译器
+        shell: pwsh
+        run: |
+          $compiler = (Get-Command g++.exe -ErrorAction Stop).Source
+          "CXX=$compiler" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          & $compiler --version
+
+      - name: 编译裁判 arena.exe 与三档陪练
+        shell: bash
+        run: |
+          python boomerang/build_engine.py
+
+      - name: 运行官方 challenge.py 挑战 13 位选手
+        shell: bash
+        env:
+          BOT_PATH: ${{ inputs.bot_path || 'submissions/boomerang/sensenova/bot.cpp' }}
+          FULL_MODE: ${{ inputs.full || false }}
+        run: |
+          mkdir -p out/boomerang
+          EXTRA_ARGS=""
+          if [ "$FULL_MODE" = "true" ]; then
+            EXTRA_ARGS="--full"
+          fi
+          python boomerang/challenge.py "$BOT_PATH" --out out/boomerang $EXTRA_ARGS
+
+      - name: 写入评测成绩摘要
+        if: always()
+        shell: bash
+        run: |
+          if [ -f out/boomerang/report.md ]; then
+            cat out/boomerang/report.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "未生成 report.md，请检查上一步编译或运行日志。" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: 上传评测结果
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: boomerang-eval-result
+          path: |
+            out/boomerang/report.md
+            out/boomerang/result.json
+          if-no-files-found: warn
+          retention-days: 30

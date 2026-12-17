@@ -1,0 +1,65 @@
+name: 评测第9集-造桥 (Linux)
+
+on:
+  workflow_dispatch:
+    inputs:
+      submission_dir:
+        description: "选手造桥提交目录"
+        required: true
+        default: "submissions/bridge/sensenova"
+      player_name:
+        description: "选手展示名"
+        required: true
+        default: "商汤小浣熊 (SenseNova 6.9 Flash)"
+  push:
+    paths:
+      - "submissions/bridge/**"
+      - "scripts/eval_bridge_submission.py"
+      - ".github/workflows/eval-bridge.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  evaluate:
+    name: 造桥全量同口径验收
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 编译物理内核 bridge_sim
+        run: |
+          g++ --version | head -n 1
+          python3 bridge/build_engine.py
+
+      - name: 运行 L1–L6 与 L7 18 场攻防验收
+        env:
+          SUB_DIR: ${{ inputs.submission_dir || 'submissions/bridge/sensenova' }}
+          PLAYER_NAME: ${{ inputs.player_name || '商汤小浣熊 (SenseNova 6.9 Flash)' }}
+        run: |
+          python3 scripts/eval_bridge_submission.py "$SUB_DIR" --name "$PLAYER_NAME" --out out/bridge
+
+      - name: 写入评测成绩摘要
+        if: always()
+        run: |
+          if [ -f out/bridge/report.md ]; then
+            cat out/bridge/report.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "未生成 report.md，请检查上一步日志。" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: 上传评测结果
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bridge-eval-result
+          path: |
+            out/bridge/report.md
+            out/bridge/result.json
+          if-no-files-found: warn
+          retention-days: 30
