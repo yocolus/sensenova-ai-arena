@@ -1,0 +1,71 @@
+{
+  "fade": 0,
+  "clips": [
+    {
+      "name": "clip01_L1_pass",
+      "file": "../replays/L1_sensenova_s3.json",
+      "t0": 0.0,
+      "t1": 8.0,
+      "title": "L1 小水沟 · 4817.80 / 10000",
+      "sub": "SenseNova 6.9 Flash · 72.85 分",
+      "build": true,
+      "slow": true,
+      "hud": true,
+      "bg": "river"
+    },
+    {
+      "name": "clip02_L2_canyon_van",
+      "file": "../replays/L2_sensenova_s2.json",
+      "t0": 0.5,
+      "t1": 10.5,
+      "title": "L2 大峡谷 · 国产五强第 1",
+      "sub": "17827.66 / 26000 · 59.55 分",
+      "build": false,
+      "slow": true,
+      "peakSlow": {
+        "rate": 0.35,
+        "pre": 0.5,
+        "post": 0.8,
+        "zoom": 1.18
+      },
+      "hud": true,
+      "bg": "canyon"
+    },
+    {
+      "name": "clip03_L3_rush_hour",
+      "file": "../replays/L3_sensenova_s3.json",
+      "t0": 0.5,
+      "t1": 12.0,
+      "title": "L3 早高峰 · 17880.55 / 18000",
+      "sub": "离超预算仅差 119.45 · 44.56 分",
+      "build": false,
+      "slow": false,
+      "hud": true,
+      "bg": "river"
+    },
+    {
+      "name": "clip04_L7_def_vs_deepseek",
+      "file": "../replays/L7_def_sensenova_vs_deepseek.json",
+      "t0": 0.5,
+      "t1": 24.0,
+      "title": "L7 守桥 · Nova 娘 vs DeepSeek 捣蛋车",
+      "sub": "四层桁架 + 钢索下弦 · 守住 5/9",
+      "build": false,
+      "slow": true,
+      "hud": true,
+      "bg": "bay"
+    },
+    {
+      "name": "clip05_L7_atk_box_vs_sol62",
+      "file": "../replays/L7_atk_sol62_vs_sensenova.json",
+      "t0": 0.5,
+      "t1": 11.0,
+      "title": "L7 进攻 · 943 块小铁盒 vs Sol 6.2",
+      "sub": "6 根钢杆 · 5.6 秒平安到岸 · 攻 0/9",
+      "build": false,
+      "slow": false,
+      "hud": true,
+      "bg": "bay"
+    }
+  ]
+}
