@@ -90,13 +90,13 @@ def main():
     nova_lines = len(NOVA_BOT.read_text(encoding="utf-8").splitlines())
     lb_rows.append({
         "key": "sensenova",
-        "name": "SenseNova 6.9 Flash (Nova 娘)",
+        "name": "SenseNova 6.9 Flash",
         "rating": round(float(nova_res["rating"]), 1),
         "duel_rating": round(float(nova_res["ratings"]["duel"]), 1),
         "ffa_rating": round(float(nova_res["ratings"]["ffa"]), 1),
         "cpp_lines": nova_lines,
         "max_step_ms": round(float(nova_res["stats"]["max_ms"]), 2),
-        "cost_tier": "限时免费 · 0 积分",
+        "cost_tier": "客户端限时免费",
         "is_nova": True,
     })
     lb_rows.sort(key=lambda x: x["rating"], reverse=True)
@@ -143,7 +143,7 @@ def main():
             "dimension": "代码规模与单步算力",
             "sensenova_impl": f"bot.cpp 仅 {nova_lines} 行（14 人最短），零动态搜索树，单步最高 {max_ms:.2f} ms（{total_games} 局 0 超时）",
             "kimi_impl": f"player.cpp {len(BOT_SOURCE_MAP['kimi'].read_text().splitlines())} 行，每步枚举 17–20 个候选并各前推 16–20 步（海选单步最高 {faults['kimi']['maxms']} ms，超时 {faults['kimi']['faults']} 次）",
-            "tactical_impact": f"Nova 娘只用 ~1/17 单步极限耗时做确定性保命，{total_games} 局零失误",
+            "tactical_impact": f"SenseNova 只用 ~1/17 单步极限耗时做确定性保命，{total_games} 局零失误",
         },
         {
             "dimension": "4 步观察延迟还原",
@@ -153,13 +153,13 @@ def main():
         },
         {
             "dimension": "走位决策哲学",
-            "sensenova_impl": "bot.cpp:211-249 词典序保命：先算 12 步最近镖距 clear*220（坑=-300万），安全权重绝对压倒距离",
+            "sensenova_impl": "bot.cpp:211-249 保命铁律：先算 12 步最近镖距 clear*220（踩坑 -300万），安全权重绝对压倒距离",
             "kimi_impl": "player.cpp:147-188 综合生存分与击杀/距离加权，乱战残血更容易互换阵亡",
             "tactical_impact": f"混战得分冲到 {nova_res['ratings']['ffa']:.1f}（全榜第 10），正赢 DeepSeek ({ds_f}) 与 Kimi ({km_f})",
         },
         {
             "dimension": "出手门限与提前量",
-            "sensenova_impl": "bot.cpp:76-80 & 273-293 维护 oppActivity 动态门限（激进对手 2.8m、保守 5.2m）+ 提前量 ×0.75 阻尼",
+            "sensenova_impl": "bot.cpp:76-80 & 273-293 按对手爱不爱甩镖动态憋镖（激进 2.8m、稳健 5.2m）+ 提前量打 75 折",
             "kimi_impl": "player.cpp:138 & 306 在 5.0–5.4m 积极先手，擅长 1v1 压制但混战易暴露 20 步空手窗口",
             "tactical_impact": f"大样本 1v1 对 Kimi {km_d}（短于 416 局小样本），但混战 {km_f} 稳压，1v1 还啃下 Astra {as_d}",
         },
@@ -171,7 +171,7 @@ def main():
 
 ## 1. 全榜 14 人代码规模与性能对比
 
-- **Nova 娘（SenseNova 6.9 Flash）**：`{nova_lines}` 行 C++17（全榜 14 人最短），Windows 官方 `{total_games}` 局（一对一 `{duel_games}` + 四人局 `{ffa_games}`）第 0 步 `{first_ms:.2f} ms`，常规单步最高 **`{max_ms:.2f} ms`**，**0 超时 / 0 非法输出 / 0 崩溃**。
+- **SenseNova（SenseNova 6.9 Flash）**：`{nova_lines}` 行 C++17（全榜 14 人最短），Windows 官方 `{total_games}` 局（一对一 `{duel_games}` + 四人局 `{ffa_games}`）第 0 步 `{first_ms:.2f} ms`，常规单步最高 **`{max_ms:.2f} ms`**，**0 超时 / 0 非法输出 / 0 崩溃**。
 - **实力值拆分**：总评 **{nova_res['rating']:.1f}（第 12 / 14 名）**，其中一对一 **{nova_res['ratings']['duel']:.1f}**，而**四人混战飙升至 {nova_res['ratings']['ffa']:.1f}（反超千问 `-76.1` 与 Kimi `-83.0`，冲进全榜第 10）**。
 - 前五短代码选手：{', '.join(f"{r['name']}({r['cpp_lines']}行)" for r in short_list[:5])}。
 
@@ -182,7 +182,7 @@ def main():
   - 但在**四人混战**中，298 行憋镖流反而全面反杀前排：**正赢第 6 名 Gemini 4 Hydrogen `{hy_f}`（51.0%）、第 9 名 DeepSeek `{ds_f}`（50.5%）、第 10 名 Kimi `{km_f}`（54.2%）**，稳稳双杀 MiMo 与豆包，甚至在 1v1 对榜首 **GPT-6.2 Astra** 破零拿下一胜（`{as_d}`，混战 `{as_f}`）！
 - **核心机制解释**：
   1. Kimi 与多数高排位选手更依赖激进先手（`player.cpp:138, 306`），在 1v1 单挑占便宜，但四人同场每扔一镖都有约 20 步空手真空期；
-  2. Nova 娘在 `bot.cpp:76-80, 275` 通过 `oppActivity` 收紧门限、靠 `bot.cpp:110-115` 持镖格挡 + `bot.cpp:232` `clear*220` 词典序走位避开第一波混战火力，再用 `bot.cpp:276`（`!armedSoon`）+ `0.75×` 提前量收割空手残局！
+  2. SenseNova 在 `bot.cpp:76-80, 275` 通过 `oppActivity` 收紧门限、靠 `bot.cpp:110-115` 持镖格挡 + `bot.cpp:232` `clear*220` 保命铁律走位避开第一波混战火力，再用 `bot.cpp:276`（`!armedSoon`）+ 七五折提前量收割空手残局！
 """
     (OUT_DIR / "REPORT.md").write_text(report, encoding="utf-8")
     print(report)

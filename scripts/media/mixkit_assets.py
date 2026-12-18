@@ -35,6 +35,9 @@ SFX_CATALOG = {
     2884: ("water_splash", "Funny cartoon splash"),
     1687: ("metal_impact", "Dramatic metal explosion impact"),
     2980: ("metal_clang", "Factory metal hard hit"),
+    2945: ("twig_break", "Twig breaking"),
+    2943: ("branch_break", "Tree branch brake"),
+    1311: ("water_splash_real", "Water splash"),
 }
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"}

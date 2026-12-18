@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""第三步：生成第 9 集 EP14 工业级配音（旁白 Charon + Nova 娘独立女声，强制禁用降速违禁词）。"""
+"""第三步：生成第 9 集 EP14 工业级配音（旁白 Charon + SenseNova 及客串 AI 娘独立女声，强制禁用降速违禁词）。"""
 from __future__ import annotations
 
 import sys

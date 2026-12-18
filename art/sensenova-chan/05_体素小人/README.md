@@ -8,6 +8,6 @@
 
 1. 将本目录的 `sensenova.py` 拷贝到 `meow-ai-arena/boomerang/renderer/src/voxchars/sensenova.py`。
 2. 在 `voxchars/__init__.py` 的 `EXTRA` 中加入 `"sensenova"`（如 `EXTRA = ["gemini_s", "sensenova"]`）。
-3. （可选）如需顶栏头像，将 `../06_视频透明立绘与12表情/expressions/SenseNova/头像_方.png` 拷贝至 `boomerang/renderer/assets/avatars/SenseNova.png`（全身透明立绘为 `../06_视频透明立绘与12表情/portraits/SenseNova.png`），并在 `cast.py` 的 `ART12` 与 `ART_TWEAK12` 中新增 `"sensenova"` 条目（或直接运行 `video_ep11/01_export_replays_and_render3d.py` 自动注入）。
+3. （可选）如需顶栏头像，将 `../06_视频立绘与表情/expressions/SenseNova/头像_方.png` 拷贝至 `boomerang/renderer/assets/avatars/SenseNova.png`（全身透明立绘为 `../06_视频立绘与表情/portraits/SenseNova.png`），并在 `cast.py` 的 `ART12` 与 `ART_TWEAK12` 中新增 `"sensenova"` 条目（或直接运行 `video_ep11/01_export_replays_and_render3d.py` 自动注入）。
 
 完成后即可直接用 `--roster sensenova,kimi` 等参数在 Blender 中渲染 Nova 娘专属 3D 对局成片。

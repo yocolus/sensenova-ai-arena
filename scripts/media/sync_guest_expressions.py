@@ -2,9 +2,9 @@
 """从 chen-006/meow-ai-arena 同步客串 AI 娘 MIT 透明底表情差分至 art/guest_expressions/。
 
 支持：
-- art/v2/expressions/{DeepSeek,Kimi,Opus,Grok,MiMo,Qwen}/（自动去掉 01_..12_ 前缀）
+- art/v2/expressions/{DeepSeek,Kimi,Opus,Grok,MiMo,Qwen,Gemini,GLM}/（自动去掉 01_..12_ 前缀）
 - art/expressions/{GPT_大_Astra -> Astra, GPT_小_Sol -> Sol}/
-- 自动生成 art/guest_expressions/ATTRIBUTIONS.md（含小叶子XIYZ、喵喵 MIT 与原仓链接）
+- 自动生成 art/guest_expressions/ATTRIBUTIONS.md（含小叶子XIYZ、喵了个猫了个咪了个猫 MIT 与原仓链接）
 - 若豆包未收录于原仓，写入说明允许用户自行放入 art/guest_expressions/豆包/
 """
 from __future__ import annotations
@@ -22,7 +22,7 @@ OUT_ROOT = ROOT / "art" / "guest_expressions"
 REPO = "chen-006/meow-ai-arena"
 RAW_BASE = f"https://raw.githubusercontent.com/{REPO}/main"
 
-V2_ROLES = ["DeepSeek", "Kimi", "Opus", "Grok", "MiMo", "Qwen"]
+V2_ROLES = ["DeepSeek", "Kimi", "Opus", "Grok", "MiMo", "Qwen", "Gemini", "GLM"]
 V1_ROLE_MAP = {
     "Astra": "GPT_大_Astra",
     "Sol": "GPT_小_Sol",
@@ -41,9 +41,10 @@ ATTRIBUTIONS_TEXT = """# 客串 AI 娘立绘与表情差分署名说明（MIT Li
 
 ## 说明
 
-- `DeepSeek/`、`Kimi/`、`Opus/`、`Grok/`、`MiMo/`、`Qwen/` 同步自原仓 `art/v2/expressions/`（已去掉文件名前的 `01_`–`12_` 序号前缀，方便按表情名直接索引）。
+- `DeepSeek/`、`Kimi/`、`Opus/`、`Grok/`、`MiMo/`、`Qwen/`、`Gemini/`、`GLM/` 同步自原仓 `art/v2/expressions/`（已去掉文件名前的 `01_`–`12_` 序号前缀，方便按表情名直接索引）。
 - `Astra/`、`Sol/` 同步自原仓 `art/expressions/GPT_大_Astra/` 与 `GPT_小_Sol/`。
 - `豆包/` 同步自原仓 `art/outfits/elevator/豆包/格子衫/`（已去掉 `01_`–`12_` 前缀，齐套 12 表情透明底 PNG）。
+- `混元/`（腾讯混元 Hy4）：设计基准与原图立绘作者为 **ZipZipPipe**（Pixiv [150718881](https://www.pixiv.net/artworks/150718881) P4，经开源归档 [`shuaizenge/ai-girls`](https://github.com/shuaizenge/ai-girls) 收录，依据作者公开分享与二创声明 `author_sharing_statement` 规范署名使用；本地已做白底抠图与头像裁切）。
 """
 
 

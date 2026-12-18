@@ -255,7 +255,7 @@ def score_candidate(clip_id: str, s: dict) -> float:
         win_match = 100 if (nova_rank == 2 and s["nova_cause"] in (1, 2)) else -50
         return win_match + dur_score + min(steps, 220) * 0.15 + action_bonus
 
-    # 其余 5 个槽位均要求 Nova 娘胜出（第 1 名）
+    # 其余 5 个槽位均要求 SenseNova 胜出（第 1 名）
     win_match = 120 if nova_rank == 1 else -150
     kill_bonus = kills * 25
     # 避免纯对手无厘头自杀落坑（优先飞镖/挥砍正杀）

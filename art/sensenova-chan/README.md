@@ -10,13 +10,13 @@
 
 | 目录 | 数量 | 文件列表 |
 |---|---:|---|
-| `参考原图/` | 1 | `原图_立绘_正面.webp` |
-| `01_三视图/` | 4 | `A01_三视图_正面.png`、`A02_三视图_左侧.png`、`A03_三视图_背面.png`、`Q版_二头身三视图.png`（二头身 Q 版三视图） |
+| `00_参考原图/` | 1 | `原图_立绘_正面.webp` |
+| `01_三视图/` | 10 | `A01_三视图_正面.png`、`A02_三视图_左侧.png`、`A03_三视图_背面.png`、`A04_三视图_Q版二头身.png`（二头身 Q 版三视图）、`A04_Q版侧身_透明.png`、`A04_Q版走路序列帧/`（4 帧迈腿走路透明序列帧 `walk_01..04.png` + 原表） |
 | `02_表情/` | 4 | `B01_表情_自然微笑.png`、`B02_表情_认真.png`、`B03_表情_小得意.png`、`B04_表情_委屈.png` |
 | `03_服装/` | 3 | `C01_服装_红袖纯白实验大褂.png`、`C02_服装_白衬衫领带背带短裤.png`、`C03_服装_不对称长袜绯红短靴.png` |
 | `04_道具细节/` | 2 | `D01_道具_发卡取景框像素吊坠.png`、`D02_道具_圆绒兽耳环纹大尾.png` |
 | `05_体素小人/` | 4 | `sensenova.py`、`sensenova_voxel.json`、`sensenova_voxel_preview.png`、`README.md` |
-| `06_视频透明立绘与12表情/` | 22 | `portraits/SenseNova.png`（1672×941）、`portraits/SenseNova_小.png`（小版常服 Q 立绘）、`SenseNova_小_官方同框对比.jpg`、`expressions/SenseNova/`（16 张 768×768 透明表情 + 方圆头像）、`预览_总览.jpg` |
+| `06_视频立绘与表情/` | 22 | `portraits/SenseNova.png`（1672×941）、`portraits/SenseNova_小.png`（小版常服 Q 立绘）、`SenseNova_小_官方同框对比.jpg`、`expressions/SenseNova/`（16 张 768×768 透明表情 + 方圆头像）、`预览_总览.jpg` |
 | 根目录 | 3 | `repo_banner_wallpaper.jpg`、`完整设定图_总览.jpg`、`制作清单.json` |
 
 ## 设计由来

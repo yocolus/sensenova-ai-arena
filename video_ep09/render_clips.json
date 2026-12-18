@@ -2,122 +2,517 @@
   "fade": 0,
   "clips": [
     {
-      "name": "clip01_L1_pass",
+      "name": "clip_cold_l2_boom",
+      "file": "../replays/L2_sensenova_fail_collapse.json",
+      "t0": 0.0,
+      "t1": 2.2,
+      "title": "",
+      "sub": "",
+      "build": {"pre": 1.4, "dist0": 1.8, "pitch0": 0.55, "yaw0": -0.45, "tags": false},
+      "speed": 0.82,
+      "breakGlow": {"color": "#ffd040", "dur": 0.45, "k": 3.5},
+      "slow": [
+        {"a": 0.75, "b": 1.55, "rate": 0.32, "zoom": 0.68}
+      ],
+      "cam": {
+        "fill": 0.88,
+        "push": 0.14,
+        "track": {"v": 0, "t0": 0.1, "t1": 1.8, "w": 0.55, "wy": 0.25},
+        "shake": [
+          {"t": 0.80, "amp": 0.85, "dur": 0.55, "freq": 26}
+        ]
+      },
+      "flash": [
+        {"t": 0.80, "dur": 0.16, "a": 0.72, "color": "#fff5e0"}
+      ],
+      "hud": false,
+      "bg": "canyon"
+    },
+    {
+      "name": "clip_cold_l4_flip",
+      "file": "../replays/L4_sensenova_flip.json",
+      "t0": 1.6,
+      "t1": 4.9,
+      "title": "",
+      "sub": "",
+      "build": false,
+      "slow": [
+        {"a": 2.05, "b": 3.30, "rate": 0.45, "zoom": 0.74}
+      ],
+      "cam": {
+        "fill": 0.82,
+        "push": 0.12,
+        "keys": [
+          {"t": 1.6, "yaw": 0.26, "pitch": 0.24},
+          {"t": 3.6, "yaw": -0.06, "pitch": 0.14}
+        ],
+        "shake": [
+          {"t": 2.10, "amp": 0.70, "dur": 0.45, "freq": 22}
+        ]
+      },
+      "flash": [
+        {"t": 2.10, "dur": 0.14, "a": 0.60, "color": "#e0f2fe"}
+      ],
+      "hud": false,
+      "bg": "bay"
+    },
+    {
+      "name": "clip_cold_opus_impact",
+      "file": "../replays/L7_overtime_def_vs_opus.json",
+      "t0": 4.5,
+      "t1": 8.6,
+      "title": "",
+      "sub": "",
+      "build": false,
+      "speed": 0.88,
+      "cutaway": [
+        {"t": 4.6, "a": 0.26},
+        {"t": 7.6, "a": 1.0}
+      ],
+      "sabHi": true,
+      "breakGlow": {"color": "#ffd040", "dur": 0.40, "k": 3.2},
+      "slow": [
+        {"a": 5.45, "b": 6.50, "rate": 0.30, "zoom": 0.65}
+      ],
+      "cam": {
+        "fill": 0.88,
+        "push": 0.14,
+        "track": {"v": 0, "t0": 4.5, "t1": 7.8, "w": 0.68, "wy": 0.22},
+        "shake": [
+          {"t": 5.65, "amp": 0.88, "dur": 0.55, "freq": 25}
+        ]
+      },
+      "impact": [
+        {"t": 5.65, "v": 0, "dur": 0.75, "r": 500, "down": true}
+      ],
+      "flash": [
+        {"t": 5.65, "dur": 0.16, "a": 0.78, "color": "#ffffff"}
+      ],
+      "hud": false,
+      "bg": "bay"
+    },
+    {
+      "name": "clip01_L1_intro_flyover",
       "file": "../replays/L1_sensenova_s3.json",
       "t0": 0.0,
-      "t1": 8.0,
-      "title": "L1 小水沟 · 4817.80 / 10000",
-      "sub": "SenseNova 6.9 Flash · 72.85 分（正赛 49 版）",
-      "build": true,
-      "slow": true,
+      "t1": 5.0,
+      "title": "",
+      "sub": "",
+      "build": {"pre": 2.2, "dist0": 2.2, "pitch0": 0.74, "yaw0": -0.75, "tags": false},
+      "speed": 1.0,
+      "slow": false,
+      "cam": {
+        "fill": 0.78,
+        "push": 0.08,
+        "keys": [
+          {"t": 0.0, "yaw": -0.22, "pitch": 0.20},
+          {"t": 5.0, "yaw": 0.18, "pitch": 0.14}
+        ]
+      },
       "hud": true,
       "bg": "river"
     },
     {
-      "name": "clip02_L2_canyon_van",
+      "name": "clip_sense_intro_broll",
       "file": "../replays/L2_sensenova_s2.json",
-      "t0": 0.5,
-      "t1": 10.5,
-      "title": "L2 大峡谷 · 国产五强第 1",
-      "sub": "17827.66 / 26000 · 59.55 分",
+      "t0": 6.2,
+      "t1": 10.8,
+      "title": "",
+      "sub": "",
       "build": false,
-      "slow": true,
-      "peakSlow": {
-        "rate": 0.35,
-        "pre": 0.5,
-        "post": 0.8,
-        "zoom": 1.18
+      "speed": 1.0,
+      "slow": false,
+      "cam": {
+        "fill": 0.84,
+        "push": 0.08,
+        "keys": [
+          {"t": 6.2, "yaw": -0.18, "pitch": 0.18},
+          {"t": 10.8, "yaw": 0.16, "pitch": 0.12}
+        ]
+      },
+      "hud": false,
+      "bg": "canyon"
+    },
+    {
+      "name": "clip00a_L1_fail_collapse_v4",
+      "file": "../replays/L1_sensenova_fail_collapse.json",
+      "t0": 0.0,
+      "t1": 5.4,
+      "title": "",
+      "sub": "",
+      "build": {"pre": 2.6, "dist0": 2.0, "pitch0": 0.70, "yaw0": -0.58, "tags": true},
+      "speed": 0.92,
+      "breakGlow": {"color": "#ffd040", "dur": 0.45, "k": 3.4},
+      "slow": [
+        {"a": 1.05, "b": 1.85, "rate": 0.35, "zoom": 0.74},
+        {"a": 3.70, "b": 4.45, "rate": 0.45, "zoom": 0.80}
+      ],
+      "cam": {
+        "fill": 0.84,
+        "push": 0.08,
+        "keys": [
+          {"t": 0.0, "yaw": -0.22, "pitch": 0.18},
+          {"t": 5.4, "yaw": 0.10, "pitch": 0.14}
+        ],
+        "shake": [
+          {"t": 1.10, "amp": 0.32, "dur": 0.42, "freq": 22}
+        ]
+      },
+      "hud": true,
+      "bg": "river"
+    },
+    {
+      "name": "clip01a_L1_build_reply",
+      "file": "../replays/L1_sensenova_s3.json",
+      "t0": 0.0,
+      "t1": 2.6,
+      "title": "",
+      "sub": "",
+      "build": {"pre": 2.5, "dist0": 2.0, "pitch0": 0.68, "yaw0": -0.42, "tags": false},
+      "speed": 1.0,
+      "slow": false,
+      "cam": {
+        "fill": 0.76,
+        "push": 0.06,
+        "keys": [
+          {"t": 0.0, "yaw": -0.32, "pitch": 0.22},
+          {"t": 2.6, "yaw": 0.05, "pitch": 0.16}
+        ]
+      },
+      "hud": true,
+      "bg": "river"
+    },
+    {
+      "name": "clip01b_L1_truss_track",
+      "file": "../replays/L1_sensenova_s3.json",
+      "t0": 2.4,
+      "t1": 9.9,
+      "title": "",
+      "sub": "",
+      "build": false,
+      "speed": 0.76,
+      "cutaway": [
+        {"t": 3.4, "a": 0.35},
+        {"t": 7.6, "a": 1.0}
+      ],
+      "slow": false,
+      "cam": {
+        "fill": 0.90,
+        "push": 0.08,
+        "track": {"v": 0, "t0": 3.0, "t1": 8.4, "w": 0.85, "wy": 0.25},
+        "keys": [
+          {"t": 2.4, "yaw": -0.14, "pitch": 0.14},
+          {"t": 9.9, "yaw": 0.16, "pitch": 0.16}
+        ]
+      },
+      "hud": true,
+      "bg": "river"
+    },
+    {
+      "name": "clip01c_L1_wide_rank",
+      "file": "../replays/L1_sensenova_s3.json",
+      "t0": 5.3,
+      "t1": 10.0,
+      "title": "",
+      "sub": "",
+      "build": false,
+      "speed": 0.84,
+      "slow": false,
+      "cam": {
+        "fill": 0.74,
+        "push": 0.05,
+        "tx": 9.5,
+        "yaw": 0.26,
+        "pitch": 0.28
+      },
+      "hud": true,
+      "bg": "river"
+    },
+    {
+      "name": "clip07_L7_ironbox_v4",
+      "file": "../replays/L7_atk_sol62_vs_sensenova.json",
+      "t0": 0.0,
+      "t1": 7.5,
+      "title": "",
+      "sub": "",
+      "build": false,
+      "speed": 0.56,
+      "sabHi": true,
+      "cutaway": [
+        {"t": 1.5, "a": 0.36},
+        {"t": 5.6, "a": 1.0}
+      ],
+      "slow": false,
+      "cam": {
+        "fill": 0.84,
+        "push": 0.08,
+        "track": {"v": 0, "t0": 0.8, "t1": 6.6, "w": 0.78, "wy": 0.22},
+        "keys": [
+          {"t": 0.0, "yaw": -0.18, "pitch": 0.18},
+          {"t": 7.5, "yaw": 0.18, "pitch": 0.14}
+        ]
+      },
+      "hud": true,
+      "bg": "bay"
+    },
+    {
+      "name": "clip00b_L2_fail_collapse_v4",
+      "file": "../replays/L2_sensenova_fail_collapse.json",
+      "t0": 0.0,
+      "t1": 4.2,
+      "title": "",
+      "sub": "",
+      "build": {"pre": 5.0, "dist0": 2.4, "pitch0": 0.72, "yaw0": -0.65, "tags": false},
+      "speed": 0.65,
+      "breakGlow": {"color": "#ffd040", "dur": 0.48, "k": 3.8},
+      "slow": [
+        {"a": 0.75, "b": 1.65, "rate": 0.25, "zoom": 0.70}
+      ],
+      "cam": {
+        "fill": 0.86,
+        "push": 0.08,
+        "keys": [
+          {"t": 0.0, "yaw": -0.22, "pitch": 0.18},
+          {"t": 6.4, "yaw": 0.10, "pitch": 0.13}
+        ],
+        "shake": [
+          {"t": 0.80, "amp": 0.45, "dur": 0.55, "freq": 24}
+        ]
+      },
+      "flash": [
+        {"t": 0.80, "dur": 0.16, "a": 0.55, "color": "#fff5e0"}
+      ],
+      "hud": true,
+      "bg": "canyon"
+    },
+    {
+      "name": "clip02_L2_canyon_van_v4",
+      "file": "../replays/L2_sensenova_s2.json",
+      "t0": 0.0,
+      "t1": 11.1,
+      "title": "",
+      "sub": "",
+      "build": {"pre": 2.6, "dist0": 2.2, "pitch0": 0.68, "yaw0": -0.50, "tags": false},
+      "speed": 0.96,
+      "slow": false,
+      "cam": {
+        "fill": 0.74,
+        "push": 0.06,
+        "track": {"v": 0, "t0": 6.2, "t1": 10.6, "w": 0.72, "wy": 0.20},
+        "keys": [
+          {"t": 0.0, "tx": 17.5, "yaw": 0.16, "pitch": 0.20},
+          {"t": 7.8, "tx": 16.5, "yaw": -0.05, "pitch": 0.15},
+          {"t": 11.1, "tx": 10.0, "yaw": -0.18, "pitch": 0.14}
+        ]
       },
       "hud": true,
       "bg": "canyon"
     },
     {
-      "name": "clip03_L3_rush_hour",
-      "file": "../replays/L3_sensenova_s3.json",
-      "t0": 0.5,
-      "t1": 12.0,
-      "title": "L3 早高峰 · 17880.55 / 18000",
-      "sub": "离超预算仅差 119.45 · 44.56 分",
+      "name": "clip00c_L3_fail_rush_chaos_v4",
+      "file": "../replays/L3_sensenova_fail_rush_chaos.json",
+      "t0": 2.8,
+      "t1": 10.9,
+      "title": "",
+      "sub": "",
       "build": false,
-      "slow": false,
+      "speed": 0.80,
+      "breakGlow": {"color": "#ffd040", "dur": 0.42, "k": 3.4},
+      "slow": [
+        {"a": 5.75, "b": 7.35, "rate": 0.40, "zoom": 0.78},
+        {"a": 8.15, "b": 8.85, "rate": 0.45, "zoom": 0.84}
+      ],
+      "cam": {
+        "fill": 0.84,
+        "push": 0.08,
+        "keys": [
+          {"t": 2.8, "yaw": -0.20, "pitch": 0.20},
+          {"t": 6.5, "yaw": 0.0, "pitch": 0.13},
+          {"t": 10.9, "yaw": 0.18, "pitch": 0.15}
+        ],
+        "shake": [
+          {"t": 5.83, "amp": 0.40, "dur": 0.50, "freq": 24}
+        ]
+      },
       "hud": true,
-      "bg": "river"
+      "bg": "bay"
     },
     {
-      "name": "clip04_L4_hydraulic_flip",
+      "name": "clip03_L3_rush_hour_v4",
+      "file": "../replays/L3_sensenova_s3.json",
+      "t0": 2.6,
+      "t1": 11.4,
+      "title": "",
+      "sub": "",
+      "build": false,
+      "speed": 1.0,
+      "slow": false,
+      "cam": {
+        "fill": 0.84,
+        "push": 0.06,
+        "keys": [
+          {"t": 2.6, "yaw": -0.25, "pitch": 0.18},
+          {"t": 11.4, "yaw": 0.22, "pitch": 0.13}
+        ]
+      },
+      "hud": true,
+      "bg": "bay"
+    },
+    {
+      "name": "clip04a_L4_flip_start_v4",
       "file": "../replays/L4_sensenova_flip.json",
       "t0": 0.0,
-      "t1": 7.5,
-      "title": "L4 过船 · 液压桥开机 3 秒自翻入水",
-      "sub": "未提交（正赛 3 版尝试归档实拍）",
-      "build": false,
-      "slow": true,
+      "t1": 7.0,
+      "title": "",
+      "sub": "",
+      "build": {"pre": 3.6, "dist0": 2.1, "pitch0": 0.68, "yaw0": -0.55, "tags": false},
+      "speed": 1.0,
+      "breakGlow": {"color": "#ffd040", "dur": 0.45, "k": 3.5},
+      "slow": [
+        {"a": 2.05, "b": 3.45, "rate": 0.42, "zoom": 0.76}
+      ],
+      "cam": {
+        "fill": 0.78,
+        "push": 0.06,
+        "keys": [
+          {"t": 0.0, "yaw": -0.18, "pitch": 0.18},
+          {"t": 7.6, "yaw": 0.14, "pitch": 0.14}
+        ],
+        "shake": [
+          {"t": 2.10, "amp": 0.28, "dur": 0.40, "freq": 20}
+        ]
+      },
       "hud": true,
       "bg": "bay"
     },
     {
-      "name": "clip05_L7_def_vs_deepseek",
-      "file": "../replays/L7_def_sensenova_vs_deepseek.json",
-      "t0": 0.5,
-      "t1": 24.0,
-      "title": "L7 正赛守桥 · Nova 娘 vs DeepSeek 捣蛋车",
-      "sub": "4 层桁架 244 杆（23841.52）· 守住 5/9",
+      "name": "clip04b_L4_cars_plunge_v4",
+      "file": "../replays/L4_sensenova_flip.json",
+      "t0": 19.4,
+      "t1": 23.9,
+      "title": "",
+      "sub": "",
       "build": false,
-      "slow": true,
-      "hud": true,
-      "bg": "bay"
-    },
-    {
-      "name": "clip06_L7_main_analysis",
-      "file": "../replays/L7_def_sensenova_vs_opus_main.json",
-      "t0": 0.5,
-      "t1": 12.0,
-      "title": "L7 受力透视 · 正赛 4 层桥 vs Opus 重锤",
-      "sub": "红拉蓝压透视 · 断杆 54 根被攻破",
-      "build": false,
-      "slow": true,
-      "analysis": true,
-      "hud": true,
-      "bg": "bay"
-    },
-    {
-      "name": "clip07_L7_atk_box_vs_sol62",
-      "file": "../replays/L7_atk_sol62_vs_sensenova.json",
-      "t0": 0.5,
-      "t1": 11.0,
-      "title": "L7 进攻 · 943 块小铁盒 vs Sol 6.2",
-      "sub": "6 根钢杆 · 5.6 秒平安到岸 · 攻 0/9",
-      "build": false,
+      "speed": 1.0,
       "slow": false,
+      "cam": {
+        "fill": 0.80,
+        "push": 0.06,
+        "keys": [
+          {"t": 19.4, "yaw": 0.28, "pitch": 0.19},
+          {"t": 23.9, "yaw": 0.10, "pitch": 0.14}
+        ]
+      },
       "hud": true,
       "bg": "bay"
     },
     {
-      "name": "clip08_L2_overtime_canyon",
-      "file": "../replays/L2_overtime_s2.json",
-      "t0": 0.5,
-      "t1": 10.0,
-      "title": "番外 L2 大峡谷 · 贪心删杆压价 9%",
-      "sub": "16294.28 / 26000 · 65.16 分",
+      "name": "clip07b_L7_atk_quiet_cross_v4",
+      "file": "../replays/L7_atk_sol62_vs_sensenova.json",
+      "t0": 0.0,
+      "t1": 10.6,
+      "title": "",
+      "sub": "",
       "build": false,
-      "slow": true,
+      "speed": 0.96,
+      "sabHi": true,
+      "slow": false,
+      "cam": {
+        "fill": 0.80,
+        "push": 0.06,
+        "keys": [
+          {"t": 0.0, "yaw": -0.16, "pitch": 0.18},
+          {"t": 10.6, "yaw": 0.18, "pitch": 0.13}
+        ]
+      },
+      "hud": true,
+      "bg": "bay"
+    },
+    {
+      "name": "clip07c_L7_atk_convoy_v4",
+      "file": "../replays/L7_atk_sol62_vs_sensenova.json",
+      "t0": 17.8,
+      "t1": 21.6,
+      "title": "",
+      "sub": "",
+      "build": false,
+      "speed": 1.0,
+      "slow": false,
+      "cam": {
+        "fill": 0.80,
+        "push": 0.05,
+        "keys": [
+          {"t": 17.8, "yaw": -0.12, "pitch": 0.16},
+          {"t": 21.6, "yaw": 0.14, "pitch": 0.13}
+        ]
+      },
+      "hud": true,
+      "bg": "bay"
+    },
+    {
+      "name": "clip08_L2_overtime_canyon_v4",
+      "file": "../replays/L2_overtime_s2.json",
+      "t0": 0.0,
+      "t1": 11.1,
+      "title": "",
+      "sub": "",
+      "build": {"pre": 2.4, "dist0": 2.1, "pitch0": 0.68, "yaw0": -0.52, "tags": false},
+      "speed": 0.98,
+      "slow": false,
+      "cam": {
+        "fill": 0.82,
+        "push": 0.08,
+        "track": {"v": 0, "t0": 2.8, "t1": 9.8, "w": 0.72, "wy": 0.20},
+        "keys": [
+          {"t": 0.0, "yaw": -0.22, "pitch": 0.18},
+          {"t": 11.1, "yaw": 0.18, "pitch": 0.13}
+        ]
+      },
       "hud": true,
       "bg": "canyon"
     },
     {
-      "name": "clip09_L7_overtime_vs_opus",
-      "file": "../replays/L7_overtime_def_vs_opus.json",
-      "t0": 0.5,
-      "t1": 24.0,
-      "title": "番外 L7 · 3 层轻量化新桥硬抗 Opus 5.5",
-      "sub": "20470.88（169 杆）· 97.9% 极限受压 0 断杆 · 守住 6/9",
+      "name": "clip03_L3_overtime_trim_v4",
+      "file": "../replays/L3_sensenova_s3.json",
+      "t0": 5.2,
+      "t1": 12.2,
+      "title": "",
+      "sub": "",
       "build": false,
-      "slow": true,
-      "peakSlow": {
-        "rate": 0.25,
-        "pre": 0.6,
-        "post": 0.9,
-        "zoom": 1.25
+      "speed": 1.0,
+      "slow": false,
+      "cam": {
+        "fill": 0.84,
+        "push": 0.08,
+        "keys": [
+          {"t": 5.2, "yaw": 0.22, "pitch": 0.18},
+          {"t": 12.2, "yaw": -0.18, "pitch": 0.13}
+        ]
+      },
+      "hud": true,
+      "bg": "bay"
+    },
+    {
+      "name": "clip06_L7_main_analysis_v4",
+      "file": "../replays/L7_def_sensenova_vs_opus_main.json",
+      "analysis": true,
+      "t0": 0.0,
+      "t1": 10.2,
+      "title": "",
+      "sub": "",
+      "build": false,
+      "speed": 0.88,
+      "breakGlow": {"color": "#ffd040", "dur": 0.45, "k": 3.5},
+      "sabHi": true,
+      "slow": false,
+      "cam": {
+        "fill": 0.86,
+        "push": 0.08,
+        "keys": [
+          {"t": 0.0, "yaw": -0.14, "pitch": 0.18},
+          {"t": 5.8, "yaw": 0.0, "pitch": 0.12},
+          {"t": 10.2, "yaw": 0.14, "pitch": 0.14}
+        ]
       },
       "hud": true,
       "bg": "bay"
@@ -125,13 +520,181 @@
     {
       "name": "clip10_L7_overtime_vs_opus_analysis",
       "file": "../replays/L7_overtime_def_vs_opus.json",
-      "t0": 2.0,
-      "t1": 13.0,
-      "title": "番外 L7 受力透视 · 为什么 3 层反而比 4 层更抗锤",
-      "sub": "减重 75 杆 · 自重峰值 95.9%→91.7% · 对 Opus 97.9% 零断杆",
-      "build": false,
-      "slow": true,
       "analysis": true,
+      "t0": 0.0,
+      "t1": 10.2,
+      "title": "",
+      "sub": "",
+      "build": false,
+      "speed": 0.88,
+      "sabHi": true,
+      "slow": false,
+      "cam": {
+        "fill": 0.86,
+        "push": 0.08,
+        "keys": [
+          {"t": 0.0, "yaw": -0.14, "pitch": 0.18},
+          {"t": 5.8, "yaw": 0.0, "pitch": 0.12},
+          {"t": 10.2, "yaw": 0.14, "pitch": 0.14}
+        ]
+      },
+      "hud": true,
+      "bg": "bay"
+    },
+    {
+      "name": "clip06b_L7_main_vs_opus_sync",
+      "file": "../replays/L7_def_sensenova_vs_opus_main.json",
+      "t0": 3.4,
+      "t1": 11.4,
+      "title": "",
+      "sub": "",
+      "build": false,
+      "speed": 1.0,
+      "breakGlow": {"color": "#ffd040", "dur": 0.45, "k": 3.5},
+      "sabHi": true,
+      "slow": [
+        {"a": 5.45, "b": 8.65, "rate": 0.42, "zoom": 0.80}
+      ],
+      "cam": {
+        "fill": 0.88,
+        "push": 0.06,
+        "keys": [
+          {"t": 3.4, "yaw": -0.12, "pitch": 0.14},
+          {"t": 7.4, "yaw": 0.0, "pitch": 0.10},
+          {"t": 11.4, "yaw": 0.12, "pitch": 0.14}
+        ],
+        "shake": [
+          {"t": 5.65, "amp": 0.34, "dur": 0.45, "freq": 22}
+        ]
+      },
+      "hud": true,
+      "bg": "bay"
+    },
+    {
+      "name": "clip09b_L7_overtime_vs_opus_sync",
+      "file": "../replays/L7_overtime_def_vs_opus.json",
+      "t0": 3.4,
+      "t1": 11.4,
+      "title": "",
+      "sub": "",
+      "build": false,
+      "speed": 1.0,
+      "sabHi": true,
+      "slow": [
+        {"a": 5.45, "b": 8.65, "rate": 0.42, "zoom": 0.80}
+      ],
+      "cam": {
+        "fill": 0.88,
+        "push": 0.06,
+        "keys": [
+          {"t": 3.4, "yaw": -0.12, "pitch": 0.14},
+          {"t": 7.4, "yaw": 0.0, "pitch": 0.10},
+          {"t": 11.4, "yaw": 0.12, "pitch": 0.14}
+        ],
+        "shake": [
+          {"t": 5.65, "amp": 0.25, "dur": 0.40, "freq": 20}
+        ]
+      },
+      "impact": [
+        {"t": 5.65, "v": 0, "dur": 0.70, "r": 400, "down": true}
+      ],
+      "hud": true,
+      "bg": "bay"
+    },
+    {
+      "name": "clip09_L7_overtime_hero_v4",
+      "file": "../replays/L7_overtime_def_vs_opus.json",
+      "t0": 4.2,
+      "t1": 13.6,
+      "title": "",
+      "sub": "",
+      "build": false,
+      "speed": 0.92,
+      "cutaway": [
+        {"t": 4.7, "a": 0.28},
+        {"t": 9.6, "a": 1.0}
+      ],
+      "sabHi": true,
+      "peakSlow": {"at": 96, "rate": 0.35, "pre": 0.3, "post": 0.5, "zoom": 0.74},
+      "cam": {
+        "fill": 0.88,
+        "push": 0.08,
+        "keys": [
+          {"t": 4.2, "yaw": -0.14, "pitch": 0.15},
+          {"t": 9.0, "yaw": 0.04, "pitch": 0.11},
+          {"t": 13.6, "yaw": 0.18, "pitch": 0.14}
+        ]
+      },
+      "impact": [
+        {"t": 5.65, "v": 0, "dur": 0.75, "r": 440, "down": true}
+      ],
+      "hud": true,
+      "bg": "bay"
+    },
+    {
+      "name": "clip_cameo_hunyuan_opus_v4",
+      "file": "../replays/L7_cameo_hunyuan_vs_opus.json",
+      "t0": 3.6,
+      "t1": 10.0,
+      "title": "",
+      "sub": "",
+      "build": false,
+      "speed": 1.0,
+      "sabHi": true,
+      "slow": [
+        {"a": 5.3, "b": 6.4, "rate": 0.55, "zoom": 0.78}
+      ],
+      "cam": {
+        "fill": 0.86,
+        "push": 0.06,
+        "keys": [
+          {"t": 3.6, "yaw": -0.14, "pitch": 0.16},
+          {"t": 10.0, "yaw": 0.16, "pitch": 0.13}
+        ]
+      },
+      "hud": true,
+      "bg": "bay"
+    },
+    {
+      "name": "clip_cameo_kimi_l4_v4",
+      "file": "../replays/L4_cameo_kimi_drawbridge.json",
+      "t0": 10.5,
+      "t1": 18.4,
+      "title": "",
+      "sub": "",
+      "build": false,
+      "speed": 1.0,
+      "breakGlow": {"color": "#ffd040", "dur": 0.45, "k": 3.2},
+      "slow": false,
+      "cam": {
+        "fill": 0.84,
+        "push": 0.06,
+        "keys": [
+          {"t": 10.5, "yaw": -0.16, "pitch": 0.22},
+          {"t": 18.4, "yaw": 0.16, "pitch": 0.16}
+        ]
+      },
+      "hud": true,
+      "bg": "bay"
+    },
+    {
+      "name": "clip09c_L7_convoy_victory_v4",
+      "file": "../replays/L7_overtime_def_vs_opus.json",
+      "t0": 17.5,
+      "t1": 22.3,
+      "title": "",
+      "sub": "",
+      "build": false,
+      "speed": 1.0,
+      "slow": false,
+      "cam": {
+        "fill": 0.86,
+        "push": 0.08,
+        "keys": [
+          {"t": 17.5, "yaw": -0.12, "pitch": 0.16},
+          {"t": 22.3, "yaw": 0.16, "pitch": 0.13}
+        ]
+      },
       "hud": true,
       "bg": "bay"
     }

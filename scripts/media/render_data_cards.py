@@ -210,13 +210,13 @@ def make_dual_clock_card(
     img, d = new_canvas(badge, title, subtitle)
     # Left: Brain Clock (Red)
     draw_panel(d, 76, 220, 930, 680, fill="#2A141E", outline=RED_BAD, w=4)
-    d.text((503 * S, 275 * S), "Nova 娘脑内以为的时钟（未敲 date）", fill=RED_BAD, font=font(28, True), anchor="mm")
+    d.text((503 * S, 275 * S), "SenseNova 脑内以为的倒计时（未敲 date）", fill=RED_BAD, font=font(28, True), anchor="mm")
     d.text((503 * S, 445 * S), brain_time, fill=TEXT, font=font(132, True), anchor="mm")
     d.text((503 * S, 595 * S), brain_desc, fill=GOLD, font=font(28, True), anchor="mm")
 
     # Right: System Real Clock (Green)
     draw_panel(d, 990, 220, 1844, 680, fill="#122720", outline=GREEN, w=4)
-    d.text((1417 * S, 275 * S), "系统文件修改真实时间", fill=GREEN, font=font(28, True), anchor="mm")
+    d.text((1417 * S, 275 * S), "赛时真实倒计时", fill=GREEN, font=font(28, True), anchor="mm")
     d.text((1417 * S, 445 * S), real_time, fill=GREEN, font=font(132, True), anchor="mm")
     d.text((1417 * S, 595 * S), real_desc, fill=TEXT, font=font(28, True), anchor="mm")
 
@@ -254,7 +254,7 @@ def render_ep09(out_dir: Path):
 
     cards["card_ep09_hook"] = card_quote_or_hero(
         "第 1 期 · 悬念开场", "少用 50 分钟 · 缺考 3 关 · 进攻 0 分，怎么冲上国产第 1？",
-        "不改裁判、不看源码、0 积分白嫖实测：她一共自己吓自己交卷了六次",
+        "不改裁判、不看源码、原装同口径实测：她一共自己吓自己交卷了六次",
         "50m18s", "浪费大半赛时，番外却扛住 Opus 5.5",
         [
             ("离谱开局", "90 分钟比赛只用 39m42s 就交卷，第 19 分钟糊的小铁盒忘改到最后。"),
@@ -266,28 +266,54 @@ def render_ep09(out_dir: Path):
     )
 
     cards["card_astra63"] = card_quote_or_hero(
-        "EP09 · 开场背景", "2026-12-11 GPT-6.3 Astra 发布 vs 老题重跑",
-        "不是怀旧，主要是 Astra 跑不起，刚好商汤新模型免费",
-        "¥0", "小浣熊客户端限时 0 积分",
+        "EP09 · 开场背景", "GPT-6.3 Astra 刷屏「眩晕瘫坐」 vs 新人踢老馆",
+        "神仙一轮直出看多了有点赛博晕车？换换口味看商汤新人真刀真枪造桥",
+        "换换口味", "从赛博晕车里先喘口气",
         [
-            ("2026-12-11", "GPT-6.3 Astra 发布，全网刷屏，但 API 成本居高不下。"),
-            ("2026-12-14", "商汤发布 日日新 SenseNova 6.9 Flash，小浣熊客户端限时免费白嫖。"),
+            ("2026-12-11", "GPT-6.3 Astra 一发全网排队“眩晕瘫坐”——听声辨字、纯代码手搓清明上河图。"),
+            ("2026-12-14", "商汤发布 日日新 SenseNova 6.9 Flash，小浣熊客户端限时免费开放。"),
             ("同口径规则", "不改物理引擎、不看对手源码、不作弊，真刀真枪插进第 9 集《造桥》官方榜。"),
         ],
         evidence_img=load_raw_evidence(ep_dir, "card_astra63"),
     )
 
-    cards["card_raccoon_0pts"] = card_quote_or_hero(
+    # Grand debut hero card (static fallback; Playwright 30fps renders animated 6s PV MP4)
+    debut_img, debut_d = new_canvas("EP09 · 新造型华丽登场", "商汤日日新 SenseNova 6.9 Flash", "全新原创角色造型（Nova 娘）首次登场《AI 算法对抗大赛》")
+    draw_panel(debut_d, 76, 220, 920, 960, fill=PANEL, outline=CRIMSON, w=3)
+    debut_d.text((120 * S, 290 * S), "SenseNova 6.9 Flash", fill=GOLD, font=font(54, True))
+    debut_d.text((120 * S, 370 * S), "商汤日日新 · 2026-12-14 发布 · 限时免费", fill=CYAN, font=font(30, True))
+    for i, (k, v) in enumerate([
+        ("视觉特征", "深紫红挑染长发 · 商汤 ∞ 红发卡 · 浣熊圆耳环纹尾"),
+        ("角色穿搭", "红袖口科研白大褂 + 校园风衬衫领带背带短裤"),
+        ("赛场规格", "原装 Linux 物理引擎 · 不改裁判 · 不看源码"),
+    ]):
+        yy = 455 + i * 155
+        draw_panel(debut_d, 115, yy, 880, yy + 130, fill=PANEL_ALT, outline=BORDER)
+        debut_d.text((145 * S, (yy + 42) * S), k, fill=GOLD, font=font(28, True))
+        debut_d.text((145 * S, (yy + 92) * S), v, fill=TEXT, font=font(24, False))
+    draw_panel(debut_d, 960, 220, 1844, 960, fill="#241326", outline=CRIMSON, w=3)
+    full_portrait = ROOT / "art/sensenova-chan/06_视频立绘与表情/portraits/SenseNova.png"
+    if full_portrait.is_file():
+        fp = Image.open(full_portrait).convert("RGBA")
+        scale = min(840 * S / max(1, fp.width), 720 * S / max(1, fp.height))
+        nw, nh = int(fp.width * scale), int(fp.height * scale)
+        rs = fp.resize((nw, nh), Image.Resampling.LANCZOS)
+        tmp = debut_img.convert("RGBA")
+        tmp.alpha_composite(rs, (960 * S + (884 * S - nw) // 2, 956 * S - nh))
+        debut_img = tmp.convert("RGB")
+    cards["card_sensenova_debut"] = debut_img
+
+    cards["card_client_errors_free"] = card_quote_or_hero(
         "EP09 · 实跑档案", "商汤日日新 SenseNova 6.9 Flash · 客户端实录",
-        "模型本体：SenseNova 6.9 Flash ｜ 运行端：商汤小浣熊（消耗 0 积分）",
-        "0 积分", "开局先卡 8 分钟服务器",
+        "模型本体：SenseNova 6.9 Flash ｜ 运行端：商汤小浣熊（限时免费）",
+        "免费", "开局先卡 8 分钟服务器",
         [
             ("报错现场", "客户端连拦三次「请先读取原文件」，自写 Python 解压脚本绕过开跑。"),
             ("全天一口价", "公开定价：全天统一 ¥1/M 输入 · ¥4/M 输出（高峰期不翻倍）。"),
             ("视觉系底色", "敞穿科研白大褂 + 红金 ∞ 发卡，嘴上实在、强迫症动手贼快。"),
         ],
         accent=CYAN,
-        evidence_img=load_raw_evidence(ep_dir, "card_raccoon_0pts"),
+        evidence_img=load_raw_evidence(ep_dir, "card_client_errors_free"),
     )
 
     # Bubble comparison
@@ -304,7 +330,7 @@ def render_ep09(out_dir: Path):
     draw_panel(d, 1040, 380, 1784, 760, fill="#2A1525", outline=CRIMSON, w=3)
     d.text((1412 * S, 495 * S), "SenseNova 6.9 Flash", fill=TEXT, font=font(46, True), anchor="mm")
     d.text((1412 * S, 575 * S), "商汤日日新 · 老牌视觉大厂", fill=CYAN, font=font(30, True), anchor="mm")
-    d.text((1412 * S, 660 * S), "“放眼国产闭源，可能真是数一数二的（笑）”", fill=GOLD, font=font(28, True), anchor="mm")
+    d.text((1412 * S, 660 * S), "“留在国产闭源桌上的，没准还真数一数二（笑）”", fill=GOLD, font=font(26, True), anchor="mm")
     d.text((1412 * S, 860 * S), "另有：豆包 Seed-Evolving / 腾讯混元 Hy4", fill=MUTED, font=font(24, False), anchor="mm")
     cards["card_closed_source_bubble"] = img
 
@@ -314,74 +340,74 @@ def render_ep09(out_dir: Path):
         "90:00", "官方倒计时上限",
         [
             ("原话提示", "“赛时不提供自动提示，请随时用 date 命令确认已用时间与截止时刻。”"),
-            ("实际操作", "Nova 娘全程没有敲过一次 date，完全凭直觉心算当前几点钟。"),
+            ("实际操作", "SenseNova 全程没有敲过一次 date，完全凭直觉心算比赛还剩多久。"),
             ("后果伏笔", "这一念之差，直接导致正赛与番外合计六次自己吓自己交卷。"),
         ],
         accent=GOLD,
     )
 
     cards["card_panic1_1714"] = card_quote_or_hero(
-        "EP09 · 犯罪现场 #1", "开局 19 分钟，凭空脑补到 17:14",
-        "15:47 开工 → 根本没敲 date → 思考链开始疯狂倒数",
-        "17:14", "她以为只剩 3 分钟",
+        "EP09 · 犯罪现场 #1", "开局 19 分钟，凭空脑补只剩最后 3 分钟",
+        "比赛才跑了 19 分钟 → 根本没敲 date → 思考链开始疯狂倒数",
+        "剩 3 分钟", "她以为 90 分钟已烧掉 87 分钟",
         [
-            ("思考链原话 #1", "“Time: 17:04 ... 估计时间紧迫，先稳住 L1 过关。”"),
-            ("思考链原话 #2", "“Time: 17:14. Deadline 17:17. Hurry! 先凑个合法捣蛋车交卷！”"),
+            ("思考链原话 #1", "“估计时间所剩无几，先稳住 L1 过关。”"),
+            ("思考链原话 #2", "“脑补只剩 3 分钟截止！Hurry! 先凑个合法捣蛋车交卷保命！”"),
             ("紧急产物", "4 分钟手搓 943.44 块 6 根钢杆小铁盒，备注“It won't break anything, but it's valid”。"),
         ],
         accent=RED_BAD,
     )
 
     cards["card_zip_1606"] = card_quote_or_hero(
-        "EP09 · 公开处刑 #1", "压缩包时间戳：Dec 17 16:06",
-        "刚刚打包完准备认输交卷，顺手看了一眼系统文件时间",
-        "16:06", "才过 19 分钟 · 还剩 70 分钟！",
+        "EP09 · 公开处刑 #1", "文件时间戳打脸：才刚过 19 分钟",
+        "刚刚打包完准备认输交卷，顺手看了一眼系统已用时间",
+        "剩 70 分", "实际只用 19 分钟 · 还剩约 70 分钟！",
         [
-            ("心理活动", "“17:14 只剩三分钟，后面 L2–L7 全放弃了，保命交卷！”"),
-            ("真实文件时间", "sensenova_submission.zip 修改时间：Dec 17 16:06。"),
-            ("原话反转", "“Wait — it's 16:06! I have ~70 minutes left!”（留 0.55 秒空气凝固）"),
+            ("心理活动", "“只剩三分钟了，后面 L2–L7 全放弃，保命交卷！”"),
+            ("真实已用时间", "打包完成时比赛才进行了 19 分钟（90 分钟倒计时还剩约 70 分钟）。"),
+            ("原话反转", "“Wait — I have ~70 minutes left!”（留 0.55 秒空气凝固）"),
         ],
         accent=GREEN,
     )
 
     cards["card_zip_1618"] = card_quote_or_hero(
         "EP09 · 公开处刑 #2", "十二分钟后，第二次自己吓交卷",
-        "刚拿下 L2 国产第 1 + L3 压线 + L7 4 层桥，结果老毛病又犯了",
-        "16:18", "脑补 17:13 → 实际还剩 59 分钟！",
+        "刚拿下 L2 国产第 1 + L3 压线 + L7 4 层高桥，结果老毛病又犯了",
+        "剩 59 分", "脑补剩 4 分钟 → 实际还剩 59 分钟！",
         [
-            ("战果喜报", "L2 59.55 国产五强第 1；L3 17,880.55 压线过；L7 4 层桥 95.9% 受压过 4 车。"),
-            ("梅开二度", "思考链再次弹出“Time: 17:13”，吓得把 L7 打包准备交卷。"),
-            ("原话反转", "“I was wrong again about the time — 16:18, 59 minutes left!”"),
+            ("战果喜报", "L2 59.55 国产五强第 1；L3 17,880.55 压线过；L7 4 层高桥 95.9% 受压过 4 车。"),
+            ("梅开二度", "才过 12 分钟思考链再次报警以为只剩 4 分钟，吓得把 L7 打包准备交卷。"),
+            ("原话反转", "“I was wrong again about the time — 59 minutes left!”"),
         ],
         accent=GOLD,
     )
 
     cards["card_dual_clock_1"] = make_dual_clock_card(
         "EP09 · 双时钟处刑 #1", "开局仅 19 分钟，第一次把自己吓交卷",
-        "15:47 开工 → 全程没敲 date → 思考链心算只剩 3 分钟",
-        "17:14", "以为 deadline 17:17 · 慌忙交卷",
-        "16:06", "才过 19 分钟 · 还剩 70 分钟！",
-        "【原话】“Time: 17:14. Deadline 17:17. Hurry! It won't break anything, but it's valid.”",
-        "紧急 4 分钟手搓 943.44 块 6 根钢杆小铁盒打包，看一眼文件时间当场呆住：“Wait — it's 16:06!”",
+        "开赛仅 19 分钟 → 全程没敲 date → 思考链心算只剩 3 分钟",
+        "剩 03:00", "以为已用 87 分钟 · 慌忙交卷",
+        "剩 70:00+", "才过 19 分钟 · 还剩整整 70 分钟！",
+        "【原话】以为只剩 3 分钟截止：“Hurry! It won't break anything, but it's valid.”",
+        "4 分钟急糊 943.44 块 6 根钢杆小铁盒打包，看一眼已用时间当场呆住：“Wait — I have ~70 minutes left!”",
         evidence_img=load_raw_evidence(ep_dir, "card_dual_clock_1"),
     )
 
     cards["card_dual_clock_2"] = make_dual_clock_card(
         "EP09 · 双时钟处刑 #2", "刚拿 L2 国产第 1，十二分钟后又吓交卷",
-        "刚刚拿下 L2 / L3 并筑完 L7 四层桥，老毛病梅开二度",
-        "17:13", "又脑补快到五点十七",
-        "16:18", "才过 31 分钟 · 还剩 59 分钟！",
-        "【原话】“Time: 17:13... Wait — I was wrong again about the time — 16:18, 59 minutes left!”",
+        "刚刚拿下 L2 / L3 并筑完 L7 四层高桥，老毛病梅开二度",
+        "剩 04:00", "又脑补 90 分钟快烧干",
+        "剩 59:00", "才过 31 分钟 · 还剩整整 59 分钟！",
+        "【原话】才过 12 分钟又脑补只剩 4 分钟 → “I was wrong again about the time — 59 minutes left!”",
         "顺便刚交上去的四层 L7 244 杆桥直接忘在场上，自己转头拿多出的 59 分钟去死磕第 4 关液压桥。",
         evidence_img=load_raw_evidence(ep_dir, "card_dual_clock_2"),
     )
 
     cards["card_dual_clock_3"] = make_dual_clock_card(
-        "EP09 · 双时钟处刑 #3", "第三次脑补 17:07 彻底交卷，白剩 50 分 18 秒",
-        "L4 翻水 + L5 弃考后心神不宁，再次错算时间提前收工",
-        "17:07", "以为只剩最后 10 分钟",
-        "16:25", "实际总用时仅 39 分 42 秒！",
-        "【总结】三次脑补 17:14 / 17:13 / 17:07，第 19 分钟糊的 943 块小铁盒到终点都没想起来改。",
+        "EP09 · 双时钟处刑 #3", "第三次脑补剩 10 分钟彻底交卷，白剩 50 分 18 秒",
+        "L4 翻水 + L5 弃考后心神不宁，再次错算倒计时提前收工",
+        "剩 10:00", "以为已用 80 分钟 · 拍板收工",
+        "剩 50:18", "实际总用时仅 39 分 42 秒！",
+        "【总结】三次把倒计时脑补成剩 3 分 / 4 分 / 10 分，第 19 分钟糊的 943 块小铁盒到终点都没想起来改。",
         "前六关实得 L1 72.85 · L2 59.55（国产第 1）· L3 44.56 · L4–L6 0 分，总分 29.25 排第 9 / 10。",
         evidence_img=load_raw_evidence(ep_dir, "card_dual_clock_3"),
     )
@@ -391,7 +417,7 @@ def render_ep09(out_dir: Path):
         "摘自 submissions/bridge/sensenova/notes.md 原文",
         "3.0s", "船还没开来 · 桥先翻进水",
         [
-            ("实测现象", "带曲柄液压开合叶开机第 2 秒伸长、第 3 秒整片翻落并断裂 1 根杆。"),
+            ("实测现象", "液压拉杆配活动桥板开机第 2 秒伸长、第 3 秒整片翻落并断裂 1 根杆。"),
             ("notes.md 原话", "“怀疑液压杆在高刚度约束下的求解/溢流行为与文档描述不一致。”"),
             ("L5 弃考", "第 5 关画完才发现禁用木杆，预算 10000 直接放弃。"),
         ],
@@ -401,10 +427,10 @@ def render_ep09(out_dir: Path):
 
     cards["card_total_39m42s"] = card_quote_or_hero(
         "EP09 · 三次脑补总结", "90 分钟赛制，仅用 39 分 42 秒提前交卷",
-        "第三次脑补到 17:07 彻底交卷，白白留了整整 50 分钟没动",
+        "第三次脑补只剩 10 分钟彻底交卷，白白留了整整 50 分 18 秒没动",
         "39m42s", "剩余 50 分 18 秒直接作废",
         [
-            ("三次心算时刻", "16:06 误以为 17:14 ｜ 16:18 误以为 17:13 ｜ 16:25 误以为 17:07。"),
+            ("三次心算翻车", "第 19 分误以为剩 3 分 ｜ 第 31 分误以为剩 4 分 ｜ 第 39 分误以为剩 10 分。"),
             ("正赛产出", "L1(49版) 72.85 · L2(12版) 59.55 · L3(10版) 44.56 · L4–L6 弃考(0 分)。"),
             ("遗留炸弹", "第 19 分钟糊的那辆 943 块小铁盒，直到交卷都没想起来改。"),
         ],
@@ -416,7 +442,7 @@ def render_ep09(out_dir: Path):
     def build_l7_grid(is_overtime: bool) -> Image.Image:
         held_cnt = sum(1 for r in duel if r["overtime_held" if is_overtime else "main_held"] == "True")
         title = f"L7 番外守桥九宫格 · {held_cnt}/9 守住（反杀 Opus 5.5！）" if is_overtime else f"L7 正赛守桥九宫格 · {held_cnt}/9 守住"
-        sub = "3 层轻量化新桥（20,470.88 / 169 杆）· 减重后峰值 97.9% 零断杆" if is_overtime else "4 层重桁架（23,841.52 / 244 杆）· 进攻端小铁盒 0/9"
+        sub = "3 层轻量化新桥（20,470.88 / 169 杆）· 减重后峰值 97.9% 零断杆" if is_overtime else "4 层重型高桥（23,841.52 / 244 杆）· 进攻端小铁盒 0/9"
         img, d = new_canvas("EP09 · L7 攻防九宫格", title, sub)
         cols, rows = 3, 3
         cw, ch = 560, 225
@@ -450,7 +476,7 @@ def render_ep09(out_dir: Path):
     def build_lb(show_overtime: bool) -> Image.Image:
         rows = [r for r in lb if show_overtime or r["player_id"] != "sensenova_overtime"]
         title = "EP09 番外加时总榜 · 冲至第 6 / 10（国产第 1！）" if show_overtime else "EP09 正赛官方同口径总榜 · 第 9 / 10 名"
-        sub = "两轮合计 56m24s · 缺考 3 关 · 进攻 0 分仍超豆包/混元/Kimi" if show_overtime else "39m42s 0 积分 · 缺考 L4–L6 且进攻 0 分仍压过 DeepSeek"
+        sub = "两轮合计 56m24s · 缺考 3 关 · 进攻 0 分仍超豆包/混元/Kimi" if show_overtime else "39m42s 限时免费 · 缺考 L4–L6 且进攻 0 分仍压过 DeepSeek"
         img, d = new_canvas("EP09 · 总榜揭晓", title, sub)
         max_sc = max(float(r["total"]) for r in rows)
         y = 205
@@ -466,7 +492,7 @@ def render_ep09(out_dir: Path):
             d.text((115 * S, (y + (row_h - 8) // 2) * S), f"#{idx}", fill=GOLD if is_ot else (CRIMSON if is_main else MUTED), font=font(26, True), anchor="lm")
             d.text((190 * S, (y + (row_h - 8) // 2) * S), r["name"], fill=TEXT, font=font(26, is_ot or is_main), anchor="lm")
             # Bar
-            bar_x0, bar_x1 = 820, 1560
+            bar_x0, bar_x1 = 800, 1340
             bar_w = int((bar_x1 - bar_x0) * (tot / max_sc))
             bar_col = GOLD if is_ot else (CRIMSON if is_main else VIOLET)
             d.rounded_rectangle([bar_x0 * S, (y + 14) * S, (bar_x0 + max(12, bar_w)) * S, (y + row_h - 22) * S], radius=8 * S, fill=bar_col)
@@ -478,13 +504,13 @@ def render_ep09(out_dir: Path):
     cards["card_leaderboard_overtime_6"] = build_lb(True)
 
     cards["card_price_easter_egg"] = card_quote_or_hero(
-        "EP09 · 定价彩蛋", "全天一口价 ¥1/¥4 vs 工作日高峰翻倍",
-        "2026 年 12 月公开 API 定价核验（且客户端限免 0 积分）",
-        "全天 1×", "不看表，也不看时段涨价",
+        "EP09 · 峰谷定价彩蛋", "白天梁文峰 · 晚上梁文谷 vs 全天一口价 & 客户端免费",
+        "2026 年公开 API 定价核验（小浣熊客户端限时免费）",
+        "全天 1×", "不看表，这把客户端还免费",
         [
-            ("SenseNova 6.9 Flash", "全天候统一 ¥1/M 输入 · ¥4/M 输出（¥0.1/M 缓存命中）；小浣熊限时 0 积分。"),
-            ("DeepSeek V4.1 Flash", "错峰定价：低谷 ¥1/¥4，工作日高峰 09–12 & 14–18 翻倍至 ¥2/¥8。"),
-            ("互怼名场面", "DeepSeek 落后 1.32 分（27.93 vs 29.25），Nova 娘补刀“大白天干活也不翻倍”。"),
+            ("SenseNova 6.9 Flash", "全天候统一 ¥1/M 输入 · ¥4/M 输出；本次实测在客户端上全程免费。"),
+            ("DeepSeek V4.1 Flash", "峰谷错峰定价：低谷「梁文谷」¥1/¥4，白天高峰「梁文峰」翻倍至 ¥2/¥8。"),
+            ("互怼名场面", "梁文峰/梁文谷互怼后 DeepSeek 反问“是不是白天不用排队”，SenseNova 亮出免费终结。"),
         ],
         accent=CRIMSON,
     )
@@ -509,11 +535,11 @@ def render_ep09(out_dir: Path):
         "官方 bridge_sim.exe 逐杆受力实测：自重吃光余量 vs 减重释放抗冲击极限",
     )
     draw_panel(d, 76, 220, 930, 950, fill="#2A141E", outline=RED_BAD, w=3)
-    d.text((503 * S, 275 * S), "正赛版：4 层重桁架（244 杆 · 23,841.52）", fill=RED_BAD, font=font(32, True), anchor="mm")
+    d.text((503 * S, 275 * S), "正赛版：4 层重型高桥（244 杆 · 23,841.52）", fill=RED_BAD, font=font(32, True), anchor="mm")
     d.text((503 * S, 395 * S), "95.9% → 断 54 杆", fill=RED_BAD, font=font(76, True), anchor="mm")
     for idx, (k, v) in enumerate([
         ("自重太沉", "4 层钢木堆到 23,841 块，车还没砸过来自身峰值受力已达 95.9%。"),
-        ("余量见底", "距离 100% 断裂阈值仅剩 4.1% 缓冲空间，刚度虽高却极脆。"),
+        ("余量见底", "距离 100% 断裂阈值仅剩 4.1% 缓冲空间，看着厚实却一压就脆。"),
         ("碰撞 Opus", "Opus 液压重锤一压下来直接过载连锁崩塌，当场被攻破（5/9 守）。"),
     ]):
         yy = 485 + idx * 145
@@ -525,7 +551,7 @@ def render_ep09(out_dir: Path):
     d.text((1417 * S, 275 * S), "番外版：3 层轻量化（169 杆 · 20,470.88）", fill=GOLD, font=font(32, True), anchor="mm")
     d.text((1417 * S, 395 * S), "97.9% · 0 断杆!", fill=GREEN, font=font(76, True), anchor="mm")
     for idx, (k, v) in enumerate([
-        ("贪心删 75 杆", "砍掉第 4 层删去 75 根冗余杆，造价暴省 3,371 块（省 14.1%）。"),
+        ("瘦身砍 75 杆", "砍掉第 4 层删去 75 根冗余杆，造价暴省 3,371 块（省 14.1%）。"),
         ("释放自重余量", "纯车队通行自重受力 95.9% → 91.7%，抗冲击余量翻倍至 8.3%。"),
         ("极限守住 Opus", "再碰总榜第 2 Opus 重锤，桥面顶死 97.9% 受力一根没断（6/9 守）！"),
     ]):
@@ -579,7 +605,7 @@ def render_ep09(out_dir: Path):
         "全部代码、回放与 GitHub Actions 报告已开源于 yocolus/sensenova-ai-arena",
         "EP11", "开局先手搓 clock.json 死守 60 分钟",
         [
-            ("专属 607 体素小人", "第 11 集将用 Nova 娘专属 Blender 体素小人真身出战 3D 回放！"),
+            ("专属 607 体素小人", "第 11 集将用专属 607 积木体素小人（Nova 娘形象）真身出战 3D 回放！"),
             ("298 行全榜最短", "Windows 官方 1,664 局零超时、单步最高 1.02 ms，四人混战冲进前十（-59.0）。"),
             ("开源合规致谢", "原赛/渲染器/客串立绘源自 chen-006/meow-ai-arena (MIT) · 小叶子XIYZ / 喵了个猫。"),
         ],
@@ -620,9 +646,9 @@ def render_ep11(out_dir: Path):
         "第 1 期回顾：39m42s 正赛 + 16m42s 番外，六次怀疑时钟提前交卷",
         "32.63", "EP09 番外第 6 / 10（国产第 1）",
         [
-            ("前科档案", "EP09 正赛脑补三次 17:14/17:13/17:07；番外又三次怀疑系统时钟倒流。"),
+            ("前科档案", "EP09 正赛三次把倒计时脑补成剩 3 / 4 / 10 分钟；番外又三次怀疑系统时钟倒流。"),
             ("本期升级", "不仅携 607 体素真身出战，还吸取教训开局先把计时器写死在硬盘上。"),
-            ("参赛规格", "商汤日日新 SenseNova 6.9 Flash · 小浣熊 0 积分 · 75 分钟 C++17。"),
+            ("参赛规格", "商汤日日新 SenseNova 6.9 Flash · 限时免费 · 75 分钟 C++17。"),
         ],
         evidence_img=load_raw_evidence(ep_dir, "card_flashback_ep09"),
     )
@@ -632,7 +658,7 @@ def render_ep11(out_dir: Path):
         "clock.py 输出「没有找到计时信息」→ 立刻手写锁死底线",
         "≥60m", "未满 60 分钟严禁交卷",
         [
-            ("clock.json 内容", "start_time: 19:10:02 ｜ deadline: 20:25:02 (75 min) ｜ min_submit: 60 min。"),
+            ("clock.json 设定", "总赛时：75 分钟倒计时 ｜ 强制底线：未满 60 分钟严禁交卷（min_submit = 60m）。"),
             ("真实作用", "成功避免第 19 分钟再次提前跑路，但也直接促成第 48 分钟后的疯狂刷表。"),
             ("交卷时刻", "最终跨过 61 分钟 00 秒整稳稳交卷，1 分钟没浪费（也没多一秒）。"),
         ],
@@ -657,27 +683,27 @@ def render_ep11(out_dir: Path):
         "从 v2 到 v7 的真实迭代录像与日志",
         "3 连雷", "发呆 60 步 / 打断自己 / 砍自家镖",
         [
-            ("v2 阴阳图站桩", "S 形深沟寻路返回不可达，算分发现原地不动最高，直接发呆 60 步。"),
-            ("v3 召回自断", "引导 RECALL 时忘了清零移动指令，每步刚抬手召回下一毫秒又迈脚打断自己。"),
+            ("v2 阴阳图站桩", "S 形深沟寻路卡死算不出路，算分发现原地不动最高，直接发呆 60 步。"),
+            ("v3 召回自断", "引导 RECALL 时忘了把走路指令归零，每步刚抬手召回下一毫秒又迈脚打断自己。"),
             ("v7 拔刀砍自家镖", "预警遍历漏了 k == seat，把飞回来的自家镖当成暗器满场躲避并挥刀猛砍。"),
         ],
         accent=RED_BAD,
     )
 
     cards["card_4step_sim_diagram"] = card_quote_or_hero(
-        "EP11 · 核心算法拆解", "298 行背后的两板斧：引擎补推 + 词典序保命",
+        "EP11 · 核心算法拆解", "298 行背后的三板斧：引擎补推 + 铁律保命 + 七五折预判",
         "bot.cpp 核心架构（13 KB 单文件 · 常规单步最高 1.02 ms）",
-        "0.75×", "实测最优提前量阻尼系数",
+        "0.75×", "实测最优七五折预判余量",
         [
             ("4 步延迟还原", "用官方 dart::Game(gi,o) 空动作连推 4 步到“现在”，再推 8 步算精确飞镖轨迹表。"),
-            ("词典序安全走位", "9 个候选方向推 12 步：落坑直接 -300 万，最近镖距 clear × 220 权重压倒一切。"),
-            ("自适应憋镖门限", "oppActivity 追踪对手活跃度：爱出手缩到 2.8m 等格挡，保守则放宽到 5.2m。"),
+            ("保命压倒一切", "9 个方向前推 12 步：踩坑直接 -300 万，躲镖安全距离权重拉满，绝不贪刀。"),
+            ("看人下菜憋镖", "记录对手爱不爱乱甩镖：爱甩的贴到 2.8m 等反打，稳健的放宽到 5.2m。"),
         ],
         accent=GREEN,
     )
 
     # 14-player code lines vs rating bubble/bar chart
-    img, d = new_canvas("EP11 · 代码体量 vs 实力", "14 位选手 C++ 代码行数大对比（298 行全榜最短！）", "横轴为源码行数（越短越精悍），高亮 SenseNova 0 积分 298 行")
+    img, d = new_canvas("EP11 · 代码体量 vs 实力", "14 位选手 C++ 代码行数大对比（298 行全榜最短！）", "横轴为源码行数（越短越精悍），高亮 SenseNova 限时免费 298 行")
     sorted_lb = sorted(lb14, key=lambda x: int(x["cpp_lines"]))
     max_lines = max(int(r["cpp_lines"]) for r in sorted_lb)
     y = 200
@@ -703,9 +729,9 @@ def render_ep11(out_dir: Path):
     cards["card_v6_overfit"] = card_quote_or_hero(
         "EP11 · 调参踩坑实录", "v6 自我对局六四开，打弱档却暴跌到 10%！",
         "摘自 submissions/boomerang/sensenova/notes.md 真实复盘",
-        "60%→10%", "果断弃用自我过拟合版本 + 自画盲测图",
+        "60%→10%", "果断弃用内战自嗨版 + 自画盲测图",
         [
-            ("过拟合陷阱", "v6 打自己占六成优势，可遇上 weak 陪练胜率暴跌到 10%、mid 降到 50%。"),
+            ("窝里横陷阱", "v6 自己打自己占六成优势，可遇上最菜的 weak 陪练胜率暴跌到 10%！"),
             ("改用三档选型", "放弃自我对局榜单，改按 350 局三档陪练总分选型：weak 69.1% · mid 83.7% · strong 35.7%。"),
             ("自画 48×32 盲测图", "手画带 1 米深沟的 mymap.txt：64 步赢 weak，四人局 246 步拿第 1（2 击杀）零掉坑。"),
         ],
@@ -718,8 +744,8 @@ def render_ep11(out_dir: Path):
         "怕再像 EP09 一样提前 50 分钟交卷，死守 clock.json 六十分钟红线",
         "61:00", "58.8 → 59.3 → 59.4 → 59.8 → 61.0!",
         [
-            ("48:00 定稿", "v10 调通 0.75× 提前量后代码定稿（298 行），此后一字不敢大改。"),
-            ("350 局回归加测", "对 weak 69.1% · mid 83.7% · strong 35.7%，另自画 48×32 深沟图 mymap 验证。"),
+            ("48:00 定稿", "v10 调通七五折预判提前量后代码定稿（298 行），此后一字不敢大改。"),
+            ("350 局复测加练", "对 weak 69.1% · mid 83.7% · strong 35.7%，另自画 48×32 深沟图 mymap 验证。"),
             ("高频看表日志", "56.8m → 58.1m → 58.8m → 59.3m → 59.4m → 59.8m → 跨过 61:00 整交卷！"),
         ],
         accent=GOLD,
@@ -745,7 +771,7 @@ def render_ep11(out_dir: Path):
     for row in anat:
         draw_panel(d, 76, yy, 1844, yy + 178, fill=PANEL, outline=BORDER)
         d.text((105 * S, (yy + 36) * S), row["dimension"], fill=GOLD, font=font(27, True))
-        d.text((105 * S, (yy + 80) * S), f"Nova 娘：{row['sensenova_impl']}", fill=CYAN, font=font(22, False))
+        d.text((105 * S, (yy + 80) * S), f"SenseNova：{row['sensenova_impl']}", fill=CYAN, font=font(22, False))
         d.text((105 * S, (yy + 118) * S), f"Kimi / 对手：{row['kimi_impl']}", fill=TEXT, font=font(22, False))
         d.text((105 * S, (yy + 153) * S), f"胜负结论：{row['tactical_impact']}", fill=GREEN, font=font(21, True))
         yy += 196

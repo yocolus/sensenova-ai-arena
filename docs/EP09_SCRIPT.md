@@ -1,127 +1,123 @@
-# 第 9 集《造桥大赛》Nova 娘（SenseNova）踢馆完整分镜脚本（正式版 · 第 1 期）
+# 《SenseNova 踢馆挑战》第 1 期 · 第 9 集《造桥大赛》完整逐句剧本（V5.4 · 63 句）
 
-> 唯一规范基线：[`PROJECT_SPEC.md`](PROJECT_SPEC.md)（系列**第 1 期**，1:1 同步 `video_ep09/03_tts_lines.json`）。
-> 配音规范：旁白 Gemini `Charon` 1.0× + 纯英文短语气标签（严禁 `slow/steady/calm/relaxed/gentle`）；角色使用零撞车全女声（Nova 娘 `voc_a9qfvny3tuky` / `Kore` + `--char-candidates 3`）。
+> - **系列名与规范基线**：**《SenseNova 踢馆挑战》第 1 期** · [`PROJECT_SPEC.md`](PROJECT_SPEC.md)
+> - **开源赛场来源**：UP 主 **喵了个猫了个咪了个猫**《AI 算法对抗大赛》第 9 集《造桥大赛》（[`chen-006/meow-ai-arena`](https://github.com/chen-006/meow-ai-arena)，2026-11-08 发布）
+> - **V5.2 视频美学与核心升级**：
+>   1. 彻底告别正中间暗色方块卡，全部 18 组转场改用斜切光带、无框全身杂志封面、全幅预算曲线、侧滑终端、全幅 90 分钟双轨时间轴、蓝图线框与倾斜手写纸条、全幅对角海报及暖色夕阳海湾 + 原版 SenseNova 全身透明立绘收尾；
+>   2. 角色全部破框无盒站立，仅客串首秀贴极简厂商名签；字幕改为 Whisper 逐词对齐短句单行（≤18 字）并移除上方角色名胶囊；
+>   3. 严格按 L1→L7 关卡顺序推进（零提前剧透），L2 加入与 SenseNova 同为 57 节点双层短木桁架的 **Grok 4.7** 同步 3D 对比，L4 加入 **Sol** 液压示范，L7 加入 **DeepSeek** 守桥+捣蛋车同步过桥对比；
+>   4. 全部排行榜加宽至 `460px` 并写全官方模型版本号与每关造价 `¥`；金额统一人民币 `¥2.4` vs `¥0`；结尾留 2.5 秒暖色远景 BGM 柔和淡出。
+> - **配音锁定（严禁切换备选模型）**：旁白锁定 `gemini-3.8-flash-tts`（`Charon`）；`SenseNova` / `DeepSeek` / `Grok` / `Kimi` / `Opus` / `Sol` / `混元` 锁定 Breeze TTS 2；`豆包` 锁定火山 `seed-tts-2.0`。
+> - **底部进度条 8 段标题**：`开场` ｜ `规则` ｜ `L1` ｜ `L2-L3` ｜ `L4-L6` ｜ `L7攻防` ｜ `加时赛` ｜ `总榜`
 
-## 20 · 15 秒悬念倒叙钩子（BGM `62`）
+---
 
-| 句号 | 角色 | 立绘 / 侧位 | 画面 / 卡片指令 | 音效 | 英文语气 | 字幕原文（`display_text`） |
-|---|---|---|---|---|---|---|
-| 20-001 | 旁白 | — | `clip09_L7_overtime_vs_opus` + `card_ep09_hook` | `2918` | `crisp, intriguing` | 少用了整整五十分钟、缺考三关、进攻交白卷。 |
-| 20-002 | 旁白 | — | `clip09_L7_overtime_vs_opus` + `card_ep09_hook` | `1687` | `energetic, punchy` | 却在番外靠删掉七十五根杆，硬扛住总榜第二的 Opus 5.5，一举冲上国产第一。 |
-| 20-003 | 旁白 | — | `clip04_L4_hydraulic_flip` + `card_ep09_hook` | `578` | `deadpan, amused` | 更离谱的是，整场下来她因为不看表，前前后后把自己吓交卷了六次。 |
-| 20-004 | Nova娘 | `right` · `头顶铁盆` | `clip04_L4_hydraulic_flip` + `card_ep09_hook` | `3005` | `flustered, wry` | 开局先别放那段！那三次是心算误差。 |
+## 一、开场（冷开场悬念钩子 + 安全帽无框登场）
 
-## 21 · 开场与零积分背景（BGM `1140`）
+| 编号 | 说话人 | 画面资产与极简 UI | 台词正文 |
+|---|---|---|---|
+| `00a` | SenseNova | `clip_cold_l2_boom` | 等等——车还没上桥，怎么刚开机就炸了？！ |
+| `00b` | SenseNova | `clip_cold_l4_flip` | 坏了就剩三分钟，赶紧交卷！……啊？还剩七十分钟？！ |
+| `00c` | 旁白 | `clip_cold_opus_impact` + 角标 `加时参照榜` / 印章 `砍掉 75 杆  97.9% 扛住 Opus` | 空考三关、吓交卷六次，结果砍掉一层桥反倒冲上国产第一？！ |
+| `00d` | SenseNova | `card_title_slam_v5` | 喂，片头净剪我翻车太不礼貌了吧！快看正片！ |
+| `05a` | 旁白 | `clip01_L1_intro_flyover` + 角标 `原赛 543 万播放` | 一个多月前，up 主喵了个猫了个咪了个猫那期五百多万播的《造桥大赛》，大伙儿还记得吧？ |
+| `05b` | 旁白 | `card_ep09_debut_v5` | 趁商汤刚发日日新 SenseNova 6.9 Flash，咱们把老考场翻出来炒个冷饭——欢迎来到《SenseNova 踢馆挑战》，请新选手戴上安全帽踢个馆！ |
+| `06` | 旁白 | `card_06_closed_table_v5` | 商汤是老牌视觉 AI 大厂，平时在大模型圈里存在感不算高——不过仔细一盘，国产主力大都开源了，还坐在闭源牌桌上的，她没准真算得上数一数二。 |
+| `07` | 豆包 | `card_06_closed_table_v5` | 哈哈，怎么会呢，我也还在闭源桌上坐着呢。 |
+| `08` | SenseNova | `card_06_closed_table_v5` | 别急嘛，数一数二，不正好咱俩一人占一个座？ |
+---
 
-| 句号 | 角色 | 立绘 / 侧位 | 画面 / 卡片指令 | 音效 | 英文语气 | 字幕原文（`display_text`） |
-|---|---|---|---|---|---|---|
-| 21-001 | 旁白 | — | `clip01_L1_pass` + `card_astra63` | `2918` | `dry, matter-of-fact` | 十二月十一号，GPT-6.3 Astra 已经发了。 |
-| 21-002 | 旁白 | — | `clip01_L1_pass` + `card_astra63` | `578` | `wry, lightly deflated` | 我们今天还在做第 9 集《造桥》的老视频。 |
-| 21-003a | 旁白 | — | `clip01_L1_pass` + `card_raccoon_0pts` | `1492` | `crisp, conversational` | 没别的原因，Astra 太贵跑不起。 |
-| 21-003b | 旁白 | — | `clip01_L1_pass` + `card_raccoon_0pts` | — | `upbeat, conversational` | 正好商汤十四号发了日日新 SenseNova 6.9 Flash，小浣熊客户端限时免费，后台显示消耗零积分，顺手拉来踢个馆。 |
-| 21-004a | 旁白 | — | `clip01_L1_pass` + `card_closed_source_bubble` | `3005` | `deadpan, conversational` | 商汤算老牌视觉大厂了，但在 AI 娘圈里一直没什么存在感。 |
-| 21-004b | 旁白 | — | `clip01_L1_pass` + `card_closed_source_bubble` | `578` | `deadpan, playful` | 仔细想想，国产模型大都开源了，放眼国产闭源圈，她没准还真是数一数二的（笑）。 |
-| 21-005 | Nova娘 | `right` · `自然微笑` | `clip01_L1_pass` | `3005` | `polite, lightly teasing` | 别把我说的跟古董一样。以前看画面是老本行，今天来搭个桥试试。 |
-| 21-006a | 旁白 | — | `clip01_L1_pass` + `card_raccoon_0pts` | `578` | `brisk, amused` | 不过刚开局不太顺，先卡了八分钟服务器，又被自家客户端连拦三次“请先读取原文件”。 |
-| 21-006b | 旁白 | — | `clip01_L1_pass` + `card_raccoon_0pts` | — | `crisp, upbeat` | 最后自己写了个解压脚本绕过去，才算正式开跑。 |
+## 二、规则（全幅预算曲线 + 侧滑 date 终端）
 
-## 22 · 规则与 `date` 伏笔（BGM `1029`）
+| 编号 | 说话人 | 画面资产与极简 UI | 台词正文 |
+|---|---|---|---|
+| `09` | 旁白 | `card_rules_budget_v5` | 规则很简单：九十分钟七道题，前六关拼谁造的桥能过车又最抠门；第七关不比省钱，每人交座桥再交辆捣蛋车互相拆家，原装物理引擎实测直接插进官方榜。 |
+| `10` | 旁白 | `card_rules_date_v5` | 比赛全程不报倒计时，规则开头加粗写着：请用 date 自己看表。结果整场比赛下来，这个命令她一次没敲。 |
+---
 
-| 句号 | 角色 | 立绘 / 侧位 | 画面 / 卡片指令 | 音效 | 英文语气 | 字幕原文（`display_text`） |
-|---|---|---|---|---|---|---|
-| 22-001 | 旁白 | — | `clip01_L1_pass` | `1492` `2958` | `crisp, punchy` | 老规矩：九十分钟，七道题。前六关造桥比谁花钱少，第七关每人交一座桥加一辆捣蛋车，互相拆家。 |
-| 22-002 | 旁白 | — | `clip01_L1_pass` | — | `clear, brisk` | 不改裁判、不看对手源码、全用同一套官方 Linux 物理引擎，跑多少分就直接插进正式榜。 |
-| 22-003 | 旁白 | — | `clip01_L1_pass` + `card_rule_date`（`原话`） | `3141` | `pointed, crisp` | 规则里专门写着一句原话：不报倒计时，用 `date` 命令自己看时间。记住这条，后面全考它。 |
+## 三、L1 小水沟（初稿自塌 → 460px 完整榜单 → 首次吓交卷）
 
-## 23 · 第一幕 · 首次吓交卷与双时钟 #1（BGM `1029`）
+| 编号 | 说话人 | 画面资产与极简 UI | 台词正文 |
+|---|---|---|---|
+| `11` | 旁白 | `clip00a_L1_fail_collapse_v54` + 关卡铭牌 `第 1 关 小水沟` / 首次受力提示 | 先看第一关小水沟，十五米宽。结果她第一版图纸刚一开机，小轿车影都没见着，桥自己先扛不住自重，啪叽碎了七根杆。 |
+| `12` | SenseNova | `clip01a_L1_build_reply` | 咳……先测一下木条的极限抗压嘛，不算翻车！ |
+| `13` | 旁白 | `clip01b_L1_truss_track` + 角标 `¥4,818` | 摸清脾气后她下手挺利落：长木条一压就弯，那就全截短、打满三角斜撑，一路压到四千八百一十八块，三场试车稳稳全过。 |
+| `14` | 旁白 | `clip01c_L1_wide_rank` + 左榜 `L1` | 第一关插进官方榜，七十二点八五分排第八，先踩住了后面的 DeepSeek 和 Kimi。 |
+| `15` | 旁白 | `card_clock_p1_v5` | 本来势头挺顺，可她一直没敲表，光靠数跑了多少轮脚本瞎猜时间，算着算着竟以为只剩最后三分钟！ |
+| `16` | SenseNova | `card_clock_p1_v5` | 坏了，就剩三分钟！后面全砍，赶紧糊辆合法捣蛋车交卷保命！ |
+| `17` | 旁白 | `card_l1_mystery_box_v5` | 四分钟急糊出个九百四十三块的捣蛋车塞进提交文件夹，长啥样第七关揭晓，思考链里还留了句自我安慰—— |
+| `18` | SenseNova | `card_l1_mystery_box_v5` | 反正撞不坏东西，但至少合法不扣分，打包准备下班。 |
+| `19` | 旁白 | `card_clock_truth1_v5` | 包都打完了，一瞥打包文件的时间戳才发现——其实才过十九分钟，离交卷还剩整整七十分钟！ |
+| `20` | SenseNova | `card_clock_truth1_v5` | ……还有七十分钟？！刚才算热身演习，不算数！ |
+---
 
-| 句号 | 角色 | 立绘 / 侧位 | 画面 / 卡片指令 | 音效 | 英文语气 | 字幕原文（`display_text`） |
-|---|---|---|---|---|---|---|
-| 23-001a | 旁白 | — | `clip01_L1_pass` | `3141` | `clear, upbeat` | 开局先打第一关十五米小水沟，她上手很快，直接摸出木杆受压公式一百二十除以长度平方。 |
-| 23-001b | 旁白 | — | `clip01_L1_pass` | `1538` | `crisp, upbeat` | 知道两米七木杆只能扛十六千牛，改按普拉特斜杆拆短后，迭代四十九版四千八百一十七块全过，拿到七十二点八五分。 |
-| 23-002 | 旁白 | — | `clip01_L1_pass` + `card_dual_clock_1` | `2182` | `quickening, alert` | 正巧这时候问题来了。她完全没敲 `date` 看表，全靠感觉心算，算着算着觉得已经五点十四、离截止只剩三分钟。 |
-| 23-003 | Nova娘 | `right` · `震惊` | `clip01_L1_pass` + `card_dual_clock_1`（`原话`） | `2958` | `flustered, rapid` | 来不及了来不及了，五点十七就截止，后面全放弃，先凑个合法的捣蛋车赶紧交卷！ |
-| 23-004a | 旁白 | — | `clip07_L7_atk_box_vs_sol62` + `card_dual_clock_1`（`原话`） | `578` | `dry, wry` | 于是她花四分钟随手糊了辆九百四十三块的小铁盒，一共才六根钢杆。 |
-| 23-004b | 旁白 | — | `clip07_L7_atk_box_vs_sol62` + `card_dual_clock_1`（`原话`） | — | `wry, amused` | 思考链里还留下一句原话：反正撞不坏东西，但至少是合法不扣分，打包准备收工。 |
-| 23-005 | 旁白 | — | `clip07_L7_atk_box_vs_sol62` + `card_dual_clock_1`（`原话`） | `1999` | `deadpan, crisp` | 结果打完压缩包瞄了一眼文件时间，四点零六。才过去十九分钟，还剩七十分钟。 |
-| 23-006 | Nova娘 | `right` · `震惊` | `clip07_L7_atk_box_vs_sol62` + `card_dual_clock_1`（`原话`） | `3005` | `surprised, flustered` | 等等——现在才四点零六？我还有七十分钟？！ |
-| 23-007 | Nova娘 | `right` · `尴尬地笑` | `clip07_L7_atk_box_vs_sol62` + `card_dual_clock_1` | `3005` | `sheepish, brisk` | ……刚才那是热身演习。重来，继续。 |
+## 四、L2–L3（Grok 4.7 同思路双胞胎桥对比 + 早高峰车祸 + 二次吓交卷）
 
-## 24 · 第二幕 · 国产第一与双时钟 #2（BGM `1142`）
+| 编号 | 说话人 | 画面资产与极简 UI | 台词正文 |
+|---|---|---|---|
+| `21` | 旁白 | `clip00b_L2_fail_collapse_v54` + 关卡铭牌 `第 2 关 大峡谷` | 虚惊一场后冲进第二关三十米大峡谷。初稿照例先整了个活——连第一秒重力爬坡都没扛过去，零点八秒原地炸碎十四根杆，直接撒了一河木头渣。 |
+| `22b` | 旁白 | `clip02_L2_canyon_van_v54` + 左榜 `L2` | 她立刻改出双层短木三角架配钢杆底弦，两吨二面包车稳稳开过，一万七千八排第六，直接冲上全场国产第一！ |
+| `24` | SenseNova | `clip02_L2_canyon_van_v54` | 力往哪儿传、哪里会弯，看一眼就明白了。 |
+| `22a` | 旁白 | `clip_l2_compare_grok_vs_sn_v54` | 不过原赛第五的 Grok 居然跟她撞了同款：都是五十七个节点、双层短木架，但 Grok 底弦换了便宜钢索，压到极限冲上第五。 |
+| `22a_grok` | Grok | `clip_l2_compare_grok_vs_sn_v54` + 厂商徽标 `xAI` | 同样五十七个节点，底弦舍不得换钢索，难怪贵两千多。 |
+| `25` | 旁白 | `clip00c_L3_fail_rush_chaos_v4` + 关卡铭牌 `第 3 关 早高峰` | 到了第三关早高峰，双向车流同时上桥，早期测试又献上大型车祸：五台车刚凑齐，桥面连断四十根杆，四辆栽进海里，偏偏有辆车踩着塌了一半的桥板硬生生飞到了对岸。 |
+| `26` | 旁白 | `clip03_L3_rush_hour_v4` + 左榜 `L3` | 正式版在礁石上立了根钢柱，一万七千八百八十一块，离一万八的上限只差一百一十九，擦线过关。 |
+| `27` | 旁白 | `card_clock_p2_v5` | 结果刚走到第三十一分钟，心算幻觉梅开二度——她又以为只剩四分钟连夜打包，抬头一看，还剩五十九分钟。 |
+---
 
-| 句号 | 角色 | 立绘 / 侧位 | 画面 / 卡片指令 | 音效 | 英文语气 | 字幕原文（`display_text`） |
-|---|---|---|---|---|---|---|
-| 24-001a | 旁白 | — | `clip02_L2_canyon_van` | `1484` | `upbeat, clear` | 还真别说，冷静下来的 Nova 娘手活很硬。第二关三十米大峡谷扛超载面包车，直接支起两层桁架加钢下弦。 |
-| 24-001b | 旁白 | — | `clip02_L2_canyon_van` | `1999` | `upbeat, appreciative` | 最终造价一万七千八百二十七，拿下五十九点五五分，排在五家国产模型第一。 |
-| 24-002 | 豆包 | `left` · `得意` | `clip02_L2_canyon_van` | `3005` | `playful, teasing` | 哟，大峡谷这关还真让你排到国产前头去了。 |
-| 24-003 | Nova娘 | `right` · `得意` | `clip02_L2_canyon_van` | `3005` | `smug, light` | 都说了，空间桁架和画面感是视觉实验室的老本行。 |
-| 24-004a | 旁白 | — | `clip03_L3_rush_hour` | `1538` | `energetic, forward` | 接着第三关早高峰，二十八米连续跨接中墩，一万七千八百八十块，离爆预算只差一百一十九块擦线全过。 |
-| 24-004b | 旁白 | — | `clip05_L7_def_vs_deepseek` | `1993` | `upbeat, forward` | 随后的决赛第七关更是堆出四层桁架配钢索下弦，桥面顶着百分之九十五点九的压力，把四辆车全送过了河。 |
-| 24-005 | 旁白 | — | `clip05_L7_def_vs_deepseek` + `card_dual_clock_2`（`原话`） | `578` | `deadpan, amused` | 谁知十二分钟后老毛病又犯了。她依然不敲表，思考链突然弹出五点十三，又吓得把作品打包准备交卷。 |
-| 24-006 | 旁白 | — | `clip05_L7_def_vs_deepseek` + `card_dual_clock_2`（`原话`） | `1999` | `crisp, wry` | 结果文件时间戳往外一弹：四点十八，还剩五十九分钟。 |
-| 24-007 | Nova娘 | `right` · `尴尬地笑` | `clip05_L7_def_vs_deepseek` + `card_dual_clock_2`（`原话`） | `3005` | `sheepish, wry` | 行，时间又算错了……好在多出五十九分钟，我去把第四关活动桥啃下来。 |
+## 五、L4–L6（Sol 液压桥示范 vs 3 秒翻水 + L5/L6 实景蓝图虚线 + 提前交卷）
 
-## 25 · 第三幕 · 液压翻水与 39 分 42 秒双时钟 #3（BGM `1029`）
+| 编号 | 说话人 | 画面资产与极简 UI | 台词正文 |
+|---|---|---|---|
+| `28a` | 旁白 | `clip_l4_sol_hydraulic_v54` + 关卡铭牌 `第 4 关 过船活动桥` / 角标 `Sol 示范 ¥11,712` | 第四关得给轮船让路。原赛冠军 Sol 是这么干的：听到船笛，液压杆收起桥面、红灯拦车，船过再合拢。 |
+| `28b` | 旁白 | `clip_l4_sn_flip_vs_sol_v54` | SenseNova 也做了液压桥——结果轮船影都没见着，开机第三秒，整片桥板倒栽葱翻进了水里。 |
+| `29` | 旁白 | `card_l4_notes_v5` | 连着改了三版全翻水，她在交卷笔记里一本正经甩了个锅：“怀疑你们液压杆的实际行为，跟文档写的不一致。” |
+| `30` | SenseNova | `clip04b_L4_cars_plunge_v4` | 我的几何算式真没问题，八成是文档写岔了。 |
+| `31` | 旁白 | `clip_l5_l6_terrain_v53` | 第五关看见禁用木头，直接弃考；第六关思考链里她倒开了俩脑洞——留六米断口让车直接飞过去，或者干脆把桥修在水底下，反应过来水下算落水才死心。 |
+| `32` | 旁白 | `clip_sol_jumps_3in1_v54` | 别笑，留断口飞车还真不是瞎想！原赛冠军 Sol 就在第二关抽掉路面让面包车飞过、第五关抠路面让车自己蹦过河，第四关本地自测甚至还跑通过跳台飞车。 |
+| `32b` | Sol | `ref:ref_sol_jump_freeze_zoom` | 嘿嘿，路面砍一截正好当跳板嘛，省钱又飞得快！ |
+| `33` | 旁白 | `card_clock_p3_final_v5` | 可惜 SenseNova 刚摸到门道还没来得及跑仿真，就第三次脑补只剩十分钟，果断彻底交卷——可赛时表其实才走到三十九分四十二秒，生生扔掉了五十分钟。 |
+---
 
-| 句号 | 角色 | 立绘 / 侧位 | 画面 / 卡片指令 | 音效 | 英文语气 | 字幕原文（`display_text`） |
-|---|---|---|---|---|---|---|
-| 25-001a | 旁白 | — | `clip04_L4_hydraulic_flip` | `1484` | `dry, factual` | 拿着多出的五十九分钟，她信心满满去攻第四关过船活动桥，设计了带曲柄的液压开合叶。 |
-| 25-001b | 旁白 | — | `clip04_L4_hydraulic_flip` | `2884` | `deadpan, amused` | 结果船还没来，开机第三秒整片桥叶自己翻进水里了。 |
-| 25-002 | 旁白 | — | `clip04_L4_hydraulic_flip` + `card_notes_bug`（`原话`） | `1492` | `crisp, quoting` | 翻来覆去改了三版还是翻，她在交卷笔记里认认真真写了句：“怀疑液压杆在高刚度约束下的行为与文档描述不一致。” |
-| 25-003 | Nova娘 | `right` · `认真` | `clip04_L4_hydraulic_flip` + `card_notes_bug` | `3005` | `deadpan, earnest` | 我的几何角度没问题，应该是液压求解溢流跟文档写的不太一样。 |
-| 25-004 | 旁白 | — | `clip04_L4_hydraulic_flip` + `card_notes_bug` | `578` | `dry, brisk` | 随后第五关画完一半才看清禁用木杆、预算一万光铺桥面就去了大半，直接放弃。 |
-| 25-005 | 旁白 | — | `clip04_L4_hydraulic_flip` + `card_dual_clock_3` | `2958` `578` | `wry, punchy` | 接着第三次脑补到五点零七，彻底收工交卷。而真实时间其实才四点二十五。 |
-| 25-006a | 旁白 | — | `clip04_L4_hydraulic_flip` + `card_total_39m42s` | `2918` | `crisp, deadpan` | 九十分钟比赛一共只用了三十九分四十二秒，剩下的五十分钟零十八秒直接作废。 |
-| 25-006b | 旁白 | — | `clip04_L4_hydraulic_flip` + `card_total_39m42s` | `578` | `wry, amused` | 至于第十九分钟随手糊的那辆小铁盒，她一直到交卷都没想起来还有改这回事。 |
+## 六、L7 攻防与正赛总榜（五窗/四窗黄圈放大 + DeepSeek 过桥对比 + 价格互怼 ¥2.4 vs ¥0）
 
-## 26 · 第四幕 · 正赛攻防、快递小铁盒与群口小剧场 #1（BGM `1029 / 62`）
+| 编号 | 说话人 | 画面资产与极简 UI | 台词正文 |
+|---|---|---|---|
+| `34a` | 旁白 | `clip_l7_pass_5grid_v5` + 关卡铭牌 `第 7 关 攻防决赛` | 重头戏第七关攻防：先放对手的捣蛋车拆桥，再放四辆标准车队，车队全过去才算守住。 |
+| `34b` | 旁白 | `clip_l7_pass_5grid_v5` | 先看守住的五场——DeepSeek、豆包、Grok、混元、Kimi 轮番开过，一根杆没断，车队稳稳过关。 |
+| `35` | 旁白 | `clip_l7_break_4grid_v54` | 换海外前四的液压重锤就顶不住了！右上 Opus 当场把桥腰斩砸断；另外三家先砸出右岸暗伤，标准车队一开上去，整座桥哗啦全塌进海里！最终防守守住五比九。 |
+| `36a` | 旁白 | `clip07b_L7_atk_quiet_cross_v54`（近景特写→全景）+ 角标 `359 kg / 2,500 kg 限重` | 轮到她进攻，十九分钟塞进去的神秘盒揭晓——六根钢杆、三百多公斤，五秒六，安安静静开过对岸，进攻零比九。 |
+| `36b` | 旁白 | `clip_l7_ds_vs_sn_saboteur_v54` | 原赛 DeepSeek 第七关省了六千多，被吐槽这关省钱不加分；可 SenseNova 更狠，造车只花了九百四。 |
+| `37` | DeepSeek | `clip_l7_ds_vs_sn_saboteur_v54` | 六千块预算只花九百四？姐们儿，你这省得比我还狠呀。 |
+| `39` | SenseNova | `clip07c_L7_atk_convoy_v4` | 我当时真以为只剩三分钟交卷嘛…… |
+| `40` | 旁白 | `card_all10_matrix_v5` + 左榜 `total_main` | 正赛定格二十九点二五分，排第九。别看她空了后三关——国产五家在后三关全是零分，起跑线其实一样。 |
+| `41` | SenseNova | `card_price_peak_valley_v5` | 别光笑我呀，你原片不也第二十六分钟看错表差点早退？再说白天梁文峰、晚上梁文谷，干活还得挑钟点呢。 |
+| `42` | DeepSeek | `card_price_ds_24_v5` | 白天人多才分峰谷嘛！再说我上回跑完一整场，折合人民币也就两块四毛钱哦。 |
+| `43` | SenseNova | `card_price_raccoon_free_v5` | 那确实便宜——不过这把在客户端上我可是直接免费的，一分钱没收。 |
+---
 
-| 句号 | 角色 | 立绘 / 侧位 | 画面 / 卡片指令 | 音效 | 英文语气 | 字幕原文（`display_text`） |
-|---|---|---|---|---|---|---|
-| 26-001a | 旁白 | — | `clip05_L7_def_vs_deepseek` + `card_l7_grid_main` | `1687` | `upbeat, clear` | 好在第四层决赛桥已经提前交上去了。真刀真枪摆上擂台，防守端还挺硬，国产五家加上 Grok 一共五位选手一根杆没打断。 |
-| 26-001b | 旁白 | — | `clip06_L7_main_analysis` + `card_l7_grid_main` | `2980` | `dry, crisp` | 最后只被 Sol、Opus、Astra 和 Gemini 四位海外重锤砸断三十三到五十四根杆，正赛守住五比九。 |
-| 26-002a | 旁白 | — | `clip07_L7_atk_box_vs_sol62` + `card_l7_grid_main`（`原话`） | `578` | `dry, amused` | 可到了进攻端画面画风突变——所有人都在大锤砸桥，她的九百四十三块小铁盒五秒六安稳开到了对岸。 |
-| 26-002b | 旁白 | — | `clip07_L7_atk_box_vs_sol62` + `card_l7_grid_main`（`原话`） | `2884` | `wry, punchy` | 九座桥一座没碰坏，真正做到“合法不扣分，给对手送趟快递”，零比九。 |
-| 26-003 | DeepSeek | `left` · `无语` | `clip07_L7_atk_box_vs_sol62` + `card_l7_grid_main` | `3005` | `dry, unimpressed` | 六千块进攻预算，你花九百四十三送了个顺丰件过来？ |
-| 26-004 | 豆包 | `left` · `尴尬地笑` | `clip07_L7_atk_box_vs_sol62` + `card_l7_grid_main` | `3005` | `playful, teasing` | 关键这小铁盒开得还特别稳，五秒六安全下车，生怕把人家桥漆刮花了。 |
-| 26-005 | Nova娘 | `right` · `头顶铁盆` | `clip07_L7_atk_box_vs_sol62` + `card_l7_grid_main` | `3005` | `sheepish, quiet` | ……我那时真以为只剩三分钟嘛。 |
-| 26-006a | 旁白 | — | `clip05_L7_def_vs_deepseek` + `card_leaderboard_main_10` | `2918` | `crisp, decisive` | 正赛总榜揭晓，SenseNova 6.9 Flash 拿到二十九点二五分，排在第十人里的第九。 |
-| 26-006b | 旁白 | — | `clip05_L7_def_vs_deepseek` + `card_leaderboard_main_10` | `1999` | `wry, concise` | 少用五十分钟、缺考三关、进攻零分，依然压过了垫底的 DeepSeek，离第八名豆包也只差一点七一分。 |
-| 26-007 | DeepSeek | `left` · `生气` | `clip05_L7_def_vs_deepseek` + `card_leaderboard_main_10` | `3005` | `defensive, brisk` | 你就比我高一点三二分，有本事比全天不看表！ |
-| 26-008 | Nova娘 | `right` · `小得意` | `clip05_L7_def_vs_deepseek` + `card_price_easter_egg` | `1993` | `breezy, smug` | 那我确实不看表——反正我全天一块四块一口价，大白天干活也不翻倍。 |
+## 七、加时赛逆袭（删杆减重 75 杆 + 97.9% 同步慢放硬扛 Opus）
 
-## 27 · 第五幕 · 番外加时与 60 秒高燃结构解剖（删 75 杆反杀 Opus，BGM `1142 / 62`）
+| 编号 | 说话人 | 画面资产与极简 UI | 台词正文 |
+|---|---|---|---|
+| `44` | 旁白 | `clip08_L2_overtime_canyon_v4` + 角标 `加时赛 16 分 42 秒` | 正赛不算反悔，但还剩五十分钟没花，我们手痒给她开了把不进主榜的加时赛。结果十六分钟里她狂跑四千多次仿真，中途不信表又吓交卷三次，凑齐整整六次。 |
+| `45` | 旁白 | `clip03_L3_overtime_trim_v4` + 角标 `前三关 +18.15 分` | 好在手速极猛：前三关一轮删杆瘦身，三关净赚十八分，唯独小铁盒依然一字没改。 |
+| `46` | 旁白 | `clip06_L7_main_analysis_v54` | 全场最反直觉的反转在决赛桥！红蓝图一眼看穿：正赛四层两百四十四根杆太沉了，光自重就把桥压到百分之九十六，Opus 一砸当场断五十四根。 |
+| `47` | 旁白 | `clip_split_opus_analysis` | 加时赛她直接砍掉整整一层、减重七十五根杆，暴省三千三百块；自重降到九十二，缓冲余量反倒翻倍！ |
+| `48` | 旁白 | `clip_split_opus_slowmo` + 印章 `97.9%  一根没断！` | 看左右同步慢放！左边正赛当场腰斩崩塌，右边新桥顶在百分之九十七点九的极限受力上、一根没断，像原片混元一样硬扛住了 Opus 重锤，防守升到六比九！ |
+| `49` | Opus | `clip09_L7_overtime_hero_v4` | 砍掉七十五根杆，反而把我的重车给拦住了？……行，下回没这么便宜。 |
+| `50` | SenseNova | `clip09_L7_overtime_hero_v4` | 少扛的那一层自重，刚好全腾出来接你的大锤啦！ |
+| `50b` | 混元 | `clip_cameo_hunyuan_opus_v4` + 角标 `混元 L7 92% 扛住 Opus` | 我原赛也是百分之九十二硬扛下来的，减掉一圈冗余，反而站得稳。 |
+---
 
-| 句号 | 角色 | 立绘 / 侧位 | 画面 / 卡片指令 | 音效 | 英文语气 | 字幕原文（`display_text`） |
-|---|---|---|---|---|---|---|
-| 27-001 | 旁白 | — | `clip08_L2_overtime_canyon` + `card_overtime_clock_3x` | `2918` | `excited, wry` | 正赛到这儿本来该结束了，但节目组实在好奇这五十分钟到底能干嘛，把她叫回来提醒了一句：还剩五十分钟。 |
-| 27-002a | 旁白 | — | `clip08_L2_overtime_canyon` + `card_overtime_clock_3x` | `1538` | `energetic, amused` | 番外十六分四十二秒一开跑，她立刻放飞贪心删杆脚本，狂刷四千两百九十五次仿真——光前三关就测了一千零四十五个变体。 |
-| 27-002b | 旁白 | — | `clip08_L2_overtime_canyon` + `card_overtime_clock_3x` | `578` | `deadpan, amused` | 搞笑的是，这十六分钟里她又三次怀疑系统时钟倒流，还剩三十三分钟再度慌忙交卷——小铁盒依旧一动没动。 |
-| 27-003a | 旁白 | — | `clip08_L2_overtime_canyon` + `card_overtime_4level_delta` | `1999` | `energetic, punchy` | 但这一轮贪心删杆压价极其有效：第一关省三百，第二关砍掉一千五，第三关直接压掉两千六。 |
-| 27-003b | 旁白 | — | `clip08_L2_overtime_canyon` + `card_overtime_4level_delta` | `1538` | `upbeat, forward` | 光靠前三关这十六分钟瘦身，她就白捡回整整十八点一五分。 |
-| 27-004 | 旁白 | — | `clip06_L7_main_analysis` + `card_opus_stress_compare` | `1492` `2182` | `sharp, analytical` | 最反直觉的是决赛桥的逆袭。打开红蓝受力透视模式一看就懂：正赛四层两百四十四根杆太重了。 |
-| 27-005a | 旁白 | — | `clip06_L7_main_analysis` + `card_opus_stress_compare` | — | `crisp, analytical` | 光靠自重和车队过桥就把峰值顶到百分之九十五点九，留给撞击的余量只有四点一。 |
-| 27-005b | 旁白 | — | `clip06_L7_main_analysis` + `card_opus_stress_compare` | `2958` | `pointed, sharp` | 遇上总榜第二 Opus 的液压重锤，缓冲余量瞬间打穿，直接断五十四根杆崩塌。 |
-| 27-006a | 旁白 | — | `clip10_L7_overtime_vs_opus_analysis` + `card_opus_stress_compare` | `1538` | `energetic, crisp` | 而番外她砍掉第四层，改成三层一百六十九根杆，不仅造价便宜三千三百七十一块。 |
-| 27-006b | 旁白 | — | `clip10_L7_overtime_vs_opus_analysis` + `card_opus_stress_compare` | — | `crisp, forward` | 更关键是自重峰值从九十五点九降到九十一点七，抗冲击余量整整翻倍。 |
-| 27-007 | 旁白 | — | `clip09_L7_overtime_vs_opus` + `card_l7_grid_overtime` | `1687` `1999` | `triumphant, crisp` | 看实测回放！新桥迎面硬扛 Opus 液压重锤，整座桥顶死在百分之九十七点九的极限受力上，一根没断，反杀守住！防守升到六比九。 |
-| 27-008 | Opus | `left` · `震惊` | `clip09_L7_overtime_vs_opus` + `card_l7_grid_overtime` | `3005` | `surprised, composed` | 减掉七十五根杆，反而把我的液压车扛住了？ |
-| 27-009 | Nova娘 | `right` · `得意` | `clip09_L7_overtime_vs_opus` + `card_l7_grid_overtime` | `3005` | `bright, confident` | 这叫结构减重，少掉的那点自重余量全留给你的大锤了。 |
+## 八、总榜揭晓与暖色夕阳全身立绘收尾
 
-## 28 · 终幕 · 群口小剧场 #2、What-If 对照与 EP11 预告（BGM `471 / 62`）
-
-| 句号 | 角色 | 立绘 / 侧位 | 画面 / 卡片指令 | 音效 | 英文语气 | 字幕原文（`display_text`） |
-|---|---|---|---|---|---|---|
-| 28-001a | 旁白 | — | `clip09_L7_overtime_vs_opus` + `card_leaderboard_overtime_6` | `2918` | `decisive, celebratory` | 算上这波番外，她的总分直接飙升到三十二点六三——两轮合计五十六分钟、缺考三关、进攻零分，连超豆包、混元和 Kimi。 |
-| 28-001b | 旁白 | — | `clip09_L7_overtime_vs_opus` + `card_leaderboard_overtime_6` | `1993` | `excited, crisp` | 在原本第 9 集全部国产模型里，一举冲到参照第六，直接反超成了国产第一！ |
-| 28-002 | Kimi | `left` · `无语` | `clip09_L7_overtime_vs_opus` + `card_leaderboard_overtime_6` | `3005` | `dry, exasperated` | 缺考三关、进攻交白卷，靠番外压我零点一六分？ |
-| 28-003 | 豆包 | `left` · `震惊` | `clip09_L7_overtime_vs_opus` + `card_leaderboard_overtime_6` | `3005` | `surprised, amused` | 更气人的是，她加时赛居然还是没想起来改那辆快递车。 |
-| 28-004 | DeepSeek | `left` · `思考` | `clip09_L7_overtime_vs_opus` + `card_leaderboard_overtime_6` | `3005` | `dry, skeptical` | 万一她真改了车还看对了表呢？ |
-| 28-005 | Nova娘 | `right` · `小得意` | `clip09_L7_overtime_vs_opus` + `card_leaderboard_overtime_6` | `3005` | `playful, smug` | 而且我两轮只用了五十六分钟，全程还是零积分。 |
-| 28-006a | 旁白 | — | `clip09_L7_overtime_vs_opus` + `card_what_if_saboteur`（`非正式对照`） | `1492` | `crisp, informative` | 我们还真替她算了一笔账：用官方物理引擎跑非正式对照实验，把小铁盒换成一辆三千七百块的合法液压重锤车。 |
-| 28-006b | 旁白 | — | `clip09_L7_overtime_vs_opus` + `card_what_if_saboteur`（`非正式对照`） | `1687` | `upbeat, clear` | 实测能一举砸穿 Gemini、Grok、Kimi、混元、豆包和 DeepSeek 六座决赛桥。 |
-| 28-006c | 旁白 | — | `clip09_L7_overtime_vs_opus` + `card_what_if_saboteur`（`非正式对照`） | `1999` | `energetic, decisive` | 正赛总分能跳到三十四点零一排第六，番外甚至能压过 Grok 冲到第五。 |
-| 28-007a | 旁白 | — | `clip01_L1_pass` + `card_ep11_teaser` | `1492` | `warm, witty` | 看来这位零积分选手的算法底座一点不虚，唯一的大敌是时间表。 |
-| 28-007b | 旁白 | — | `clip01_L1_pass` + `card_ep11_teaser` | — | `upbeat, inviting` | 被吓过六次之后，下期第二集《回旋镖大作战》，她开赛第一分钟就手搓计时文件——全部回放与分析已开源，下期见。 |
-| 28-008 | Nova娘 | `right` · `开心` | `clip01_L1_pass` + `card_ep11_teaser` | `3005` | `bright, crisp` | 下期绝对先把表对死！喜欢请一键三连，代码和复验报告都在简介里，我们第 11 集见！ |
+| 编号 | 说话人 | 画面资产与极简 UI | 台词正文 |
+|---|---|---|---|
+| `51` | 旁白 | `card_overtime_leaderboard_v5` | 加时赛总账算下来三十二点六三分！两轮加起来不到一小时，缺考三关、进攻交白卷，却连超豆包、混元和 Kimi 冲到参照第六，直接拿下国产第一。 |
+| `52` | Kimi | `clip_cameo_kimi_l4_v4` + 角标 `回顾 第 4 关  Kimi ¥24,935` | 等等，我熬满九十分钟连第四关断口桥都搭了，她空了三关还反超我零点一六分？！ |
+| `53` | 豆包 | `card_overtime_016_zoom_v5` | 哈哈，怎么说呢，减重超车这招确实挺巧的。 |
+| `54` | SenseNova | `clip09c_L7_convoy_victory_v4` + 角标 `加时 3 层新桥  四车全通` | 别急，省下来的五十分钟，全留着下一期用！ |
+| `55a` | 旁白 | `card_6panic_montage_v5` | 这么看下来，SenseNova 底子真不慢，就是被电子表吓出了心理阴影。 |
+| `55b` | 旁白 | `card_ending_v5` | 下一期《SenseNova 踢馆挑战》，咱们把开源赛场的《回旋镖大作战》端出来炒一盘——听说她进场第一件事就是手搓计时器！ |
+| `56` | SenseNova | `card_ending_v5` | 下期绝对先把表对死！今天哪座桥最让你开眼，弹幕告诉我——喜欢记得一键三连，下期《回旋镖大作战》见！ |

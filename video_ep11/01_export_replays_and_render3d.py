@@ -30,7 +30,7 @@ REPLAY_DIR = BASE_DIR / "replays"
 RENDER_DIR = BASE_DIR / "renders"
 
 VOXEL_SRC = ROOT / "art/sensenova-chan/05_体素小人/sensenova.py"
-AVATAR_SRC = ROOT / "art/sensenova-chan/06_视频透明立绘与12表情/expressions/SenseNova/头像_方.png"
+AVATAR_SRC = ROOT / "art/sensenova-chan/06_视频立绘与表情/portraits/SenseNova.png"
 
 BOT_PATHS = {
     "sensenova": ROOT / "submissions/boomerang/sensenova/bot.cpp",
@@ -324,6 +324,7 @@ def main():
     ap.add_argument("--render", action="store_true", help="同时注入 Nova 娘体素并调用 Blender 渲染 1080p MP4")
     ap.add_argument("--skip-export", action="store_true", help="跳过回放导出，仅渲染现有 replays/*.txt")
     ap.add_argument("--dry-run", action="store_true", help="仅检查文件、路径、roster 与参数，不编译或运行")
+    ap.add_argument("--force", action="store_true", help="强制重渲已存在的 MP4")
     ap.add_argument("--procs", type=int, default=3, help="Blender 并行进程数")
     args = ap.parse_args()
 
@@ -360,11 +361,21 @@ def main():
         )
         if not blender:
             raise SystemExit("⚠️ 未检测到 Blender 5.2+（或未配置 DART_BLENDER），无法执行 --render。")
+        mac_font = next(
+            (p for p in ("/System/Library/Fonts/Hiragino Sans GB.ttc", "/System/Library/Fonts/STHeiti Medium.ttc") if Path(p).is_file()),
+            None,
+        )
         for c in clips:
             replay_path = REPLAY_DIR / f"{c['id']}.txt"
             mp4_out = RENDER_DIR / f"{c['id']}.mp4"
+            if not args.force and mp4_out.is_file() and mp4_out.stat().st_size > 50_000:
+                print(f"[跳过已渲染] {mp4_out.name}")
+                continue
             env = os.environ.copy()
             env["DART_BLENDER"] = blender
+            env["DART_PYTHON"] = sys.executable
+            if mac_font and not env.get("DART_FONT"):
+                env["DART_FONT"] = mac_font
             env["DART_LABELS"] = c["labels"]
             subprocess.run([
                 sys.executable,

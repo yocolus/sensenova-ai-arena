@@ -1,0 +1,34 @@
+[
+  {
+    "id": "16",
+    "speaker": "SenseNova",
+    "post_syl_per_s": 4.62,
+    "duration_s": 5.28,
+    "expected_syllables": 24,
+    "syl_per_s": 4.55,
+    "asr_chars": 24,
+    "repeat_suspect": false,
+    "truncation_suspect": false,
+    "prompt_leak": false,
+    "qc_score": -0.0,
+    "engine": "breeze_voc_rc894j8q2auu",
+    "candidates": [
+      "16_c0.wav",
+      "16_c1.wav",
+      "16_c2.wav"
+    ],
+    "chosen_candidate": "16_c0.wav"
+  },
+  {
+    "id": "17",
+    "speaker": "旁白",
+    "engine": "gemini_gemini-3.8-flash-tts_charon_group",
+    "group": "ep09_g03c_v5",
+    "group_match_ratio": 0.773,
+    "whisper_heard": "四分钟几乎出个943块的导弹车塞进提交文件家长啥样第七关揭晓思考链里还留了句自我安慰",
+    "duration_s": 8.072,
+    "post_syl_per_s": 5.45,
+    "repeat_suspect": false,
+    "truncation_suspect": false
+  }
+]

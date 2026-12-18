@@ -5,7 +5,7 @@
 3. 检查旁白 tone_en 严禁混入中文字符；
 4. 检查 tts_text 严禁直接送入“括号笑”、裸 C++、未拆开的常见缩写或句尾破折号；
 5. 检查角色音色零男声穿帮且有明确女声映射；
-6. 检查 Nova 娘本地立绘路径 100% 存在。
+6. 检查 SenseNova 本地立绘路径 100% 存在。
 """
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ FORBIDDEN_SLOW_ZH = [
 ]
 
 ALLOWED_SPEAKERS = {
-    "旁白", "Nova娘", "DeepSeek", "豆包", "Kimi", "Opus", "Astra", "Sol"
+    "旁白", "SenseNova", "DeepSeek", "豆包", "Kimi", "Opus", "Astra", "Sol", "混元", "Grok"
 }
 
 REQUIRED_KEYS = [
@@ -97,8 +97,8 @@ def validate_file(json_path: Path) -> list[str]:
                 errors.append(f"[{lid}] tts_text 建议将英文缩写拆开空格读（如 G P T / A P I）: {tts_text!r}")
 
         sprite = row.get("sprite") or ""
-        if spk == "Nova娘" and not sprite:
-            errors.append(f"[{lid}] Nova娘 开口句必须提供 sprite 路径")
+        if spk == "SenseNova" and not sprite:
+            errors.append(f"[{lid}] SenseNova 开口句必须提供 sprite 路径")
         if sprite and not (ROOT / sprite).is_file():
             errors.append(f"[{lid}] 立绘文件不存在 ({spk}): {sprite}")
 

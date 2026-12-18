@@ -1,5 +1,7 @@
-# 本地环境与私有参考图
+# 本地环境、密钥与私有参考图
 .venv/
+.env
+.env.local
 art/qban_refs/
 
 # 编译产物

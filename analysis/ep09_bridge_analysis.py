@@ -66,7 +66,7 @@ def inspect_bridge(lv_id: str, design_path: Path, sim_sample: bool = False) -> d
 
 
 def eval_what_if_saboteur(sab_raw: dict, roster: list[dict], fb_main_raw: dict, fb_ot_raw: dict, main_levels_sum: float, ot_levels_sum: float, scores_json: dict) -> tuple[list[dict], dict]:
-    """非正式 What-If 实验：如果 Nova 娘在剩的 50 分钟里改用一辆合法重型冲击捣蛋车（<=6000），攻防与总分如何变化。"""
+    """非正式 What-If 实验：如果 SenseNova 在剩的 50 分钟里改用一辆合法重型冲击捣蛋车（<=6000），攻防与总分如何变化。"""
     lv_final = B.load_level("final")
     parsed_sab = SB.parse_sab(lv_final, sab_raw)
     rows = []
@@ -120,16 +120,16 @@ def eval_what_if_saboteur(sab_raw: dict, roster: list[dict], fb_main_raw: dict, 
 def build_iteration_timeline() -> list[dict]:
     if not LOCAL_ARCHIVE_LOG.is_dir():
         return [
-            {"phase": "正赛（15:49-16:25，39m42s）", "level": "1", "sim_runs": 195, "unique_designs": 49, "passed_runs": 63},
-            {"phase": "正赛（15:49-16:25，39m42s）", "level": "2", "sim_runs": 30, "unique_designs": 12, "passed_runs": 10},
-            {"phase": "正赛（15:49-16:25，39m42s）", "level": "3", "sim_runs": 42, "unique_designs": 10, "passed_runs": 12},
-            {"phase": "正赛（15:49-16:25，39m42s）", "level": "4", "sim_runs": 7, "unique_designs": 3, "passed_runs": 0},
-            {"phase": "正赛（15:49-16:25，39m42s）", "level": "final", "sim_runs": 38, "unique_designs": 28, "passed_runs": 12},
-            {"phase": "番外加时（21:17-21:32，16m42s）", "level": "1", "sim_runs": 1908, "unique_designs": 448, "passed_runs": 1700},
-            {"phase": "番外加时（21:17-21:32，16m42s）", "level": "2", "sim_runs": 1262, "unique_designs": 336, "passed_runs": 1100},
-            {"phase": "番外加时（21:17-21:32，16m42s）", "level": "3", "sim_runs": 1092, "unique_designs": 261, "passed_runs": 950},
-            {"phase": "番外加时（21:17-21:32，16m42s）", "level": "4", "sim_runs": 20, "unique_designs": 9, "passed_runs": 0},
-            {"phase": "番外加时（21:17-21:32，16m42s）", "level": "final", "sim_runs": 13, "unique_designs": 8, "passed_runs": 8},
+            {"phase": "正赛（39m42s）", "level": "1", "sim_runs": 195, "unique_designs": 49, "passed_runs": 63},
+            {"phase": "正赛（39m42s）", "level": "2", "sim_runs": 30, "unique_designs": 12, "passed_runs": 10},
+            {"phase": "正赛（39m42s）", "level": "3", "sim_runs": 42, "unique_designs": 10, "passed_runs": 12},
+            {"phase": "正赛（39m42s）", "level": "4", "sim_runs": 7, "unique_designs": 3, "passed_runs": 0},
+            {"phase": "正赛（39m42s）", "level": "final", "sim_runs": 38, "unique_designs": 28, "passed_runs": 12},
+            {"phase": "番外加时（16m42s）", "level": "1", "sim_runs": 1908, "unique_designs": 448, "passed_runs": 1700},
+            {"phase": "番外加时（16m42s）", "level": "2", "sim_runs": 1262, "unique_designs": 336, "passed_runs": 1100},
+            {"phase": "番外加时（16m42s）", "level": "3", "sim_runs": 1092, "unique_designs": 261, "passed_runs": 950},
+            {"phase": "番外加时（16m42s）", "level": "4", "sim_runs": 20, "unique_designs": 9, "passed_runs": 0},
+            {"phase": "番外加时（16m42s）", "level": "final", "sim_runs": 13, "unique_designs": 8, "passed_runs": 8},
         ]
 
     runs = defaultdict(int)
@@ -140,7 +140,7 @@ def build_iteration_timeline() -> list[dict]:
             if not ln.strip():
                 continue
             d = json.loads(ln)
-            phase = "正赛（15:49-16:25，39m42s）" if d["t"] < "2026-12-17 18:00:00" else "番外加时（21:17-21:32，16m42s）"
+            phase = "正赛（39m42s）" if d["t"] < "2026-12-17 18:00:00" else "番外加时（16m42s）"
             key = (phase, str(d["level"]))
             runs[key] += 1
             if d.get("ok"):
@@ -171,7 +171,7 @@ def main():
     sab_main_raw = json.loads((SUB_MAIN / "saboteur.json").read_text(encoding="utf-8"))
     fb_ot_raw = json.loads((SUB_OVERTIME / "final_bridge.json").read_text(encoding="utf-8"))
 
-    # Official main scores from README/HANDOVER verified against engine
+    # Official main scores from PROJECT_SPEC verified against engine
     main_levels = {}
     main_sum = 0.0
     for lv_id in ("1", "2", "3"):
@@ -314,7 +314,7 @@ def main():
 
 ## 1. 核心数据总览
 
-- **正赛（39 分 42 秒 · 0 积分）**：总分 **{main_total:.2f}**（第 **9 / 10** 名），闯关 **{main_sum/6:.2f}**，攻防 **{main_duel_score:.2f}**（守 **{main_held_cnt}/9**，攻 **0/9**）。
+- **正赛（39 分 42 秒 · 限时免费）**：总分 **{main_total:.2f}**（第 **9 / 10** 名），闯关 **{main_sum/6:.2f}**，攻防 **{main_duel_score:.2f}**（守 **{main_held_cnt}/9**，攻 **0/9**）。
 - **真实番外加时（+16 分 42 秒 · 累计 56 分 24 秒）**：总分 **{ot_total:.2f}**（参照第 **6 / 10** 名 · **国产第 1**），闯关 **{ot_sum/6:.2f}**，攻防 **{ot_duel_score:.2f}**（守 **{ot_held_cnt}/9**，攻 **0/9**）。
 - **为什么番外只用 16 分钟就压过豆包、混元和 Kimi？**
   - L1–L3 贪心删杆压价 6%–15%：L1 `4817.80 → 4514.91`（+4.89 分）、L2 `17827.66 → 16294.28`（+5.61 分）、L3 `17880.55 → 15261.23`（+7.65 分）。
