@@ -1,0 +1,100 @@
+name: 评测第10集-纸上谈兵 (Windows)
+
+on:
+  workflow_dispatch:
+    inputs:
+      submission_dir:
+        description: "选手《纸上谈兵》提交目录"
+        required: true
+        default: "submissions/battle/sensenova"
+      player_name:
+        description: "选手展示名"
+        required: true
+        default: "商汤小浣熊 (SenseNova 6.9 Flash)"
+      levels_only:
+        description: "仅跑 5 关闯关（跳过 1v1 与混战）"
+        type: boolean
+        default: false
+  push:
+    paths:
+      - "submissions/battle/**"
+      - "scripts/eval_battle_submission.py"
+      - ".github/workflows/eval-battle.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  evaluate:
+    name: Windows 官方 war.exe 评测
+    runs-on: windows-2025
+    timeout-minutes: 60
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 配置 Windows g++ / cmake / ninja
+        shell: pwsh
+        run: |
+          $compiler = (Get-Command g++.exe -ErrorAction Stop).Source
+          "CXX=$compiler" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          & $compiler --version | Select-Object -First 1
+          cmake --version | Select-Object -First 1
+          if (-not (Get-Command ninja -ErrorAction SilentlyContinue)) {
+            choco install ninja -y --no-progress
+          }
+          ninja --version
+
+      - name: 缓存 Jolt Physics 源码
+        uses: actions/cache@v4
+        with:
+          path: battle/engine/third_party/JoltPhysics
+          key: jolt-6a985659a781
+
+      - name: 编译官方模拟器 war.exe
+        shell: bash
+        run: |
+          python battle/build_engine.py
+
+      - name: 运行单选手同口径官方验收（5 关 + 36 场 1v1 + 504 场混战）
+        shell: bash
+        env:
+          SUB_DIR: ${{ inputs.submission_dir || 'submissions/battle/sensenova' }}
+          PLAYER_NAME: ${{ inputs.player_name || '商汤小浣熊 (SenseNova 6.9 Flash)' }}
+          LEVELS_ONLY: ${{ inputs.levels_only || false }}
+        run: |
+          mkdir -p out/battle
+          EXTRA_ARGS=""
+          if [ "$LEVELS_ONLY" = "true" ]; then
+            EXTRA_ARGS="--levels-only"
+          fi
+          python scripts/eval_battle_submission.py "$SUB_DIR" \
+            --name "$PLAYER_NAME" \
+            --out out/battle \
+            --verify-determinism \
+            --platform-note "Windows 官方 war.exe 评测（GitHub Actions windows-2025）" \
+            $EXTRA_ARGS
+
+      - name: 写入评测成绩摘要
+        if: always()
+        shell: bash
+        run: |
+          if [ -f out/battle/report.md ]; then
+            cat out/battle/report.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "未生成 report.md，请检查上一步编译或运行日志。" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: 上传评测结果
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: battle-eval-result
+          path: |
+            out/battle/report.md
+            out/battle/result.json
+          if-no-files-found: warn
+          retention-days: 30

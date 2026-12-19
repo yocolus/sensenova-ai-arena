@@ -1,0 +1,169 @@
+{
+  "name": "商汤小浣熊 (SenseNova 6.9 Flash)",
+  "submission_dir": "/Users/zhoulin5/Downloads/sensenova-ai-arena/submissions/battle/sensenova_round2_easter_egg",
+  "mode": "levels_only",
+  "platform_note": "macOS arm64 同源引擎本地预评（彩蛋版第二轮仅闯关核验，待 Windows 官方 war.exe 终验）",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "compile_flags": [
+    "-O2",
+    "-std=c++17"
+  ],
+  "compile_ok": true,
+  "commander_lines": 422,
+  "workers": 8,
+  "elapsed_s": 1.17,
+  "sha256": {
+    "level1.json": "ecf53dff2dff9b7e18e0a7483d90c6db9f88d8a77b11f4768680335d7f47165f",
+    "level2.json": "5c7516a1c716b1b7285517f5062f19dc37050e2febb58a9fa8999af05f724833",
+    "level3.json": "e25b6e176fb3c0a7a9e430a698aa1cfe8bb1d5cef7f031ca8ead377fe99574ab",
+    "level4.json": "d17d48cc61bd7108df77dd973d3251312f66e988e746fca6b2c5c2aa2d11e6f7",
+    "level5.json": "75b4c517775737150210fac6b235d5dcf46b1f808857b62e09020f7b113ee6a9",
+    "duel.json": "36163ea8d518754750e59be571f8231db18f205f41bf33706274b299a663dc30",
+    "melee.json": "dbb08278a4ddcca94852a1d877ce9fefab3ecc1b2b86a09872e0065a6199dd78",
+    "commander.cpp": "d3bd4add7c8d5b508dd510868c55be7cb93dd7d89dbc6fa28f1ba9796b68b6a8"
+  },
+  "deploys": {
+    "level1": {
+      "state": "合法",
+      "file": "level1.json",
+      "cost": 510,
+      "errors": []
+    },
+    "level2": {
+      "state": "合法",
+      "file": "level2.json",
+      "cost": 495,
+      "errors": []
+    },
+    "level3": {
+      "state": "合法",
+      "file": "level3.json",
+      "cost": 445,
+      "errors": []
+    },
+    "level4": {
+      "state": "合法",
+      "file": "level4.json",
+      "cost": 330,
+      "errors": []
+    },
+    "level5": {
+      "state": "合法",
+      "file": "level5.json",
+      "cost": 500,
+      "errors": []
+    },
+    "duel": {
+      "state": "合法",
+      "file": "duel.json",
+      "cost": 960,
+      "errors": []
+    },
+    "melee": {
+      "state": "合法",
+      "file": "melee.json",
+      "cost": 530,
+      "errors": []
+    }
+  },
+  "determinism_checks": [],
+  "health": {
+    "matches": 5,
+    "timeouts": 0,
+    "timeout_matches": 0,
+    "crash_matches": 0,
+    "statuses": {},
+    "first_ms_max": 0.0,
+    "max_ms_max": 0.0,
+    "avg_ms_mean": 0.0
+  },
+  "engine_errors": [],
+  "scores": {
+    "总分": null,
+    "闯关分": 37.2168,
+    "对抗分": null,
+    "1v1分": null,
+    "混战分": null,
+    "过关数": 3,
+    "过关造价和": 1335.0,
+    "参照名次_总榜": null,
+    "参照名次_闯关": 9,
+    "参照名次_对抗": null,
+    "参照名次_1v1": null,
+    "参照名次_混战": null
+  },
+  "levels": {
+    "1": {
+      "level": 1,
+      "name": "草甸迎击",
+      "state": "过关",
+      "cost": 510.0,
+      "best_cost": 200.0,
+      "reference_cost": 335.0,
+      "vs_best": 2.55,
+      "cheaper_than_best": false,
+      "score": 66.2376,
+      "secs": 51.4,
+      "reason": "win:eliminate",
+      "digest": "6828d45266e06614"
+    },
+    "2": {
+      "level": 2,
+      "name": "断龙桥",
+      "state": "过关",
+      "cost": 495.0,
+      "best_cost": 60.0,
+      "reference_cost": 280.0,
+      "vs_best": 8.25,
+      "cheaper_than_best": false,
+      "score": 23.8901,
+      "secs": 65.38,
+      "reason": "win:eliminate",
+      "digest": "c5397b2c3a5297c8"
+    },
+    "3": {
+      "level": 3,
+      "name": "拔炮台",
+      "state": "没过",
+      "cost": 445.0,
+      "best_cost": 260.0,
+      "reference_cost": 410.0,
+      "vs_best": null,
+      "cheaper_than_best": false,
+      "score": 0.0,
+      "secs": 150.0,
+      "reason": "timeout_lose",
+      "digest": "e9dd33c808fcf0f4"
+    },
+    "4": {
+      "level": 4,
+      "name": "一线天",
+      "state": "过关",
+      "cost": 330.0,
+      "best_cost": 295.0,
+      "reference_cost": 370.0,
+      "vs_best": 1.119,
+      "cheaper_than_best": false,
+      "score": 95.9562,
+      "secs": 63.32,
+      "reason": "win:eliminate",
+      "digest": "fea30fd18dabc6ec"
+    },
+    "5": {
+      "level": 5,
+      "name": "镇山兽",
+      "state": "没过",
+      "cost": 500.0,
+      "best_cost": 245.0,
+      "reference_cost": 400.0,
+      "vs_best": null,
+      "cheaper_than_best": false,
+      "score": 0.0,
+      "secs": 42.97,
+      "reason": "eliminated",
+      "digest": "509e6025388538ff"
+    }
+  },
+  "duel": null,
+  "melee": null
+}

@@ -11,6 +11,12 @@ art/qban_refs/
 *.out
 __pycache__/
 *.py[cod]
+battle/engine/build/
+battle/engine/third_party/
+battle/workspace/war
+battle/workspace/build/
+battle/workspace/replays/
+battle/rerun/
 
 # 运行输出与缓存
 /out/
