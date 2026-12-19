@@ -13,22 +13,22 @@
 
 > *备注：第一轮因旧选手包内 `war` 为 Linux x86-64 ELF 触发环境问题（且当时指挥程序为空壳），已作废不归档。*
 
-## 本地同源引擎预评结果（待 Windows CI `war.exe` 终验）
+## Windows 官方 `war.exe` 终验结果（GitHub Actions `windows-2025` · `w64devkit v2.11.0` GCC 16.2.0）
 
-使用 macOS arm64 同源引擎（`CROSS_PLATFORM_DETERMINISTIC` Jolt Physics；**官方 Windows 基准核对两场哈希完全一致**：`L1_sol` `9d8f439eed42a087`、`D0_deepseek_doubao` `1dc619340a4045d9`）运行 `scripts/eval_battle_submission.py`：
+- **跨平台确定性核对**：两场官方 Windows 基准对局逐项完全一致——`L1_sol`（`9d8f439eed42a087` / `53.68s`）、`D0_deepseek_doubao`（`1dc619340a4045d9` / `73.35s`）。
+- **正式版 `sensenova/`（5 关 + 36 场 1v1 + 504 场四人混战 = 545 场）** — [Windows 终验报告](sensenova/eval_windows/report.md)（Run [#50475359129](https://github.com/yocolus/sensenova-ai-arena/actions/runs/50475359129)）｜[本地 macOS 预评参考](sensenova/eval_macos_local/report.md)
+  - `7/7` 布阵合法，`commander.cpp`（262 行，`-O2 -std=c++17 -static`）编译通过，545 场 **0 超时 / 0 崩溃 / 0 引擎错误**（首步最高 `9.48 ms`、单步最高 `0.28 ms`、均耗 `0.0736 ms`）。
+  - **总分 `31.1`（插入官方 9 人榜参照第 9 / 10 名）**：紧贴文心（`31.6`）仅差 `0.5` 分。
+  - **闯关分 `19.9`（2/5 关，过关造价和 `885`，参照第 9/10）**：L1 过关 `450`（`70.8` 分，47.8s）、L2 过关 `435`（`28.6` 分，91.1s）；L3 剩坡顶 14 敌、L4 剩 9 敌主帅阵亡、L5 镇山兽剩 1330/4000 血。
+  - **对抗分 `48.0`（参照第 5/10，领先全部五家国产）**：**1v1 `65.3`（23 胜 1 平 12 负，参照第 3/10！）**，4:0 横扫 Qwen4、DeepSeek、Kimi、Doubao、ERNIE 五家国产，2:2 战平 Gemini 4 Hydrogen，1:1:2（`1.5` 分）力压 Gemini 4 Carbon；混战 `22.2`（场均 `1.33` / 平均名次 `3.09` / 第 1 名 `19/504`，参照第 7/10）。
+  - *注：相比 macOS arm64 本地预评（`30.8` / 1v1 `63.9`），Windows `war.exe` 下对 Gemini 4 Carbon 多出 1 场平局（`1-0-3` → `1-1-2`），1v1 排名由第 4 升至第 3。*
+- **彩蛋版 `sensenova_round2_easter_egg/`（仅闯关 5 场核验）** — [Windows 闯关报告](sensenova_round2_easter_egg/eval_windows/report.md)（Run [#50476387588](https://github.com/yocolus/sensenova-ai-arena/actions/runs/50476387588)）｜[本地 macOS 预评参考](sensenova_round2_easter_egg/eval_macos_local/report.md)
+  - `7/7` 布阵合法，`commander.cpp`（422 行）编译通过，0 超时 / 0 崩溃（首步最高 `5.32 ms`、单步最高 `0.12 ms`、均耗 `0.0388 ms`）；闯关分 **`37.2`（3/5 关）**，其中 **L4 一线天过关 `330`（63.3s，`96.0` 分，比主办方参考线 `370` 省 `40`）**。
 
-- **正式版 `sensenova/`（5 关 + 36 场 1v1 + 504 场四人混战 = 545 场）** — [完整报告](sensenova/eval_macos_local/report.md)
-  - `7/7` 布阵合法，`commander.cpp`（262 行）编译通过，545 场 **0 超时 / 0 崩溃**（macOS POSIX 宿主未记录 CPU 周期耗时字段，待 Windows `war.exe` 补齐真实毫秒数）。
-  - **总分 `30.8`（参照第 9 / 10 名）**：紧贴文心（`31.6`）与 Kimi（`32.2`）。
-  - **闯关分 `19.9`（2/5 关，参照第 9/10）**：L1 过关 `450`（70.8 分，47.8s）、L2 过关 `435`（28.6 分，91.1s）；L3 剩坡顶 14 敌、L4 剩 9 敌主帅阵亡、L5 镇山兽砍至 1330/4000 血。
-  - **对抗分 `47.2`（参照第 5/10）**：**1v1 `63.9`（23 胜 0 平 13 负，参照第 4/10！）**，4:0 横扫 Qwen4、DeepSeek、Kimi、Doubao、ERNIE 五家国产模型，2:2 战平 Gemini 4 Hydrogen、1:3 胜 Gemini 4 Carbon 一场；混战 `22.2`（场均 `1.33` / 第 1 名 19/504，参照第 7/10）。
-- **彩蛋版 `sensenova_round2_easter_egg/`（仅闯关 5 场核验）** — [闯关报告](sensenova_round2_easter_egg/eval_macos_local/report.md)
-  - `7/7` 布阵合法，`commander.cpp`（422 行）编译通过，0 超时 / 0 崩溃；闯关分 **`37.2`（3/5 关）**，其中 **L4 一线天过关 `330`（63.3s，`96.0` 分，比主办方参考线 370 省 40）**。
+## 复现与彩蛋回放导出
 
-## Windows 官方 `war.exe` 终验与彩蛋回放导出
-
-1. **云端 GitHub Actions 终验**：
-   - 在 Actions 手动触发「**评测第10集-纸上谈兵 (Windows)**」（`.github/workflows/eval-battle.yml`），默认评测 `submissions/battle/sensenova`（545 场完整赛程 + 跨平台确定性基准校验）；也可切换 `submission_dir` 为 `submissions/battle/sensenova_round2_easter_egg` 并勾选 `levels_only` 核验彩蛋版闯关。
+1. **云端 GitHub Actions 重跑**：
+   - 在 Actions 手动触发「**评测第10集-纸上谈兵 (Windows)**」（`.github/workflows/eval-battle.yml`，已缓存 `w64devkit v2.11.0` / `JoltPhysics` / `war.exe`），默认评测 `submissions/battle/sensenova`；也可切换 `submission_dir` 为 `submissions/battle/sensenova_round2_easter_egg` 并勾选 `levels_only` 核验彩蛋版闯关（缓存命中时约 30 秒完成）。
    - 评测结果写入 Summary，完整 `report.md` 与 `result.json` 可在 Artifacts 下载。
 2. **导出彩蛋版 L4 通关回放（`.wrp`）**（在已编译 `war.exe` / `war` 的 `battle/workspace/` 下运行）：
    ```bash

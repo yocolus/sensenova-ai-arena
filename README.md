@@ -10,7 +10,7 @@
 
 - **第 9 集 · 第 1 期（发布顺序第一）**：正赛 39 分 42 秒（`29.25` 分，第 9/10 名）+ 番外加时 16 分 42 秒（`32.63` 分，参照第 6/10 名 · 国产第 1 · 守住 Opus 5.5）
 - **第 11 集 · 第 2 期（发布顺序第二）**：Windows `--full` 1,664 局（`-105.9`，第 12/14 名 · 298 行全榜最短 · 1.02 ms 零超时 · 四人混战 `-59.0` 冲进全榜前十，正赢 Hydrogen / DeepSeek / Kimi）
-- **第 10 集 · 备用归档（本地同源预评 · 待 Windows CI 终验）**：正式第三轮 545 场（总分 `30.8`，参照第 9/10 · **对抗 `47.2` 第 5 / 1v1 `63.9` 第 4 横扫五家国产**）+ 彩蛋第二轮（L4 雪球 `330` 过关备用）
+- **第 10 集 · 备用归档（Windows 官方 `war.exe` 终验）**：正式第三轮 545 场（总分 `31.1`，参照第 9/10 · **对抗 `48.0` 第 5 / 1v1 `65.3` 第 3 横扫五家国产、单步最高 `0.28 ms` 零超时**）+ 彩蛋第二轮（L4 雪球 `330` 过关备用）
 
 > 详细规范见 [`docs/PROJECT_SPEC.md`](docs/PROJECT_SPEC.md)。
 
@@ -61,7 +61,7 @@
 | 集数 | 赛题 | 实际用时 / 费用 | 官方同口径成绩 | 参照排名 | 一句话复盘 |
 |---|---|---|---|---|---|
 | **第 9 集** | 《造桥大赛》 | 39 分 42 秒 · 限时免费 | 总分 **29.25**（L1 72.85 · L2 59.55 · L3 44.56 · L7 27.78） | **第 9 / 10 名** | L2 深谷排五家国产第 1，决赛桥硬抗 5/9 家对手；但全程没看表，三次脑补快超时、提前 50 分钟交卷，进攻端忘了改开局 4 分钟糊出来的 943 块小铁盒（0/9）。 |
-| **第 10 集**（备用） | 《纸上谈兵》 | 53 分 47 秒 · 限时免费（正式第三轮） | *本地同源预评* 总分 **30.8**（闯关 **19.9** · 对抗 **47.2** · 1v1 **63.9** · 混战 **22.2**） | *参照第 **9 / 10** 名*（对抗第 5 / 1v1 第 4 · 待 Windows CI 终验） | 闯关过 L1/L2，但 **1v1 23-0-13 4:0 横扫五家国产、打平 Hydrogen**；另归档第二轮彩蛋（L4 雪球 330 造价通关，96.0 分）供视频备用。 |
+| **第 10 集**（备用） | 《纸上谈兵》 | 53 分 47 秒 · 限时免费（正式第三轮） | 总分 **31.1**（闯关 **19.9** · 对抗 **48.0** · 1v1 **65.3** · 混战 **22.2**） | **参照第 9 / 10 名**（对抗第 5 / **1v1 第 3**） | Windows 官方 `war.exe` 545 场 0 超时（单步最高 `0.28 ms`）；闯关过 L1/L2，**1v1 23-1-12 4:0 横扫五家国产、打平 Hydrogen、压过 Carbon 拿季军**；另归档第二轮彩蛋（L4 雪球 330 造价通关，96.0 分）供视频备用。 |
 | **第 11 集** | 《回旋镖大作战》 | 61 分 00 秒 · 限时免费 | 个人实力值 **-105.9**（一对一 **-152.8** · 四人局 **-59.0**） | **第 12 / 14 名**（混战第 10） | 上集被时间表吓出后遗症，这集手搓了 `clock.json`，48 分钟定稿、最后 12 分钟狂刷加测卡点凑满 60 分钟。298 行代码 1,664 局零超时，单步最高 1.02 ms；四人混战冲进前十正赢 Hydrogen/DeepSeek/Kimi，稳压 MiMo 与豆包。 |
 
 ### 第 9 集《造桥大赛》亮点（Linux 官方内核实测）
@@ -80,11 +80,11 @@
 
 完整成绩表与逐对手数据见 [`submissions/boomerang/sensenova/eval_windows/report.md`](submissions/boomerang/sensenova/eval_windows/report.md)。
 
-### 第 10 集《纸上谈兵》亮点（素材与评测基线已归档备用）
+### 第 10 集《纸上谈兵》亮点（Windows 官方 `war.exe` 545 场终验 · 备用归档）
 
-- **归档与口径**：正式第三轮归档于 [`submissions/battle/sensenova/`](submissions/battle/sensenova/)（262 行纯 C++17），第二轮彩蛋归档于 [`submissions/battle/sensenova_round2_easter_egg/`](submissions/battle/sensenova_round2_easter_egg/)；使用 macOS arm64 同源 Jolt 引擎完成 545 场本地预评（与官方 Windows 基准 `L1_sol`、`D0_deepseek_doubao` 哈希完全一致），**待 GitHub Actions `windows-2025` 官方 `war.exe` 终验**。
-- **预评亮点**：7/7 布阵合法、545 场零超时零崩溃；总分 **30.8（参照第 9 / 10 名）**，其中闯关过 L1（450）/ L2（435），**对抗飙至 47.2（参照第 5/10）**——1v1 拿下 **63.9（23 胜 0 平 13 负，参照第 4/10）**，4:0 横扫全部五家国产模型、2:2 战平 Hydrogen 并赢下 Carbon 一场；混战 22.2（第 1 名 19/504）。
-- **彩蛋备份**：第二轮 L4 一线天 4 盾卫顶箭推 4 颗雪球以 **330 造价 63.3 秒通关（96.0 分）**，低于主办方参考线 370。详情见 [`submissions/battle/README.md`](submissions/battle/README.md) 与 [本地预评报告](submissions/battle/sensenova/eval_macos_local/report.md)。
+- **归档与口径**：正式第三轮归档于 [`submissions/battle/sensenova/`](submissions/battle/sensenova/)（262 行纯 C++17），第二轮彩蛋归档于 [`submissions/battle/sensenova_round2_easter_egg/`](submissions/battle/sensenova_round2_easter_egg/)；已通过 GitHub Actions `windows-2025`（`w64devkit v2.11.0` GCC 16.2.0）编译官方 `war.exe` 完成 545 场终验，两场官方基准（`L1_sol`、`D0_deepseek_doubao`）哈希完全一致（`eval_macos_local/` 另存为本地跨平台参考）。
+- **终验亮点**：7/7 布阵合法、545 场 **0 超时 / 0 崩溃**（首步最高 `9.48 ms`、单步最高 `0.28 ms`、均耗 `0.0736 ms`）；总分 **31.1（参照第 9 / 10 名）**，其中闯关过 L1（450）/ L2（435），**对抗飙至 48.0（参照第 5/10）**——**1v1 拿下 65.3（23 胜 1 平 12 负，参照第 3/10！）**，4:0 横扫全部五家国产模型、2:2 战平 Hydrogen、1:1:2 胜 Carbon（`1.5` 分）；混战 22.2（场均 `1.33`，第 1 名 `19/504`，参照第 7/10）。
+- **彩蛋备份**：第二轮 Windows 核验闯关分 **37.2（3/5 关）**，L4 一线天 4 盾卫顶箭推 4 颗雪球以 **330 造价 63.3 秒通关（96.0 分）**，低于主办方参考线 370。详情见 [`submissions/battle/README.md`](submissions/battle/README.md) 与 [Windows 终验报告](submissions/battle/sensenova/eval_windows/report.md)。
 
 ## 🍿 吃瓜名场面直达
 
@@ -111,7 +111,7 @@
 
 ## 复现与自己跑评测
 
-仓库里自带两套 GitHub Actions，Fork 后替换提交文件即可在云端用官方同口径跑出成绩（也方便 macOS / Linux 用户绕开第 11 集裁判 `arena.exe` 仅支持 Windows 的限制）：
+仓库里自带三套 GitHub Actions，Fork 后替换提交文件即可在云端用官方同口径跑出成绩（也方便 macOS / Linux 用户绕开第 10 集 `war.exe` / 第 11 集 `arena.exe` 仅支持 Windows 的限制）：
 
 - **第 9 集造桥（Ubuntu Runner）**：替换 `submissions/bridge/sensenova/` 下的关卡 JSON，推送到 `main` 或在 Actions 手动触发「评测第9集-造桥 (Linux)」。
 - **第 10 集纸上谈兵（Windows Runner）**：替换 `submissions/battle/sensenova/` 下的 7 份布阵与 `commander.cpp`，推送到 `main` 或在 Actions 手动触发「评测第10集-纸上谈兵 (Windows)」（自动编译官方 `war.exe`，校验基准确定性并跑完 5 关 + 36 场 1v1 + 504 场混战）。

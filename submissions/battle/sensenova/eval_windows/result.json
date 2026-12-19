@@ -1,0 +1,290 @@
+{
+  "name": "商汤小浣熊 (SenseNova 6.9 Flash)",
+  "submission_dir": "D:\\a\\sensenova-ai-arena\\sensenova-ai-arena\\submissions\\battle\\sensenova",
+  "mode": "full",
+  "platform_note": "Windows 官方 war.exe 评测（GitHub Actions windows-2025 · w64devkit v2.11.0 GCC 16.2.0）",
+  "compiler": "g++.exe (GCC) 16.2.0",
+  "compile_flags": [
+    "-O2",
+    "-std=c++17",
+    "-static"
+  ],
+  "compile_ok": true,
+  "commander_lines": 262,
+  "workers": 4,
+  "elapsed_s": 509.42,
+  "sha256": {
+    "level1.json": "d697304b995f6de5ee39ebfbd6450b243892768c789a359b093d212771ec2349",
+    "level2.json": "dc2a213adc0ecdba84a61d3bb3728031ac94c784fac5f2fe96afbaa42ced89ce",
+    "level3.json": "4014f2ac94705eae0d37bdf50fecaf5c1f891886541f47bdbe43cb041f4c28f4",
+    "level4.json": "b0ab9d1f0f6f2a5a92ee26a3240915fe7b702b40d3a8a41c25e9506b0a75a386",
+    "level5.json": "20d0fa57a4ca5585256b9bf8acb77bdbbc0f8002aae5c5278b0953f95d611822",
+    "duel.json": "4a2a585f6360859611b0f8446d892d910384bbd355893c40df3c359f1e27eaf8",
+    "melee.json": "c8200b2ca34c1bef56c69d01d87b0e6fb43bd0971bcf7c3dbaed37cc98fbf8d4",
+    "commander.cpp": "b69daf52df1da8ceda39a14c604ee8b608910eb04e2847994c4ac54ca05867d5"
+  },
+  "deploys": {
+    "level1": {
+      "state": "合法",
+      "file": "level1.json",
+      "cost": 450,
+      "errors": []
+    },
+    "level2": {
+      "state": "合法",
+      "file": "level2.json",
+      "cost": 435,
+      "errors": []
+    },
+    "level3": {
+      "state": "合法",
+      "file": "level3.json",
+      "cost": 420,
+      "errors": []
+    },
+    "level4": {
+      "state": "合法",
+      "file": "level4.json",
+      "cost": 395,
+      "errors": []
+    },
+    "level5": {
+      "state": "合法",
+      "file": "level5.json",
+      "cost": 500,
+      "errors": []
+    },
+    "duel": {
+      "state": "合法",
+      "file": "duel.json",
+      "cost": 940,
+      "errors": []
+    },
+    "melee": {
+      "state": "合法",
+      "file": "melee.json",
+      "cost": 595,
+      "errors": []
+    }
+  },
+  "determinism_checks": [
+    {
+      "key": "L1_sol",
+      "status": "exact",
+      "expected": {
+        "digest": "9d8f439eed42a087",
+        "winner": 0,
+        "passed": true,
+        "secs": 53.68
+      },
+      "actual": {
+        "digest": "9d8f439eed42a087",
+        "winner": 0,
+        "secs": 53.68,
+        "passed": true
+      },
+      "exact_match": true,
+      "outcome_match": true
+    },
+    {
+      "key": "D0_deepseek_doubao",
+      "status": "exact",
+      "expected": {
+        "digest": "1dc619340a4045d9",
+        "winner": 0,
+        "secs": 73.35
+      },
+      "actual": {
+        "digest": "1dc619340a4045d9",
+        "winner": 0,
+        "secs": 73.35
+      },
+      "exact_match": true,
+      "outcome_match": true
+    }
+  ],
+  "health": {
+    "matches": 545,
+    "timeouts": 0,
+    "timeout_matches": 0,
+    "crash_matches": 0,
+    "statuses": {},
+    "first_ms_max": 9.48,
+    "max_ms_max": 0.28,
+    "avg_ms_mean": 0.0736
+  },
+  "engine_errors": [],
+  "scores": {
+    "总分": 31.1354,
+    "闯关分": 19.8605,
+    "对抗分": 48.0478,
+    "1v1分": 65.2778,
+    "混战分": 22.2027,
+    "过关数": 2,
+    "过关造价和": 885.0,
+    "参照名次_总榜": 9,
+    "参照名次_闯关": 9,
+    "参照名次_对抗": 5,
+    "参照名次_1v1": 3,
+    "参照名次_混战": 7
+  },
+  "levels": {
+    "1": {
+      "level": 1,
+      "name": "草甸迎击",
+      "state": "过关",
+      "cost": 450.0,
+      "best_cost": 200.0,
+      "reference_cost": 335.0,
+      "vs_best": 2.25,
+      "cheaper_than_best": false,
+      "score": 70.7519,
+      "secs": 47.8,
+      "reason": "win:eliminate",
+      "digest": "384afe261c992834"
+    },
+    "2": {
+      "level": 2,
+      "name": "断龙桥",
+      "state": "过关",
+      "cost": 435.0,
+      "best_cost": 60.0,
+      "reference_cost": 280.0,
+      "vs_best": 7.25,
+      "cheaper_than_best": false,
+      "score": 28.5505,
+      "secs": 91.13,
+      "reason": "win:eliminate",
+      "digest": "93e39278cd924d9b"
+    },
+    "3": {
+      "level": 3,
+      "name": "拔炮台",
+      "state": "没过",
+      "cost": 420.0,
+      "best_cost": 260.0,
+      "reference_cost": 410.0,
+      "vs_best": null,
+      "cheaper_than_best": false,
+      "score": 0.0,
+      "secs": 141.72,
+      "reason": "eliminated",
+      "digest": "2b50000ae899c7c0"
+    },
+    "4": {
+      "level": 4,
+      "name": "一线天",
+      "state": "没过",
+      "cost": 395.0,
+      "best_cost": 295.0,
+      "reference_cost": 370.0,
+      "vs_best": null,
+      "cheaper_than_best": false,
+      "score": 0.0,
+      "secs": 68.38,
+      "reason": "lose:dead:主帅",
+      "digest": "88a907a8edfffe1a"
+    },
+    "5": {
+      "level": 5,
+      "name": "镇山兽",
+      "state": "没过",
+      "cost": 500.0,
+      "best_cost": 245.0,
+      "reference_cost": 400.0,
+      "vs_best": null,
+      "cheaper_than_best": false,
+      "score": 0.0,
+      "secs": 36.82,
+      "reason": "eliminated",
+      "digest": "5eea7c396406d319"
+    }
+  },
+  "duel": {
+    "games": 36,
+    "win": 23,
+    "draw": 1,
+    "loss": 12,
+    "vs_opponents": {
+      "sol": {
+        "display": "GPT-6.2 Sol",
+        "win": 0,
+        "draw": 0,
+        "loss": 4,
+        "points": 0.0,
+        "games": 4
+      },
+      "fable": {
+        "display": "Claude Fable 5.2",
+        "win": 0,
+        "draw": 0,
+        "loss": 4,
+        "points": 0.0,
+        "games": 4
+      },
+      "gemini_carbon": {
+        "display": "Gemini 4 Carbon",
+        "win": 1,
+        "draw": 1,
+        "loss": 2,
+        "points": 1.5,
+        "games": 4
+      },
+      "gemini_hydrogen": {
+        "display": "Gemini 4 Hydrogen",
+        "win": 2,
+        "draw": 0,
+        "loss": 2,
+        "points": 2.0,
+        "games": 4
+      },
+      "qwen": {
+        "display": "Qwen4-Max-Preview",
+        "win": 4,
+        "draw": 0,
+        "loss": 0,
+        "points": 4.0,
+        "games": 4
+      },
+      "deepseek": {
+        "display": "DeepSeek-V4.1-Flash",
+        "win": 4,
+        "draw": 0,
+        "loss": 0,
+        "points": 4.0,
+        "games": 4
+      },
+      "kimi": {
+        "display": "Kimi K3.1 Pro",
+        "win": 4,
+        "draw": 0,
+        "loss": 0,
+        "points": 4.0,
+        "games": 4
+      },
+      "doubao": {
+        "display": "Doubao Seed-Evolving",
+        "win": 4,
+        "draw": 0,
+        "loss": 0,
+        "points": 4.0,
+        "games": 4
+      },
+      "ernie": {
+        "display": "文心 ERNIE 5.5 Flash Preview",
+        "win": 4,
+        "draw": 0,
+        "loss": 0,
+        "points": 4.0,
+        "games": 4
+      }
+    }
+  },
+  "melee": {
+    "games": 504,
+    "avg_score": 1.3322,
+    "avg_rank": 3.0873,
+    "avg_kill_pts": 0.4205,
+    "firsts": 19
+  }
+}
