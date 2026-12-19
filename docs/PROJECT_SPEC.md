@@ -9,7 +9,7 @@
 | 集数 | 对应赛题 | 独立投稿与叙事定位 |
 |---|---|---|
 | **第 1 期（独立视频 #1 · 当前主力制作）** | **EP09《造桥大赛》** | 借原 UP「喵了个猫了个咪了个猫」开源赛场，新造型华丽登场；正赛 39 分 42 秒（三次没看表吓交卷，29.25 分 / 第 9）+ **真实已存档的番外加时版**（16 分 42 秒再三次怀疑时钟倒流，删 75 杆后以 97.9% 极限受压零断杆硬扛 Claude Opus 5.5，总分飙升至 32.63 分 / 参照第 6 · 国产第 1）；全片 100% 真实实跑无外借假设，片尾引出 EP11 看表梗。 |
-| **第 2 期（独立视频 #2 · 剧本定稿暂搁置）** | **EP11《回旋镖大作战》（OA 争霸·上）** | 承接 EP09 看表阴影，开局手搓 `clock.json` 死守官方 60 分钟赛制；298 行全榜最短 C++ 代码 1,664 局（`--full`）0 超时（-105.9 / 第 12 · 混战 `-59.0` 冲进前十），待第 1 期成片后再启动渲染与配音。 |
+| **第 2 期（独立视频 #2 · V5-A 预览成片已完成）** | **EP11《回旋镖大作战》（OA 争霸·上）** | 承接 EP09 看表阴影，开局手搓 `clock.json` 死守官方 60 分钟赛制；298 行全榜最短 C++ 代码 1,664 局（`--full`）0 超时（-105.9 / 第 12 · 混战 `-59.0` 冲进前十）。已完成 9:37 免费 Edge-TTS 预览成片（8 章 / 37 镜 / 82 句），待审片确认后加 `--confirm-paid-tts` 切换正式配音。 |
 | **第 3 期（规划中）** | **《AI 链球大战》** | 承接 EP11 片尾预告，参考 `@硅鸦` 正片（`BV1uAyuzME81`）与番外（`BV12xmmz2Ejq`），基于 `SiliconRaven/ai-arena`（`games/ai-chain`）同口径实测。 |
 | **第 4 期（预计 · 评测已归档）** | **EP10《纸上谈兵》** | 已归档正赛版（`submissions/battle/sensenova/`，262 行纯 C++17）与旧包试跑 L4 雪球彩蛋（`sensenova_round2_easter_egg/`）；已完成 GitHub Actions `windows-2025`（`w64devkit v2.11.0` GCC 16.2.0）官方 `war.exe` 545 场终验。 |
 | **后续备选** | **EP14《电梯埋雷》第二阶段** | 纯 Python 3.9+ 找雷 + 写干净版 75 分钟同口径冲榜。 |
@@ -37,13 +37,13 @@
 | 角色 | 主题色 | Breeze TTS 2（主力） | 火山 / Gemini TTS（次选） | Edge-TTS（免费预览女声兜底） | 人设指令 / 后期标准 |
 |---|---|---|---|---|---|
 | **旁白** | `#FFFFFF` | — | Gemini `Charon`（1.0×，EP14 `# Style` + `# Transcript` 模板，**严禁 `slow/steady/calm/relaxed/gentle/leave space/take your time`**） | `zh-CN-YunxiNeural`（1.0×） | 3 候选 + `faster-whisper` 查复读/截断；语速统一 **5.1–6.0 音节/秒**；句中 >0.35s 静音压至 0.30s；`acompressor` + `-16 LUFS` |
-| **SenseNova** | `#C41E44` | `voc_rc894j8q2auu`（知绘小姐——全网 `meow-ai-arena` 26 角色零重叠；牧濑红莉栖风格清亮干练二次元理科少女；支持 `NOVA_BREEZE_VOICE_ID` 覆盖） | Gemini `Kore`（独立女声） | `zh-CN-XiaochenNeural`（自动校验可用女声列表，不可用时回退独立女声） | 18–20 岁傲娇理科少女研究员（牧濑红莉栖风格），清亮干练、二次元少女感自然、理性自信带嘴硬反差；**1.1×**、`-16 LUFS` |
-| **DeepSeek** | `#2563EB` | `voc_u3nxkd5578wc`（大肥鱼·机灵版） | Gemini `Leda` | `zh-CN-XiaoyiNeural` | 软萌快嘴、精打细算带一点天然黑（笑眯眯扎心，嘴硬不凶）；1.1×、`-16 LUFS` |
+| **SenseNova** | `#C41E44` | `voc_rc894j8q2auu`（知绘小姐——全网 `meow-ai-arena` 26 角色零重叠；牧濑红莉栖风格清亮干练二次元理科少女；支持 `NOVA_BREEZE_VOICE_ID` 覆盖） | Gemini `Kore`（独立女声） | `zh-CN-XiaoyiNeural`（+4Hz，备用 `zh-CN-XiaoxiaoNeural`） | 18–20 岁傲娇理科少女研究员（牧濑红莉栖风格），清亮干练、二次元少女感自然、理性自信带嘴硬反差；**1.1×**、`-16 LUFS` |
+| **DeepSeek** | `#2563EB` | `voc_u3nxkd5578wc`（大肥鱼·机灵版） | Gemini `Leda` | `zh-CN-XiaoyiNeural`（+12Hz，备用 `zh-CN-XiaoxiaoNeural`） | 软萌快嘴、精打细算带一点天然黑（笑眯眯扎心，嘴硬不凶）；1.1×、`-16 LUFS` |
 | **豆包** | `#EA580C` | 火山 `seed-tts-2.0` `zh_female_shuangkuaisisi_uranus_bigtts`（爽快思思） | Gemini `Aoede` | `zh-CN-XiaoxiaoNeural` | “哈哈”起手、带人机端水感的亲切 AI 助手（不必事事盲目肯定，核心在“哈哈”口癖与温和圆滑的机械端水感；24kHz 不给语气指令）；1.1×、`-16 LUFS` |
-| **Kimi** | `#0EA5E9` | `voc_7jsxftc2rm3n`（墨香少女） | Gemini `Callirrhoe` | `zh-CN-XiaohanNeural`（不可用时 `zh-TW-HsiaoYuNeural`） | 清冷斯文知性学霸，爱翻规则书与数据、冷静较真；1.1×、`-16 LUFS` |
-| **Opus** | `#F97316` | `voc_b86bfwct4cjn`（香农小姐） | Gemini `Vindemiatrix` | `zh-CN-XiaoruiNeural`（不可用时 `zh-TW-HsiaoChenNeural`） | 清冷端庄名门大小姐，礼貌克制里带轻微傲娇与淡淡腹黑；1.1×、`-16 LUFS` |
-| **Astra** | `#10B981` | `voc_jgkfvjryu84b`（清雅引路人） | Gemini `Despina` | `zh-CN-XiaoxiaoNeural` | 从容清亮年轻女工程师，自带前辈淡定格局；1.1×、`-16 LUFS` |
-| **Sol** | `#34D399` | `voc_6t8vrjmcq4cy`（迷糊小魔女） | Gemini `Zephyr` | `zh-CN-XiaoshuangNeural` | 元气软萌小女孩；1.1×、`-16 LUFS` |
+| **Kimi** | `#0EA5E9` | `voc_7jsxftc2rm3n`（墨香少女） | Gemini `Callirrhoe` | `zh-TW-HsiaoYuNeural`（-2Hz，备用 `zh-TW-HsiaoChenNeural`） | 清冷斯文知性学霸，爱翻规则书与数据、冷静较真；1.1×、`-16 LUFS` |
+| **Opus** | `#F97316` | `voc_b86bfwct4cjn`（香农小姐） | Gemini `Vindemiatrix` | `zh-TW-HsiaoChenNeural`（-4Hz，备用 `zh-TW-HsiaoYuNeural`） | 清冷端庄名门大小姐，礼貌克制里带轻微傲娇与淡淡腹黑；1.1×、`-16 LUFS` |
+| **Astra** | `#10B981` | `voc_jgkfvjryu84b`（清雅引路人） | Gemini `Despina` | `zh-TW-HsiaoChenNeural`（-6Hz，备用 `zh-CN-XiaoxiaoNeural`） | 从容清亮年轻女工程师，自带前辈淡定格局；1.1×、`-16 LUFS` |
+| **Sol** | `#34D399` | `voc_6t8vrjmcq4cy`（迷糊小魔女） | Gemini `Zephyr` | `zh-CN-XiaoyiNeural`（+16Hz） | 元气软萌小女孩；1.1×、`-16 LUFS` |
 
 ---
 

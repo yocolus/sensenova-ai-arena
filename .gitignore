@@ -34,6 +34,8 @@ video_ep*/replays/
 video_ep*/assets/
 video_ep*/audio_raw/
 video_ep*/audio_norm/
+video_ep*/audio_raw_preview/
+video_ep*/audio_norm_preview/
 video_ep*/output/
 video_ep*/_build/
 video_ep*/cards_rendered/

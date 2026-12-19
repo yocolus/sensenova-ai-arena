@@ -99,7 +99,7 @@
 | 路径 | 内容 |
 |---|---|
 | `docs/PROJECT_SPEC.md` | **项目唯一规范真源**：发布排期、角色称呼、零撞车 TTS 音色、核验数据与开源署名 |
-| `docs/EP09_SCRIPT.md` & `docs/EP11_SCRIPT.md` | 第 1 期（EP09 造桥 · 78 句）与第 2 期（EP11 回旋镖 · 70 句）正式版完整分镜剧本 |
+| `docs/EP09_SCRIPT.md` & `docs/EP11_SCRIPT.md` | 第 1 期（EP09 造桥 · 78 句）与第 2 期（EP11 回旋镖 · 82 句）正式版完整分镜剧本 |
 | `art/sensenova-chan/` | Nova 娘立绘、三视图、专属体素小人（`05_体素小人/sensenova.py`）及 16 套透明底表情（`06_视频立绘与表情/`） |
 | `art/guest_expressions/` | 同步自原仓 MIT 与社区规范归档的 12 位客串 AI 娘透明差分表情与头像池（含合规署名说明） |
 | `submissions/bridge/`、`submissions/battle/` & `submissions/boomerang/` | 第 9 集正赛/番外、第 10 集（预计第 4 期）正赛/彩蛋归档与第 11 集 Windows `--full` 1,664 局官方实测报告 |

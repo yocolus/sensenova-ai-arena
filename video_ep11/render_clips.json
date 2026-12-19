@@ -12,7 +12,7 @@
     "roster": "sensenova,kimi",
     "labels": "sensenova=SenseNova,kimi=Kimi",
     "samples": 6,
-    "notes": "双杀海选第 10 名 Kimi 的代表性单挑局（00_select_highlight_seeds.py 筛选高亮局）"
+    "notes": "双镖对撞(3.57s) + 贴脸格挡 Kimi 飞镖(6.83s) + 反杀命中(8.73s)，共 12.47s"
   },
   {
     "id": "ep11_02_vs_mimo_yinyang",
@@ -27,11 +27,11 @@
     "roster": "sensenova,mimo",
     "labels": "sensenova=SenseNova,mimo=MiMo",
     "samples": 6,
-    "notes": "展示阴阳图 S 形深沟地形，对比早期站桩 60 步 Bug 修完后的实战击杀"
+    "notes": "展示春樱 S 形深沟地形（对比 v2 站桩发呆 60 步 Bug）与最终远程命中 MiMo(15.87s)，共 19.60s"
   },
   {
     "id": "ep11_03_vs_doubao_duel",
-    "title": "单挑压制豆包（stonecircle 石阵荒原）",
+    "title": "单挑格挡冲斩豆包（stonecircle 石阵荒原）",
     "mode": 0,
     "map": "boomerang/tournament/hidden/stonecircle.txt",
     "seed": 61028,
@@ -42,14 +42,14 @@
     "roster": "sensenova,doubao",
     "labels": "sensenova=SenseNova,doubao=豆包",
     "samples": 6,
-    "notes": "保密地图对阵豆包（单挑 16-4-4）"
+    "notes": "对撞(4.97s) + 踢人(6.37s) + 同帧挥刀挡镖+贴脸斩杀豆包(9.03s)，共 12.77s"
   },
   {
-    "id": "ep11_04_vs_astra_duel",
-    "title": "单挑被 Astra 压制对照（skybridge 晚霞）",
+    "id": "ep11_04_vs_astra_win",
+    "title": "单挑 1-95 破零胜榜首 Astra（skybridge 晚霞）",
     "mode": 0,
     "map": "boomerang/tournament/hidden/skybridge.txt",
-    "seed": 61006,
+    "seed": 61028,
     "seats": [
       "sensenova",
       "astra"
@@ -57,11 +57,11 @@
     "roster": "sensenova,astra",
     "labels": "sensenova=SenseNova,astra=Astra",
     "samples": 6,
-    "notes": "单挑 0-0-24 对照镜头，衬托混战偷局反差"
+    "notes": "真实单挑赢下榜首 #1 Astra！挡镖(12.07s) + 飞镖对撞(15.63s) + 贴脸反斩终结 Astra(18.47s)，共 22.30s"
   },
   {
     "id": "ep11_05_ffa_vs_kimi_mimo_doubao",
-    "title": "四人混战横扫下半区（ruins 古垣）",
+    "title": "四人混战古垣吃鸡（ruins 古垣）",
     "mode": 1,
     "map": "boomerang/tournament/hidden/ruins.txt",
     "seed": 62020,
@@ -74,11 +74,11 @@
     "roster": "sensenova,kimi,mimo,doubao",
     "labels": "sensenova=SenseNova,kimi=Kimi,mimo=MiMo,doubao=豆包",
     "samples": 6,
-    "notes": "四人局实战节奏与第 1 名击杀演示"
+    "notes": "狙杀 Kimi(6.87s) + 浮岛塌陷稳健走位送走豆包(15.50s) 拿下第 1 名，共 19.03s"
   },
   {
     "id": "ep11_06_ffa_vs_top_models",
-    "title": "四人混战硬碰前排大神（icefloes 冰原）",
+    "title": "四人混战硬碰前三强（icefloes 冰原）",
     "mode": 1,
     "map": "boomerang/tournament/hidden/icefloes.txt",
     "seed": 62030,
@@ -91,6 +91,23 @@
     "roster": "sensenova,astra,opus,grok",
     "labels": "sensenova=SenseNova,astra=Astra,opus=Opus,grok=Grok",
     "samples": 6,
-    "notes": "对应混战从 Astra / Opus / Grok 手里偷局的高光片段"
+    "notes": "冰原一脚踹飞并一镖带走 Grok(4.33s/5.00s) + 熬走 Opus 抢下第 2 名，共 18.80s"
+  },
+  {
+    "id": "ep11_07_ffa_vs_hdsk",
+    "title": "四人混战双杀 DeepSeek 与 Kimi 吃鸡（icefloes 冰原）",
+    "mode": 1,
+    "map": "boomerang/tournament/hidden/icefloes.txt",
+    "seed": 62007,
+    "seats": [
+      "sensenova",
+      "hydrogen",
+      "deepseek",
+      "kimi"
+    ],
+    "roster": "sensenova,gemini_s,deepseek,kimi",
+    "labels": "sensenova=SenseNova,gemini_s=Hydrogen,deepseek=DeepSeek,kimi=Kimi",
+    "samples": 6,
+    "notes": "同桌正面对阵混战正胜率三强(#6 Hydrogen / #9 DeepSeek / #10 Kimi)：狙杀 DeepSeek(4.13s) + 狙杀 Kimi(11.4s) 双杀夺第一，共 15.00s"
   }
 ]

@@ -37,6 +37,12 @@ SPEAKER_COLORS = {
     "Sol": {"hex": "#34D399", "ass": "&H0099D334", "outline_ass": "&H00102818"},
     "混元": {"hex": "#10B981", "ass": "&H0081B910", "outline_ass": "&H00102818"},
     "Grok": {"hex": "#FACC15", "ass": "&H0015CCFA", "outline_ass": "&H00181810"},
+    "Hydrogen": {"hex": "#A78BFA", "ass": "&H00FA8BA7", "outline_ass": "&H00281838"},
+    "Fable": {"hex": "#FB923C", "ass": "&H003C92FB", "outline_ass": "&H00281810"},
+    "Carbon": {"hex": "#8B5CF6", "ass": "&H00F65C8B", "outline_ass": "&H00201038"},
+    "GLM": {"hex": "#38BDF8", "ass": "&H00F8BD38", "outline_ass": "&H00102030"},
+    "Qwen": {"hex": "#C084FC", "ass": "&H00FC84C0", "outline_ass": "&H00281438"},
+    "MiMo": {"hex": "#FB7185", "ass": "&H008571FB", "outline_ass": "&H00301018"},
 }
 
 
@@ -49,6 +55,12 @@ ACT_CHAPTER_LABELS = {
     "06_L7攻防": ("L7攻防", "五窗守住、四窗塌海与价格互怼"),
     "07_加时赛": ("加时赛", "加时赛减重 75 杆与 97.9% 反杀 Opus"),
     "08_总榜": ("总榜", "加时赛冲进国产第一与下期预告"),
+    "11_开场": ("开场", "隐藏国产 AI 踢馆、体素小人与手搓倒计时"),
+    "12_规则": ("规则", "回旋镖大作战规则与 0.2 秒观察延迟"),
+    "13_三连雷": ("三连雷", "三大低级 Bug 与满场躲自家飞镖名场面"),
+    "14_298行": ("298行", "三板斧、298 行全榜最短与 12 分钟狂刷表"),
+    "15_混战前十": ("混战前十", "1664 局大样本反杀 DeepSeek/Kimi/Hydrogen 与劈翻榜首 Astra"),
+    "16_总榜": ("总榜", "14 模型总榜定格与下期《电梯埋雷》预告"),
     "20_15秒悬念钩子": ("片头", "开场悬念钩子：少用50分钟、吓交卷6次与番外逆袭"),
     "21_开场": ("开场登场", "看腻眩晕瘫坐：商汤 SenseNova 6.9 华丽登场与闭源互怼"),
     "22_规则": ("规则", "造桥大赛规则与「请用 date 看表」最大伏笔"),
@@ -581,11 +593,21 @@ def plan_video_segments(timeline: list[dict], base_dir: Path) -> list[dict]:
             clip_len = _probe_dur(bg_path)
             if "clip_start_s" in item and item["clip_start_s"] is not None:
                 start_s = float(item["clip_start_s"])
+                if (
+                    prev_media_key == media_key
+                    and media_key.startswith("motion:")
+                    and start_s == 0.0
+                    and not item.get("force_restart")
+                ):
+                    raise RuntimeError(
+                        f"❌ 连续动效卡意外重置到 0.0s ({item['id']} -> {media_key})；"
+                        "续播请省略 clip_start_s 或置 null，刻意重播请加 force_restart=true"
+                    )
             elif prev_media_key == media_key:
                 start_s = media_cursor_s
             else:
                 start_s = 0.0
-            if start_s + dur_s > clip_len + 0.15:
+            if start_s + dur_s > clip_len + 0.05:
                 raise RuntimeError(
                     f"❌ 禁止素材循环（{item['id']}）: {bg_path.name} 时长仅 {clip_len:.2f}s，"
                     f"但入点 {start_s:.2f}s + 占坑 {dur_s:.2f}s = {start_s + dur_s:.2f}s！"
@@ -761,6 +783,9 @@ def load_char_default_sprite(char_name: str, expr: str = "") -> Image.Image | No
             "委屈": ROOT / "art/sensenova-chan/06_视频立绘与表情/expressions/SenseNova/委屈.png",
             "惊慌看表": ROOT / "art/sensenova-chan/06_视频立绘与表情/custom_scenes/表情_惊慌看表.png",
             "叉腰得意": ROOT / "art/sensenova-chan/06_视频立绘与表情/custom_scenes/表情_叉腰得意.png",
+            "躲自家镖": ROOT / "art/sensenova-chan/06_视频立绘与表情/custom_scenes/表情_躲自家镖慌张.png",
+            "盯表死守": ROOT / "art/sensenova-chan/06_视频立绘与表情/custom_scenes/表情_盯表死守键盘.png",
+            "持回旋镖": ROOT / "art/sensenova-chan/06_视频立绘与表情/custom_scenes/动作_持回旋镖登场全身.png",
         }
         if expr in new_expr_map and new_expr_map[expr].is_file():
             return Image.open(new_expr_map[expr]).convert("RGBA")
@@ -939,6 +964,12 @@ AVATAR_PATHS = {
     "混元": "art/guest_expressions/混元/头像_圆.png",
     "DeepSeek": "art/guest_expressions/DeepSeek/头像.png",
     "Kimi": "art/guest_expressions/Kimi/头像.png",
+    "Hydrogen": "art/guest_expressions/Hydrogen/头像.png",
+    "Fable": "art/guest_expressions/Fable/头像.png",
+    "Carbon": "art/guest_expressions/Gemini/头像.png",
+    "GLM": "art/guest_expressions/GLM/头像.png",
+    "Qwen": "art/guest_expressions/Qwen/头像.png",
+    "MiMo": "art/guest_expressions/MiMo/头像.png",
 }
 
 _RANK_AVATAR_CACHE: dict[tuple[str, int], Image.Image] = {}
@@ -1172,7 +1203,7 @@ def build_popup_overlays(item: dict, dur_s: float) -> list[tuple[Image.Image, in
         cnt_by_side[pos] += 1
         if pos == "tr":
             tx = 1884 - im_pop.width
-            ty = 116 + idx_side * 68
+            ty = 136 + idx_side * 68
             slide_dir = 1
         elif pos == "tc":
             tx = (1920 - im_pop.width) // 2
@@ -1321,7 +1352,7 @@ def build_stage_layers(
     return listener_layer, active_spr_tuple, hud_layer
 
 
-def generate_progress_and_chibi_assets(seg_dir: Path, chapters: list[dict]) -> tuple[Path, Path, int, Path]:
+def generate_progress_and_chibi_assets(seg_dir: Path, chapters: list[dict], raw_dur_s: float = 0.0) -> tuple[Path, Path, int, Path]:
     """生成 30fps 底部进度条渐变图、无黄晕干净边缘真 4 帧迈腿走路序列（回退 12 帧弹性摇摆）、以及 MP4 内嵌章节元数据。"""
     import math
     import numpy as np
@@ -1394,13 +1425,18 @@ def generate_progress_and_chibi_assets(seg_dir: Path, chapters: list[dict]) -> t
         walk_fps = 12
 
     meta_lines = [";FFMETADATA1", ""]
-    for ch in chapters:
+    total_video_ms = int(round(raw_dur_s * 1000))
+    for idx_ch, ch in enumerate(chapters):
         title_esc = ch["title"].replace("\\", "\\\\").replace("=", "\\=").replace(";", "\\;").replace("#", "\\#").replace("\n", " ")
+        start_ms = min(int(ch["start_ms"]), max(0, total_video_ms - 1))
+        end_ms = min(int(ch["end_ms"]), total_video_ms) if idx_ch < len(chapters) - 1 else total_video_ms
+        if end_ms <= start_ms:
+            end_ms = min(total_video_ms, start_ms + 1)
         meta_lines.extend([
             "[CHAPTER]",
             "TIMEBASE=1/1000",
-            f"START={ch['start_ms']}",
-            f"END={ch['end_ms']}",
+            f"START={start_ms}",
+            f"END={end_ms}",
             f"title={title_esc}",
             "",
         ])
@@ -1626,7 +1662,7 @@ def build_roughcut_preview(
         raise RuntimeError(f"Concat raw_v duration mismatch: raw_v={raw_dur_s:.3f}s vs expected={total_s:.3f}s")
 
     preview_mp4 = out_dir / f"{ep_tag}_final_preview.mp4"
-    bar_png, chibi_pat, walk_fps, ffmeta = generate_progress_and_chibi_assets(seg_dir, chapters)
+    bar_png, chibi_pat, walk_fps, ffmeta = generate_progress_and_chibi_assets(seg_dir, chapters, raw_dur_s=raw_dur_s)
     fc_bottom = (
         f"[0:v]fps=30:round=near[v0];"
         f"[v0][1:v]overlay=x='-1920+(t/{total_s:.3f})*1920':y=1041:shortest=1[vbar];"

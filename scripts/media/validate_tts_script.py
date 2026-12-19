@@ -26,7 +26,8 @@ FORBIDDEN_SLOW_ZH = [
 ]
 
 ALLOWED_SPEAKERS = {
-    "旁白", "SenseNova", "DeepSeek", "豆包", "Kimi", "Opus", "Astra", "Sol", "混元", "Grok"
+    "旁白", "SenseNova", "DeepSeek", "豆包", "Kimi", "Opus", "Astra", "Sol", "混元", "Grok",
+    "Hydrogen", "Fable", "Carbon", "GLM", "Qwen", "MiMo",
 }
 
 REQUIRED_KEYS = [
@@ -46,11 +47,16 @@ def validate_file(json_path: Path) -> list[str]:
         return [f"文件不存在: {json_path}"]
 
     rows = json.loads(json_path.read_text(encoding="utf-8"))
-    if not isinstance(rows, list) or len(rows) < 40:
-        errors.append(f"{json_path.name}: 句数过少 ({len(rows) if isinstance(rows, list) else 'invalid'})，需达到中视频旗舰体量 (>=40 句)")
+    if not isinstance(rows, list) or len(rows) < 5:
+        errors.append(f"{json_path.name}: 句数过少 ({len(rows) if isinstance(rows, list) else 'invalid'})，至少需要 5 句")
         return errors
+    if len(rows) < 40:
+        print(f"ℹ️ 提示：{json_path.name} 共 {len(rows)} 句（短篇模式 <40 句）")
 
     seen_ids = set()
+    prev_card = ""
+    prev_guest = ""
+    guest_streak = 0
     for idx, row in enumerate(rows, 1):
         lid = row.get("id", f"row#{idx}")
         for k in REQUIRED_KEYS:
@@ -83,6 +89,34 @@ def validate_file(json_path: Path) -> list[str]:
         if not disp_text or not tts_text:
             errors.append(f"[{lid}] display_text 或 tts_text 为空")
 
+        for bad_name in ("Nova 娘", "Nova娘", "nova娘", "nova 娘"):
+            if bad_name in disp_text or bad_name in tts_text:
+                errors.append(f"[{lid}] 严禁使用未授权昵称 {bad_name!r}，请统一为 SenseNova")
+
+        if spk not in ("旁白", "SenseNova"):
+            if spk == prev_guest:
+                guest_streak += 1
+            else:
+                prev_guest = spk
+                guest_streak = 1
+            if guest_streak > 3:
+                errors.append(f"[{lid}] 客串角色 {spk} 连续发言超过 3 句 ({guest_streak})")
+        else:
+            prev_guest = ""
+            guest_streak = 0
+
+        cur_card = str(row.get("card") or "").strip()
+        if (
+            cur_card
+            and cur_card == prev_card
+            and "clip_start_s" in row
+            and row["clip_start_s"] is not None
+            and float(row["clip_start_s"]) == 0.0
+            and not row.get("force_restart")
+        ):
+            errors.append(f"[{lid}] 连续动效卡 {cur_card!r} 显式设置 clip_start_s=0.0 会导致播放重置；续播请省略或置 null，刻意重播请加 force_restart=true")
+        prev_card = cur_card
+
         if "括号笑" in tts_text or "（笑）" in tts_text or "(笑)" in tts_text:
             errors.append(f"[{lid}] tts_text 不应直接念出括号笑: {tts_text!r}")
         if "C++" in tts_text or "c++" in tts_text:
@@ -99,6 +133,8 @@ def validate_file(json_path: Path) -> list[str]:
         sprite = row.get("sprite") or ""
         if spk == "SenseNova" and not sprite:
             errors.append(f"[{lid}] SenseNova 开口句必须提供 sprite 路径")
+        if "头顶铁盆" in sprite:
+            errors.append(f"[{lid}] 禁用素材 头顶铁盆: {sprite}")
         if sprite and not (ROOT / sprite).is_file():
             errors.append(f"[{lid}] 立绘文件不存在 ({spk}): {sprite}")
 

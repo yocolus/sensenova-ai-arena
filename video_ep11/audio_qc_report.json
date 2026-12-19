@@ -1,0 +1,242 @@
+[
+  {
+    "id": "v5-05a",
+    "speaker": "Kimi",
+    "post_syl_per_s": 4.59,
+    "engine": "edge_tts_preview_zh-TW-HsiaoYuNeural",
+    "voice": "zh-TW-HsiaoYuNeural",
+    "pitch": "-2Hz",
+    "rate": "+22%",
+    "qc_score": 0.0
+  },
+  {
+    "id": "v5-19x",
+    "speaker": "旁白",
+    "post_syl_per_s": 5.53,
+    "engine": "edge_tts_preview_zh-CN-YunxiNeural",
+    "voice": "zh-CN-YunxiNeural",
+    "pitch": "+0Hz",
+    "rate": "+22%",
+    "qc_score": 0.0
+  },
+  {
+    "id": "v5-19y",
+    "speaker": "旁白",
+    "post_syl_per_s": 6.13,
+    "engine": "edge_tts_preview_zh-CN-YunxiNeural",
+    "voice": "zh-CN-YunxiNeural",
+    "pitch": "+0Hz",
+    "rate": "+22%",
+    "qc_score": 0.0
+  },
+  {
+    "id": "v5-19z",
+    "speaker": "旁白",
+    "post_syl_per_s": 5.83,
+    "engine": "edge_tts_preview_zh-CN-YunxiNeural",
+    "voice": "zh-CN-YunxiNeural",
+    "pitch": "+0Hz",
+    "rate": "+22%",
+    "qc_score": 0.0
+  },
+  {
+    "id": "v5-20x",
+    "speaker": "旁白",
+    "post_syl_per_s": 5.87,
+    "engine": "edge_tts_preview_zh-CN-YunxiNeural",
+    "voice": "zh-CN-YunxiNeural",
+    "pitch": "+0Hz",
+    "rate": "+22%",
+    "qc_score": 0.0
+  },
+  {
+    "id": "v5-20y",
+    "speaker": "旁白",
+    "post_syl_per_s": 6.25,
+    "engine": "edge_tts_preview_zh-CN-YunxiNeural",
+    "voice": "zh-CN-YunxiNeural",
+    "pitch": "+0Hz",
+    "rate": "+22%",
+    "qc_score": 0.0
+  },
+  {
+    "id": "v5-20z",
+    "speaker": "旁白",
+    "post_syl_per_s": 5.88,
+    "engine": "edge_tts_preview_zh-CN-YunxiNeural",
+    "voice": "zh-CN-YunxiNeural",
+    "pitch": "+0Hz",
+    "rate": "+22%",
+    "qc_score": 0.0
+  },
+  {
+    "id": "v5-26a",
+    "speaker": "Kimi",
+    "post_syl_per_s": 4.16,
+    "engine": "edge_tts_preview_zh-TW-HsiaoYuNeural",
+    "voice": "zh-TW-HsiaoYuNeural",
+    "pitch": "-2Hz",
+    "rate": "+22%",
+    "qc_score": 0.0
+  },
+  {
+    "id": "v5-27c",
+    "speaker": "Kimi",
+    "post_syl_per_s": 4.11,
+    "engine": "edge_tts_preview_zh-TW-HsiaoYuNeural",
+    "voice": "zh-TW-HsiaoYuNeural",
+    "pitch": "-2Hz",
+    "rate": "+22%",
+    "qc_score": 0.0
+  },
+  {
+    "id": "v5-29x",
+    "speaker": "旁白",
+    "post_syl_per_s": 6.39,
+    "engine": "edge_tts_preview_zh-CN-YunxiNeural",
+    "voice": "zh-CN-YunxiNeural",
+    "pitch": "+0Hz",
+    "rate": "+22%",
+    "qc_score": 0.0
+  },
+  {
+    "id": "v5-29y",
+    "speaker": "旁白",
+    "post_syl_per_s": 5.88,
+    "engine": "edge_tts_preview_zh-CN-YunxiNeural",
+    "voice": "zh-CN-YunxiNeural",
+    "pitch": "+0Hz",
+    "rate": "+22%",
+    "qc_score": 0.0
+  },
+  {
+    "id": "v5-29y2",
+    "speaker": "旁白",
+    "post_syl_per_s": 6.34,
+    "engine": "edge_tts_preview_zh-CN-YunxiNeural",
+    "voice": "zh-CN-YunxiNeural",
+    "pitch": "+0Hz",
+    "rate": "+22%",
+    "qc_score": 0.0
+  },
+  {
+    "id": "v5-29z",
+    "speaker": "DeepSeek",
+    "post_syl_per_s": 5.17,
+    "engine": "edge_tts_preview_zh-CN-XiaoyiNeural",
+    "voice": "zh-CN-XiaoyiNeural",
+    "pitch": "+12Hz",
+    "rate": "+18%",
+    "qc_score": 0.0
+  },
+  {
+    "id": "v5-29a",
+    "speaker": "Kimi",
+    "post_syl_per_s": 4.54,
+    "engine": "edge_tts_preview_zh-TW-HsiaoYuNeural",
+    "voice": "zh-TW-HsiaoYuNeural",
+    "pitch": "-2Hz",
+    "rate": "+22%",
+    "qc_score": 0.0
+  },
+  {
+    "id": "v5-31a",
+    "speaker": "Astra",
+    "post_syl_per_s": 5.19,
+    "engine": "edge_tts_preview_zh-TW-HsiaoChenNeural",
+    "voice": "zh-TW-HsiaoChenNeural",
+    "pitch": "-6Hz",
+    "rate": "+18%",
+    "qc_score": 0.0
+  },
+  {
+    "id": "v5-33x",
+    "speaker": "旁白",
+    "post_syl_per_s": 6.0,
+    "engine": "edge_tts_preview_zh-CN-YunxiNeural",
+    "voice": "zh-CN-YunxiNeural",
+    "pitch": "+0Hz",
+    "rate": "+22%",
+    "qc_score": 0.0
+  },
+  {
+    "id": "v5-33y",
+    "speaker": "旁白",
+    "post_syl_per_s": 5.88,
+    "engine": "edge_tts_preview_zh-CN-YunxiNeural",
+    "voice": "zh-CN-YunxiNeural",
+    "pitch": "+0Hz",
+    "rate": "+22%",
+    "qc_score": 0.0
+  },
+  {
+    "id": "v5-33z",
+    "speaker": "旁白",
+    "post_syl_per_s": 5.9,
+    "engine": "edge_tts_preview_zh-CN-YunxiNeural",
+    "voice": "zh-CN-YunxiNeural",
+    "pitch": "+0Hz",
+    "rate": "+22%",
+    "qc_score": 0.0
+  },
+  {
+    "id": "v5-34x",
+    "speaker": "旁白",
+    "post_syl_per_s": 5.71,
+    "engine": "edge_tts_preview_zh-CN-YunxiNeural",
+    "voice": "zh-CN-YunxiNeural",
+    "pitch": "+0Hz",
+    "rate": "+22%",
+    "qc_score": 0.0
+  },
+  {
+    "id": "v5-34y",
+    "speaker": "旁白",
+    "post_syl_per_s": 5.99,
+    "engine": "edge_tts_preview_zh-CN-YunxiNeural",
+    "voice": "zh-CN-YunxiNeural",
+    "pitch": "+0Hz",
+    "rate": "+22%",
+    "qc_score": 0.0
+  },
+  {
+    "id": "v5-34z",
+    "speaker": "SenseNova",
+    "post_syl_per_s": 5.66,
+    "engine": "edge_tts_preview_zh-CN-XiaoyiNeural",
+    "voice": "zh-CN-XiaoyiNeural",
+    "pitch": "+4Hz",
+    "rate": "+16%",
+    "qc_score": 0.0
+  },
+  {
+    "id": "v5-37x",
+    "speaker": "旁白",
+    "post_syl_per_s": 5.86,
+    "engine": "edge_tts_preview_zh-CN-YunxiNeural",
+    "voice": "zh-CN-YunxiNeural",
+    "pitch": "+0Hz",
+    "rate": "+22%",
+    "qc_score": 0.0
+  },
+  {
+    "id": "v5-37y",
+    "speaker": "旁白",
+    "post_syl_per_s": 5.55,
+    "engine": "edge_tts_preview_zh-CN-YunxiNeural",
+    "voice": "zh-CN-YunxiNeural",
+    "pitch": "+0Hz",
+    "rate": "+22%",
+    "qc_score": 0.0
+  },
+  {
+    "id": "v5-37z",
+    "speaker": "SenseNova",
+    "post_syl_per_s": 4.28,
+    "engine": "edge_tts_preview_zh-CN-XiaoyiNeural",
+    "voice": "zh-CN-XiaoyiNeural",
+    "pitch": "+4Hz",
+    "rate": "+16%",
+    "qc_score": 0.0
+  }
+]

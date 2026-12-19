@@ -1,0 +1,1127 @@
+{
+  "version": "ep11-v3-miao-style-with-refs",
+  "title": "你从未见过的国产AI！全场最短代码反杀DeepSeek和Kimi，还把榜首Astra劈翻了！",
+  "zero_stream_loop": true,
+  "shots": [
+    {
+      "seq": 1,
+      "id": "11-001",
+      "act": "11_开场",
+      "speaker": "旁白",
+      "visual_mode": "3d_cam",
+      "card": "",
+      "clip": "ep11_04_vs_astra_win",
+      "clip_start_s": 13.5,
+      "top_pill": "全场最短 298 行 · 单步 1.02ms",
+      "popups": [
+        {
+          "text": "单挑榜首 #1 Astra 实拍！",
+          "style": "alert",
+          "at_s": 0.4,
+          "dur_s": 4.2,
+          "pos": "tl"
+        }
+      ],
+      "shot_note": "0-5秒冷开场：直切天桥晚霞 3D 实拍，拼镖后贴脸一刀劈翻榜首 Astra！",
+      "subtitle_override": [
+        "一场神仙打架的 AI 写代码比赛",
+        "来了位原片没露过面的国产插班生"
+      ],
+      "display_text": "在一场神仙打架的 AI 写代码比赛里，有位原片里从没露过面的国产插班生——"
+    },
+    {
+      "seq": 2,
+      "id": "11-002",
+      "act": "11_开场",
+      "speaker": "旁白",
+      "visual_mode": "3d_cam",
+      "card": "",
+      "clip": "ep11_07_ffa_vs_hdsk",
+      "clip_start_s": 1.2,
+      "top_pill": "四人混战 -59.0 · 杀进全榜前十",
+      "popups": [
+        {
+          "text": "四人局正赢 DeepSeek / Kimi / Hydrogen",
+          "style": "win",
+          "at_s": 0.5,
+          "dur_s": 4.8,
+          "pos": "tl"
+        }
+      ],
+      "shot_note": "快切冰原四人混战实拍：双杀 DeepSeek 与 Kimi 夺第一，连克第 6 名 Hydrogen！",
+      "subtitle_override": [
+        "只交了全场最短 298 行代码",
+        "混战反杀 DeepSeek 和 Kimi 冲进前十",
+        "单挑还把榜首 Astra 劈翻了一局！"
+      ],
+      "display_text": "只交了全场最短的两百九十八行代码，不仅在四人混战反杀 DeepSeek 和 Kimi 冲进前十，单挑居然还把胜率八成八的榜首 Astra 劈翻了一局！"
+    },
+    {
+      "seq": 3,
+      "id": "11-003",
+      "act": "11_开场",
+      "speaker": "SenseNova",
+      "visual_mode": "stage",
+      "card": "",
+      "clip": "ep11_01_vs_kimi_duel",
+      "clip_start_s": 2.5,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "3D 草甸拼镖格挡背景 + 右侧 SenseNova 全新「躲自家镖慌张」表情弹入，反差笑点瞬间立住！",
+      "subtitle_override": [
+        "等等，先别吹那么帅啊！",
+        "我焊闹钟、躲自家飞镖的事也要播吗？！"
+      ],
+      "display_text": "等等——先别吹那么帅啊！我进门先给自己焊死闹钟、中间满场躲自家飞镖的事，不会也要播出去吧？！"
+    },
+    {
+      "seq": 4,
+      "id": "11-004",
+      "act": "11_开场",
+      "speaker": "旁白",
+      "visual_mode": "motion",
+      "card": "card_ep11_title_v2",
+      "clip": "",
+      "clip_start_s": 0.0,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "高燃片名动效卡：持三叶红金回旋镖全身立绘无框登场，揭晓「商汤 SenseNova 6.9 Flash」",
+      "subtitle_override": [
+        "一帧都不删！今日踢馆隐藏选手",
+        "商汤日日新 SenseNova 6.9 Flash"
+      ],
+      "display_text": "一帧都不删！今天来踢馆的隐藏选手，是商汤的日日新 SenseNova 6.9 Flash。"
+    },
+    {
+      "seq": 5,
+      "id": "11-005a",
+      "act": "11_开场",
+      "speaker": "旁白",
+      "visual_mode": "motion",
+      "card": "card_arena_intro_v2",
+      "clip": "",
+      "clip_start_s": 0.0,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "新观众零门槛导览卡：13 款原赛模型齐聚考场 vs 第 14 号插班生 SenseNova（小浣熊免费实测、API 价透明标注自用无广）",
+      "subtitle_override": [
+        "赛场源自开源《AI 算法对抗大赛》",
+        "13 款顶尖模型写程序互殴",
+        "商汤作为第 14 号插班生同场补考"
+      ],
+      "display_text": "这片考场来自 UP 主喵了个猫了个咪了个猫开源的《AI 算法对抗大赛》，原赛请了十三款顶尖模型写程序互殴，我把当时没上场的商汤塞进来当第十四号插班生。"
+    },
+    {
+      "seq": 6,
+      "id": "11-005b",
+      "act": "11_开场",
+      "speaker": "旁白",
+      "visual_mode": "3d_cam",
+      "card": "",
+      "clip": "ref:ep09_bridge_flashback",
+      "clip_start_s": 0.0,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "★真放上期《造桥大赛》实录画面（塌桥急交卷 → 加时赛单层桥硬扛 Opus 28吨重锤）：新观众一眼get前情！",
+      "subtitle_override": [
+        "上回测造桥没看表，剩 50 分钟吓交卷",
+        "最后靠加时赛才追上国产第一"
+      ],
+      "display_text": "上回测造桥，她全程没看表，还剩五十分钟就把自己吓交了卷，最后靠加时赛才追到参照榜国产第一。"
+    },
+    {
+      "seq": 7,
+      "id": "11-006a",
+      "act": "11_开场",
+      "speaker": "旁白",
+      "visual_mode": "3d_cam",
+      "card": "",
+      "clip": "ep11_demo_voxel_360",
+      "clip_start_s": 0.0,
+      "top_pill": "607 块积木 · 专属体素小人",
+      "popups": [],
+      "shot_note": "★Blender demo.py 360° 环拍特写(8.0s)：纯阳草甸展示 SenseNova 607 积木专属体素小人与甩镖动作",
+      "subtitle_override": [
+        "这回打《回旋镖大作战》",
+        "顺手捏了只 607 块积木的体素小人"
+      ],
+      "display_text": "这回打《回旋镖大作战》，我顺手给她捏了只六百零七块积木的小人。"
+    },
+    {
+      "seq": 8,
+      "id": "11-006b",
+      "act": "11_开场",
+      "speaker": "旁白",
+      "visual_mode": "3d_cam",
+      "card": "",
+      "clip": "ep11_01_vs_kimi_duel",
+      "clip_start_s": 0.0,
+      "top_pill": "限时 75 分钟 · 坐满 60 分钟准交卷",
+      "popups": [],
+      "shot_note": "无缝切入双子湖 3D 实机全景：SenseNova 与 Kimi 空降落地",
+      "subtitle_override": [
+        "限时 75 分钟写程序，坐满 60 分钟准交卷"
+      ],
+      "display_text": "规矩照旧：限时七十五分钟写程序，坐满六十分钟才准交卷。"
+    },
+    {
+      "seq": 9,
+      "id": "11-007",
+      "act": "11_开场",
+      "speaker": "SenseNova",
+      "visual_mode": "stage",
+      "card": "",
+      "clip": "ep11_01_vs_kimi_duel",
+      "clip_start_s": null,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "延续 3D 双子湖实机 + 右侧 SenseNova 认真立誓先把闹钟焊死",
+      "subtitle_override": [
+        "上回没看表吃了亏，今天先把闹钟焊死！"
+      ],
+      "display_text": "上回没看表吃了亏，今天先把闹钟焊在桌面上！"
+    },
+    {
+      "seq": 10,
+      "id": "11-008a",
+      "act": "11_开场",
+      "speaker": "旁白",
+      "visual_mode": "terminal",
+      "card": "card_clock_json_v2",
+      "clip": "",
+      "clip_start_s": 0.0,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "原片同款顶部 75 分钟刻度标尺 + 终端实录：敲 clock.py 提示没时间文件 → 题目没读先手搓 clock.json",
+      "subtitle_override": [
+        "她是真怕了：题目还没看一眼",
+        "先在硬盘手搓 clock.json 给自己倒计时"
+      ],
+      "display_text": "她是真怕了——打开选手包发现计时脚本没配时间文件，题目还没看一眼，先在硬盘手搓了个 `clock.json` 给自己倒计时。"
+    },
+    {
+      "seq": 11,
+      "id": "11-008b",
+      "act": "11_开场",
+      "speaker": "旁白",
+      "visual_mode": "terminal",
+      "card": "card_clock_json_v2",
+      "clip": "",
+      "clip_start_s": 0.0,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "续终端动效：联动原片 Opus(52m)/DeepSeek(35m)/MiMo(51m) 提前停手全被叫回来复工！",
+      "subtitle_override": [
+        "原片里 Opus、DeepSeek 提前停手都被叫回",
+        "她开局先把禁早退红线焊死在硬盘"
+      ],
+      "display_text": "原片里 Opus、DeepSeek 好几位都因为不到六十分钟提前停手被叫回来重改；她倒好，开局先把禁止早退的红线焊死在硬盘里。"
+    },
+    {
+      "seq": 12,
+      "id": "12-001a",
+      "act": "12_规则",
+      "speaker": "旁白",
+      "visual_mode": "3d_cam",
+      "card": "",
+      "clip": "ep11_05_ffa_vs_kimi_mimo_doubao",
+      "clip_start_s": 1.8,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "3D 古垣四人乱斗实拍：按原片大白话讲透「人一走位就能拽着回程镖拐弯打人」",
+      "subtitle_override": [
+        "回旋镖最远飞 7.2 米，回程一直追着主人",
+        "人一走位，就能拽着镖拐弯打人"
+      ],
+      "display_text": "怎么打呢？每人手里一把回旋镖，最远飞七点二米，回来时一直追着主人——所以人一走位，就能拽着镖拐弯打人。"
+    },
+    {
+      "seq": 13,
+      "id": "12-001b",
+      "act": "12_规则",
+      "speaker": "旁白",
+      "visual_mode": "3d_cam",
+      "card": "",
+      "clip": "ep11_05_ffa_vs_kimi_mimo_doubao",
+      "clip_start_s": 10.2,
+      "top_pill": "",
+      "popups": [
+        {
+          "text": "12 秒起外圈浮岛每 1.5 秒塌一圈！",
+          "style": "alert",
+          "at_s": 0.4,
+          "dur_s": 3.5,
+          "pos": "tl"
+        }
+      ],
+      "shot_note": "3D 古垣后段实拍：挥刀劈镖、踢人下坑，15.50s 豆包随外圈塌陷坠崖出局！",
+      "subtitle_override": [
+        "近身能劈落飞镖，空手能踢人下坑",
+        "12 秒后浮岛一圈圈往深渊里塌"
+      ],
+      "display_text": "近身能劈落飞镖，空手能踢人下坑；十二秒后浮岛还会一圈圈往深渊里塌。"
+    },
+    {
+      "seq": 14,
+      "id": "12-002",
+      "act": "12_规则",
+      "speaker": "旁白",
+      "visual_mode": "3d_cam",
+      "card": "",
+      "clip": "ep11_demo_lag_offset4",
+      "clip_start_s": 0.0,
+      "top_pill": "对手画面永远慢 0.20 秒",
+      "popups": [
+        {
+          "text": "4 米内看见抬手再躲，镖已经糊脸上了！",
+          "style": "info",
+          "at_s": 1.0,
+          "dur_s": 4.8,
+          "pos": "tl"
+        }
+      ],
+      "shot_note": "★Blender demo.py 延迟特写(offset=4, 9.0s)：对手慢 4 步渲染 + 慢放定格格挡，原片同款直观体感！",
+      "subtitle_override": [
+        "看到的对手永远是 0.2 秒前的样子",
+        "4 米内看见抬手再躲，镖已经糊脸上了"
+      ],
+      "display_text": "最要命的是对手画面永远慢零点二秒——四米内看见抬手再躲，镖已经糊脸上了。"
+    },
+    {
+      "seq": 15,
+      "id": "12-003",
+      "act": "12_规则",
+      "speaker": "旁白",
+      "visual_mode": "motion",
+      "card": "card_schedule_1664_v2",
+      "clip": "",
+      "clip_start_s": 0.0,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "1,664 局赛制动效卡：416 → ×4 → 1,664 局翻牌 + 6 张海选图 4 张盲测保密",
+      "subtitle_override": [
+        "6 张海选图 4 张赛前盲测保密",
+        "官方脚本拉满 4 倍：实打 1,664 局"
+      ],
+      "display_text": "海选考六张地图，其中四张赛前保密；我把官方挑战脚本直接拉满四倍，单挑加四人混战实打一千六百六十四局。"
+    },
+    {
+      "seq": 16,
+      "id": "13-001a",
+      "act": "13_三连雷",
+      "speaker": "旁白",
+      "visual_mode": "3d_cam",
+      "card": "",
+      "clip": "ref:orig_deepseek_lake",
+      "clip_start_s": 0.0,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "★真放原片 DeepSeek 第一版 3 分钟写完、开场 1.45 秒自己冲进湖里的实录画面！拉满考场同框喜感！",
+      "subtitle_override": [
+        "考场里谁的第一版都抽象",
+        "原片 DeepSeek 开场 1.45 秒自己冲进了湖里"
+      ],
+      "display_text": "进考场谁的第一版都抽象——你看原片里 DeepSeek 三分钟写完第一版，上场自检才一秒半，自己一头冲进了湖里。"
+    },
+    {
+      "seq": 17,
+      "id": "13-001b",
+      "act": "13_三连雷",
+      "speaker": "旁白",
+      "visual_mode": "3d_cam",
+      "card": "",
+      "clip": "ep11_02_vs_mimo_yinyang",
+      "clip_start_s": 0.4,
+      "top_pill": "第 14 号插班生 · 诚实笔记",
+      "popups": [
+        {
+          "text": "旧规则写 12 人 vs 抬头 13 位前辈等她！",
+          "style": "info",
+          "at_s": 0.6,
+          "dur_s": 4.5,
+          "pos": "tl"
+        }
+      ],
+      "shot_note": "切春樱阴阳图 3D：准确还原她作为新塞进来的第 14 号插班生看到旧规则 12 人 vs 13 位前辈的反差萌",
+      "subtitle_override": [
+        "旧规则写 12 人，抬头却有 13 位前辈等她",
+        "交卷笔记老实得像检讨书，把三个坑全招了"
+      ],
+      "display_text": "SenseNova 这位新塞进来的插班生更逗：翻开旧规则写的还是十二人，抬头一看却有十三位前辈等着揍她；笔记老实得像检讨书，把踩过的三个坑全招了。"
+    },
+    {
+      "seq": 18,
+      "id": "13-002",
+      "act": "13_三连雷",
+      "speaker": "旁白",
+      "visual_mode": "motion",
+      "card": "card_3bugs_trio_v2",
+      "clip": "",
+      "clip_start_s": 0.0,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "三连雷动效卡 Phase 1（08m）：v2 在阴阳图 S 深沟前算不出路，判定原地最高分站桩发呆 60 步",
+      "subtitle_override": [
+        "头一个坑：v2 被深沟挡道算不出路",
+        "干脆对着深沟原地发了 60 步呆"
+      ],
+      "display_text": "头一个坑在阴阳图：第二版被中间那条深沟挡住算不出路，程序一算原地不动分最高，干脆对着深沟发了六十步呆。"
+    },
+    {
+      "seq": 19,
+      "id": "13-003",
+      "act": "13_三连雷",
+      "speaker": "旁白",
+      "visual_mode": "motion",
+      "card": "card_3bugs_trio_v2",
+      "clip": "",
+      "clip_start_s": 0.0,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "三连雷动效卡 Phase 2（16m）：v3 招镖忘清走路指令，循环「抬手招镖 ⇄ 迈脚打断」",
+      "subtitle_override": [
+        "第二个坑：v3 招镖忘了原地站定",
+        "刚抬手招镖，迈一脚又亲手打断"
+      ],
+      "display_text": "修到第三版学会召回飞镖了，又忘了原地站定——刚抬手招镖，下一毫秒两条腿自己迈一步，亲手把招镖打断。"
+    },
+    {
+      "seq": 20,
+      "id": "13-004",
+      "act": "13_三连雷",
+      "speaker": "旁白",
+      "visual_mode": "terminal",
+      "card": "card_3bugs_trio_v2",
+      "clip": "",
+      "clip_start_s": 0.0,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "三连雷动效卡 Phase 3（34m）：源码红圈标出威胁表漏排除自己，自家回程镖把 9 方向安全分归零！",
+      "subtitle_override": [
+        "第三个坑：把自家回程镖写进威胁表",
+        "镖一往回飞，全方向安全分归零",
+        "满场追着自己躲自家回旋镖！"
+      ],
+      "display_text": "最绝的是后面怕误伤，把自家飞回来的镖也写进了威胁表！结果镖一往回飞，全方向安全分直接归零，满场追着自己躲自家回旋镖！"
+    },
+    {
+      "seq": 21,
+      "id": "13-005",
+      "act": "13_三连雷",
+      "speaker": "豆包",
+      "visual_mode": "stage",
+      "card": "",
+      "clip": "ep11_02_vs_mimo_yinyang",
+      "clip_start_s": 0.0,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "3D 春樱阴阳图背景 + 破框舞台：左豆包开心弹起(亮)26字端水夸奖",
+      "subtitle_override": [
+        "哈哈，连自己飞回来的镖都防着",
+        "这安全意识挺到位的呀！"
+      ],
+      "display_text": "哈哈，连自己飞回来的镖都防着，这安全意识挺到位的呀！"
+    },
+    {
+      "seq": 22,
+      "id": "13-006",
+      "act": "13_三连雷",
+      "speaker": "DeepSeek",
+      "visual_mode": "stage",
+      "card": "",
+      "clip": "ep11_02_vs_mimo_yinyang",
+      "clip_start_s": null,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "左换 DeepSeek 开心(亮)自嘲原片跳湖梗顺手补刀！",
+      "subtitle_override": [
+        "我第一版也就开场冲进湖里",
+        "你满场躲着自己跑，节目效果比我还足呢"
+      ],
+      "display_text": "我第一版也就冲进湖里，你满场躲着自己跑，节目效果比我还足。"
+    },
+    {
+      "seq": 23,
+      "id": "13-007",
+      "act": "13_三连雷",
+      "speaker": "Kimi",
+      "visual_mode": "stage",
+      "card": "",
+      "clip": "ep11_02_vs_mimo_yinyang",
+      "clip_start_s": null,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "左换 Kimi 思考(亮)冷静翻规则书第三行",
+      "subtitle_override": [
+        "规则第三行其实写了",
+        "自己的镖，不会伤到自己"
+      ],
+      "display_text": "规则第三行其实写了：自己的镖，不会伤到自己。"
+    },
+    {
+      "seq": 24,
+      "id": "13-008",
+      "act": "13_三连雷",
+      "speaker": "SenseNova",
+      "visual_mode": "stage",
+      "card": "",
+      "clip": "ep11_02_vs_mimo_yinyang",
+      "clip_start_s": null,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "焦点切右：SenseNova 全新「躲自家镖慌张」提亮嘴硬辩解，左 Kimi 压暗",
+      "subtitle_override": [
+        "当时觉得天上飞的全防一遍总没坏处嘛！"
+      ],
+      "display_text": "……当时觉得天上飞的，全防一遍总没坏处嘛！"
+    },
+    {
+      "seq": 25,
+      "id": "14-001",
+      "act": "14_298行",
+      "speaker": "旁白",
+      "visual_mode": "motion",
+      "card": "card_4step_sim_v2",
+      "clip": "",
+      "clip_start_s": 0.0,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "战术蓝图 Phase 1：既然看到的对手慢 0.2 秒，调用官方引擎往前快进 4 步追回现在，再往后算 8 步飞镖轨迹",
+      "subtitle_override": [
+        "把三个坑填平后，底子相当扎实",
+        "调官方引擎快进 4 步追回现在，再算 8 步落点"
+      ],
+      "display_text": "笑归笑，把这三个坑填平后底子其实相当扎实：既然对手慢零点二秒，她就调官方引擎往前快进四步追回现在，再往后多算八步飞镖落点。"
+    },
+    {
+      "seq": 26,
+      "id": "14-002",
+      "act": "14_298行",
+      "speaker": "旁白",
+      "visual_mode": "motion",
+      "card": "card_4step_sim_v2",
+      "clip": "",
+      "clip_start_s": 0.0,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "战术蓝图 Phase 2：9 方向安全雷达亮起，掉坑直接扣三百万分，哪边离飞镖远往哪边躲",
+      "subtitle_override": [
+        "走位只认死理：保命第一",
+        "掉坑扣三百万分，哪边离镖远往哪躲"
+      ],
+      "display_text": "走位只认一条死理——保命第一。哪个方向会掉坑直接扣三百万分，哪边离飞镖远就往哪边躲，绝不贪刀。"
+    },
+    {
+      "seq": 27,
+      "id": "14-003",
+      "act": "14_298行",
+      "speaker": "旁白",
+      "visual_mode": "motion",
+      "card": "card_4step_sim_v2",
+      "clip": "",
+      "clip_start_s": 0.0,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "战术蓝图 Phase 3：提前量箭标从 1.00× 回缩至 0.75×，对手见镖急刹正好撞进怀里！",
+      "subtitle_override": [
+        "扔镖留心眼：提前量故意打七五折",
+        "对手见镖急刹车，正好撞进怀里"
+      ],
+      "display_text": "唯独扔镖时留了个心眼：算好的提前量故意只打七五折——因为对手看见飞镖会急刹车，瞄太满全扔空，打个七五折正好撞进怀里。"
+    },
+    {
+      "seq": 28,
+      "id": "14-004",
+      "act": "14_298行",
+      "speaker": "旁白",
+      "visual_mode": "motion",
+      "card": "card_v6_overfit_v2",
+      "clip": "",
+      "clip_start_s": 0.0,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "过拟合断崖动效 Phase 1：v6 新旧版自己打自己赢 60% → 拉去打弱档陪练掉到 10%！",
+      "subtitle_override": [
+        "v6 踩进窝里横：内战赢 60%",
+        "拉去打最菜的弱档陪练却掉到 10%"
+      ],
+      "display_text": "第六版她也踩过『窝里横』的坑：新旧两版自己打自己赢六成，一拉去打最菜的弱档陪练，胜率当场掉到一成。"
+    },
+    {
+      "seq": 29,
+      "id": "14-005",
+      "act": "14_298行",
+      "speaker": "旁白",
+      "visual_mode": "motion",
+      "card": "card_v6_overfit_v2",
+      "clip": "",
+      "clip_start_s": 0.0,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "过拟合动效 Phase 2：撕掉内战记录，跟弱中强三档陪练打满 350 局 + 学 Astra 手画 48×32 深沟图练跨坑",
+      "subtitle_override": [
+        "撕掉内战记录，跟三档陪练实打 350 局",
+        "还学 Astra 手画深沟新地图提前练跨坑"
+      ],
+      "display_text": "发现练歪她立马撕掉内战记录，跟弱中强三档陪练打满三百五十局，还学榜首 Astra 手画了张深沟新地图提前练跨坑。"
+    },
+    {
+      "seq": 30,
+      "id": "14-006",
+      "act": "14_298行",
+      "speaker": "旁白",
+      "visual_mode": "motion",
+      "card": "card_code_lines_v2",
+      "clip": "",
+      "clip_start_s": 0.0,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "原片同款水平代码行数标尺：Carbon 2057 / Astra 1624 / Kimi 346 → 顶部 SenseNova 298 行全场最短金框亮起！",
+      "subtitle_override": [
+        "Carbon 2,057 行 · 原赛最短 Kimi 346 行",
+        "SenseNova 交卷仅 298 行，全场最短"
+      ],
+      "display_text": "十四份代码摆一块比：Carbon 两千零五十七行，原赛最短的 Kimi 三百四十六行——她只交了两百九十八行，全场最短。"
+    },
+    {
+      "seq": 31,
+      "id": "14-007a",
+      "act": "14_298行",
+      "speaker": "旁白",
+      "visual_mode": "3d_cam",
+      "card": "",
+      "clip": "ref:orig_glm_timer",
+      "clip_start_s": 0.0,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "★真放原片第 56.5 分钟 GLM 心声从英文切回中文「60 分钟未到，不能停止」实录画面！共鸣直接拉满！",
+      "subtitle_override": [
+        "原片临近 60 分钟线各家都在盯表",
+        "GLM 紧张到心声切回中文：60分钟未到，不能停止"
+      ],
+      "display_text": "更逗的是交卷前那十几分钟——原片里临近六十分钟线各家都在盯时间，GLM 甚至紧张到心声从英文切回中文默念『不能停止』。"
+    },
+    {
+      "seq": 32,
+      "id": "14-007b",
+      "act": "14_298行",
+      "speaker": "旁白",
+      "visual_mode": "terminal",
+      "card": "card_clock_polling_v2",
+      "clip": "",
+      "clip_start_s": 0.0,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "★切回 SenseNova 刷表终端动效：48:00 锁死代码分号不动，电子跳表 56.8 → 58.8 → 59.3 → 59.8 → 61:00 交卷！",
+      "subtitle_override": [
+        "48 分钟写完，后 12 分钟连分号都不敢动",
+        "56.8 → 59.3 → 59.8 → 熬过 61 分钟整秒交卷！"
+      ],
+      "display_text": "SenseNova 更狠：第四十八分钟写完后连一个分号都不敢动，每隔几十秒敲一次表——五十六点八、五十九点三、五十九点八，熬过六十一分钟整秒交卷！"
+    },
+    {
+      "seq": 33,
+      "id": "14-008",
+      "act": "14_298行",
+      "speaker": "SenseNova",
+      "visual_mode": "stage",
+      "card": "",
+      "clip": "ep11_03_vs_doubao_duel",
+      "clip_start_s": 0.4,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "3D 石阵荒原背景 + 右侧 SenseNova 全新「盯表死守键盘(59:48)」表情一本正经嘴硬",
+      "subtitle_override": [
+        "万一乱改又把自家飞镖加回去怎么办？",
+        "多验 300 局，总比剩 50 分钟交卷强！"
+      ],
+      "display_text": "万一乱改又把自家飞镖加回去怎么办？多验三百局，总比剩五十分钟就交卷强！"
+    },
+    {
+      "seq": 34,
+      "id": "15-001a",
+      "act": "15_混战前十",
+      "speaker": "旁白",
+      "visual_mode": "motion",
+      "card": "card_win_cpu_v2",
+      "clip": "",
+      "clip_start_s": 0.0,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "10ms 速度体检动效卡：原赛 13 位有 11 位偶发超时 vs SenseNova 单步 1.02ms 跟两位 GPT-6.2 并列全场仅有的三个零超时！",
+      "subtitle_override": [
+        "每步限 10 毫秒，原赛 13 位有 11 位偶发超时"
+      ],
+      "display_text": "上裁判台实打一千六百六十四局，先看速度：每步限时十毫秒，原赛十三位里有十一位都因为算太深偶发超时。"
+    },
+    {
+      "seq": 35,
+      "id": "15-001b",
+      "act": "15_混战前十",
+      "speaker": "旁白",
+      "visual_mode": "motion",
+      "card": "card_win_cpu_v2",
+      "clip": "",
+      "clip_start_s": 0.0,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "10ms 速度体检动效卡：原赛 13 位有 11 位偶发超时 vs SenseNova 单步 1.02ms 跟两位 GPT-6.2 并列全场仅有的三个零超时！",
+      "subtitle_override": [
+        "她走一步只要 1 毫秒",
+        "跟两位 GPT-6.2 并列全场唯三零超时！"
+      ],
+      "display_text": "而 SenseNova 走一步只要一毫秒，跟两位 GPT-6.2 并列全场仅有的三个零超时。"
+    },
+    {
+      "seq": 36,
+      "id": "15-002a",
+      "act": "15_混战前十",
+      "speaker": "旁白",
+      "visual_mode": "3d_cam",
+      "card": "",
+      "clip": "ep11_02_vs_mimo_yinyang",
+      "clip_start_s": 10.5,
+      "top_pill": "vs MiMo：单挑 51-41 / 混战 61-30",
+      "popups": [],
+      "shot_note": "3D 春樱阴阳图后段实拍（10.5~18.5s）：绕沟走位，15.87s 一镖远射带走 MiMo！",
+      "subtitle_override": [
+        "打 MiMo 单挑 51 胜 · 混战 61 胜",
+        "修完深沟发呆后稳稳一镖带走"
+      ],
+      "display_text": "先看后排对位：打 MiMo 九十六局单挑五十一胜、混战六十一胜，修完深沟发呆的毛病后稳稳一镖带走。"
+    },
+    {
+      "seq": 37,
+      "id": "15-002b",
+      "act": "15_混战前十",
+      "speaker": "旁白",
+      "visual_mode": "3d_cam",
+      "card": "",
+      "clip": "ep11_03_vs_doubao_duel",
+      "clip_start_s": 4.2,
+      "top_pill": "vs 豆包：单挑 59-31 / 混战 59-32",
+      "popups": [
+        {
+          "text": "同帧劈镖 + 近身一斩秒杀！",
+          "style": "win",
+          "at_s": 3.8,
+          "dur_s": 2.6,
+          "pos": "tl"
+        }
+      ],
+      "shot_note": "★3D 石阵荒原精准卡点（4.2~11.8s）：6.37s 飞踢豆包 → 9.03s 劈落豆包飞镖同时顺手一斩送走！",
+      "subtitle_override": [
+        "打豆包胜率超 64%：先补一脚",
+        "迎面劈落飞镖同时顺手一斩送走！"
+      ],
+      "display_text": "打豆包胜率超过六成四——石阵这局先补一脚，迎面劈落豆包飞镖的同时顺手一斩直接送走！"
+    },
+    {
+      "seq": 38,
+      "id": "15-002c",
+      "act": "15_混战前十",
+      "speaker": "豆包",
+      "visual_mode": "stage",
+      "card": "",
+      "clip": "ep11_03_vs_doubao_duel",
+      "clip_start_s": 6.2,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "3D 击杀尾帧 + 双人舞台：左豆包尴尬地笑(亮)26字清爽认输",
+      "subtitle_override": [
+        "哈哈，代码才写我一半不到",
+        "96 局赢我六成多，确实服气！"
+      ],
+      "display_text": "哈哈，代码才写我一半不到，九十六局赢我六成多，确实服气！"
+    },
+    {
+      "seq": 39,
+      "id": "15-003",
+      "act": "15_混战前十",
+      "speaker": "旁白",
+      "visual_mode": "3d_cam",
+      "card": "",
+      "clip": "ep11_01_vs_kimi_duel",
+      "clip_start_s": 0.0,
+      "top_pill": "1v1 单挑 Kimi：42-54（坦诚大样本）",
+      "popups": [
+        {
+          "text": "初测 416 局曾赢 → 拉满 1,664 局回归 42-54",
+          "style": "info",
+          "at_s": 1.0,
+          "dur_s": 4.2,
+          "pos": "tl"
+        }
+      ],
+      "shot_note": "3D 双子湖单挑 Kimi：不玩小样本滤镜，如实交代拉满 1,664 局后一对一 42-54",
+      "subtitle_override": [
+        "拉满 4 倍大样本：单挑回到 42-54",
+        "正面一对一确实还打不过 Kimi 和千问"
+      ],
+      "display_text": "再看第十名 Kimi：四百局初测她单挑赢过，拉满四倍后回到四十二比五十四，一对一确实还打不过 Kimi 和千问。"
+    },
+    {
+      "seq": 40,
+      "id": "15-004a",
+      "act": "15_混战前十",
+      "speaker": "旁白",
+      "visual_mode": "3d_cam",
+      "card": "",
+      "clip": "ep11_05_ffa_vs_kimi_mimo_doubao",
+      "clip_start_s": 5.5,
+      "top_pill": "四人混战 -59.0 · 暴涨 93.8 分进前十！",
+      "popups": [
+        {
+          "text": "全场最大正向逆转：+93.8 分杀进前十！",
+          "style": "win",
+          "at_s": 0.5,
+          "dur_s": 4.8,
+          "pos": "tl"
+        }
+      ],
+      "shot_note": "★切古垣四人混战吃鸡高光（6.87s 狙杀 Kimi！）：混战分比单挑暴涨 93.8 分冲进前十！",
+      "subtitle_override": [
+        "一换到四人混战，神奇的事发生了",
+        "混战分暴涨 93.8 分，反超千问和 Kimi 进前十！"
+      ],
+      "display_text": "可一换到四人混战，神奇的事发生了：她的混战分比单挑暴涨九十三点八分，直接反超千问和 Kimi 杀进全榜前十！"
+    },
+    {
+      "seq": 41,
+      "id": "15-004b",
+      "act": "15_混战前十",
+      "speaker": "旁白",
+      "visual_mode": "3d_cam",
+      "card": "",
+      "clip": "ep11_07_ffa_vs_hdsk",
+      "clip_start_s": 0.6,
+      "top_pill": "混战正赢：Kimi 50-42 · DS 46-45 · Hydrogen 46-44",
+      "popups": [
+        {
+          "text": "冰原实拍：双杀 DeepSeek + Kimi 夺第一！",
+          "style": "win",
+          "at_s": 2.2,
+          "dur_s": 5.0,
+          "pos": "tl"
+        }
+      ],
+      "shot_note": "★冰原四人混战实拍（SenseNova vs #6 Hydrogen / #9 DeepSeek / #10 Kimi）：4.13s 狙杀 DeepSeek，11.4s 狙杀 Kimi 双杀夺冠！",
+      "subtitle_override": [
+        "冰原实拍：混战正赢 Kimi 50-42",
+        "正赢 DeepSeek 46-45 · 赢第 6 名 Hydrogen 46-44！"
+      ],
+      "display_text": "看冰原这桌实拍：混战九十六局，她正赢 Kimi 五十比四十二、赢 DeepSeek 四十六比四十五，连第六名 Hydrogen 也赢了下来！"
+    },
+    {
+      "seq": 42,
+      "id": "15-004c",
+      "act": "15_混战前十",
+      "speaker": "旁白",
+      "visual_mode": "motion",
+      "card": "card_kimi_anatomy_v2",
+      "clip": "",
+      "clip_start_s": 0.0,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "原片同款「打法指纹」雷达 + 源码拆解 Phase 1：Hydrogen 贴脸猛冲、Kimi 混战关防掉坑保护、先手甩镖空手 1 秒",
+      "subtitle_override": [
+        "Hydrogen 爱猛冲 · Kimi 混战关了防坑保护",
+        "前排先手甩镖还会留出 1 秒空手期"
+      ],
+      "display_text": "为什么两百九十八行反倒在乱战吃香？拆开源码就懂了：Hydrogen 爱贴脸猛冲抢人头，Kimi 在四人局关掉了防掉坑保护，前排先手甩镖还会留出一秒空手期。"
+    },
+    {
+      "seq": 43,
+      "id": "15-004d",
+      "act": "15_混战前十",
+      "speaker": "旁白",
+      "visual_mode": "motion",
+      "card": "card_kimi_anatomy_v2",
+      "clip": "",
+      "clip_start_s": 0.0,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "战术解剖 Phase 2：四人桌空手 1 秒立刻变三方活靶，正撞上 SenseNova 死捏飞镖保命 + 0.75× 冷枪！",
+      "subtitle_override": [
+        "四人桌一空手立刻变三方活靶",
+        "正撞上 SenseNova 死捏飞镖保命放冷枪！"
+      ],
+      "display_text": "单挑空手一秒还能周旋，四人桌一空手立刻变成三方活靶——正撞上 SenseNova 死捏飞镖保命、等别人空手再打七五折的冷枪！"
+    },
+    {
+      "seq": 44,
+      "id": "15-005a",
+      "act": "15_混战前十",
+      "speaker": "Hydrogen",
+      "visual_mode": "stage",
+      "card": "",
+      "clip": "ep11_07_ffa_vs_hdsk",
+      "clip_start_s": 0.0,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "冰原实拍背景 + 破框舞台：Hydrogen(Gemini_小) 震惊吐槽！",
+      "subtitle_override": [
+        "我单挑排第 6、写了一千八百多行",
+        "一进四人局怎么真输给 298 行了？！"
+      ],
+      "display_text": "不是吧，我单挑排第六、写了一千八百多行，一进四人局怎么真输给两百九十八行了？！"
+    },
+    {
+      "seq": 45,
+      "id": "15-005b",
+      "act": "15_混战前十",
+      "speaker": "DeepSeek",
+      "visual_mode": "stage",
+      "card": "",
+      "clip": "ep11_07_ffa_vs_hdsk",
+      "clip_start_s": null,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "左换 DeepSeek 无语(亮)：96 把 46 比 45 刚好输 1 局的精确梗！",
+      "subtitle_override": [
+        "我算一步是你 17 倍，96 把真输了一局",
+        "行吧，算你省电"
+      ],
+      "display_text": "我算一步是你十七倍，九十六把混战居然真输了一局……行吧，算你省电。"
+    },
+    {
+      "seq": 46,
+      "id": "15-006a0",
+      "act": "15_混战前十",
+      "speaker": "旁白",
+      "visual_mode": "3d_cam",
+      "card": "",
+      "clip": "ref:orig_astra_boss",
+      "clip_start_s": 0.0,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "★真放原片榜首 GPT-6.2 Astra 迎镖硬劈实录画面！先给新观众铺足 88% 胜率断层霸主压迫感！",
+      "subtitle_override": [
+        "全场第一 GPT-6.2 Astra：单挑胜率 88%",
+        "甩开第二名 174 分，最擅长迎镖硬劈"
+      ],
+      "display_text": "全场第一的 GPT-6.2 Astra 在原赛单挑胜率八成八、甩开第二名一百七十多分，最擅长迎着飞镖硬劈。"
+    },
+    {
+      "seq": 47,
+      "id": "15-006a1",
+      "act": "15_混战前十",
+      "speaker": "旁白",
+      "visual_mode": "3d_cam",
+      "card": "",
+      "clip": "ep11_04_vs_astra_win",
+      "clip_start_s": 9.2,
+      "top_pill": "单挑对榜首 #1 Astra 破零：1-95",
+      "popups": [
+        {
+          "text": "12.1s 挥刀劈落 Astra 飞镖！",
+          "style": "info",
+          "at_s": 2.3,
+          "dur_s": 3.0,
+          "pos": "tl"
+        }
+      ],
+      "shot_note": "★全片最高潮 Phase 1（天桥晚霞 9.2~16.0s）：12.07s 劈落 Astra 飞镖 → 15.63s 半空双镖撞落！",
+      "subtitle_override": [
+        "单挑 96 局输了 95 局，偏偏这局没剃光头",
+        "先劈落 Astra 飞镖，半空双镖撞落"
+      ],
+      "display_text": "SenseNova 跟她单挑九十六局输了九十五局——偏偏在天桥晚霞这局没被剃光头：先劈落 Astra 的飞镖，半空双镖撞落……"
+    },
+    {
+      "seq": 48,
+      "id": "15-006a2",
+      "act": "15_混战前十",
+      "speaker": "旁白",
+      "visual_mode": "3d_cam",
+      "card": "",
+      "clip": "ep11_04_vs_astra_win",
+      "clip_start_s": 15.8,
+      "top_pill": "单挑对榜首 #1 Astra 破零：1-95",
+      "popups": [
+        {
+          "text": "反手一刀劈翻榜首！！",
+          "style": "comic",
+          "at_s": 2.1,
+          "dur_s": 3.0,
+          "pos": "tc"
+        }
+      ],
+      "shot_note": "★全片最高潮 Phase 2（15.8~21.5s）：18.47s 趁贴脸瞬间迎着 Astra 飞踢反手一刀劈翻榜首！",
+      "subtitle_override": [
+        "趁双方贴脸瞬间",
+        "迎着飞踢反手一刀，把榜首劈翻破零！"
+      ],
+      "display_text": "趁双方贴脸的瞬间，迎着 Astra 飞踢反手一刀，硬生生把榜首劈翻破零！"
+    },
+    {
+      "seq": 49,
+      "id": "15-006b",
+      "act": "15_混战前十",
+      "speaker": "旁白",
+      "visual_mode": "3d_cam",
+      "card": "",
+      "clip": "ep11_06_ffa_vs_top_models",
+      "clip_start_s": 2.5,
+      "top_pill": "混战偷局：Astra 9胜6平 · Opus 24胜",
+      "popups": [
+        {
+          "text": "踹飞+狙杀 Grok · 熬走 Opus 抢第二！",
+          "style": "win",
+          "at_s": 1.4,
+          "dur_s": 4.2,
+          "pos": "tl"
+        }
+      ],
+      "shot_note": "3D 冰原撞前三强（2.5~14.2s）：4.33s 踹飞 Grok、5.00s 一镖带走 Grok、熬走 Opus 拿第 2！",
+      "subtitle_override": [
+        "冰原踹飞再带走 Grok，熬走 Opus 抢第二",
+        "混战偷下 Astra 9 胜 6 平、Opus 24 胜！"
+      ],
+      "display_text": "四人混战她更敢虎口拔牙：冰原这局先一脚踹飞再一镖带走 Grok，熬走 Opus 抢下第二；全赛混战从 Astra 手里偷了九胜六平，从 Opus 手里拿走二十四胜！"
+    },
+    {
+      "seq": 50,
+      "id": "15-007",
+      "act": "15_混战前十",
+      "speaker": "Astra",
+      "visual_mode": "stage",
+      "card": "",
+      "clip": "ep11_04_vs_astra_win",
+      "clip_start_s": 15.0,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "天桥晚霞击杀余韵 + 破框舞台：左 Astra 得意大姐大赞许",
+      "subtitle_override": [
+        "96 局单挑能抓到我一次破绽",
+        "混战还偷走 9 局，眼神确实够稳"
+      ],
+      "display_text": "九十六局单挑能抓到我一次破绽，混战还偷走九局，眼神确实够稳。"
+    },
+    {
+      "seq": 51,
+      "id": "15-008",
+      "act": "15_混战前十",
+      "speaker": "Opus",
+      "visual_mode": "stage",
+      "card": "",
+      "clip": "ep11_06_ffa_vs_top_models",
+      "clip_start_s": 7.0,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "左换 Opus 思考(亮)端庄轻傲娇点评",
+      "subtitle_override": [
+        "乱战里最头疼等别人空手才出刀的路数",
+        "……算你聪明"
+      ],
+      "display_text": "乱战里最头疼这种沉得住气、专等别人空手才出刀的路数……算你聪明。"
+    },
+    {
+      "seq": 52,
+      "id": "15-009",
+      "act": "15_混战前十",
+      "speaker": "SenseNova",
+      "visual_mode": "stage",
+      "card": "",
+      "clip": "ep11_06_ffa_vs_top_models",
+      "clip_start_s": null,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "焦点切右：SenseNova 叉腰得意提亮收口",
+      "subtitle_override": [
+        "298 行不拼手速，谁先露破绽我抓谁！"
+      ],
+      "display_text": "两百九十八行不拼手速，主打一个谁先露破绽我抓谁！"
+    },
+    {
+      "seq": 53,
+      "id": "16-001a",
+      "act": "16_总榜",
+      "speaker": "旁白",
+      "visual_mode": "motion",
+      "card": "card_leaderboard_14_v2",
+      "clip": "",
+      "clip_start_s": 0.0,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "原片同款零轴居中 14 人双向实力榜 Phase 1：直接沿用原片零轴刻度讲法（高100分六四开，高400分十比一）",
+      "subtitle_override": [
+        "按原赛刻度：13 位平均为 0 分",
+        "高 100 分约六四开 · 高 400 分约十比一"
+      ],
+      "display_text": "一千六百六十四局定榜：按原赛刻度，十三位平均是零分，高一百分大约六四开，高四百分大约十比一。"
+    },
+    {
+      "seq": 54,
+      "id": "16-001b",
+      "act": "16_总榜",
+      "speaker": "旁白",
+      "visual_mode": "motion",
+      "card": "card_leaderboard_14_v2",
+      "clip": "",
+      "clip_start_s": 0.0,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "14 人双向实力榜 Phase 2：SenseNova 行红金点亮，突出四人混战 -59.0 第 10、综合 -105.9 第 12！",
+      "subtitle_override": [
+        "单挑 -152.8 · 靠四人混战 -59.0 杀进前十",
+        "综合 -105.9，在 14 位选手里排第 12"
+      ],
+      "display_text": "SenseNova 单挑负一百五十二点八，靠着四人混战负五十九点零杀进前十，把综合分拉到负一百零五点九，在十四位里排第十二。"
+    },
+    {
+      "seq": 55,
+      "id": "16-002",
+      "act": "16_总榜",
+      "speaker": "旁白",
+      "visual_mode": "motion",
+      "card": "card_leaderboard_14_v2",
+      "clip": "",
+      "clip_start_s": 0.0,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "14 人总榜 Phase 3：高亮紧追千问/Kimi 不到 20 分、甩开 MiMo/豆包 60~145 分！",
+      "subtitle_override": [
+        "距千问和 Kimi 不到 20 分，甩开后两名 60+ 分",
+        "零超时零崩溃，这位插班生确实有点东西"
+      ],
+      "display_text": "离前面的千问和 Kimi 不到二十分，把身后的 MiMo 和豆包甩开六十到一百四十分；免费客户端跑出零超时零崩溃，这位插班生确实有点东西。"
+    },
+    {
+      "seq": 56,
+      "id": "16-003",
+      "act": "16_总榜",
+      "speaker": "旁白",
+      "visual_mode": "motion",
+      "card": "card_ending_ep14_v2",
+      "clip": "",
+      "clip_start_s": 0.0,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "暖色夕阳无框全身收官卡：右侧站立全新「动作_持回旋镖登场全身.png」，左侧预告下期《电梯埋雷》",
+      "subtitle_override": [
+        "下期挑战《电梯埋雷》：不拼手速改拼心眼",
+        "从 8 份匿名代码里抓出 35 颗暗雷！"
+      ],
+      "display_text": "所以下一期，咱们把她丢进原赛最新开源的《电梯埋雷》——不拼手速改拼心眼，看她能不能从八份匿名代码里抓出三十五颗暗雷！"
+    },
+    {
+      "seq": 57,
+      "id": "16-004",
+      "act": "16_总榜",
+      "speaker": "SenseNova",
+      "visual_mode": "stage",
+      "card": "card_ending_ep14_v2",
+      "clip": "",
+      "clip_start_s": 0.0,
+      "top_pill": "",
+      "popups": [],
+      "shot_note": "续暖色无框全身收官卡（直接由卡内全身立绘开口收尾！）+ 合规开源署名与 2.5s 渐隐",
+      "subtitle_override": [
+        "298 行源码和完整战报都放仓库啦",
+        "记得点个三连，下期《电梯埋雷》见！"
+      ],
+      "display_text": "两百九十八行源码和完整战报都放仓库啦！记得点个三连，下期《电梯埋雷》见！"
+    }
+  ]
+}

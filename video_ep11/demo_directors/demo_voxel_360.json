@@ -1,0 +1,19 @@
+{
+  "_comment": "607 积木 SenseNova 体素小人 360° 环拍全身特写（完整保留浣熊耳尖至脚底色环，不裁切耳尖）",
+  "frames": 240,
+  "roster": ["sensenova", "kimi"],
+  "hide": [1],
+  "no_fx": ["confetti"],
+  "gt_keys": [
+    [0, 6.0],
+    [110, 14.0],
+    [175, 20.5],
+    [239, 25.0]
+  ],
+  "cam_smooth": 4,
+  "cam_keys": [
+    {"f": 0,   "x": 4.0, "y": 6.0, "dist": 5.8, "pitch": 34, "yaw": -35, "lens": 52, "z": 0.52, "track": [0, 1.0], "ease": "linear"},
+    {"f": 120, "x": 5.5, "y": 6.4, "dist": 5.9, "pitch": 38, "yaw": 145, "lens": 52, "z": 0.52, "track": [0, 1.0], "ease": "linear"},
+    {"f": 239, "x": 5.8, "y": 6.8, "dist": 6.8, "pitch": 44, "yaw": 325, "lens": 50, "z": 0.45, "track": [0, 1.0]}
+  ]
+}

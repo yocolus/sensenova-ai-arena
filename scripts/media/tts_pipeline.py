@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import base64
+import hashlib
 import json
 import os
 import re
@@ -62,6 +63,9 @@ PRONUNCIATIONS = {
     "白卷": 'Pronounce "白卷" strictly as Mandarin bái juàn (fourth falling tone on 卷, blank exam paper), NEVER third tone juǎn.',
     "回旋镖": 'Pronounce "回旋镖" strictly as Mandarin huí xuán biāo (first high flat tone on 镖, boomerang), NEVER third tone biǎo.',
     "回旋标": 'Pronounce "回旋标" strictly as Mandarin huí xuán biāo (first high flat tone on 标).',
+    "标": 'Pronounce "标" strictly as Mandarin biāo (first high flat tone).',
+    "C加加": 'Pronounce "C加加" smoothly as C jiā jiā.',
+    "一胜九十五负": 'Pronounce "一胜九十五负" clearly as yī shèng jiǔ shí wǔ fù.',
     "手搓": 'Pronounce "手搓" strictly as Mandarin shǒu cuō (first high flat tone cuō with alveolar c-, like rubbing/hand-crafting), NEVER retroflex chuō (手戳).',
     "手撮": 'Pronounce "手撮" strictly as Mandarin shǒu cuō (first high flat tone cuō with alveolar c-).',
     "Opus": 'Pronounce "Opus" like "OH-pus" (欧帕斯).',
@@ -89,6 +93,12 @@ PRONUNCIATIONS = {
     "赛场": 'Pronounce "赛场" strictly as Mandarin sài chǎng (aspirated retroflex chǎng, arena), NEVER sài zhǎng (赛涨/赛长).',
     "date": 'Pronounce "date" as the English word date.',
     "clock dot JSON": 'Pronounce "clock dot JSON" clearly as clock dot jay-son.',
+    "Hydrogen": 'Pronounce "Hydrogen" clearly as HY-druh-jen.',
+    "Carbon": 'Pronounce "Carbon" clearly as KAR-bun.',
+    "Fable": 'Pronounce "Fable" clearly as FAY-bul.',
+    "欧帕斯": 'Pronounce "欧帕斯" smoothly as ōu pà sī (Chinese transliteration of Opus).',
+    "交眷": 'Pronounce "交眷" strictly as Mandarin jiāo juàn (fourth falling tone on 眷).',
+    "白眷": 'Pronounce "白眷" strictly as Mandarin bái juàn (fourth falling tone on 眷).',
 }
 
 RETRY_GUARDS = [
@@ -101,14 +111,18 @@ VOICE_SPEC = {
     "旁白": {
         "gemini": "Charon",
         "edge": "zh-CN-YunxiNeural",
+        "edge_pitch": "+0Hz",
+        "edge_rate": "+22%",
         "is_char": False,
         "breeze_id": "",
         "persona": "",
     },
     "SenseNova": {
         "gemini": "Kore",
-        "edge": "zh-CN-XiaochenNeural",
-        "edge_fallback": "zh-CN-XiaoyiNeural",
+        "edge": "zh-CN-XiaoyiNeural",
+        "edge_pitch": "+4Hz",
+        "edge_rate": "+16%",
+        "edge_fallback": "zh-CN-XiaoxiaoNeural",
         "is_char": True,
         "breeze_id": os.environ.get("NOVA_BREEZE_VOICE_ID", "voc_rc894j8q2auu"),
         "persona": "十八到二十岁左右的傲娇理科少女研究员，像《命运石之门》牧濑红莉栖一样声线清亮干练、二次元少女感自然、吐字清楚利落；讲技术时理性自信，被拆穿看错表或戳中痛点时会微微急促嘴硬但死撑镇定，不幼稚、不甜腻、不老成、不嘶吼，不要多余叹气或喘气声。",
@@ -116,6 +130,8 @@ VOICE_SPEC = {
     "DeepSeek": {
         "gemini": "Leda",
         "edge": "zh-CN-XiaoyiNeural",
+        "edge_pitch": "+12Hz",
+        "edge_rate": "+18%",
         "edge_fallback": "zh-CN-XiaoxiaoNeural",
         "is_char": True,
         "breeze_id": "voc_u3nxkd5578wc",
@@ -124,6 +140,8 @@ VOICE_SPEC = {
     "豆包": {
         "gemini": "Aoede",
         "edge": "zh-CN-XiaoxiaoNeural",
+        "edge_pitch": "+2Hz",
+        "edge_rate": "+15%",
         "edge_fallback": "zh-CN-XiaoyiNeural",
         "is_char": True,
         "volc_id": "zh_female_shuangkuaisisi_uranus_bigtts",
@@ -132,31 +150,39 @@ VOICE_SPEC = {
     },
     "Kimi": {
         "gemini": "Callirrhoe",
-        "edge": "zh-CN-XiaohanNeural",
-        "edge_fallback": "zh-TW-HsiaoYuNeural",
+        "edge": "zh-TW-HsiaoYuNeural",
+        "edge_pitch": "-2Hz",
+        "edge_rate": "+22%",
+        "edge_fallback": "zh-TW-HsiaoChenNeural",
         "is_char": True,
         "breeze_id": "voc_7jsxftc2rm3n",
         "persona": "十七到二十岁清冷斯文的知性学霸少女，吐字清晰、讲究规则与数据，无语时也克制冷静。",
     },
     "Opus": {
         "gemini": "Vindemiatrix",
-        "edge": "zh-CN-XiaoruiNeural",
-        "edge_fallback": "zh-TW-HsiaoChenNeural",
+        "edge": "zh-TW-HsiaoChenNeural",
+        "edge_pitch": "-4Hz",
+        "edge_rate": "+12%",
+        "edge_fallback": "zh-TW-HsiaoYuNeural",
         "is_char": True,
         "breeze_id": "voc_b86bfwct4cjn",
         "persona": "二十二到二十五岁清冷端庄的名门大小姐，语气温雅有书卷气，礼貌克制里带一点傲娇和淡淡腹黑的距离感。",
     },
     "Astra": {
         "gemini": "Despina",
-        "edge": "zh-CN-XiaoxiaoNeural",
-        "edge_fallback": "zh-CN-XiaoyiNeural",
+        "edge": "zh-TW-HsiaoChenNeural",
+        "edge_pitch": "-6Hz",
+        "edge_rate": "+18%",
+        "edge_fallback": "zh-CN-XiaoxiaoNeural",
         "is_char": True,
         "breeze_id": "voc_jgkfvjryu84b",
         "persona": "二十三到二十六岁从容清亮的年轻女工程师，自信大气，自带前辈的淡定格局。",
     },
     "Sol": {
         "gemini": "Zephyr",
-        "edge": "zh-CN-XiaoshuangNeural",
+        "edge": "zh-CN-XiaoyiNeural",
+        "edge_pitch": "+16Hz",
+        "edge_rate": "+18%",
         "edge_fallback": "zh-CN-XiaoxiaoNeural",
         "is_char": True,
         "breeze_id": "voc_6t8vrjmcq4cy",
@@ -164,8 +190,10 @@ VOICE_SPEC = {
     },
     "混元": {
         "gemini": "Aoede",
-        "edge": "zh-CN-XiaochenNeural",
-        "edge_fallback": "zh-CN-XiaoxiaoNeural",
+        "edge": "zh-CN-XiaoxiaoNeural",
+        "edge_pitch": "-4Hz",
+        "edge_rate": "+14%",
+        "edge_fallback": "zh-TW-HsiaoChenNeural",
         "is_char": True,
         "breeze_id": "voc_rmuyhu56stgm",
         "persona": "十九岁左右的温和女生，气定神闲、从容淡定，偶尔有点天然呆，语调轻柔自然，不急不躁。",
@@ -173,10 +201,32 @@ VOICE_SPEC = {
     "Grok": {
         "gemini": "Aoede",
         "edge": "zh-CN-XiaoyiNeural",
+        "edge_pitch": "-6Hz",
+        "edge_rate": "+16%",
         "edge_fallback": "zh-CN-XiaoxiaoNeural",
         "is_char": True,
         "breeze_id": "voc_kwje43kewnst",
         "persona": "十五到十七岁傲娇拽酷的小恶魔少女，清脆但冷淡，居高临下带点嘲讽，句子短，面无表情地毒舌。",
+    },
+    "Hydrogen": {
+        "gemini": "Zephyr",
+        "edge": "zh-CN-XiaoyiNeural",
+        "edge_pitch": "+8Hz",
+        "edge_rate": "+19%",
+        "edge_fallback": "zh-CN-XiaoxiaoNeural",
+        "is_char": True,
+        "breeze_id": "voc_6t8vrjmcq4cy",
+        "persona": "十五到十八岁的元气好胜近战系少女，语速明快有冲劲，输了四人混战会震惊不服气但爽朗可爱。",
+    },
+    "Fable": {
+        "gemini": "Vindemiatrix",
+        "edge": "zh-TW-HsiaoYuNeural",
+        "edge_pitch": "-6Hz",
+        "edge_rate": "+12%",
+        "edge_fallback": "zh-TW-HsiaoChenNeural",
+        "is_char": True,
+        "breeze_id": "voc_b86bfwct4cjn",
+        "persona": "沉稳精算的优雅学姐，语气冷静克制、言简意赅。",
     },
 }
 
@@ -434,12 +484,18 @@ def synth_volc_doubao(tts_text: str, out_audio: Path) -> bool:
     raise RuntimeError(f"火山引擎豆包 TTS 连续失败: {last_err}")
 
 
-async def synth_edge_tts(tts_text: str, speaker: str, out_mp3: Path):
+_EDGE_VOICES_CACHE: dict[str, dict] | None = None
+
+
+async def synth_edge_tts(tts_text: str, speaker: str, out_mp3: Path, rate: str | None = None, pitch: str | None = None):
+    global _EDGE_VOICES_CACHE
     import edge_tts
 
     spec = VOICE_SPEC[speaker]
-    voices = await edge_tts.list_voices()
-    valid = {v["ShortName"]: v for v in voices}
+    if _EDGE_VOICES_CACHE is None:
+        voices = await edge_tts.list_voices()
+        _EDGE_VOICES_CACHE = {v["ShortName"]: v for v in voices}
+    valid = _EDGE_VOICES_CACHE
     chosen = spec["edge"]
     if chosen not in valid:
         chosen = spec.get("edge_fallback", "zh-CN-XiaoyiNeural")
@@ -447,8 +503,31 @@ async def synth_edge_tts(tts_text: str, speaker: str, out_mp3: Path):
         gender = valid.get(chosen, {}).get("Gender", "Female")
         if gender != "Female":
             raise RuntimeError(f"禁止使用非女声 {chosen} ({gender}) 配角色 {speaker}")
-    comm = edge_tts.Communicate(tts_text, voice=chosen)
+    use_rate = rate if rate is not None else spec.get("edge_rate", "+16%")
+    use_pitch = pitch if pitch is not None else spec.get("edge_pitch", "+0Hz")
+    comm = edge_tts.Communicate(tts_text, voice=chosen, rate=use_rate, pitch=use_pitch)
     await comm.save(str(out_mp3))
+
+
+def _line_fingerprint(payload: dict) -> str:
+    raw = json.dumps(payload, ensure_ascii=False, sort_keys=True).encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()
+
+
+def _cache_matches(norm_wav: Path, fp: str) -> bool:
+    meta_path = norm_wav.with_suffix(".wav.meta.json")
+    if not norm_wav.is_file() or not meta_path.is_file():
+        return False
+    try:
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        return meta.get("fingerprint") == fp
+    except Exception:
+        return False
+
+
+def _write_cache_meta(norm_wav: Path, fp: str, extra: dict) -> None:
+    meta_path = norm_wav.with_suffix(".wav.meta.json")
+    meta_path.write_text(json.dumps({"fingerprint": fp, **extra}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def synth_macos_say_preview(tts_text: str, speaker: str, out_aiff: Path):
@@ -807,7 +886,16 @@ def synth_narrator_group(
     return out_qcs
 
 
-async def run_pipeline(base_dir: Path, dry_run: bool = False, limit: int = 0, preview_macos_say: bool = False, use_whisper: bool = True, char_candidates: int = 3):
+async def run_pipeline(
+    base_dir: Path,
+    dry_run: bool = False,
+    limit: int = 0,
+    preview_macos_say: bool = False,
+    preview_edge_tts: bool = False,
+    confirm_paid_tts: bool = False,
+    use_whisper: bool = True,
+    char_candidates: int = 1,
+):
     lines_path = base_dir / "03_tts_lines.json"
     errs = validate_file(lines_path)
     if errs:
@@ -817,8 +905,23 @@ async def run_pipeline(base_dir: Path, dry_run: bool = False, limit: int = 0, pr
     if limit > 0:
         rows = rows[:limit]
 
-    raw_dir = base_dir / "audio_raw"
-    norm_dir = base_dir / "audio_norm"
+    # Paid-API safety lock: without explicit preview or --confirm-paid-tts, force dry-run.
+    if not dry_run and not preview_macos_say and not preview_edge_tts and not confirm_paid_tts:
+        print("🔒 安全锁：未传入 --preview-edge-tts 或 --confirm-paid-tts，为保护付费额度自动转为干跑计划（0 次付费请求）。")
+        dry_run = True
+
+    if preview_edge_tts:
+        audio_mode = "preview_edge_tts"
+        raw_dir = base_dir / "audio_raw_preview"
+        norm_dir = base_dir / "audio_norm_preview"
+    elif preview_macos_say:
+        audio_mode = "preview_macos_say"
+        raw_dir = base_dir / "audio_raw_preview"
+        norm_dir = base_dir / "audio_norm_preview"
+    else:
+        audio_mode = "final_paid"
+        raw_dir = base_dir / "audio_raw"
+        norm_dir = base_dir / "audio_norm"
     manifest_path = base_dir / "audio_manifest.json"
     qc_path = base_dir / "audio_qc_report.json"
 
@@ -845,7 +948,7 @@ async def run_pipeline(base_dir: Path, dry_run: bool = False, limit: int = 0, pr
             elif has_gem:
                 route = f"Gemini({vspec['gemini']})"
             else:
-                route = f"{edge_tag}({vspec['edge']})"
+                route = f"{edge_tag}({vspec['edge']}, pitch={vspec.get('edge_pitch', '+0Hz')}, rate={vspec.get('edge_rate', '+16%')})"
             print(f"  - [{spk}] -> {route} | 示例 {r['id']} tone={r['tone_en']!r}")
         return
 
@@ -858,32 +961,85 @@ async def run_pipeline(base_dir: Path, dry_run: bool = False, limit: int = 0, pr
     while i_row < len(rows):
         item = rows[i_row]
         spk = item["speaker"]
-        is_char = VOICE_SPEC[spk]["is_char"]
+        spec = VOICE_SPEC[spk]
+        is_char = spec["is_char"]
 
         # Consecutive narrator lines with same group -> single grouped call (zero voice drift)
-        if not is_char and not preview_macos_say:
+        if not is_char and not preview_macos_say and not preview_edge_tts:
             grp_key = item.get("group", item["id"])
             grp_items = [item]
             j_row = i_row + 1
             while j_row < len(rows) and not VOICE_SPEC[rows[j_row]["speaker"]]["is_char"] and rows[j_row].get("group", rows[j_row]["id"]) == grp_key:
                 grp_items.append(rows[j_row])
                 j_row += 1
-            if all((norm_dir / f"{it['id']}.wav").exists() for it in grp_items):
+            grp_fps = [
+                _line_fingerprint({
+                    "mode": audio_mode,
+                    "engine": "gemini_group",
+                    "model": os.environ.get("GEMINI_TTS_MODEL", LOCKED_GEMINI_TTS_MODEL),
+                    "voice": spec["gemini"],
+                    "tts_text": it["tts_text"],
+                    "tone_en": it.get("tone_en", ""),
+                    "group_texts": [x["tts_text"] for x in grp_items],
+                    "norm_version": "v2",
+                })
+                for it in grp_items
+            ]
+            if all(_cache_matches(norm_dir / f"{it['id']}.wav", fp) for it, fp in zip(grp_items, grp_fps)):
                 for it in grp_items:
+                    nw = norm_dir / f"{it['id']}.wav"
                     print(f"[复用] {it['id']}")
-                    manifest.append({**it, "wav": str(norm_dir / f"{it['id']}.wav"), "duration_ms": probe_duration_ms(norm_dir / f"{it['id']}.wav")})
+                    manifest.append({**it, "wav": str(nw), "duration_ms": probe_duration_ms(nw), "audio_mode": audio_mode})
             else:
                 qcs = synth_narrator_group(grp_items, raw_dir, norm_dir, use_whisper=use_whisper)
                 qc_report.extend(qcs)
-                for it in grp_items:
+                for it, fp in zip(grp_items, grp_fps):
                     nw = norm_dir / f"{it['id']}.wav"
-                    manifest.append({**it, "wav": str(nw), "duration_ms": probe_duration_ms(nw)})
+                    _write_cache_meta(nw, fp, {"audio_mode": audio_mode, "speaker": spk})
+                    manifest.append({**it, "wav": str(nw), "duration_ms": probe_duration_ms(nw), "audio_mode": audio_mode})
             i_row = j_row
             continue
 
         lid = item["id"]
         norm_wav = norm_dir / f"{lid}.wav"
-        if not norm_wav.exists():
+        edge_rate = spec.get("edge_rate", "+22%" if spk == "旁白" else "+16%")
+        edge_pitch = spec.get("edge_pitch", "+0Hz")
+        if preview_edge_tts:
+            engine_name = f"edge_tts_preview_{spec['edge']}"
+            fp = _line_fingerprint({
+                "mode": audio_mode,
+                "engine": engine_name,
+                "voice": spec["edge"],
+                "pitch": edge_pitch,
+                "rate": edge_rate,
+                "tts_text": item["tts_text"],
+                "tone_en": item.get("tone_en", ""),
+                "norm_version": "v2",
+            })
+        elif preview_macos_say:
+            engine_name = "macos_say_preview"
+            fp = _line_fingerprint({
+                "mode": audio_mode,
+                "engine": engine_name,
+                "voice": "Tingting",
+                "tts_text": item["tts_text"],
+                "norm_version": "v2",
+            })
+        else:
+            voice_id = spec.get("volc_id", "") if spk == "豆包" else spec.get("breeze_id", "")
+            engine_name = "volc_seed_tts_2" if spk == "豆包" else f"breeze_{voice_id}"
+            fp = _line_fingerprint({
+                "mode": audio_mode,
+                "engine": engine_name,
+                "voice": voice_id,
+                "tts_text": item["tts_text"],
+                "tone_en": item.get("tone_en", ""),
+                "tone_zh": item.get("tone_zh", ""),
+                "guidance_scale": float(item.get("guidance_scale", 2.5) or 2.5),
+                "norm_version": "v2",
+            })
+
+        if not _cache_matches(norm_wav, fp):
             src_to_norm: Path | None = None
             best_qc: dict = {}
 
@@ -892,6 +1048,24 @@ async def run_pipeline(base_dir: Path, dry_run: bool = False, limit: int = 0, pr
                 synth_macos_say_preview(item["tts_text"], spk, aiff)
                 src_to_norm = aiff
                 best_qc = {"engine": "macos_say_preview", "qc_score": 0.0}
+            elif preview_edge_tts:
+                mp3 = raw_dir / f"{lid}_edge.mp3"
+                last_exc: Exception | None = None
+                for attempt in range(3):
+                    try:
+                        await synth_edge_tts(item["tts_text"], spk, mp3, rate=edge_rate, pitch=edge_pitch)
+                        if mp3.is_file() and mp3.stat().st_size > 256:
+                            last_exc = None
+                            break
+                        raise RuntimeError(f"Edge-TTS 返回过小音频: {mp3.stat().st_size if mp3.exists() else 0} bytes")
+                    except Exception as exc:
+                        last_exc = exc
+                        if attempt < 2:
+                            await asyncio.sleep(1.5 * (attempt + 1))
+                if last_exc is not None:
+                    raise RuntimeError(f"Edge-TTS 失败（禁静默回退 say）{lid} ({spk}): {last_exc}") from last_exc
+                src_to_norm = mp3
+                best_qc = {"engine": engine_name, "voice": spec["edge"], "pitch": edge_pitch, "rate": edge_rate, "qc_score": 0.0}
             else:
                 n_cand = max(1, char_candidates)
                 cands = []
@@ -902,7 +1076,7 @@ async def run_pipeline(base_dir: Path, dry_run: bool = False, limit: int = 0, pr
                         if not synth_volc_doubao(item["tts_text"], cand_wav):
                             raise RuntimeError(f"豆包锁定火山 seed-tts-2.0，缺少凭据，严禁切换备选模型 ({lid})")
                         used_engine = "volc_seed_tts_2"
-                    elif VOICE_SPEC[spk].get("breeze_id"):
+                    elif spec.get("breeze_id"):
                         if not synth_breeze_tts(
                             item["tts_text"],
                             item["tone_en"],
@@ -912,7 +1086,7 @@ async def run_pipeline(base_dir: Path, dry_run: bool = False, limit: int = 0, pr
                             guidance_scale=float(item.get("guidance_scale", 2.5) or 2.5),
                         ):
                             raise RuntimeError(f"{spk} 锁定 Breeze TTS 2，缺少凭据，严禁切换备选模型 ({lid})")
-                        used_engine = f"breeze_{VOICE_SPEC[spk]['breeze_id']}"
+                        used_engine = f"breeze_{spec['breeze_id']}"
                     else:
                         raise RuntimeError(f"角色 {spk} 未绑定锁定音色，严禁切换备选模型 ({lid})")
                     qc = whisper_qc(cand_wav, item["tts_text"], run_asr=use_whisper)
@@ -924,23 +1098,34 @@ async def run_pipeline(base_dir: Path, dry_run: bool = False, limit: int = 0, pr
                 best_qc["candidates"] = [p.name for p, _ in cands]
                 best_qc["chosen_candidate"] = src_to_norm.name
 
-            ctempo = 1.03 if spk == "SenseNova" else 1.06
-            normalize_audio(src_to_norm, norm_wav, is_character=is_char, char_tempo=ctempo)
+            if preview_edge_tts:
+                pre_dur = max(0.2, probe_duration_ms(src_to_norm) / 1000.0)
+                if is_char:
+                    ctempo = 1.02
+                    normalize_audio(src_to_norm, norm_wav, is_character=True, char_tempo=ctempo)
+                else:
+                    ctempo = 1.0
+                    pre_syl = count_syllables(item["tts_text"]) / pre_dur
+                    normalize_audio(src_to_norm, norm_wav, is_character=False, target_syl_rate=pre_syl)
+            else:
+                ctempo = 1.03 if spk == "SenseNova" else 1.06
+                normalize_audio(src_to_norm, norm_wav, is_character=is_char, char_tempo=ctempo)
             post_dur = probe_duration_ms(norm_wav) / 1000.0
             post_syl = round(count_syllables(item["tts_text"]) / max(0.2, post_dur), 2)
+            _write_cache_meta(norm_wav, fp, {"audio_mode": audio_mode, "speaker": spk, "engine": best_qc.get("engine"), "duration_s": round(post_dur, 3), "post_syl_per_s": post_syl})
             qc_report.append({"id": lid, "speaker": spk, "post_syl_per_s": post_syl, **best_qc})
-            print(f"[配音] {lid} ({spk}, {best_qc.get('engine')}, atempo={ctempo}) -> {post_dur:.2f}s ({post_syl} syl/s)")
+            print(f"[配音] {lid} ({spk}, {best_qc.get('engine')}, pitch={edge_pitch}, atempo={ctempo}) -> {post_dur:.2f}s ({post_syl} syl/s)")
         else:
             print(f"[复用] {lid}")
 
         dur_ms = probe_duration_ms(norm_wav)
-        manifest.append({**item, "wav": str(norm_wav), "duration_ms": dur_ms})
+        manifest.append({**item, "wav": str(norm_wav), "duration_ms": dur_ms, "audio_mode": audio_mode})
         i_row += 1
 
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     qc_path.write_text(json.dumps(qc_report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     total_s = sum(x["duration_ms"] + x["pause_after_ms"] for x in manifest) / 1000.0
-    print(f"\n✅ 完成 {len(manifest)} 句配音（约 {total_s:.1f} 秒），清单={manifest_path.name}，质检={qc_path.name}")
+    print(f"\n✅ 完成 {len(manifest)} 句配音（mode={audio_mode}，约 {total_s:.1f} 秒），清单={manifest_path.name}，质检={qc_path.name}")
 
 
 def cli_main(ep_dir: Path):
@@ -948,14 +1133,18 @@ def cli_main(ep_dir: Path):
     ap.add_argument("--dry-run", action="store_true", help="仅校验文本与打印路由，不请求 TTS")
     ap.add_argument("--limit", type=int, default=0, help="仅处理前 N 句（用于试跑测试）")
     ap.add_argument("--preview-macos-say", action="store_true", help="离线零 Key 预览模式（macOS say）")
+    ap.add_argument("--preview-edge-tts", action="store_true", help="免费零额度神经语音预览模式（微软 Edge-TTS，严禁触碰付费 TTS API）")
+    ap.add_argument("--confirm-paid-tts", action="store_true", help="显式确认后才允许调用付费 TTS API（Gemini/Breeze/火山）")
     ap.add_argument("--no-whisper", action="store_true", help="跳过 faster-whisper 复读检查")
-    ap.add_argument("--char-candidates", type=int, default=3, help="角色配音（Breeze/Gemini/火山）每句保存的候选数，自动挑最优并保留全部候选供人工试听")
+    ap.add_argument("--char-candidates", type=int, default=1, help="角色配音（Breeze/Gemini/火山）每句保存的候选数（默认 1，省额度）")
     args = ap.parse_args()
     asyncio.run(run_pipeline(
         ep_dir,
         dry_run=args.dry_run,
         limit=args.limit,
         preview_macos_say=args.preview_macos_say,
+        preview_edge_tts=args.preview_edge_tts,
+        confirm_paid_tts=args.confirm_paid_tts,
         use_whisper=not args.no_whisper,
         char_candidates=args.char_candidates,
     ))
