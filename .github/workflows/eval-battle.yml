@@ -36,10 +36,29 @@ jobs:
       - name: 检出仓库
         uses: actions/checkout@v4
 
-      - name: 配置 Windows g++ / cmake / ninja
+      - name: 缓存 w64devkit (GCC 16.2.0)
+        uses: actions/cache@v4
+        with:
+          path: tools/w64devkit
+          key: w64devkit-x64-2.11.0
+
+      - name: 配置官方 w64devkit (GCC 16.2.0) / cmake / ninja
         shell: pwsh
         run: |
-          $compiler = (Get-Command g++.exe -ErrorAction Stop).Source
+          $gxx = "tools/w64devkit/bin/g++.exe"
+          if (-not (Test-Path $gxx)) {
+            New-Item -ItemType Directory -Force -Path "tools" | Out-Null
+            $pkg = "tools/w64devkit-x64-2.11.0.7z.exe"
+            Invoke-WebRequest -Uri "https://github.com/skeeto/w64devkit/releases/download/v2.11.0/w64devkit-x64-2.11.0.7z.exe" -OutFile $pkg
+            7z x $pkg -otools -y | Out-Null
+            Remove-Item $pkg -Force
+          }
+          if (-not (Test-Path $gxx)) {
+            throw "未找到 $gxx，w64devkit 解压失败"
+          }
+          $binDir = (Resolve-Path "tools/w64devkit/bin").Path
+          $compiler = (Resolve-Path $gxx).Path
+          $binDir | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
           "CXX=$compiler" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
           & $compiler --version | Select-Object -First 1
           cmake --version | Select-Object -First 1
@@ -54,10 +73,27 @@ jobs:
           path: battle/engine/third_party/JoltPhysics
           key: jolt-6a985659a781
 
+      - name: 缓存官方模拟器 war.exe
+        uses: actions/cache@v4
+        with:
+          path: battle/workspace/war.exe
+          key: war-exe-v2.11.0-${{ hashFiles('battle/engine/src/**', 'battle/build_engine.py') }}
+
       - name: 编译官方模拟器 war.exe
         shell: bash
         run: |
-          python battle/build_engine.py
+          if [ -f battle/workspace/war.exe ]; then
+            echo "命中缓存：battle/workspace/war.exe"
+            sha256sum battle/workspace/war.exe
+          else
+            python battle/build_engine.py
+          fi
+
+      - name: 快速冒烟检查 war.exe
+        shell: bash
+        run: |
+          ./battle/workspace/war.exe info > /dev/null && echo "war.exe info OK"
+          ./battle/workspace/war.exe check battle/workspace/levels/第1关_草甸迎击.json submissions/battle/sensenova/level1.json
 
       - name: 运行单选手同口径官方验收（5 关 + 36 场 1v1 + 504 场混战）
         shell: bash
@@ -75,7 +111,7 @@ jobs:
             --name "$PLAYER_NAME" \
             --out out/battle \
             --verify-determinism \
-            --platform-note "Windows 官方 war.exe 评测（GitHub Actions windows-2025）" \
+            --platform-note "Windows 官方 war.exe 评测（GitHub Actions windows-2025 · w64devkit v2.11.0 GCC 16.2.0）" \
             $EXTRA_ARGS
 
       - name: 写入评测成绩摘要

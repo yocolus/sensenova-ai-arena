@@ -20,6 +20,7 @@ battle/rerun/
 
 # 运行输出与缓存
 /out/
+/tools/
 /archive/
 bridge/workspace/archive/
 /challenge-runs/
