@@ -40,9 +40,9 @@
 | **SenseNova** | `#C41E44` | `voc_rc894j8q2auu`（知绘小姐——全网 `meow-ai-arena` 26 角色零重叠；牧濑红莉栖风格清亮干练二次元理科少女；支持 `NOVA_BREEZE_VOICE_ID` 覆盖） | Gemini `Kore`（独立女声） | `zh-CN-XiaoyiNeural`（+4Hz，备用 `zh-CN-XiaoxiaoNeural`） | 18–20 岁傲娇理科少女研究员（牧濑红莉栖风格），清亮干练、二次元少女感自然、理性自信带嘴硬反差；**1.1×**、`-16 LUFS` |
 | **DeepSeek** | `#2563EB` | `voc_u3nxkd5578wc`（大肥鱼·机灵版） | Gemini `Leda` | `zh-CN-XiaoyiNeural`（+12Hz，备用 `zh-CN-XiaoxiaoNeural`） | 软萌快嘴、精打细算带一点天然黑（笑眯眯扎心，嘴硬不凶）；1.1×、`-16 LUFS` |
 | **豆包** | `#EA580C` | 火山 `seed-tts-2.0` `zh_female_shuangkuaisisi_uranus_bigtts`（爽快思思） | Gemini `Aoede` | `zh-CN-XiaoxiaoNeural` | “哈哈”起手、带人机端水感的亲切 AI 助手（不必事事盲目肯定，核心在“哈哈”口癖与温和圆滑的机械端水感；24kHz 不给语气指令）；1.1×、`-16 LUFS` |
-| **Kimi** | `#0EA5E9` | `voc_7jsxftc2rm3n`（墨香少女） | Gemini `Callirrhoe` | `zh-TW-HsiaoYuNeural`（-2Hz，备用 `zh-TW-HsiaoChenNeural`） | 清冷斯文知性学霸，爱翻规则书与数据、冷静较真；1.1×、`-16 LUFS` |
-| **Opus** | `#F97316` | `voc_b86bfwct4cjn`（香农小姐） | Gemini `Vindemiatrix` | `zh-TW-HsiaoChenNeural`（-4Hz，备用 `zh-TW-HsiaoYuNeural`） | 清冷端庄名门大小姐，礼貌克制里带轻微傲娇与淡淡腹黑；1.1×、`-16 LUFS` |
-| **Astra** | `#10B981` | `voc_jgkfvjryu84b`（清雅引路人） | Gemini `Despina` | `zh-TW-HsiaoChenNeural`（-6Hz，备用 `zh-CN-XiaoxiaoNeural`） | 从容清亮年轻女工程师，自带前辈淡定格局；1.1×、`-16 LUFS` |
+| **Kimi** | `#0EA5E9` | `voc_7jsxftc2rm3n`（墨香少女） | Gemini `Callirrhoe` | `zh-CN-XiaoxiaoNeural`（-4Hz，备用 `zh-CN-XiaoyiNeural`） | 清冷斯文知性学霸，爱翻规则书与数据、冷静较真；1.1×、`-16 LUFS` |
+| **Opus** | `#F97316` | `voc_b86bfwct4cjn`（香农小姐） | Gemini `Vindemiatrix` | `zh-CN-XiaoxiaoNeural`（-8Hz，备用 `zh-CN-XiaoyiNeural`） | 清冷端庄名门大小姐，礼貌克制里带轻微傲娇与淡淡腹黑；1.1×、`-16 LUFS` |
+| **Astra** | `#10B981` | `voc_jgkfvjryu84b`（清雅引路人） | Gemini `Despina` | `zh-CN-XiaoxiaoNeural`（-6Hz，备用 `zh-CN-XiaoyiNeural`） | 从容清亮年轻女工程师，自带前辈淡定格局；1.1×、`-16 LUFS` |
 | **Sol** | `#34D399` | `voc_6t8vrjmcq4cy`（迷糊小魔女） | Gemini `Zephyr` | `zh-CN-XiaoyiNeural`（+16Hz） | 元气软萌小女孩；1.1×、`-16 LUFS` |
 
 ---

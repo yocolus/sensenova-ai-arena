@@ -188,31 +188,118 @@ def source(img: I.Image, s: str = "另选对局演示") -> None:
     txt(img, s, 1858, 68, 29, CREAM, 4, "rm")
 
 
-def split_subtitle(text: str, max_len: int = 23) -> list[str]:
-    """Split long spoken sentences into clean single-line subtitle chunks at Chinese punctuation."""
+def split_subtitle(text: str, max_len: int = 24) -> list[str]:
+    """Split long spoken sentences into clean single-line subtitle chunks.
+
+    Uses visual width (ASCII=0.55, CJK=1.0) and guards against breaking:
+    - inside ASCII words, numbers, spaces between ASCII tokens (e.g. SenseNova 6.9 Flash)
+    - between Chinese numerals and immediate units/counters (e.g. 零点二/秒, 十二/步, 分钟, 毫秒)
+    - inside short paired 《...》, 「...」, or “...” spans
+    - leaving opening quotes/brackets dangling at line end or closing marks at line start
+    """
     s = text.strip()
-    if len(s) <= max_len:
+
+    def _vlen(text_s: str) -> float:
+        return sum(0.55 if c.isascii() else 1.0 for c in text_s)
+
+    if _vlen(s) <= max_len:
         return [s]
-    puncs = "，。？！；、—："
+
+    def _bad_boundary(text_s: str, idx: int) -> bool:
+        if idx <= 2 or idx >= len(text_s) - 2:
+            return True
+        left_ch, right_ch = text_s[idx - 1], text_s[idx]
+        ascii_token = lambda c: c.isascii() and (c.isalnum() or c in ".-_+")
+        if ascii_token(left_ch) and ascii_token(right_ch):
+            return True
+        if left_ch == " " and idx >= 2 and ascii_token(text_s[idx - 2]) and ascii_token(right_ch):
+            return True
+        if right_ch == " " and idx + 1 < len(text_s) and ascii_token(left_ch) and ascii_token(text_s[idx + 1]):
+            return True
+        if left_ch in "《「（“‘(" or right_ch in "》」）」”’，。？！；、：)":
+            return True
+        for op, cl in (("《", "》"), ("「", "」"), ("“", "”")):
+            lo = text_s.rfind(op, 0, idx)
+            hi = text_s.find(cl, idx)
+            if lo != -1 and hi != -1 and (hi - lo) <= 18:
+                if text_s.find(cl, lo, idx) == -1:
+                    return True
+        num_chars = "零一二两三四五六七八九十百千万亿点0123456789"
+        unit_chars = "秒分步局名行次个位家折米成毫秒"
+        if left_ch in num_chars and (right_ch in num_chars or right_ch in unit_chars):
+            return True
+        if (left_ch + right_ch) in ("分钟", "毫秒", "代码", "个猫", "了个", "咪了", "硅鸦"):
+            return True
+        if left_ch == "、" and idx >= 2 and text_s[idx - 2] in num_chars and right_ch in num_chars:
+            return True
+        return False
+
+    puncs = "，。？！；：—"
     mid = len(s) // 2
     best = -1
     for i, ch in enumerate(s):
         if ch in puncs and 4 <= i <= len(s) - 4:
-            if best == -1 or abs(i - mid) < abs(best - mid):
-                best = i
+            if not _bad_boundary(s, i + 1):
+                if best == -1 or abs(i - mid) < abs(best - mid):
+                    best = i
+    if best == -1:
+        for i, ch in enumerate(s):
+            if ch == "、" and 4 <= i <= len(s) - 4 and not _bad_boundary(s, i + 1):
+                if best == -1 or abs(i - mid) < abs(best - mid):
+                    best = i
     if best != -1:
         a = s[: best + 1].rstrip("，、；—：")
         b = s[best + 1 :].lstrip("— ")
         if a and b:
             return split_subtitle(a, max_len) + split_subtitle(b, max_len)
+
+    cut = mid
+    for delta in range(len(s)):
+        found = False
+        for cand in (mid - delta, mid + delta):
+            if 3 <= cand <= len(s) - 3 and not _bad_boundary(s, cand):
+                cut = cand
+                found = True
+                break
+        if found:
+            break
+    a = s[:cut].strip()
+    b = s[cut:].strip()
+    if a and b and len(a) < len(s) and len(b) < len(s):
+        return split_subtitle(a, max_len) + split_subtitle(b, max_len)
     return [s[:mid], s[mid:]]
 
 
-def sub(img: I.Image, s: str, c: str = CREAM, y: int = 910) -> None:
+def sub(img: I.Image, s: str, c: str = CREAM, y: int = 910, cx: float = 960.0) -> None:
+    """Draw single-line subtitle with a sleek dark semi-transparent rounded-pill backdrop.
+
+    - Strictly NO speaker name prefix or avatar tag (honors series visual rule).
+    - Guarantees 100% readability over bright snow/grass/sand 3D footage.
+    - Supports `cx` shift so subtitles never collide with left/right character portraits.
+    """
     if not s:
         return
-    sz = 54 if len(s) <= 20 else (48 if len(s) <= 25 else 42)
-    txt(img, s, 960, y, sz, c, 6, "mm", "p", 1.0, 4)
+    sz = 50 if len(s) <= 19 else (44 if len(s) <= 24 else 38)
+    lbl = label_img(s, sz, c, 4, "p", INK, 2)
+    pad_x, pad_y = 30, 12
+    pill_w = lbl.width + pad_x * 2
+    pill_h = lbl.height + pad_y * 2
+    cx = max(44.0 + pill_w / 2.0, min(W - 44.0 - pill_w / 2.0, cx))
+    x0 = round(cx - pill_w / 2.0)
+    y0 = round(y - pill_h / 2.0)
+    x1 = x0 + pill_w
+    y1 = y0 + pill_h
+    ov = I.new("RGBA", (W, H), (0, 0, 0, 0))
+    od = D.Draw(ov)
+    od.rounded_rectangle(
+        (x0, y0, x1, y1),
+        radius=min(24, pill_h // 2),
+        fill=(11, 18, 34, 212),
+        outline=(255, 255, 255, 36),
+        width=2,
+    )
+    img.paste(ov, (0, 0), ov)
+    put(img, lbl, cx, y, "mm")
 
 
 # ---------------------------------------------------------------------------
@@ -442,8 +529,14 @@ def draw_split_3d_panel(
     code_lines: list[str] | None = None,
     accent: str = MINT,
     left_badge: str = "",
+    active_idx: int | None = None,
+    active_code_idx: int | None = None,
 ) -> None:
-    """SiliconRaven-inspired (BV1uAyuzME81) left-3D + right-mechanism/code split review panel."""
+    """SiliconRaven-inspired (BV1uAyuzME81) left-3D + right-mechanism/code split review panel.
+
+    When `active_idx` (0..len(bullets)-1) is provided, progressively highlights the active bullet
+    while dimming future/inactive bullets for beat-by-beat visual binding.
+    """
     d = D.Draw(img)
     lx0, ly0, lw, lh = 56, 148, 1068, 600
     d.rounded_rectangle((lx0 - 5, ly0 - 5, lx0 + lw + 5, ly0 + lh + 5), radius=20, fill="#0D1426", outline=accent, width=4)
@@ -458,17 +551,43 @@ def draw_split_3d_panel(
     d.line((rx0 + 30, ry0 + 96, rx0 + rw - 30, ry0 + 96), fill="#334155", width=3)
 
     by = ry0 + 132
-    for tag, body, col in bullets:
-        d.rounded_rectangle((rx0 + 28, by, rx0 + rw - 28, by + 98), radius=14, fill="#1E293B", outline=col, width=3)
-        txt(img, tag, rx0 + 48, by + 28, 27, col, 1, "lm")
-        txt(img, body, rx0 + 48, by + 66, 22, CREAM, 0, "lm")
+    for idx_b, (tag, body, col) in enumerate(bullets):
+        if active_idx is None:
+            fill_c, out_c, out_w, tag_c, body_c = "#1E293B", col, 3, col, CREAM
+        elif idx_b == active_idx:
+            fill_c, out_c, out_w, tag_c, body_c = "#243552", col, 5, col, CREAM
+        elif idx_b < active_idx:
+            fill_c, out_c, out_w, tag_c, body_c = "#152033", "#475569", 2, col, "#CBD5E1"
+        else:
+            fill_c, out_c, out_w, tag_c, body_c = "#0D1424", "#273449", 2, "#64748B", "#64748B"
+        d.rounded_rectangle((rx0 + 28, by, rx0 + rw - 28, by + 98), radius=14, fill=fill_c, outline=out_c, width=out_w)
+        if active_idx is not None and idx_b == active_idx:
+            d.rounded_rectangle((rx0 + 28, by + 12, rx0 + 38, by + 86), radius=4, fill=col)
+        txt(img, tag, rx0 + 52, by + 28, 27, tag_c, 1 if (active_idx is None or idx_b == active_idx) else 0, "lm")
+        txt(img, body, rx0 + 52, by + 66, 22, body_c, 0, "lm")
         by += 112
 
     if code_lines:
         cy = min(ry0 + rh - 108, by + 6)
         d.rounded_rectangle((rx0 + 28, cy, rx0 + rw - 28, ry0 + rh - 22), radius=12, fill="#080D1A", outline="#475569", width=2)
         for idx, cl in enumerate(code_lines[:3]):
-            txt(img, cl, rx0 + 46, cy + 24 + idx * 27, 21, "#93C5FD", 0, "lm")
+            if active_code_idx is not None and idx == active_code_idx:
+                d.rounded_rectangle((rx0 + 34, cy + 10 + idx * 27, rx0 + rw - 34, cy + 36 + idx * 27), radius=6, fill="#1E293B")
+                txt(img, "▸ " + cl, rx0 + 44, cy + 23 + idx * 27, 20, GOLD, 1, "lm")
+            else:
+                col_c = "#475569" if active_code_idx is not None else "#93C5FD"
+                txt(img, ("  " + cl) if active_code_idx is not None else cl, rx0 + 44, cy + 23 + idx * 27, 20, col_c, 0, "lm")
+
+
+def showcase_badge(img: I.Image, label: str = "加演局 · 不计总榜") -> None:
+    """Consistent compact top-right corner badge for showcase matches (replaces repetitive spoken disclaimers)."""
+    d = D.Draw(img, "RGBA")
+    w = int(font(24).getlength(label)) + 54
+    x1, y0, y1 = 1862, 46, 92
+    x0 = x1 - w
+    d.rounded_rectangle((x0, y0, x1, y1), radius=14, fill=(15, 23, 42, 210), outline=(255, 223, 81, 220), width=2)
+    d.ellipse((x0 + 16, y0 + 17, x0 + 28, y0 + 29), fill=GOLD)
+    txt(img, label, x0 + 38, (y0 + y1) // 2, 24, GOLD, 1, "lm")
 
 
 # ---------------------------------------------------------------------------

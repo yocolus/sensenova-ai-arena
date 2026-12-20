@@ -99,6 +99,22 @@ PRONUNCIATIONS = {
     "欧帕斯": 'Pronounce "欧帕斯" smoothly as ōu pà sī (Chinese transliteration of Opus).',
     "交眷": 'Pronounce "交眷" strictly as Mandarin jiāo juàn (fourth falling tone on 眷).',
     "白眷": 'Pronounce "白眷" strictly as Mandarin bái juàn (fourth falling tone on 眷).',
+    "封眷": 'Pronounce "封眷" strictly as Mandarin fēng juàn (fourth falling tone on 眷).',
+    "收眷": 'Pronounce "收眷" strictly as Mandarin shōu juàn (fourth falling tone on 眷).',
+    "飞标": 'Pronounce "飞标" strictly as Mandarin fēi biāo (first high flat tone on 标, flying boomerang).',
+    "重跑": 'Pronounce "重跑" strictly as Mandarin chóng pǎo (second tone chóng meaning re-run), NEVER zhòng.',
+    "召回": 'Pronounce "召回" strictly as Mandarin zhào huí (fourth tone zhào, recall).',
+    "弹幕": 'Pronounce "弹幕" strictly as Mandarin dàn mù (fourth tone dàn, bullet comments), NEVER tán.',
+    "落了下风": 'Pronounce "落了下风" strictly as Mandarin luò le xià fēng (fourth tone luò).',
+    "刹在": 'Pronounce "刹在" strictly as Mandarin shā zài (first tone shā, braking to a stop), NEVER chà.',
+    "空档": 'Pronounce "空档" strictly as Mandarin kòng dàng (fourth tone kòng and dàng, opening/gap).',
+    "倒飞": 'Pronounce "倒飞" strictly as Mandarin dào fēi (fourth tone dào, flying backward).',
+    "倒车": 'Pronounce "倒车" strictly as Mandarin dào chē (fourth tone dào, reversing).',
+    "单挑": 'Pronounce "单挑" strictly as Mandarin dān tiāo (first tone tiāo, 1v1 duel), NEVER tiǎo.',
+    "二百九十八行": 'Pronounce "行" in "二百九十八行" strictly as Mandarin háng (second tone, lines of code), NEVER xíng.',
+    "两千零五十七行": 'Pronounce "行" in "两千零五十七行" strictly as Mandarin háng (second tone, lines of code), NEVER xíng.',
+    "两千行": 'Pronounce "行" in "两千行" strictly as Mandarin háng (second tone, lines of code), NEVER xíng.',
+    "三百四十六行": 'Pronounce "行" in "三百四十六行" strictly as Mandarin háng (second tone, lines of code), NEVER xíng.',
 }
 
 RETRY_GUARDS = [
@@ -107,12 +123,15 @@ RETRY_GUARDS = [
     "Say each sentence once cleanly without repeating phrases.",
 ]
 
+ALLOWED_EDGE_ZH_CN_MALE = {"zh-CN-YunyangNeural", "zh-CN-YunjianNeural", "zh-CN-YunxiaNeural"}
+ALLOWED_EDGE_ZH_CN_FEMALE = {"zh-CN-XiaoxiaoNeural", "zh-CN-XiaoyiNeural"}
+
 VOICE_SPEC = {
     "旁白": {
         "gemini": "Charon",
-        "edge": "zh-CN-YunxiNeural",
+        "edge": "zh-CN-YunyangNeural",
         "edge_pitch": "+0Hz",
-        "edge_rate": "+22%",
+        "edge_rate": "+10%",
         "is_char": False,
         "breeze_id": "",
         "persona": "",
@@ -131,7 +150,7 @@ VOICE_SPEC = {
         "gemini": "Leda",
         "edge": "zh-CN-XiaoyiNeural",
         "edge_pitch": "+12Hz",
-        "edge_rate": "+18%",
+        "edge_rate": "+16%",
         "edge_fallback": "zh-CN-XiaoxiaoNeural",
         "is_char": True,
         "breeze_id": "voc_u3nxkd5578wc",
@@ -141,7 +160,7 @@ VOICE_SPEC = {
         "gemini": "Aoede",
         "edge": "zh-CN-XiaoxiaoNeural",
         "edge_pitch": "+2Hz",
-        "edge_rate": "+15%",
+        "edge_rate": "+14%",
         "edge_fallback": "zh-CN-XiaoyiNeural",
         "is_char": True,
         "volc_id": "zh_female_shuangkuaisisi_uranus_bigtts",
@@ -150,30 +169,30 @@ VOICE_SPEC = {
     },
     "Kimi": {
         "gemini": "Callirrhoe",
-        "edge": "zh-TW-HsiaoYuNeural",
-        "edge_pitch": "-2Hz",
-        "edge_rate": "+22%",
-        "edge_fallback": "zh-TW-HsiaoChenNeural",
+        "edge": "zh-CN-XiaoxiaoNeural",
+        "edge_pitch": "-4Hz",
+        "edge_rate": "+16%",
+        "edge_fallback": "zh-CN-XiaoyiNeural",
         "is_char": True,
         "breeze_id": "voc_7jsxftc2rm3n",
         "persona": "十七到二十岁清冷斯文的知性学霸少女，吐字清晰、讲究规则与数据，无语时也克制冷静。",
     },
     "Opus": {
         "gemini": "Vindemiatrix",
-        "edge": "zh-TW-HsiaoChenNeural",
-        "edge_pitch": "-4Hz",
-        "edge_rate": "+12%",
-        "edge_fallback": "zh-TW-HsiaoYuNeural",
+        "edge": "zh-CN-XiaoxiaoNeural",
+        "edge_pitch": "-8Hz",
+        "edge_rate": "+14%",
+        "edge_fallback": "zh-CN-XiaoyiNeural",
         "is_char": True,
         "breeze_id": "voc_b86bfwct4cjn",
         "persona": "二十二到二十五岁清冷端庄的名门大小姐，语气温雅有书卷气，礼貌克制里带一点傲娇和淡淡腹黑的距离感。",
     },
     "Astra": {
         "gemini": "Despina",
-        "edge": "zh-TW-HsiaoChenNeural",
+        "edge": "zh-CN-XiaoxiaoNeural",
         "edge_pitch": "-6Hz",
-        "edge_rate": "+18%",
-        "edge_fallback": "zh-CN-XiaoxiaoNeural",
+        "edge_rate": "+16%",
+        "edge_fallback": "zh-CN-XiaoyiNeural",
         "is_char": True,
         "breeze_id": "voc_jgkfvjryu84b",
         "persona": "二十三到二十六岁从容清亮的年轻女工程师，自信大气，自带前辈的淡定格局。",
@@ -182,7 +201,7 @@ VOICE_SPEC = {
         "gemini": "Zephyr",
         "edge": "zh-CN-XiaoyiNeural",
         "edge_pitch": "+16Hz",
-        "edge_rate": "+18%",
+        "edge_rate": "+16%",
         "edge_fallback": "zh-CN-XiaoxiaoNeural",
         "is_char": True,
         "breeze_id": "voc_6t8vrjmcq4cy",
@@ -191,9 +210,9 @@ VOICE_SPEC = {
     "混元": {
         "gemini": "Aoede",
         "edge": "zh-CN-XiaoxiaoNeural",
-        "edge_pitch": "-4Hz",
+        "edge_pitch": "-2Hz",
         "edge_rate": "+14%",
-        "edge_fallback": "zh-TW-HsiaoChenNeural",
+        "edge_fallback": "zh-CN-XiaoyiNeural",
         "is_char": True,
         "breeze_id": "voc_rmuyhu56stgm",
         "persona": "十九岁左右的温和女生，气定神闲、从容淡定，偶尔有点天然呆，语调轻柔自然，不急不躁。",
@@ -212,32 +231,115 @@ VOICE_SPEC = {
         "gemini": "Zephyr",
         "edge": "zh-CN-XiaoyiNeural",
         "edge_pitch": "+8Hz",
-        "edge_rate": "+19%",
+        "edge_rate": "+16%",
         "edge_fallback": "zh-CN-XiaoxiaoNeural",
         "is_char": True,
-        "breeze_id": "voc_6t8vrjmcq4cy",
-        "persona": "十五到十八岁的元气好胜近战系少女，语速明快有冲劲，输了四人混战会震惊不服气但爽朗可爱。",
+        "breeze_id": "voc_2g2xfx23838q",
+        "persona": "十二三岁的小猫妹妹，个子小小的，声音又细又高又奶，语速偏快，天真较真，爱喊姐姐，急了带一点哭腔，开心了会蹦起来。",
     },
     "Fable": {
         "gemini": "Vindemiatrix",
-        "edge": "zh-TW-HsiaoYuNeural",
-        "edge_pitch": "-6Hz",
-        "edge_rate": "+12%",
-        "edge_fallback": "zh-TW-HsiaoChenNeural",
+        "edge": "zh-CN-XiaoxiaoNeural",
+        "edge_pitch": "-10Hz",
+        "edge_rate": "+14%",
+        "edge_fallback": "zh-CN-XiaoyiNeural",
         "is_char": True,
-        "breeze_id": "voc_b86bfwct4cjn",
-        "persona": "沉稳精算的优雅学姐，语气冷静克制、言简意赅。",
+        "breeze_id": "voc_4fcdc882gyps",
+        "persona": "二十五岁左右从容讲道理的大姐姐，带一点书卷气，句子完整，温和不冷、不端着，做砸了会平静地自嘲。",
+    },
+    "Carbon": {
+        "gemini": "Leda",
+        "edge": "zh-CN-XiaoyiNeural",
+        "edge_pitch": "+6Hz",
+        "edge_rate": "+16%",
+        "edge_fallback": "zh-CN-XiaoxiaoNeural",
+        "is_char": True,
+        "breeze_id": "voc_rh6e8hdbraz6",
+        "persona": "十六到十八岁的猫系偶像少女，傲娇爱炫耀，清脆灵动，说话干脆，带点“哼”的小得意，嘴上从不服输。",
     },
 }
 
 _WHISPER_MODEL = None
 _GENAI_CLIENTS: dict[str, object] = {}
 
+_EN_SYLLABLE_DICT = {
+    "sensenova": 3,
+    "deepseek": 2,
+    "hydrogen": 3,
+    "carbon": 2,
+    "astra": 2,
+    "opus": 2,
+    "kimi": 2,
+    "mimo": 2,
+    "grok": 1,
+    "flash": 1,
+    "fable": 2,
+    "sol": 1,
+    "qwen": 1,
+    "gemini": 3,
+    "glm": 3,
+    "gpt": 3,
+    "ai": 2,
+    "up": 1,
+    "json": 2,
+    "clock": 1,
+    "dot": 1,
+    "date": 1,
+}
+
+
+def _est_num_syllables(num_str: str) -> int:
+    """估算中文口播中阿拉伯数字（含小数）的音节数，如 6.9->3, 11->2, 41->3, 125->5。"""
+    if "." in num_str:
+        parts = num_str.split(".")
+        return sum(_est_num_syllables(p) for p in parts if p) + 1
+    n = int(num_str)
+    if n < 10:
+        return 1
+    if n == 10:
+        return 1
+    if n < 20:
+        return 2
+    if n < 100:
+        return 2 if n % 10 == 0 else 3
+    if n < 1000:
+        rem = n % 100
+        if rem == 0:
+            return 2
+        if rem < 10:
+            return 4
+        return 2 + _est_num_syllables(str(rem))
+    return max(3, len(num_str) + 1)
+
+
+def _est_en_word_syllables(tok: str) -> int:
+    low = tok.lower()
+    if low in _EN_SYLLABLE_DICT:
+        return _EN_SYLLABLE_DICT[low]
+    m_ver = re.fullmatch(r"v(\d+)", low)
+    if m_ver:
+        return 1 + _est_num_syllables(m_ver.group(1))
+    if tok.isupper() and 2 <= len(tok) <= 4 and tok.isalpha():
+        return len(tok)
+    if len(tok) == 1:
+        return 1
+    groups = re.findall(r"[aeiouy]+", low)
+    cnt = len(groups)
+    if low.endswith("e") and not low.endswith("le") and cnt > 1:
+        cnt -= 1
+    return max(1, cnt)
+
 
 def count_syllables(text: str) -> int:
     zh = len(re.findall(r"[\u4e00-\u9fff]", text))
-    en_words = len(re.findall(r"[A-Za-z0-9]+", text))
-    return max(1, zh + en_words)
+    en_syl = 0
+    for m in re.finditer(r"\d+\.\d+|\d+|[A-Za-z]+\d+|[A-Za-z]+", text):
+        tok = m.group(0)
+        if re.fullmatch(r"\d+(?:\.\d+)?", tok):
+            en_syl += _est_num_syllables(tok)
+        else:
+            en_syl += _est_en_word_syllables(tok)
+    return max(1, zh + en_syl)
 
 
 def build_ep14_narrator_prompt(tts_text: str, tone_en: str, attempt: int = 0, is_group: bool = False) -> str:
@@ -500,9 +602,14 @@ async def synth_edge_tts(tts_text: str, speaker: str, out_mp3: Path, rate: str |
     if chosen not in valid:
         chosen = spec.get("edge_fallback", "zh-CN-XiaoyiNeural")
     if spec["is_char"]:
+        if chosen not in ALLOWED_EDGE_ZH_CN_FEMALE:
+            raise RuntimeError(f"音色红线拦截：角色 {speaker} 严禁使用非标准大陆女声 {chosen}")
         gender = valid.get(chosen, {}).get("Gender", "Female")
         if gender != "Female":
             raise RuntimeError(f"禁止使用非女声 {chosen} ({gender}) 配角色 {speaker}")
+    else:
+        if chosen not in ALLOWED_EDGE_ZH_CN_MALE and chosen not in ALLOWED_EDGE_ZH_CN_FEMALE:
+            raise RuntimeError(f"音色红线拦截：旁白严禁使用非标准大陆音色 {chosen}")
     use_rate = rate if rate is not None else spec.get("edge_rate", "+16%")
     use_pitch = pitch if pitch is not None else spec.get("edge_pitch", "+0Hz")
     comm = edge_tts.Communicate(tts_text, voice=chosen, rate=use_rate, pitch=use_pitch)
@@ -636,44 +743,82 @@ def normalize_audio(
     is_character: bool,
     target_syl_rate: float | None = None,
     char_tempo: float = 1.06,
-):
-    """EP14 后期管线：首尾去静音（角色保留充足收尾气口） + 温和语速微调 + acompressor + -16 LUFS 响度统一。"""
+    expected_syllables: int | None = None,
+    adaptive_char: bool = False,
+) -> float:
+    """EP14 后期管线：先精确去首尾静音，再基于真实净时长做自适应语速校准 + acompressor + -16 LUFS 响度统一。返回实际应用的 atempo。"""
+    trim_wav = dst_wav.with_suffix(".trim.tmp.wav")
     if is_character:
-        filters = [
-            "silenceremove=start_periods=1:start_silence=0.04:start_threshold=-48dB",
+        trim_filters = [
+            "silenceremove=start_periods=1:start_silence=0.03:start_threshold=-46dB",
             "areverse",
-            "silenceremove=start_periods=1:start_silence=0.22:start_threshold=-52dB",
+            "silenceremove=start_periods=1:start_silence=0.16:start_threshold=-50dB",
             "areverse",
-            f"atempo={char_tempo:.3f}",
-            "apad=pad_dur=0.06",
-            "afade=t=out:st=0:d=0.001" if False else "anull",
         ]
-        filters = [f for f in filters if f != "anull"]
     else:
-        filters = [
-            "silenceremove=start_periods=1:start_silence=0.04:start_threshold=-46dB",
+        trim_filters = [
+            "silenceremove=start_periods=1:start_silence=0.03:start_threshold=-45dB",
             "areverse",
-            "silenceremove=start_periods=1:start_silence=0.14:start_threshold=-50dB",
+            "silenceremove=start_periods=1:start_silence=0.08:start_threshold=-48dB",
             "areverse",
         ]
-        if target_syl_rate is not None:
-            # 旁白统一 5.1-6.0 syl/s，仅对偏离句做温和校正（夹在 0.88..1.18 防止失真）
-            if target_syl_rate < 5.1:
-                tempo = min(1.18, max(1.02, 5.4 / max(2.5, target_syl_rate)))
-                filters.append(f"atempo={tempo:.3f}")
-            elif target_syl_rate > 6.0:
-                tempo = max(0.88, min(0.98, 5.7 / target_syl_rate))
-                filters.append(f"atempo={tempo:.3f}")
 
-    filters.append("acompressor=threshold=-20dB:ratio=3:attack=5:release=80")
-    filters.append("loudnorm=I=-16:TP=-1.5:LRA=7")
     subprocess.run([
         "ffmpeg", "-y", "-v", "error",
         "-i", str(src),
-        "-af", ",".join(filters),
+        "-af", ",".join(trim_filters),
+        "-ar", "48000", "-ac", "1",
+        str(trim_wav),
+    ], check=True)
+
+    trimmed_dur = max(0.2, probe_duration_ms(trim_wav) / 1000.0)
+    applied_tempo = 1.0
+    post_filters: list[str] = []
+
+    if is_character:
+        if adaptive_char and expected_syllables is not None:
+            # 参考 EP09 实测节奏并保持明快：角色目标 5.00-5.45 syl/s（中心 5.22），略低于旁白 5.48 留出对话呼吸感，限制 atempo 在 0.92..1.18
+            cur_syl_s = expected_syllables / (trimmed_dur + 0.06)
+            if cur_syl_s < 5.00:
+                applied_tempo = min(1.18, max(1.01, 5.22 / max(2.0, cur_syl_s)))
+            elif cur_syl_s > 5.45:
+                applied_tempo = max(0.92, min(0.99, 5.22 / cur_syl_s))
+            else:
+                applied_tempo = 1.0
+        else:
+            applied_tempo = char_tempo
+        if abs(applied_tempo - 1.0) > 0.005:
+            post_filters.append(f"atempo={applied_tempo:.3f}")
+        post_filters.append("apad=pad_dur=0.06")
+    else:
+        if expected_syllables is not None:
+            cur_syl_s = expected_syllables / trimmed_dur
+            # 旁白统一 5.20-5.75 syl/s（中心 5.48，对齐 EP09 实测均值），限制 atempo 在 0.88..1.18 防失真
+            if cur_syl_s < 5.20:
+                applied_tempo = min(1.18, max(1.01, 5.48 / max(2.0, cur_syl_s)))
+            elif cur_syl_s > 5.75:
+                applied_tempo = max(0.88, min(0.99, 5.48 / cur_syl_s))
+            else:
+                applied_tempo = 1.0
+        elif target_syl_rate is not None:
+            if target_syl_rate < 5.20:
+                applied_tempo = min(1.18, max(1.01, 5.48 / max(2.0, target_syl_rate)))
+            elif target_syl_rate > 5.75:
+                applied_tempo = max(0.88, min(0.99, 5.48 / target_syl_rate))
+        if abs(applied_tempo - 1.0) > 0.005:
+            post_filters.append(f"atempo={applied_tempo:.3f}")
+
+    post_filters.append("acompressor=threshold=-20dB:ratio=3:attack=5:release=80")
+    post_filters.append("loudnorm=I=-16:TP=-1.5:LRA=7")
+    subprocess.run([
+        "ffmpeg", "-y", "-v", "error",
+        "-i", str(trim_wav),
+        "-af", ",".join(post_filters),
         "-ar", "48000", "-ac", "1",
         str(dst_wav),
     ], check=True)
+    trim_wav.unlink(missing_ok=True)
+    return round(applied_tempo, 3)
 
 
 def _wav_rms_envelope(wav_path: Path, step_ms: int = 10) -> tuple[float, list[float]]:
@@ -713,6 +858,7 @@ def synth_narrator_group(
     raw_dir: Path,
     norm_dir: Path,
     use_whisper: bool = True,
+    max_attempts: int = 1,
 ) -> list[dict]:
     """按幕/组将连续旁白台词一次喂给锁定模型 Gemini Charon，并用 Whisper 词级对齐 + 能量谷底切回单句 WAV，杜绝音色漂移。"""
     import difflib
@@ -735,7 +881,7 @@ def synth_narrator_group(
 
     best_attempt: tuple[float, Path, list[tuple[float, float, str, float, str]]] | None = None
 
-    for att in range(3):
+    for att in range(max(1, max_attempts)):
         grp_wav = raw_dir / f"_grp_{grp_key}_a{att}.wav"
         synth_gemini_tts(joined_txt, group_tone, "旁白", grp_wav, attempt=att, is_group=True)
         total_s, env = _wav_rms_envelope(grp_wav)
@@ -779,6 +925,18 @@ def synth_narrator_group(
         if not tokens:
             continue
 
+        # Detect gross repeat (>1.38x expected length) and isolate single pass BEFORE alignment
+        is_repeat = len(heard_concat) > len(exp_concat) * 1.38 + 8
+        if is_repeat:
+            print(f"[整组重配 {att + 1}/3] {grp_key} 疑似复读 ({len(heard_concat)} vs {len(exp_concat)})")
+            cut_n = min(len(tokens), int(len(exp_concat) * 1.18) + 12)
+            cand1 = tokens[:cut_n]
+            cand2 = tokens[max(0, len(tokens) - cut_n):]
+            r1 = difflib.SequenceMatcher(None, exp_concat, "".join(t[2] for t in cand1), autojunk=False).ratio()
+            r2 = difflib.SequenceMatcher(None, exp_concat, "".join(t[2] for t in cand2), autojunk=False).ratio()
+            tokens = cand1 if r1 >= r2 else cand2
+            heard_concat = "".join(t[2] for t in tokens)
+
         # Build char index mapping from exp_concat -> token index via SequenceMatcher
         sm = difflib.SequenceMatcher(None, exp_concat, heard_concat, autojunk=False)
         exp_to_tok: dict[int, int] = {}
@@ -787,17 +945,14 @@ def synth_narrator_group(
                 exp_to_tok[block.a + k] = block.b + k
 
         overall_ratio = sm.ratio()
-        # Reject gross repeats (>1.35x length)
-        if len(heard_concat) > len(exp_concat) * 1.38 + 8:
-            print(f"[整组重配 {att + 1}/3] {grp_key} 疑似复读 ({len(heard_concat)} vs {len(exp_concat)})")
-            score = overall_ratio - 0.5
-        else:
-            score = overall_ratio
+        score = (overall_ratio - 0.5) if is_repeat else overall_ratio
 
         slices = []
         n_lines = len(group_items)
         # First compute raw [start_tok, end_tok] time boundaries per line
         raw_bounds: list[tuple[float, float, float, str]] = []
+        pass_start_s = tokens[0][0] if is_repeat else 0.0
+        pass_end_s = tokens[-1][1] if is_repeat else total_s
         for li, (a0, a1) in enumerate(line_ranges):
             matched_idx = [exp_to_tok[p] for p in range(a0, a1) if p in exp_to_tok]
             line_match = len(matched_idx) / max(1, (a1 - a0))
@@ -806,13 +961,13 @@ def synth_narrator_group(
                 te = tokens[max(matched_idx)][1]
                 h_seg = "".join(tokens[ti][2] for ti in range(min(matched_idx), max(matched_idx) + 1))
             else:
-                ts = total_s * (a0 / max(1, len(exp_concat)))
-                te = total_s * (a1 / max(1, len(exp_concat)))
+                span = max(0.3, pass_end_s - pass_start_s)
+                ts = pass_start_s + span * (a0 / max(1, len(exp_concat)))
+                te = pass_start_s + span * (a1 / max(1, len(exp_concat)))
                 h_seg = ""
             raw_bounds.append((ts, te, line_match, h_seg))
 
         # Snap cut boundaries between consecutive lines to silence troughs
-        is_repeat = len(heard_concat) > len(exp_concat) * 1.38 + 8
         if n_lines == 1 and not is_repeat:
             cut_pts = [0.0, total_s]
         else:
@@ -833,7 +988,7 @@ def synth_narrator_group(
             if not is_repeat:
                 cut_pts.append(total_s)
             else:
-                cut_pts.append(min(total_s, raw_bounds[-1][1] + 0.45))
+                cut_pts.append(min(total_s, raw_bounds[-1][1] + 0.35))
 
         for li in range(n_lines):
             cs = cut_pts[li]
@@ -842,7 +997,7 @@ def synth_narrator_group(
 
         if best_attempt is None or score > best_attempt[0]:
             best_attempt = (score, grp_wav, slices)
-        if overall_ratio >= 0.78 and len(heard_concat) <= len(exp_concat) * 1.25 + 6:
+        if overall_ratio >= 0.72 and len(heard_concat) <= len(exp_concat) * 1.25 + 6:
             break
 
     if best_attempt is None:
@@ -867,7 +1022,7 @@ def synth_narrator_group(
         ], check=True)
         pre_dur = max(0.2, ce - cs)
         pre_syl = count_syllables(it["tts_text"]) / pre_dur
-        normalize_audio(sub_wav, norm_wav, is_character=False, target_syl_rate=pre_syl)
+        normalize_audio(sub_wav, norm_wav, is_character=False, expected_syllables=count_syllables(it["tts_text"]))
         post_dur = probe_duration_ms(norm_wav) / 1000.0
         post_syl = round(count_syllables(it["tts_text"]) / max(0.2, post_dur), 2)
         out_qcs.append({
@@ -895,6 +1050,8 @@ async def run_pipeline(
     confirm_paid_tts: bool = False,
     use_whisper: bool = True,
     char_candidates: int = 1,
+    narrator_attempts: int = 1,
+    only_ids: set[str] | None = None,
 ):
     lines_path = base_dir / "03_tts_lines.json"
     errs = validate_file(lines_path)
@@ -985,13 +1142,14 @@ async def run_pipeline(
                 })
                 for it in grp_items
             ]
-            if all(_cache_matches(norm_dir / f"{it['id']}.wav", fp) for it, fp in zip(grp_items, grp_fps)):
+            if all(_cache_matches(norm_dir / f"{it['id']}.wav", fp) for it, fp in zip(grp_items, grp_fps)) or (only_ids and not any(it["id"] in only_ids for it in grp_items)):
                 for it in grp_items:
                     nw = norm_dir / f"{it['id']}.wav"
-                    print(f"[复用] {it['id']}")
-                    manifest.append({**it, "wav": str(nw), "duration_ms": probe_duration_ms(nw), "audio_mode": audio_mode})
+                    if nw.is_file():
+                        print(f"[复用] {it['id']}")
+                        manifest.append({**it, "wav": str(nw), "duration_ms": probe_duration_ms(nw), "audio_mode": audio_mode})
             else:
-                qcs = synth_narrator_group(grp_items, raw_dir, norm_dir, use_whisper=use_whisper)
+                qcs = synth_narrator_group(grp_items, raw_dir, norm_dir, use_whisper=use_whisper, max_attempts=narrator_attempts)
                 qc_report.extend(qcs)
                 for it, fp in zip(grp_items, grp_fps):
                     nw = norm_dir / f"{it['id']}.wav"
@@ -1002,7 +1160,7 @@ async def run_pipeline(
 
         lid = item["id"]
         norm_wav = norm_dir / f"{lid}.wav"
-        edge_rate = spec.get("edge_rate", "+22%" if spk == "旁白" else "+16%")
+        edge_rate = spec.get("edge_rate", "+10%" if spk == "旁白" else "+16%")
         edge_pitch = spec.get("edge_pitch", "+0Hz")
         if preview_edge_tts:
             engine_name = f"edge_tts_preview_{spec['edge']}"
@@ -1014,7 +1172,7 @@ async def run_pipeline(
                 "rate": edge_rate,
                 "tts_text": item["tts_text"],
                 "tone_en": item.get("tone_en", ""),
-                "norm_version": "v2",
+                "norm_version": "v4_char" if is_char else "v3",
             })
         elif preview_macos_say:
             engine_name = "macos_say_preview"
@@ -1023,7 +1181,7 @@ async def run_pipeline(
                 "engine": engine_name,
                 "voice": "Tingting",
                 "tts_text": item["tts_text"],
-                "norm_version": "v2",
+                "norm_version": "v3",
             })
         else:
             voice_id = spec.get("volc_id", "") if spk == "豆包" else spec.get("breeze_id", "")
@@ -1036,8 +1194,18 @@ async def run_pipeline(
                 "tone_en": item.get("tone_en", ""),
                 "tone_zh": item.get("tone_zh", ""),
                 "guidance_scale": float(item.get("guidance_scale", 2.5) or 2.5),
-                "norm_version": "v2",
+                "norm_version": "v3",
             })
+
+        exp_syl = count_syllables(item["tts_text"])
+        if only_ids and lid not in only_ids:
+            if norm_wav.is_file():
+                post_dur = probe_duration_ms(norm_wav) / 1000.0
+                post_syl = round(exp_syl / max(0.2, post_dur), 2)
+                print(f"[跳过复用] {lid} ({spk}) -> {post_dur:.2f}s ({post_syl} syl/s)")
+                manifest.append({**item, "wav": str(norm_wav), "duration_ms": probe_duration_ms(norm_wav), "audio_mode": audio_mode})
+            i_row += 1
+            continue
 
         if not _cache_matches(norm_wav, fp):
             src_to_norm: Path | None = None
@@ -1099,24 +1267,61 @@ async def run_pipeline(
                 best_qc["chosen_candidate"] = src_to_norm.name
 
             if preview_edge_tts:
-                pre_dur = max(0.2, probe_duration_ms(src_to_norm) / 1000.0)
-                if is_char:
-                    ctempo = 1.02
-                    normalize_audio(src_to_norm, norm_wav, is_character=True, char_tempo=ctempo)
-                else:
-                    ctempo = 1.0
-                    pre_syl = count_syllables(item["tts_text"]) / pre_dur
-                    normalize_audio(src_to_norm, norm_wav, is_character=False, target_syl_rate=pre_syl)
+                applied_tempo = normalize_audio(
+                    src_to_norm,
+                    norm_wav,
+                    is_character=is_char,
+                    expected_syllables=exp_syl,
+                    adaptive_char=True,
+                )
             else:
-                ctempo = 1.03 if spk == "SenseNova" else 1.06
-                normalize_audio(src_to_norm, norm_wav, is_character=is_char, char_tempo=ctempo)
+                # 对齐 EP09 实测语速：付费角色同样启用自适应语速（5.00–5.45 syl/s，中心 5.22），防止早期 3.7–4.1 syl/s 拖沓
+                applied_tempo = normalize_audio(
+                    src_to_norm,
+                    norm_wav,
+                    is_character=is_char,
+                    expected_syllables=exp_syl,
+                    adaptive_char=True,
+                )
             post_dur = probe_duration_ms(norm_wav) / 1000.0
-            post_syl = round(count_syllables(item["tts_text"]) / max(0.2, post_dur), 2)
-            _write_cache_meta(norm_wav, fp, {"audio_mode": audio_mode, "speaker": spk, "engine": best_qc.get("engine"), "duration_s": round(post_dur, 3), "post_syl_per_s": post_syl})
-            qc_report.append({"id": lid, "speaker": spk, "post_syl_per_s": post_syl, **best_qc})
-            print(f"[配音] {lid} ({spk}, {best_qc.get('engine')}, pitch={edge_pitch}, atempo={ctempo}) -> {post_dur:.2f}s ({post_syl} syl/s)")
+            post_syl = round(exp_syl / max(0.2, post_dur), 2)
+            _write_cache_meta(norm_wav, fp, {
+                "audio_mode": audio_mode,
+                "speaker": spk,
+                "engine": best_qc.get("engine"),
+                "voice": best_qc.get("voice", spec.get("edge", "")),
+                "pitch": edge_pitch,
+                "atempo": applied_tempo,
+                "duration_s": round(post_dur, 3),
+                "expected_syllables": exp_syl,
+                "post_syl_per_s": post_syl,
+            })
+            qc_report.append({
+                "id": lid,
+                "speaker": spk,
+                "duration_s": round(post_dur, 3),
+                "expected_syllables": exp_syl,
+                "post_syl_per_s": post_syl,
+                "atempo": applied_tempo,
+                "reused": False,
+                **best_qc,
+            })
+            print(f"[配音] {lid} ({spk}, {best_qc.get('engine')}, pitch={edge_pitch}, atempo={applied_tempo}) -> {post_dur:.2f}s ({post_syl} syl/s)")
         else:
-            print(f"[复用] {lid}")
+            post_dur = probe_duration_ms(norm_wav) / 1000.0
+            post_syl = round(exp_syl / max(0.2, post_dur), 2)
+            qc_report.append({
+                "id": lid,
+                "speaker": spk,
+                "engine": engine_name,
+                "voice": spec.get("edge", ""),
+                "pitch": edge_pitch,
+                "duration_s": round(post_dur, 3),
+                "expected_syllables": exp_syl,
+                "post_syl_per_s": post_syl,
+                "reused": True,
+            })
+            print(f"[复用] {lid} ({spk}) -> {post_dur:.2f}s ({post_syl} syl/s)")
 
         dur_ms = probe_duration_ms(norm_wav)
         manifest.append({**item, "wav": str(norm_wav), "duration_ms": dur_ms, "audio_mode": audio_mode})
@@ -1126,6 +1331,35 @@ async def run_pipeline(
     qc_path.write_text(json.dumps(qc_report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     total_s = sum(x["duration_ms"] + x["pause_after_ms"] for x in manifest) / 1000.0
     print(f"\n✅ 完成 {len(manifest)} 句配音（mode={audio_mode}，约 {total_s:.1f} 秒），清单={manifest_path.name}，质检={qc_path.name}")
+
+    # 全量语速统计表（含 [复用] 句）
+    print("\n📊 全量语速质检汇总（全部 {} 句，音节/秒 syl/s）：".format(len(manifest)))
+    by_spk: dict[str, list[tuple[str, float, float, int]]] = {}
+    anomalies: list[tuple[str, str, float, float, int]] = []
+    for entry in manifest:
+        eid = entry["id"]
+        espk = entry["speaker"]
+        edur = max(0.2, entry["duration_ms"] / 1000.0)
+        esyl = count_syllables(entry["tts_text"])
+        erate = round(esyl / edur, 2)
+        by_spk.setdefault(espk, []).append((eid, erate, round(edur, 2), esyl))
+        if erate < 4.8 or erate > 6.3:
+            anomalies.append((eid, espk, erate, round(edur, 2), esyl))
+    print(f"  {'角色':<10} {'句数':>4} {'最低':>6} {'均速':>6} {'最高':>6}")
+    print("  " + "-" * 38)
+    for espk, items in by_spk.items():
+        rates = [x[1] for x in items]
+        print(f"  {espk:<10} {len(rates):>4} {min(rates):>6.2f} {sum(rates)/len(rates):>6.2f} {max(rates):>6.2f}")
+    all_rates = [x[1] for items in by_spk.values() for x in items]
+    if all_rates:
+        print("  " + "-" * 38)
+        print(f"  {'全片汇总':<10} {len(all_rates):>4} {min(all_rates):>6.2f} {sum(all_rates)/len(all_rates):>6.2f} {max(all_rates):>6.2f}")
+    if anomalies:
+        print(f"\n⚠️ 发现 {len(anomalies)} 句语速异常（<4.8 或 >6.3 syl/s）：")
+        for eid, espk, erate, edur, esyl in anomalies:
+            print(f"  - {eid} ({espk}): {erate:.2f} syl/s ({esyl} syl / {edur:.2f}s)")
+    else:
+        print("\n✅ 全片 0 句异常（所有句子均落在 4.8–6.3 syl/s 区间内）。")
 
 
 def cli_main(ep_dir: Path):
@@ -1137,7 +1371,10 @@ def cli_main(ep_dir: Path):
     ap.add_argument("--confirm-paid-tts", action="store_true", help="显式确认后才允许调用付费 TTS API（Gemini/Breeze/火山）")
     ap.add_argument("--no-whisper", action="store_true", help="跳过 faster-whisper 复读检查")
     ap.add_argument("--char-candidates", type=int, default=1, help="角色配音（Breeze/Gemini/火山）每句保存的候选数（默认 1，省额度）")
+    ap.add_argument("--narrator-attempts", type=int, default=1, help="旁白整组最大尝试次数（默认 1，省额度，有问题再单组重跑）")
+    ap.add_argument("--only-ids", type=str, default="", help="仅重新生成指定 ID（逗号分隔），其余句沿用缓存")
     args = ap.parse_args()
+    only_ids = {x.strip() for x in args.only_ids.split(",") if x.strip()} if args.only_ids.strip() else None
     asyncio.run(run_pipeline(
         ep_dir,
         dry_run=args.dry_run,
@@ -1147,4 +1384,6 @@ def cli_main(ep_dir: Path):
         confirm_paid_tts=args.confirm_paid_tts,
         use_whisper=not args.no_whisper,
         char_candidates=args.char_candidates,
+        narrator_attempts=args.narrator_attempts,
+        only_ids=only_ids,
     ))

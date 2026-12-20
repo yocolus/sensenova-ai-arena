@@ -1,242 +1,62 @@
 [
   {
-    "id": "v5-05a",
-    "speaker": "Kimi",
-    "post_syl_per_s": 4.59,
-    "engine": "edge_tts_preview_zh-TW-HsiaoYuNeural",
-    "voice": "zh-TW-HsiaoYuNeural",
-    "pitch": "-2Hz",
-    "rate": "+22%",
-    "qc_score": 0.0
-  },
-  {
-    "id": "v5-19x",
+    "id": "L61",
     "speaker": "旁白",
-    "post_syl_per_s": 5.53,
-    "engine": "edge_tts_preview_zh-CN-YunxiNeural",
-    "voice": "zh-CN-YunxiNeural",
-    "pitch": "+0Hz",
-    "rate": "+22%",
-    "qc_score": 0.0
+    "engine": "gemini_gemini-3.8-flash-tts_charon_group",
+    "group": "g17_rev",
+    "group_match_ratio": 0.86,
+    "whisper_heard": "看到这儿你可能会觉得这298行代码要逆天了先别急着夸看看他空手时被对手拿捏得有多惨",
+    "duration_s": 7.641,
+    "post_syl_per_s": 5.63,
+    "repeat_suspect": false,
+    "truncation_suspect": false
   },
   {
-    "id": "v5-19y",
+    "id": "L62",
     "speaker": "旁白",
-    "post_syl_per_s": 6.13,
-    "engine": "edge_tts_preview_zh-CN-YunxiNeural",
-    "voice": "zh-CN-YunxiNeural",
-    "pitch": "+0Hz",
-    "rate": "+22%",
-    "qc_score": 0.0
+    "engine": "gemini_gemini-3.8-flash-tts_charon_group",
+    "group": "g17_rev",
+    "group_match_ratio": 0.946,
+    "whisper_heard": "一旦飞标被打落在对手脚边就彻底没脾气astra手在红标旁她每召回一次就被劈回地上连劈了14刀活活拖到冰面塌陷落水",
+    "duration_s": 9.677,
+    "post_syl_per_s": 5.48,
+    "repeat_suspect": false,
+    "truncation_suspect": false
   },
   {
-    "id": "v5-19z",
+    "id": "L63a",
     "speaker": "旁白",
-    "post_syl_per_s": 5.83,
-    "engine": "edge_tts_preview_zh-CN-YunxiNeural",
-    "voice": "zh-CN-YunxiNeural",
-    "pitch": "+0Hz",
-    "rate": "+22%",
-    "qc_score": 0.0
+    "engine": "gemini_gemini-3.8-flash-tts_charon_group",
+    "group": "g17_rev",
+    "group_match_ratio": 0.878,
+    "whisper_heard": "的是草虫她压根没血草虫记忆对手只要一钻进草里在她的推演世界里这个人就凭空消失了",
+    "duration_s": 7.476,
+    "post_syl_per_s": 5.48,
+    "repeat_suspect": false,
+    "truncation_suspect": false
   },
   {
-    "id": "v5-20x",
+    "id": "L63b",
     "speaker": "旁白",
-    "post_syl_per_s": 5.87,
-    "engine": "edge_tts_preview_zh-CN-YunxiNeural",
-    "voice": "zh-CN-YunxiNeural",
-    "pitch": "+0Hz",
-    "rate": "+22%",
-    "qc_score": 0.0
+    "engine": "gemini_gemini-3.8-flash-tts_charon_group",
+    "group": "g17_rev",
+    "group_match_ratio": 0.909,
+    "whisper_heard": "像双狐这局近身连撞四次标厚很快落了下风而且四人局里她也不分谁威胁大全程指定离自己最近的人",
+    "duration_s": 8.033,
+    "post_syl_per_s": 5.48,
+    "repeat_suspect": false,
+    "truncation_suspect": false
   },
   {
-    "id": "v5-20y",
+    "id": "L64",
     "speaker": "旁白",
-    "post_syl_per_s": 6.25,
-    "engine": "edge_tts_preview_zh-CN-YunxiNeural",
-    "voice": "zh-CN-YunxiNeural",
-    "pitch": "+0Hz",
-    "rate": "+22%",
-    "qc_score": 0.0
-  },
-  {
-    "id": "v5-20z",
-    "speaker": "旁白",
-    "post_syl_per_s": 5.88,
-    "engine": "edge_tts_preview_zh-CN-YunxiNeural",
-    "voice": "zh-CN-YunxiNeural",
-    "pitch": "+0Hz",
-    "rate": "+22%",
-    "qc_score": 0.0
-  },
-  {
-    "id": "v5-26a",
-    "speaker": "Kimi",
-    "post_syl_per_s": 4.16,
-    "engine": "edge_tts_preview_zh-TW-HsiaoYuNeural",
-    "voice": "zh-TW-HsiaoYuNeural",
-    "pitch": "-2Hz",
-    "rate": "+22%",
-    "qc_score": 0.0
-  },
-  {
-    "id": "v5-27c",
-    "speaker": "Kimi",
-    "post_syl_per_s": 4.11,
-    "engine": "edge_tts_preview_zh-TW-HsiaoYuNeural",
-    "voice": "zh-TW-HsiaoYuNeural",
-    "pitch": "-2Hz",
-    "rate": "+22%",
-    "qc_score": 0.0
-  },
-  {
-    "id": "v5-29x",
-    "speaker": "旁白",
-    "post_syl_per_s": 6.39,
-    "engine": "edge_tts_preview_zh-CN-YunxiNeural",
-    "voice": "zh-CN-YunxiNeural",
-    "pitch": "+0Hz",
-    "rate": "+22%",
-    "qc_score": 0.0
-  },
-  {
-    "id": "v5-29y",
-    "speaker": "旁白",
-    "post_syl_per_s": 5.88,
-    "engine": "edge_tts_preview_zh-CN-YunxiNeural",
-    "voice": "zh-CN-YunxiNeural",
-    "pitch": "+0Hz",
-    "rate": "+22%",
-    "qc_score": 0.0
-  },
-  {
-    "id": "v5-29y2",
-    "speaker": "旁白",
-    "post_syl_per_s": 6.34,
-    "engine": "edge_tts_preview_zh-CN-YunxiNeural",
-    "voice": "zh-CN-YunxiNeural",
-    "pitch": "+0Hz",
-    "rate": "+22%",
-    "qc_score": 0.0
-  },
-  {
-    "id": "v5-29z",
-    "speaker": "DeepSeek",
-    "post_syl_per_s": 5.17,
-    "engine": "edge_tts_preview_zh-CN-XiaoyiNeural",
-    "voice": "zh-CN-XiaoyiNeural",
-    "pitch": "+12Hz",
-    "rate": "+18%",
-    "qc_score": 0.0
-  },
-  {
-    "id": "v5-29a",
-    "speaker": "Kimi",
-    "post_syl_per_s": 4.54,
-    "engine": "edge_tts_preview_zh-TW-HsiaoYuNeural",
-    "voice": "zh-TW-HsiaoYuNeural",
-    "pitch": "-2Hz",
-    "rate": "+22%",
-    "qc_score": 0.0
-  },
-  {
-    "id": "v5-31a",
-    "speaker": "Astra",
-    "post_syl_per_s": 5.19,
-    "engine": "edge_tts_preview_zh-TW-HsiaoChenNeural",
-    "voice": "zh-TW-HsiaoChenNeural",
-    "pitch": "-6Hz",
-    "rate": "+18%",
-    "qc_score": 0.0
-  },
-  {
-    "id": "v5-33x",
-    "speaker": "旁白",
-    "post_syl_per_s": 6.0,
-    "engine": "edge_tts_preview_zh-CN-YunxiNeural",
-    "voice": "zh-CN-YunxiNeural",
-    "pitch": "+0Hz",
-    "rate": "+22%",
-    "qc_score": 0.0
-  },
-  {
-    "id": "v5-33y",
-    "speaker": "旁白",
-    "post_syl_per_s": 5.88,
-    "engine": "edge_tts_preview_zh-CN-YunxiNeural",
-    "voice": "zh-CN-YunxiNeural",
-    "pitch": "+0Hz",
-    "rate": "+22%",
-    "qc_score": 0.0
-  },
-  {
-    "id": "v5-33z",
-    "speaker": "旁白",
-    "post_syl_per_s": 5.9,
-    "engine": "edge_tts_preview_zh-CN-YunxiNeural",
-    "voice": "zh-CN-YunxiNeural",
-    "pitch": "+0Hz",
-    "rate": "+22%",
-    "qc_score": 0.0
-  },
-  {
-    "id": "v5-34x",
-    "speaker": "旁白",
-    "post_syl_per_s": 5.71,
-    "engine": "edge_tts_preview_zh-CN-YunxiNeural",
-    "voice": "zh-CN-YunxiNeural",
-    "pitch": "+0Hz",
-    "rate": "+22%",
-    "qc_score": 0.0
-  },
-  {
-    "id": "v5-34y",
-    "speaker": "旁白",
-    "post_syl_per_s": 5.99,
-    "engine": "edge_tts_preview_zh-CN-YunxiNeural",
-    "voice": "zh-CN-YunxiNeural",
-    "pitch": "+0Hz",
-    "rate": "+22%",
-    "qc_score": 0.0
-  },
-  {
-    "id": "v5-34z",
-    "speaker": "SenseNova",
-    "post_syl_per_s": 5.66,
-    "engine": "edge_tts_preview_zh-CN-XiaoyiNeural",
-    "voice": "zh-CN-XiaoyiNeural",
-    "pitch": "+4Hz",
-    "rate": "+16%",
-    "qc_score": 0.0
-  },
-  {
-    "id": "v5-37x",
-    "speaker": "旁白",
-    "post_syl_per_s": 5.86,
-    "engine": "edge_tts_preview_zh-CN-YunxiNeural",
-    "voice": "zh-CN-YunxiNeural",
-    "pitch": "+0Hz",
-    "rate": "+22%",
-    "qc_score": 0.0
-  },
-  {
-    "id": "v5-37y",
-    "speaker": "旁白",
-    "post_syl_per_s": 5.55,
-    "engine": "edge_tts_preview_zh-CN-YunxiNeural",
-    "voice": "zh-CN-YunxiNeural",
-    "pitch": "+0Hz",
-    "rate": "+22%",
-    "qc_score": 0.0
-  },
-  {
-    "id": "v5-37z",
-    "speaker": "SenseNova",
-    "post_syl_per_s": 4.28,
-    "engine": "edge_tts_preview_zh-CN-XiaoyiNeural",
-    "voice": "zh-CN-XiaoyiNeural",
-    "pitch": "+4Hz",
-    "rate": "+16%",
-    "qc_score": 0.0
+    "engine": "gemini_gemini-3.8-flash-tts_charon_group",
+    "group": "g17_rev",
+    "group_match_ratio": 0.8,
+    "whisper_heard": "最可惜的是算力裁判每步给10毫秒她只花102毫秒剩下近9毫秒全空着直到风率也没加上多部搜索",
+    "duration_s": 8.63,
+    "post_syl_per_s": 5.21,
+    "repeat_suspect": false,
+    "truncation_suspect": false
   }
 ]

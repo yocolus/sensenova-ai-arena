@@ -37,6 +37,7 @@ video_ep*/audio_norm/
 video_ep*/audio_raw_preview/
 video_ep*/audio_norm_preview/
 video_ep*/output/
+video_ep*/ref_transcripts/
 video_ep*/_build/
 video_ep*/cards_rendered/
 video_ep*/cards_raw/*.png
