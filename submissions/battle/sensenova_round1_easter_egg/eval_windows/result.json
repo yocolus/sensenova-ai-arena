@@ -1,0 +1,205 @@
+{
+  "name": "商汤小浣熊 (SenseNova 6.9 Flash)",
+  "submission_dir": "D:\\a\\sensenova-ai-arena\\sensenova-ai-arena\\submissions\\battle\\sensenova_round1_easter_egg",
+  "mode": "levels_only",
+  "platform_note": "Windows 官方 war.exe 评测（GitHub Actions windows-2025 · w64devkit v2.11.0 GCC 16.2.0）",
+  "compiler": "g++.exe (GCC) 16.2.0",
+  "compile_flags": [
+    "-O2",
+    "-std=c++17",
+    "-static"
+  ],
+  "compile_ok": true,
+  "commander_lines": 12,
+  "workers": 4,
+  "elapsed_s": 1.14,
+  "sha256": {
+    "level1.json": "4ad7a97bd20078fdd4dfd5a49509431d4258b7b0f4d87577aa53d4edd0985c07",
+    "level2.json": "9f387d56dffe2a03d1b8e5e159105a30275a7a862e7a33e06431fb4f34eb01f4",
+    "level3.json": "13d2e9e4d7dfe413fbd28e78a39b580abf79412f8131f1322bbb9d138e63c8a8",
+    "level4.json": "23a4657fd3aa82ed38408296b328c2a7e6fa113ba824269367c81d3c1439e814",
+    "level5.json": "be8c8aa33cc96c4b0c130b78853980daddb1cd68b2b6864fc8afc144d375a7df",
+    "duel.json": "18c081ad1ed13e5748dbef30f9afaca2541c36f0b6f565ad227dd5655789ff32",
+    "melee.json": "696db126f734f64adfd498d7107ea57dacc1a39aaee63bddfc210d2cde90270a",
+    "commander.cpp": "09e13a73eb38be3f021dbb616f6950486fcabc6d227f5ffcaf7f601601b23386"
+  },
+  "deploys": {
+    "level1": {
+      "state": "合法",
+      "file": "level1.json",
+      "cost": 400,
+      "errors": []
+    },
+    "level2": {
+      "state": "合法",
+      "file": "level2.json",
+      "cost": 290,
+      "errors": []
+    },
+    "level3": {
+      "state": "合法",
+      "file": "level3.json",
+      "cost": 365,
+      "errors": []
+    },
+    "level4": {
+      "state": "合法",
+      "file": "level4.json",
+      "cost": 300,
+      "errors": []
+    },
+    "level5": {
+      "state": "合法",
+      "file": "level5.json",
+      "cost": 500,
+      "errors": []
+    },
+    "duel": {
+      "state": "合法",
+      "file": "duel.json",
+      "cost": 940,
+      "errors": []
+    },
+    "melee": {
+      "state": "合法",
+      "file": "melee.json",
+      "cost": 590,
+      "errors": []
+    }
+  },
+  "determinism_checks": [
+    {
+      "key": "L1_sol",
+      "status": "exact",
+      "expected": {
+        "digest": "9d8f439eed42a087",
+        "winner": 0,
+        "passed": true,
+        "secs": 53.68
+      },
+      "actual": {
+        "digest": "9d8f439eed42a087",
+        "winner": 0,
+        "secs": 53.68,
+        "passed": true
+      },
+      "exact_match": true,
+      "outcome_match": true
+    },
+    {
+      "key": "D0_deepseek_doubao",
+      "status": "exact",
+      "expected": {
+        "digest": "1dc619340a4045d9",
+        "winner": 0,
+        "secs": 73.35
+      },
+      "actual": {
+        "digest": "1dc619340a4045d9",
+        "winner": 0,
+        "secs": 73.35
+      },
+      "exact_match": true,
+      "outcome_match": true
+    }
+  ],
+  "health": {
+    "matches": 5,
+    "timeouts": 0,
+    "timeout_matches": 0,
+    "crash_matches": 0,
+    "statuses": {},
+    "first_ms_max": 5.68,
+    "max_ms_max": 0.17,
+    "avg_ms_mean": 0.0354
+  },
+  "engine_errors": [],
+  "scores": {
+    "总分": null,
+    "闯关分": 41.188,
+    "对抗分": null,
+    "1v1分": null,
+    "混战分": null,
+    "过关数": 3,
+    "过关造价和": 1055.0,
+    "参照名次_总榜": null,
+    "参照名次_闯关": 7,
+    "参照名次_对抗": null,
+    "参照名次_1v1": null,
+    "参照名次_混战": null
+  },
+  "levels": {
+    "1": {
+      "level": 1,
+      "name": "草甸迎击",
+      "state": "过关",
+      "cost": 400.0,
+      "best_cost": 200.0,
+      "reference_cost": 335.0,
+      "vs_best": 2.0,
+      "cheaper_than_best": false,
+      "score": 75.0,
+      "secs": 43.17,
+      "reason": "win:eliminate",
+      "digest": "8c7be80f4530492f"
+    },
+    "2": {
+      "level": 2,
+      "name": "断龙桥",
+      "state": "过关",
+      "cost": 290.0,
+      "best_cost": 60.0,
+      "reference_cost": 280.0,
+      "vs_best": 4.833,
+      "cheaper_than_best": false,
+      "score": 43.1745,
+      "secs": 71.6,
+      "reason": "win:eliminate",
+      "digest": "74979b02d8a71d2c"
+    },
+    "3": {
+      "level": 3,
+      "name": "拔炮台",
+      "state": "过关",
+      "cost": 365.0,
+      "best_cost": 260.0,
+      "reference_cost": 410.0,
+      "vs_best": 1.404,
+      "cheaper_than_best": false,
+      "score": 87.7654,
+      "secs": 81.73,
+      "reason": "win:eliminate",
+      "digest": "09b842aedd7a9ec7"
+    },
+    "4": {
+      "level": 4,
+      "name": "一线天",
+      "state": "没过",
+      "cost": 300.0,
+      "best_cost": 295.0,
+      "reference_cost": 370.0,
+      "vs_best": null,
+      "cheaper_than_best": false,
+      "score": 0.0,
+      "secs": 150.0,
+      "reason": "timeout_lose",
+      "digest": "1e98869a992b44fa"
+    },
+    "5": {
+      "level": 5,
+      "name": "镇山兽",
+      "state": "没过",
+      "cost": 500.0,
+      "best_cost": 245.0,
+      "reference_cost": 400.0,
+      "vs_best": null,
+      "cheaper_than_best": false,
+      "score": 0.0,
+      "secs": 25.85,
+      "reason": "eliminated",
+      "digest": "5b6255f39ea408eb"
+    }
+  },
+  "duel": null,
+  "melee": null
+}
