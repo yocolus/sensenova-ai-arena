@@ -1,0 +1,608 @@
+{
+  "best_costs": {
+    "1": 200.0,
+    "2": 60.0,
+    "3": 260.0,
+    "4": 295.0,
+    "5": 245.0
+  },
+  "ref_costs": {
+    "1": 335.0,
+    "2": 280.0,
+    "3": 410.0,
+    "4": 370.0,
+    "5": 400.0
+  },
+  "total_ranking": [
+    {
+      "name": "GPT-6.2 Sol",
+      "total": 89.91149494085667,
+      "levels": 95.41289368449655,
+      "pvp": 81.65939682539683,
+      "duel": 100.0,
+      "melee": 54.14849206349206,
+      "passed": 5,
+      "cost_sum": 1240.0,
+      "is_sn": false
+    },
+    {
+      "name": "Claude Fable 5.2",
+      "total": 83.4465923247931,
+      "levels": 91.19393429793558,
+      "pvp": 71.82557936507936,
+      "duel": 85.9375,
+      "melee": 50.65769841269841,
+      "passed": 5,
+      "cost_sum": 1255.0,
+      "is_sn": false
+    },
+    {
+      "name": "Gemini 4 Carbon",
+      "total": 71.25070425872781,
+      "levels": 84.74787349999607,
+      "pvp": 51.00495039682539,
+      "duel": 59.375,
+      "melee": 38.44987599206349,
+      "passed": 5,
+      "cost_sum": 1450.0,
+      "is_sn": false
+    },
+    {
+      "name": "Gemini 4 Hydrogen",
+      "total": 68.83315618592357,
+      "levels": 77.6636253892377,
+      "pvp": 55.587452380952385,
+      "duel": 64.0625,
+      "melee": 42.87488095238095,
+      "passed": 5,
+      "cost_sum": 1790.0,
+      "is_sn": false
+    },
+    {
+      "name": "DeepSeek-V4.1-Flash",
+      "total": 47.566480364100684,
+      "levels": 50.79917759096147,
+      "pvp": 42.71743452380952,
+      "duel": 50.0,
+      "melee": 31.793586309523807,
+      "passed": 3,
+      "cost_sum": 815.0,
+      "is_sn": false
+    },
+    {
+      "name": "Qwen4-Max-Preview",
+      "total": 45.45590148292384,
+      "levels": 52.4516281329154,
+      "pvp": 34.962311507936505,
+      "duel": 35.9375,
+      "melee": 33.49952876984127,
+      "passed": 3,
+      "cost_sum": 830.0,
+      "is_sn": false
+    },
+    {
+      "name": "Kimi K3.1 Pro",
+      "total": 32.15533680925525,
+      "levels": 38.67422272442013,
+      "pvp": 22.377007936507937,
+      "duel": 29.6875,
+      "melee": 11.41126984126984,
+      "passed": 3,
+      "cost_sum": 1245.0,
+      "is_sn": false
+    },
+    {
+      "name": "文心 ERNIE 5.5 Flash Preview",
+      "total": 31.645996771091724,
+      "levels": 40.473257845999434,
+      "pvp": 18.40510515873016,
+      "duel": 21.875,
+      "melee": 13.200262896825398,
+      "passed": 3,
+      "cost_sum": 1100.0,
+      "is_sn": false
+    },
+    {
+      "name": "SenseNova 6.9 Flash (正式赛)",
+      "total": 31.1354,
+      "levels": 19.8605,
+      "pvp": 48.0478,
+      "duel": 65.2778,
+      "melee": 22.2027,
+      "passed": 2,
+      "cost_sum": 885.0,
+      "is_sn": true
+    },
+    {
+      "name": "Doubao Seed-Evolving",
+      "total": 12.021813076664127,
+      "levels": 15.562373646292063,
+      "pvp": 6.710972222222223,
+      "duel": 3.125,
+      "melee": 12.089930555555556,
+      "passed": 1,
+      "cost_sum": 370.0,
+      "is_sn": false
+    }
+  ],
+  "sensenova_ranks": {
+    "total": 9,
+    "levels": 9,
+    "pvp": 5,
+    "duel": 3,
+    "melee": 7
+  },
+  "sn_1v1_split": {
+    "vs_domestic": {
+      "w": 20,
+      "d": 0,
+      "l": 0
+    },
+    "vs_intl": {
+      "w": 3,
+      "d": 1,
+      "l": 12
+    },
+    "vs_opponents": {
+      "sol": {
+        "display": "GPT-6.2 Sol",
+        "win": 0,
+        "draw": 0,
+        "loss": 4,
+        "points": 0.0,
+        "games": 4
+      },
+      "fable": {
+        "display": "Claude Fable 5.2",
+        "win": 0,
+        "draw": 0,
+        "loss": 4,
+        "points": 0.0,
+        "games": 4
+      },
+      "gemini_carbon": {
+        "display": "Gemini 4 Carbon",
+        "win": 1,
+        "draw": 1,
+        "loss": 2,
+        "points": 1.5,
+        "games": 4
+      },
+      "gemini_hydrogen": {
+        "display": "Gemini 4 Hydrogen",
+        "win": 2,
+        "draw": 0,
+        "loss": 2,
+        "points": 2.0,
+        "games": 4
+      },
+      "qwen": {
+        "display": "Qwen4-Max-Preview",
+        "win": 4,
+        "draw": 0,
+        "loss": 0,
+        "points": 4.0,
+        "games": 4
+      },
+      "deepseek": {
+        "display": "DeepSeek-V4.1-Flash",
+        "win": 4,
+        "draw": 0,
+        "loss": 0,
+        "points": 4.0,
+        "games": 4
+      },
+      "kimi": {
+        "display": "Kimi K3.1 Pro",
+        "win": 4,
+        "draw": 0,
+        "loss": 0,
+        "points": 4.0,
+        "games": 4
+      },
+      "doubao": {
+        "display": "Doubao Seed-Evolving",
+        "win": 4,
+        "draw": 0,
+        "loss": 0,
+        "points": 4.0,
+        "games": 4
+      },
+      "ernie": {
+        "display": "文心 ERNIE 5.5 Flash Preview",
+        "win": 4,
+        "draw": 0,
+        "loss": 0,
+        "points": 4.0,
+        "games": 4
+      }
+    }
+  },
+  "counterfactuals": {
+    "formal": {
+      "levels": 19.86,
+      "total": 31.14,
+      "levels_rank": 9,
+      "total_rank": 9
+    },
+    "keep_r2_l4_330": {
+      "levels": 39.05,
+      "total": 42.65,
+      "levels_rank": 8,
+      "total_rank": 7
+    },
+    "keep_r1_l3_365_and_r2_l4_330": {
+      "levels": 56.6,
+      "total": 53.18,
+      "levels_rank": 5,
+      "total_rank": 5
+    },
+    "cherry_pick_all_3_rounds_levels": {
+      "levels": 60.38,
+      "total": 55.45,
+      "levels_rank": 5,
+      "total_rank": 5
+    }
+  },
+  "bot_specs": {
+    "GPT-6.2 Sol": {
+      "seat": "sol",
+      "dir": "gpt-6.2-sol",
+      "model": "gpt-6.2-sol",
+      "cpp_lines": 1814,
+      "cpp_code_lines": 1724,
+      "duel": {
+        "counts": {
+          "长枪兵": 6,
+          "新兵": 1,
+          "弓手": 28
+        },
+        "n_units": 35,
+        "cost": 1000,
+        "giants": 0,
+        "summary": "28弓手 + 6长枪兵 + 1新兵"
+      },
+      "melee": {
+        "counts": {
+          "大块头": 1,
+          "新兵": 1,
+          "弓手": 8
+        },
+        "n_units": 10,
+        "cost": 600,
+        "giants": 1,
+        "summary": "1大块头 + 8弓手 + 1新兵"
+      }
+    },
+    "Claude Fable 5.2": {
+      "seat": "fable",
+      "dir": "claude-fable-5.2",
+      "model": "claude-fable-5-2",
+      "cpp_lines": 583,
+      "cpp_code_lines": 550,
+      "duel": {
+        "counts": {
+          "大块头": 2,
+          "弓手": 8,
+          "盾卫": 2,
+          "新兵": 1
+        },
+        "n_units": 13,
+        "cost": 1000,
+        "giants": 2,
+        "summary": "2大块头 + 8弓手 + 2盾卫 + 1新兵"
+      },
+      "melee": {
+        "counts": {
+          "大块头": 1,
+          "盾卫": 4,
+          "弓手": 5
+        },
+        "n_units": 10,
+        "cost": 600,
+        "giants": 1,
+        "summary": "1大块头 + 5弓手 + 4盾卫"
+      }
+    },
+    "Gemini 4 Carbon": {
+      "seat": "gemini_carbon",
+      "dir": "gemini-4-carbon",
+      "model": "gemini-4-carbon",
+      "cpp_lines": 854,
+      "cpp_code_lines": 778,
+      "duel": {
+        "counts": {
+          "大块头": 2,
+          "长枪兵": 6,
+          "弓手": 5
+        },
+        "n_units": 13,
+        "cost": 1000,
+        "giants": 2,
+        "summary": "2大块头 + 5弓手 + 6长枪兵"
+      },
+      "melee": {
+        "counts": {
+          "大块头": 1,
+          "新兵": 1,
+          "弓手": 8
+        },
+        "n_units": 10,
+        "cost": 600,
+        "giants": 1,
+        "summary": "1大块头 + 8弓手 + 1新兵"
+      }
+    },
+    "Gemini 4 Hydrogen": {
+      "seat": "gemini_hydrogen",
+      "dir": "gemini-4-hydrogen",
+      "model": "google-vertex/gemini-4-hydrogen",
+      "cpp_lines": 689,
+      "cpp_code_lines": 643,
+      "duel": {
+        "counts": {
+          "大块头": 1,
+          "盾卫": 4,
+          "长枪兵": 5,
+          "大锤": 2,
+          "炮仗兵": 1,
+          "弓手": 10
+        },
+        "n_units": 23,
+        "cost": 990,
+        "giants": 1,
+        "summary": "1大块头 + 2大锤 + 1炮仗兵 + 10弓手 + 4盾卫 + 5长枪兵"
+      },
+      "melee": {
+        "counts": {
+          "大块头": 1,
+          "盾卫": 2,
+          "长枪兵": 4,
+          "弓手": 3,
+          "新兵": 1
+        },
+        "n_units": 11,
+        "cost": 600,
+        "giants": 1,
+        "summary": "1大块头 + 3弓手 + 2盾卫 + 4长枪兵 + 1新兵"
+      }
+    },
+    "Qwen4-Max-Preview": {
+      "seat": "qwen",
+      "dir": "qwen4-max-preview",
+      "model": "qwen4-max-preview",
+      "cpp_lines": 382,
+      "cpp_code_lines": 331,
+      "duel": {
+        "counts": {
+          "大块头": 2,
+          "弓手": 10
+        },
+        "n_units": 12,
+        "cost": 1000,
+        "giants": 2,
+        "summary": "2大块头 + 10弓手"
+      },
+      "melee": {
+        "counts": {
+          "大块头": 1,
+          "弓手": 4,
+          "长枪兵": 2,
+          "盾卫": 2
+        },
+        "n_units": 9,
+        "cost": 570,
+        "giants": 1,
+        "summary": "1大块头 + 4弓手 + 2盾卫 + 2长枪兵"
+      }
+    },
+    "DeepSeek-V4.1-Flash": {
+      "seat": "deepseek",
+      "dir": "deepseek-v4.1-flash",
+      "model": "deepseek-official/deepseek-flash",
+      "cpp_lines": 361,
+      "cpp_code_lines": 336,
+      "duel": {
+        "counts": {
+          "大块头": 2,
+          "长枪兵": 5,
+          "弓手": 5
+        },
+        "n_units": 12,
+        "cost": 975,
+        "giants": 2,
+        "summary": "2大块头 + 5弓手 + 5长枪兵"
+      },
+      "melee": {
+        "counts": {
+          "大块头": 1,
+          "盾卫": 3,
+          "大锤": 2,
+          "长枪兵": 3,
+          "新兵": 2
+        },
+        "n_units": 11,
+        "cost": 600,
+        "giants": 1,
+        "summary": "1大块头 + 2大锤 + 3盾卫 + 3长枪兵 + 2新兵"
+      }
+    },
+    "Kimi K3.1 Pro": {
+      "seat": "kimi",
+      "dir": "kimi-k3.1-pro",
+      "model": "moonshot/kimi-k3.1-pro",
+      "cpp_lines": 289,
+      "cpp_code_lines": 277,
+      "duel": {
+        "counts": {
+          "大块头": 1,
+          "长枪兵": 20,
+          "弓手": 5
+        },
+        "n_units": 26,
+        "cost": 1000,
+        "giants": 1,
+        "summary": "1大块头 + 5弓手 + 20长枪兵"
+      },
+      "melee": {
+        "counts": {
+          "大块头": 1,
+          "大锤": 5,
+          "新兵": 2
+        },
+        "n_units": 8,
+        "cost": 570,
+        "giants": 1,
+        "summary": "1大块头 + 5大锤 + 2新兵"
+      }
+    },
+    "Doubao Seed-Evolving": {
+      "seat": "doubao",
+      "dir": "doubao-seed-evolving",
+      "model": "volcengine-api/doubao-seed-evolving",
+      "cpp_lines": 43,
+      "cpp_code_lines": 34,
+      "duel": {
+        "counts": {
+          "盾卫": 8,
+          "长枪兵": 6,
+          "弓手": 6,
+          "大锤": 2,
+          "投石车": 1,
+          "新兵": 14
+        },
+        "n_units": 37,
+        "cost": 870,
+        "giants": 0,
+        "summary": "1投石车 + 2大锤 + 6弓手 + 8盾卫 + 6长枪兵 + 14新兵"
+      },
+      "melee": {
+        "counts": {
+          "盾卫": 3,
+          "长枪兵": 3,
+          "弓手": 4,
+          "大锤": 2,
+          "新兵": 25
+        },
+        "n_units": 37,
+        "cost": 600,
+        "giants": 0,
+        "summary": "2大锤 + 4弓手 + 3盾卫 + 3长枪兵 + 25新兵"
+      }
+    },
+    "文心 ERNIE 5.5 Flash Preview": {
+      "seat": "ernie",
+      "dir": "ernie-5.5-flash-preview",
+      "model": "openrouter/baidu/ernie-5.5-flash-preview:free",
+      "cpp_lines": 132,
+      "cpp_code_lines": 118,
+      "duel": {
+        "counts": {
+          "盾卫": 12,
+          "长枪兵": 8,
+          "弓手": 14,
+          "大锤": 2
+        },
+        "n_units": 36,
+        "cost": 1000,
+        "giants": 0,
+        "summary": "2大锤 + 14弓手 + 12盾卫 + 8长枪兵"
+      },
+      "melee": {
+        "counts": {
+          "盾卫": 6,
+          "长枪兵": 6,
+          "弓手": 6,
+          "大锤": 2
+        },
+        "n_units": 20,
+        "cost": 560,
+        "giants": 0,
+        "summary": "2大锤 + 6弓手 + 6盾卫 + 6长枪兵"
+      }
+    }
+  },
+  "sn_specs": {
+    "正式赛 (sensenova)": {
+      "cpp_lines": 262,
+      "cpp_code_lines": 238,
+      "duel": {
+        "counts": {
+          "大块头": 2,
+          "弓手": 8
+        },
+        "n_units": 10,
+        "cost": 940,
+        "giants": 2,
+        "summary": "2大块头 + 8弓手"
+      },
+      "melee": {
+        "counts": {
+          "弓手": 6,
+          "大锤": 6,
+          "盾卫": 5,
+          "长枪兵": 2
+        },
+        "n_units": 19,
+        "cost": 595,
+        "giants": 0,
+        "summary": "6大锤 + 6弓手 + 5盾卫 + 2长枪兵"
+      }
+    },
+    "番外一 (空壳纯摆阵)": {
+      "cpp_lines": 12,
+      "cpp_code_lines": 7,
+      "duel": {
+        "counts": {
+          "盾卫": 10,
+          "长枪兵": 10,
+          "弓手": 12,
+          "大锤": 2
+        },
+        "n_units": 34,
+        "cost": 940,
+        "giants": 0,
+        "summary": "2大锤 + 12弓手 + 10盾卫 + 10长枪兵"
+      },
+      "melee": {
+        "counts": {
+          "盾卫": 6,
+          "长枪兵": 6,
+          "弓手": 7,
+          "大锤": 2
+        },
+        "n_units": 21,
+        "cost": 590,
+        "giants": 0,
+        "summary": "2大锤 + 7弓手 + 6盾卫 + 6长枪兵"
+      }
+    },
+    "番外二 (47年时钟)": {
+      "cpp_lines": 422,
+      "cpp_code_lines": 373,
+      "duel": {
+        "counts": {
+          "盾卫": 12,
+          "长枪兵": 8,
+          "弓手": 10,
+          "骑兵": 2
+        },
+        "n_units": 32,
+        "cost": 960,
+        "giants": 0,
+        "summary": "2骑兵 + 10弓手 + 12盾卫 + 8长枪兵"
+      },
+      "melee": {
+        "counts": {
+          "盾卫": 8,
+          "长枪兵": 6,
+          "弓手": 6
+        },
+        "n_units": 20,
+        "cost": 530,
+        "giants": 0,
+        "summary": "6弓手 + 8盾卫 + 6长枪兵"
+      }
+    }
+  }
+}
