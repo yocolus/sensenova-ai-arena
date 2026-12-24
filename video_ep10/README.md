@@ -7,7 +7,7 @@
 ## 一、一键代码化流水线
 
 ```bash
-cd /Users/zhoulin5/Downloads/sensenova-ai-arena
+cd sensenova-ai-arena  # 进入仓库根目录
 
 # 1. 导出正式赛与番外试跑 .wrp 回放文件
 python3 video_ep10/01_export_replays.py

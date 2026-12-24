@@ -21,7 +21,7 @@
 ## 二、一键代码化出片流程
 
 ```bash
-cd /Users/zhoulin5/Downloads/sensenova-ai-arena
+cd sensenova-ai-arena  # 进入仓库根目录
 
 # 1. 运行第 9 集深度分析与 What-If 对照实验（生成 analysis/ep09/*.csv）
 python3 analysis/ep09_bridge_analysis.py

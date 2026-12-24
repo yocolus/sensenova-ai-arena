@@ -10,7 +10,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-MAKE_VIDEO = Path("/Users/zhoulin5/Downloads/meow-ai-arena/battle/renderer/src/make_video.py")
+MAKE_VIDEO = Path(os.environ.get("MEOW_ARENA_DIR", str(ROOT.parent / "meow-ai-arena"))) / "battle" / "renderer" / "src" / "make_video.py"
 REPLAYS = ROOT / "video_ep10" / "replays"
 CLIPS = ROOT / "video_ep10" / "renders" / "clips"
 WORK = ROOT / "video_ep10" / "renders" / "_work"

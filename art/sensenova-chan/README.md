@@ -15,7 +15,7 @@
 | `02_表情/` | 4 | `B01_表情_自然微笑.png`、`B02_表情_认真.png`、`B03_表情_小得意.png`、`B04_表情_委屈.png` |
 | `03_服装/` | 3 | `C01_服装_红袖纯白实验大褂.png`、`C02_服装_白衬衫领带背带短裤.png`、`C03_服装_不对称长袜绯红短靴.png` |
 | `04_道具细节/` | 2 | `D01_道具_发卡取景框像素吊坠.png`、`D02_道具_圆绒兽耳环纹大尾.png` |
-| `05_体素小人/` | 4 | `sensenova.py`、`sensenova_voxel.json`、`sensenova_voxel_preview.png`、`README.md` |
+| `05_体素小人/` | 11 | `sensenova.py` / `sensenova.json` / `sensenova.glb`、`sensenova_v1_hz6.py` / `sensenova_voxel.json` / `sensenova_v1.glb`、`sensenova_v1_vs_v2_多视角对比.png`、`sensenova_voxel_preview.png`、`sensenova_正面.png`、`sensenova_斜45.png`、`README.md` |
 | `06_视频立绘与表情/` | 22 | `portraits/SenseNova.png`（1672×941）、`portraits/SenseNova_小.png`（小版常服 Q 立绘）、`SenseNova_小_官方同框对比.jpg`、`expressions/SenseNova/`（16 张 768×768 透明表情 + 方圆头像）、`预览_总览.jpg` |
 | 根目录 | 3 | `repo_banner_wallpaper.jpg`、`完整设定图_总览.jpg`、`制作清单.json` |
 

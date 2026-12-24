@@ -13,7 +13,7 @@
 用法：
   .venv/bin/python3 video_ep11/04_build_ep11_video.py --preflight   # 预检 75 镜 / 素材 / 字幕零截断
   .venv/bin/python3 video_ep11/04_build_ep11_video.py --check       # 渲染全量 QA 抽帧接触表
-  .venv/bin/python3 video_ep11/04_build_ep11_video.py --render      # 渲染 EP11_final_v10.mp4 + CSV
+  .venv/bin/python3 video_ep11/04_build_ep11_video.py --render      # 渲染 EP11_回旋镖大作战_终版.mp4 + CSV
 """
 from __future__ import annotations
 
@@ -21,6 +21,7 @@ import argparse
 import csv
 import json
 import math
+import os
 import re
 import sys
 import wave
@@ -76,7 +77,7 @@ from arena_compositor_kit import (  # noqa: E402
     H,
 )
 
-ARENA_SRC = Path("/Users/zhoulin5/Downloads/meow-ai-arena/boomerang/renderer/src")
+ARENA_SRC = Path(os.environ.get("MEOW_ARENA_DIR", str(ROOT.parent / "meow-ai-arena"))) / "boomerang" / "renderer" / "src"
 if ARENA_SRC.exists():
     sys.path.insert(0, str(ARENA_SRC))
     import replay as arena_replay  # noqa: E402
@@ -1463,14 +1464,14 @@ def main() -> None:
         run_qa_sheets()
     if args.render:
         OUT_DIR.mkdir(parents=True, exist_ok=True)
-        write_timeline_csv(OUT_DIR / "EP11_timeline_v10.csv")
+        write_timeline_csv(OUT_DIR / "EP11_timeline.csv")
         render_and_mux_mp4(
             render_frame_fn=render_frame,
             build_audio_fn=build_audio_mix,
             total_frames=TOTAL_FRAMES,
             total_s=TOTAL_S,
             chapters=CHAPTERS,
-            out_mp4=OUT_DIR / "EP11_final_v10.mp4",
+            out_mp4=OUT_DIR / "EP11_回旋镖大作战_终版.mp4",
             tmp_stem="ep11_v10",
         )
     if not (args.preflight or args.check or args.render):

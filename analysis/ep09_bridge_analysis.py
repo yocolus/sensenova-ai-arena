@@ -26,7 +26,7 @@ RESULTS_DIR = BRIDGE_DIR / "results"
 DESIGNS_DIR = BRIDGE_DIR / "designs"
 SUB_MAIN = ROOT / "submissions" / "bridge" / "sensenova"
 SUB_OVERTIME = ROOT / "submissions" / "bridge" / "sensenova_overtime"
-LOCAL_ARCHIVE_LOG = Path("/Users/zhoulin5/RaccoonWork/bridge_contest/bridge/workspace/archive/log")
+LOCAL_ARCHIVE_LOG = Path(os.environ.get("BRIDGE_ARCHIVE_LOG", str(Path.home() / "RaccoonWork" / "bridge_contest" / "bridge" / "workspace" / "archive" / "log")))
 
 os.environ["BRIDGE_NO_ARCHIVE"] = "1"
 sys.path.insert(0, str(WS_DIR))

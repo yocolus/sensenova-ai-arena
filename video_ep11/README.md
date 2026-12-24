@@ -7,7 +7,7 @@
 ## 一、一键代码化流水线
 
 ```bash
-cd /Users/zhoulin5/Downloads/sensenova-ai-arena
+cd sensenova-ai-arena  # 进入仓库根目录
 
 # 1. 自动扫描并筛选有高光操作/反杀/偷局的种子，写入 selected_replays.json 并更新 render_clips.json
 python3 video_ep11/00_select_highlight_seeds.py --apply
