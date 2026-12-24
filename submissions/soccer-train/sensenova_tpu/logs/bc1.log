@@ -1,0 +1,21 @@
+[tpu.py] 2026-12-23 16:46:44 开始：cd ~/work/train && python bc.py --expert sparring --games 384 --steps 1200 --epochs 8 --time-budget 400
+collect 200/1200 3s
+collect 400/1200 5s
+collect 600/1200 7s
+collect 800/1200 10s
+collect 1000/1200 12s
+collect 1200/1200 15s
+samples 1843200
+/home/ubuntu/work/train/bc.py:93: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  tot += float(loss) * len(j); accm += int((lm.argmax(1) == AM[j]).sum()); acck += int((lk.argmax(1) == AK[j]).sum())
+epoch 0: loss 2.2717 move acc 0.334 kick acc 0.976
+epoch 1: loss 1.6361 move acc 0.457 kick acc 0.987
+epoch 2: loss 1.4813 move acc 0.496 kick acc 0.991
+epoch 3: loss 1.3975 move acc 0.516 kick acc 0.993
+epoch 4: loss 1.3407 move acc 0.531 kick acc 0.994
+epoch 5: loss 1.2974 move acc 0.543 kick acc 0.995
+epoch 6: loss 1.2626 move acc 0.552 kick acc 0.995
+epoch 7: loss 1.2341 move acc 0.560 kick acc 0.996
+saved /home/ubuntu/work/bc.pt
+[tpu.py] 2026-12-23 16:47:44 结束，退出码 0

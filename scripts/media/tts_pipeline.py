@@ -115,6 +115,16 @@ PRONUNCIATIONS = {
     "两千零五十七行": 'Pronounce "行" in "两千零五十七行" strictly as Mandarin háng (second tone, lines of code), NEVER xíng.',
     "两千行": 'Pronounce "行" in "两千行" strictly as Mandarin háng (second tone, lines of code), NEVER xíng.',
     "三百四十六行": 'Pronounce "行" in "三百四十六行" strictly as Mandarin háng (second tone, lines of code), NEVER xíng.',
+    "UP 主": 'Pronounce "UP" as the English word up (ʌp), NOT as individual letters U-P.',
+    "闭眷": 'Pronounce "闭眷" strictly as Mandarin bì juàn (fourth falling tone on 眷).',
+    "四百多行": 'Pronounce "行" in "四百多行" strictly as Mandarin háng (second tone, lines of code), NEVER xíng.',
+    "二百六十多行": 'Pronounce "行" in "二百六十多行" strictly as Mandarin háng (second tone, lines of code), NEVER xíng.',
+    "一行微操": 'Pronounce "行" in "一行微操" strictly as Mandarin háng (second tone, one line of code), NEVER xíng.',
+    "重编": 'Pronounce "重编" strictly as Mandarin chóng biān (second tone chóng, recompile), NEVER zhòng.',
+    "还手": 'Pronounce "还手" strictly as Mandarin huán shǒu (second tone huán, fight back), NEVER hái shǒu.',
+    "殉爆": 'Pronounce "殉爆" clearly as Mandarin xùn bào (sympathetic detonation).',
+    "空壳": 'Pronounce "空壳" clearly as Mandarin kōng ké (second tone ké, empty shell).',
+    "射程差": 'Pronounce "射程差" clearly as Mandarin shè chéng chā (first tone chā, range difference).',
 }
 
 RETRY_GUARDS = [
@@ -256,6 +266,26 @@ VOICE_SPEC = {
         "is_char": True,
         "breeze_id": "voc_rh6e8hdbraz6",
         "persona": "十六到十八岁的猫系偶像少女，傲娇爱炫耀，清脆灵动，说话干脆，带点“哼”的小得意，嘴上从不服输。",
+    },
+    "千问": {
+        "gemini": "Despina",
+        "edge": "zh-CN-XiaoxiaoNeural",
+        "edge_pitch": "-5Hz",
+        "edge_rate": "+14%",
+        "edge_fallback": "zh-CN-XiaoyiNeural",
+        "is_char": True,
+        "breeze_id": "voc_rzke52bs2ej8",
+        "persona": "新中式打扮的年轻女子，说话慢、稳，有点高人范儿，平静淡然，偶尔被现实打断也很平静地承认。",
+    },
+    "文心": {
+        "gemini": "Aoede",
+        "edge": "zh-CN-XiaoyiNeural",
+        "edge_pitch": "+2Hz",
+        "edge_rate": "+16%",
+        "edge_fallback": "zh-CN-XiaoxiaoNeural",
+        "is_char": True,
+        "breeze_id": "voc_5cemd59kz4cz",
+        "persona": "十六七岁干劲十足的少女小侦探，声音清亮，老实直率，懵的时候有点不敢相信。",
     },
 }
 

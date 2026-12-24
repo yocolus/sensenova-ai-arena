@@ -1,0 +1,34 @@
+[tpu.py] 2026-12-23 18:15:24 开始：cd ~/work/train && python ppo.py --minutes 11 --games 256 --threads 8 --env-threads 10 --out-dir ~/work/run7 --mix 'self:0.4,midfield:0.15,sparring:0.45' --eval-every 3 --lr 1e-4 --ent 0.008 --resume ~/work/run6/best1.pt
+mix [('self', 0.4), ('midfield', 0.15), ('sparring', 0.45)]
+resumed /home/ubuntu/work/run6/best1.pt
+[   0.4m] it    1 samples   859200  goals 484/866 pol -0.0015 vloss 0.0547 ent 0.0080 rate 39.8k/s
+    eval vs baseline: 12W 0D 0L  74:13
+    eval vs midfield: 10W 2D 0L  60:22
+    eval vs sparring: 1W 1D 10L  22:71
+    new best (score 2.17)
+[   0.8m] it    2 samples   844800  goals 491/826 pol -0.0015 vloss 0.0553 ent 0.0080 rate 17.4k/s
+[   1.2m] it    3 samples   847200  goals 464/818 pol -0.0016 vloss 0.0556 ent 0.0080 rate 12.2k/s
+    eval vs baseline: 10W 2D 0L  65:24
+    eval vs midfield: 11W 0D 1L  65:22
+    eval vs sparring: 0W 0D 12L  23:61
+[   1.6m] it    4 samples   864000  goals 483/747 pol -0.0017 vloss 0.0523 ent 0.0079 rate 9.0k/s
+[快照] 已存 /home/ubuntu/work/snapshots/snap_120.cpp（134429 / 262144 字符）
+[   2.0m] it    5 samples   859200  goals 459/737 pol -0.0015 vloss 0.0520 ent 0.0079 rate 7.3k/s
+[   2.3m] it    6 samples   868800  goals 442/790 pol -0.0016 vloss 0.0524 ent 0.0079 rate 6.3k/s
+    eval vs baseline: 12W 0D 0L  68:20
+    eval vs midfield: 11W 1D 0L  58:20
+    eval vs sparring: 2W 1D 9L  22:50
+    new best (score 2.38)
+[   2.8m] it    7 samples   840000  goals 462/833 pol -0.0015 vloss 0.0553 ent 0.0079 rate 5.1k/s
+[   3.1m] it    8 samples   825600  goals 522/799 pol -0.0015 vloss 0.0581 ent 0.0079 rate 4.4k/s
+[   3.5m] it    9 samples   861600  goals 499/722 pol -0.0016 vloss 0.0525 ent 0.0078 rate 4.2k/s
+    eval vs baseline: 12W 0D 0L  82:13
+    eval vs midfield: 11W 0D 1L  69:14
+    eval vs sparring: 2W 0D 10L  22:63
+[   3.9m] it   10 samples   897600  goals 460/722 pol -0.0015 vloss 0.0485 ent 0.0078 rate 3.8k/s
+[   4.3m] it   11 samples   890400  goals 456/676 pol -0.0015 vloss 0.0512 ent 0.0078 rate 3.5k/s
+[   4.6m] it   12 samples   861600  goals 504/769 pol -0.0014 vloss 0.0566 ent 0.0078 rate 3.1k/s
+    eval vs baseline: 12W 0D 0L  79:22
+    eval vs midfield: 11W 0D 1L  58:23
+    eval vs sparring: 0W 1D 11L  21:64
+[tpu.py] 2026-12-23 18:20:21 被 tpu.py stop 结束

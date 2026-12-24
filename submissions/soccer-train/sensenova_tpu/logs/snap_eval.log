@@ -1,0 +1,4 @@
+[tpu.py] 2026-12-23 18:27:35 开始：cd ~/work && for s in 075 090 105 120 127; do echo -n "snap_$s: "; python ~/kit/match.py run --me snapshots/snap_$s.cpp --opp sparring --seeds 6 --workers 6 2>&1 | grep 合计; done
+snap_075: 合计 12 局：得分率 4.2%  胜平负 0/1/11  进 22 失 72  场均净胜 -4.17
+snap_090: 合计 12 局：得分率 0.0%  胜平负 0/0/12  进 26 失 61  场均净胜 -2.92
+snap_105: [tpu.py] 2026-12-23 18:32:43 被 tpu.py stop 结束

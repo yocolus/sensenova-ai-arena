@@ -1,0 +1,147 @@
+[
+  {
+    "id": "L02",
+    "speaker": "SenseNova",
+    "engine": "breeze_voc_rc894j8q2auu",
+    "voice": "zh-CN-XiaoyiNeural",
+    "pitch": "+4Hz",
+    "duration_s": 3.975,
+    "expected_syllables": 15,
+    "post_syl_per_s": 3.77,
+    "reused": true
+  },
+  {
+    "id": "L04",
+    "speaker": "DeepSeek",
+    "engine": "breeze_voc_u3nxkd5578wc",
+    "voice": "zh-CN-XiaoyiNeural",
+    "pitch": "+12Hz",
+    "duration_s": 5.14,
+    "expected_syllables": 18,
+    "post_syl_per_s": 3.5,
+    "reused": true
+  },
+  {
+    "id": "L07",
+    "speaker": "文心",
+    "engine": "breeze_voc_5cemd59kz4cz",
+    "voice": "zh-CN-XiaoyiNeural",
+    "pitch": "+2Hz",
+    "duration_s": 3.085,
+    "expected_syllables": 16,
+    "post_syl_per_s": 5.19,
+    "reused": true
+  },
+  {
+    "id": "L09",
+    "speaker": "SenseNova",
+    "engine": "breeze_voc_rc894j8q2auu",
+    "voice": "zh-CN-XiaoyiNeural",
+    "pitch": "+4Hz",
+    "duration_s": 4.86,
+    "expected_syllables": 22,
+    "post_syl_per_s": 4.53,
+    "reused": true
+  },
+  {
+    "id": "L11a",
+    "speaker": "旁白",
+    "engine": "gemini_gemini-3.8-flash-tts_charon_group",
+    "group": "g04_l3a",
+    "group_match_ratio": 0.846,
+    "whisper_heard": "问题出在第三关拔炮台前期是任他派顿兵绕护一口气拔掉了全部三座投尸车看着马上要赢",
+    "duration_s": 7.212,
+    "post_syl_per_s": 5.41,
+    "repeat_suspect": false,
+    "truncation_suspect": false
+  },
+  {
+    "id": "L11b",
+    "speaker": "旁白",
+    "engine": "gemini_gemini-3.8-flash-tts_charon_group",
+    "group": "g04_l3a",
+    "group_match_ratio": 0.833,
+    "whisper_heard": "头接到西侧碎石坡骑一兵压根儿爬不上去就在坡底来一回打转一路耗到150秒超时",
+    "duration_s": 6.545,
+    "post_syl_per_s": 5.5,
+    "repeat_suspect": false,
+    "truncation_suspect": false
+  },
+  {
+    "id": "L23",
+    "speaker": "千问",
+    "engine": "breeze_voc_rzke52bs2ej8",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "pitch": "-5Hz",
+    "duration_s": 5.5,
+    "expected_syllables": 20,
+    "post_syl_per_s": 3.64,
+    "reused": true
+  },
+  {
+    "id": "L24",
+    "speaker": "SenseNova",
+    "engine": "breeze_voc_rc894j8q2auu",
+    "voice": "zh-CN-XiaoyiNeural",
+    "pitch": "+4Hz",
+    "duration_s": 7.048,
+    "expected_syllables": 29,
+    "post_syl_per_s": 4.11,
+    "reused": true
+  },
+  {
+    "id": "L26",
+    "speaker": "Hydrogen",
+    "engine": "breeze_voc_2g2xfx23838q",
+    "voice": "zh-CN-XiaoyiNeural",
+    "pitch": "+8Hz",
+    "duration_s": 5.956,
+    "expected_syllables": 25,
+    "post_syl_per_s": 4.2,
+    "reused": true
+  },
+  {
+    "id": "L32",
+    "speaker": "豆包",
+    "engine": "volc_seed_tts_2",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "pitch": "+2Hz",
+    "duration_s": 3.608,
+    "expected_syllables": 15,
+    "post_syl_per_s": 4.16,
+    "reused": true
+  },
+  {
+    "id": "L37",
+    "speaker": "Kimi",
+    "engine": "breeze_voc_7jsxftc2rm3n",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "pitch": "-4Hz",
+    "duration_s": 3.451,
+    "expected_syllables": 18,
+    "post_syl_per_s": 5.22,
+    "reused": true
+  },
+  {
+    "id": "L39",
+    "speaker": "SenseNova",
+    "engine": "breeze_voc_rc894j8q2auu",
+    "voice": "zh-CN-XiaoyiNeural",
+    "pitch": "+4Hz",
+    "duration_s": 4.313,
+    "expected_syllables": 21,
+    "post_syl_per_s": 4.87,
+    "reused": true
+  },
+  {
+    "id": "L43",
+    "speaker": "SenseNova",
+    "engine": "breeze_voc_rc894j8q2auu",
+    "voice": "zh-CN-XiaoyiNeural",
+    "pitch": "+4Hz",
+    "duration_s": 7.972,
+    "expected_syllables": 37,
+    "post_syl_per_s": 4.64,
+    "reused": true
+  }
+]

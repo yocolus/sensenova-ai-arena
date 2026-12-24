@@ -10,7 +10,7 @@
 
 - **第 9 集 · 第 1 期（发布顺序第一）**：正赛 39 分 42 秒（`29.25` 分，第 9/10 名）+ 番外加时 16 分 42 秒（`32.63` 分，参照第 6/10 名 · 国产第 1 · 守住 Opus 5.5）
 - **第 11 集 · 第 2 期（发布顺序第二）**：Windows `--full` 1,664 局（`-105.9`，第 12/14 名 · 298 行全榜最短 · 1.02 ms 零超时 · 四人混战 `-59.0` 冲进全榜前十，正赢 Hydrogen / DeepSeek / Kimi）
-- **第 10 集 · 第 4 期（预计 · Windows 官方 `war.exe` 终验）**：正赛 545 场（总分 `31.1`，参照第 9/10 · **对抗 `48.0` 第 5 / 1v1 `65.3` 季军横扫五家国产、单步最高 `0.28 ms` 零超时**）+ 试跑彩蛋（L4 雪球 `330` 过关备用）
+- **第 10 集（已成片 · Windows 官方 `war.exe` 终验）**：正赛 545 场（总分 `31.1`，参照第 9/10 · **对抗 `48.0` 第 5 / 1v1 `65.3` 季军横扫五家国产、单步最高 `0.28 ms` 零超时**）+ 试跑彩蛋（12 行空壳自走棋 `32.8` / 坏表 L4 雪球 `330` 过关 `96.0` 分），正片 `EP10《纸上谈兵 · 十号插班生》`（57 句 / `7 分 23.9 秒`）已归档于 [`video_ep10/`](video_ep10/README.md)。
 
 > 详细规范见 [`docs/PROJECT_SPEC.md`](docs/PROJECT_SPEC.md)。
 
@@ -99,12 +99,12 @@
 | 路径 | 内容 |
 |---|---|
 | `docs/PROJECT_SPEC.md` | **项目唯一规范真源**：发布排期、角色称呼、零撞车 TTS 音色、核验数据与开源署名 |
-| `docs/EP09_SCRIPT.md` & `docs/EP11_SCRIPT.md` | 第 1 期（EP09 造桥 · 78 句）与第 2 期（EP11 回旋镖 · 82 句）正式版完整分镜剧本 |
-| `art/sensenova-chan/` | Nova 娘立绘、三视图、专属体素小人（`05_体素小人/sensenova.py`）及 16 套透明底表情（`06_视频立绘与表情/`） |
+| `docs/EP09_SCRIPT.md`、`EP10_SCRIPT.md` & `EP11_SCRIPT.md` | EP09（造桥 · 78 句）、EP10（纸上谈兵 · 57 句）与 EP11（回旋镖 · 82 句）正式版完整分镜剧本 |
+| `art/sensenova-chan/` | Nova 娘立绘、三视图、双版本专属体素小人（`05_体素小人/`：`v1` `hz=6` + `v2` `hz=9`）及 16 套透明底表情（`06_视频立绘与表情/`） |
 | `art/guest_expressions/` | 同步自原仓 MIT 与社区规范归档的 12 位客串 AI 娘透明差分表情与头像池（含合规署名说明） |
-| `submissions/bridge/`、`submissions/battle/` & `submissions/boomerang/` | 第 9 集正赛/番外、第 10 集（预计第 4 期）正赛/彩蛋归档与第 11 集 Windows `--full` 1,664 局官方实测报告 |
-| `analysis/ep09/` & `analysis/ep11/` | 两集深度代码剖析与对阵矩阵 CSV 数据报告 |
-| `video_ep09/` & `video_ep11/` | 两集独立正片流水线（`README.md`、`PUBLISH_GUIDE.md`、`render_clips.json`、`01`–`04`、`cards_raw/`） |
+| `submissions/bridge/`、`battle/`、`boomerang/`、`fight/`、`soccer/` & `soccer-train/` | 造桥、纸上谈兵、回旋镖、武林大会、2v2 足球及训练足球等各期参赛源码、思考档案与同口径联合榜评测结果 |
+| `analysis/ep09/`、`ep10/` & `ep11/` | 各集深度代码剖析、对阵矩阵与统计 CSV/JSON 数据报告 |
+| `video_ep09/`、`video_ep10/` & `video_ep11/` | 三集独立正片代码化流水线（`README.md`、`PUBLISH_GUIDE.md`、`01`–`04` 脚本与 `03_tts_lines.json`） |
 | `scripts/media/` | 共用媒体工具库（Mixkit 跨集缓存、1080p 卡片与动效渲染、EP14 级 TTS/混音、封面与发布文案生成） |
 | `bridge/`、`battle/` & `boomerang/` | 官方物理内核、裁判源码/工具、地图与全部原赛选手作品（`battle/` 已精简去回放与大体积逐局日志） |
 | `.github/workflows/` | GitHub Actions 自动评测工作流（Linux 造桥 + Windows 纸上谈兵 + Windows 回旋镖 416 / 1,664 局） |

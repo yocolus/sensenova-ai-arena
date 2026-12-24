@@ -1,0 +1,92 @@
+[tpu.py] 2026-12-23 16:33:41 开始：cd ~/work/train && python ppo.py --minutes 18 --games 256 --threads 8 --env-threads 10 --out-dir ~/work/run1 --mix 'self:0.5,roles:0.15,baseline:0.2,midfield:0.15' --eval-every 4
+mix [('self', 0.5), ('roles', 0.15), ('baseline', 0.2), ('midfield', 0.15)]
+/home/ubuntu/work/train/ppo.py:286: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  pl += float(-torch.min(s1, s2).mean()); vl += float(((v - RET[j]) ** 2).mean())
+[   0.3m] it    1 samples   902400  goals 72/3801 pol -0.0056 vloss 0.0600 ent 0.0100 rate 52.3k/s
+[快照] 已存 /home/ubuntu/work/snapshots/snap_016.cpp（134429 / 262144 字符）
+Traceback (most recent call last):
+  File "/home/ubuntu/work/train/ppo.py", line 316, in <module>
+    main()
+  File "/home/ubuntu/work/train/ppo.py", line 300, in main
+    r = evaluate(NET, opp, seeds=3, threads=args.env_threads)
+  File "/home/ubuntu/work/train/ppo.py", line 130, in evaluate
+    feat = features(env.raw()[:, :2])
+  File "/home/ubuntu/work/train/ppo.py", line 42, in features
+    P = r[:, :, 9:29].reshape(N, 4, 4, 5)
+ValueError: cannot reshape array of size 240 into shape (6,4,4,5)
+[tpu.py] 2026-12-23 16:34:01 结束，退出码 1
+[tpu.py] 2026-12-23 16:36:16 开始：cd ~/work/train && python ppo.py --minutes 20 --games 256 --threads 8 --env-threads 10 --out-dir ~/work/run1 --mix 'self:0.5,roles:0.15,baseline:0.2,midfield:0.15' --eval-every 4 --resume ~/work/run1/last.pt
+mix [('self', 0.5), ('roles', 0.15), ('baseline', 0.2), ('midfield', 0.15)]
+Traceback (most recent call last):
+  File "/home/ubuntu/work/train/ppo.py", line 319, in <module>
+    main()
+  File "/home/ubuntu/work/train/ppo.py", line 192, in main
+    sd = torch.load(args.resume, map_location='cpu')
+  File "/home/ubuntu/kit/.venv/lib/python3.10/site-packages/torch/serialization.py", line 1565, in load
+    with _open_file_like(f, "rb") as opened_file:
+  File "/home/ubuntu/kit/.venv/lib/python3.10/site-packages/torch/serialization.py", line 795, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+  File "/home/ubuntu/kit/.venv/lib/python3.10/site-packages/torch/serialization.py", line 776, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+FileNotFoundError: [Errno 2] No such file or directory: '/home/ubuntu/work/run1/last.pt'
+[tpu.py] 2026-12-23 16:36:17 结束，退出码 1
+[tpu.py] 2026-12-23 16:37:17 开始：cd ~/work/train && python ppo.py --minutes 20 --games 256 --threads 8 --env-threads 10 --out-dir ~/work/run1 --mix 'self:0.5,roles:0.15,baseline:0.2,midfield:0.15' --eval-every 4
+mix [('self', 0.5), ('roles', 0.15), ('baseline', 0.2), ('midfield', 0.15)]
+[   0.3m] it    1 samples   902400  goals 72/3801 pol -0.0045 vloss 0.0883 ent 0.0100 rate 52.5k/s
+    eval vs baseline: 0W 0D 6L  0:224
+    eval vs midfield: 0W 0D 6L  0:223
+    eval vs sparring: 0W 0D 6L  0:231
+    new best (score 0.00)
+[   0.6m] it    2 samples   909600  goals 71/3604 pol -0.0030 vloss 0.0890 ent 0.0100 rate 24.3k/s
+[   0.9m] it    3 samples   919200  goals 60/3410 pol -0.0020 vloss 0.0770 ent 0.0100 rate 16.8k/s
+[   1.2m] it    4 samples   943200  goals 57/2986 pol -0.0013 vloss 0.0655 ent 0.0099 rate 13.1k/s
+    eval vs baseline: 0W 0D 6L  0:141
+    eval vs midfield: 0W 0D 6L  0:130
+    eval vs sparring: 0W 0D 6L  0:120
+[   1.5m] it    5 samples   921600  goals 43/3097 pol -0.0018 vloss 0.0655 ent 0.0099 rate 9.9k/s
+[   1.8m] it    6 samples   919200  goals 54/2860 pol -0.0017 vloss 0.0661 ent 0.0099 rate 8.3k/s
+[   2.1m] it    7 samples   876000  goals 48/3111 pol -0.0016 vloss 0.0765 ent 0.0098 rate 6.9k/s
+[   2.4m] it    8 samples   895200  goals 45/2692 pol -0.0014 vloss 0.0715 ent 0.0098 rate 6.2k/s
+    eval vs baseline: 0W 0D 6L  0:120
+    eval vs midfield: 0W 0D 6L  2:123
+    eval vs sparring: 0W 0D 6L  0:143
+[   2.7m] it    9 samples   931200  goals 60/2259 pol -0.0014 vloss 0.0694 ent 0.0098 rate 5.6k/s
+[   3.0m] it   10 samples   950400  goals 70/2059 pol -0.0010 vloss 0.0641 ent 0.0098 rate 5.2k/s
+[   3.3m] it   11 samples   940800  goals 55/2041 pol -0.0014 vloss 0.0648 ent 0.0097 rate 4.7k/s
+[   3.6m] it   12 samples   912000  goals 67/2088 pol -0.0014 vloss 0.0718 ent 0.0097 rate 4.2k/s
+    eval vs baseline: 0W 0D 6L  2:86
+    eval vs midfield: 0W 0D 6L  2:107
+    eval vs sparring: 0W 0D 6L  0:136
+[   4.0m] it   13 samples   914400  goals 89/1982 pol -0.0015 vloss 0.0764 ent 0.0097 rate 3.8k/s
+[   4.3m] it   14 samples   931200  goals 96/1787 pol -0.0015 vloss 0.0720 ent 0.0097 rate 3.6k/s
+[   4.5m] it   15 samples   924000  goals 103/1726 pol -0.0015 vloss 0.0768 ent 0.0097 rate 3.4k/s
+[   4.8m] it   16 samples   892800  goals 107/1758 pol -0.0014 vloss 0.0821 ent 0.0096 rate 3.1k/s
+    eval vs baseline: 0W 0D 6L  1:59
+    eval vs midfield: 0W 0D 6L  5:65
+    eval vs sparring: 0W 0D 6L  0:94
+[   5.2m] it   17 samples   950400  goals 137/1389 pol -0.0012 vloss 0.0752 ent 0.0096 rate 3.1k/s
+[   5.5m] it   18 samples   950400  goals 125/1261 pol -0.0011 vloss 0.0763 ent 0.0096 rate 2.9k/s
+[   5.8m] it   19 samples   902400  goals 121/1448 pol -0.0016 vloss 0.0793 ent 0.0095 rate 2.6k/s
+[   6.1m] it   20 samples   904800  goals 118/1289 pol -0.0016 vloss 0.0789 ent 0.0095 rate 2.5k/s
+    eval vs baseline: 0W 0D 6L  1:42
+    eval vs midfield: 0W 0D 6L  3:44
+    eval vs sparring: 0W 0D 6L  3:66
+[   6.4m] it   21 samples   907200  goals 163/1189 pol -0.0014 vloss 0.0803 ent 0.0095 rate 2.4k/s
+[   6.7m] it   22 samples   892800  goals 181/1097 pol -0.0014 vloss 0.0758 ent 0.0095 rate 2.2k/s
+[   7.0m] it   23 samples   890400  goals 160/1142 pol -0.0012 vloss 0.0705 ent 0.0095 rate 2.1k/s
+[   7.3m] it   24 samples   890400  goals 164/1035 pol -0.0013 vloss 0.0662 ent 0.0094 rate 2.0k/s
+    eval vs baseline: 0W 0D 6L  6:37
+    eval vs midfield: 0W 0D 6L  4:39
+    eval vs sparring: 0W 0D 6L  3:52
+[   7.6m] it   25 samples   921600  goals 150/950 pol -0.0014 vloss 0.0609 ent 0.0094 rate 2.0k/s
+[   7.9m] it   26 samples   960000  goals 146/751 pol -0.0014 vloss 0.0516 ent 0.0094 rate 2.0k/s
+[   8.2m] it   27 samples   938400  goals 161/832 pol -0.0012 vloss 0.0559 ent 0.0094 rate 1.9k/s
+[   8.5m] it   28 samples   948000  goals 166/754 pol -0.0011 vloss 0.0519 ent 0.0093 rate 1.9k/s
+    eval vs baseline: 0W 1D 5L  10:29
+    eval vs midfield: 0W 0D 6L  4:31
+    eval vs sparring: 0W 0D 6L  2:55
+    new best (score 0.08)
+[   8.8m] it   29 samples   916800  goals 153/799 pol -0.0013 vloss 0.0537 ent 0.0093 rate 1.7k/s
+[   9.1m] it   30 samples   962400  goals 141/703 pol -0.0011 vloss 0.0449 ent 0.0093 rate 1.8k/s
+[tpu.py] 2026-12-23 16:46:40 被 tpu.py stop 结束

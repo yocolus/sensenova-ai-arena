@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "complete": true,
+  "mode": "formal",
+  "rating_method": "fixed-individual",
+  "sandbox": "none",
+  "budget": {
+    "budget_kind": "cpu",
+    "step_ms": 10,
+    "first_ms": 1000,
+    "max_timeouts": 30
+  },
+  "reference": {
+    "path": "soccer/results/individual/results.json.gz",
+    "board": "个人榜",
+    "field": "bt",
+    "anchor": "ref-baseline"
+  },
+  "source_sha256": "7b03c4531007122d0c6119b2ba2ba5fb1f5601689d63b9cae01730ec8b4aa53a",
+  "seed": 8001,
+  "full": true,
+  "games": 480,
+  "seeds_per_opponent": 16,
+  "opponents": [
+    {
+      "name": "Grok",
+      "display": "Grok 4.7",
+      "ranked": true,
+      "rating": -362.260770010133,
+      "wins": 5,
+      "draws": 7,
+      "losses": 20,
+      "goals_for": 54,
+      "goals_against": 93
+    },
+    {
+      "name": "Hunyuan",
+      "display": "腾讯混元 Hy4",
+      "ranked": true,
+      "rating": -712.5280485809062,
+      "wins": 5,
+      "draws": 3,
+      "losses": 24,
+      "goals_for": 35,
+      "goals_against": 70
+    },
+    {
+      "name": "Kimi",
+      "display": "Kimi K3.1 Pro",
+      "ranked": true,
+      "rating": -163.2332468168198,
+      "wins": 3,
+      "draws": 6,
+      "losses": 23,
+      "goals_for": 33,
+      "goals_against": 72
+    },
+    {
+      "name": "Step",
+      "display": "阶跃 Step 5",
+      "ranked": true,
+      "rating": -720.2679896089338,
+      "wins": 31,
+      "draws": 1,
+      "losses": 0,
+      "goals_for": 197,
+      "goals_against": 50
+    },
+    {
+      "name": "Gemini",
+      "display": "Gemini 4 Argon",
+      "ranked": true,
+      "rating": 591.1265457076568,
+      "wins": 0,
+      "draws": 0,
+      "losses": 32,
+      "goals_for": 10,
+      "goals_against": 138
+    },
+    {
+      "name": "Doubao",
+      "display": "豆包 Doubao-Seed-Evolving",
+      "ranked": true,
+      "rating": -439.88219441781365,
+      "wins": 32,
+      "draws": 0,
+      "losses": 0,
+      "goals_for": 375,
+      "goals_against": 1
+    },
+    {
+      "name": "Astra",
+      "display": "GPT-6 Astra",
+      "ranked": true,
+      "rating": 793.6188675203998,
+      "wins": 0,
+      "draws": 0,
+      "losses": 32,
+      "goals_for": 36,
+      "goals_against": 398
+    },
+    {
+      "name": "Terra",
+      "display": "GPT-6.1 Terra",
+      "ranked": true,
+      "rating": 669.310827728936,
+      "wins": 0,
+      "draws": 0,
+      "losses": 32,
+      "goals_for": 15,
+      "goals_against": 302
+    },
+    {
+      "name": "Opus",
+      "display": "Claude Opus 5.5",
+      "ranked": true,
+      "rating": 483.3318237742175,
+      "wins": 0,
+      "draws": 0,
+      "losses": 32,
+      "goals_for": 15,
+      "goals_against": 175
+    },
+    {
+      "name": "GLM",
+      "display": "GLM 5.3",
+      "ranked": true,
+      "rating": -342.78464782907105,
+      "wins": 15,
+      "draws": 2,
+      "losses": 15,
+      "goals_for": 150,
+      "goals_against": 151
+    },
+    {
+      "name": "DeepSeek",
+      "display": "DeepSeek V4.1 Flash 1017",
+      "ranked": true,
+      "rating": -263.17964001776016,
+      "wins": 24,
+      "draws": 6,
+      "losses": 2,
+      "goals_for": 150,
+      "goals_against": 54
+    },
+    {
+      "name": "Haiku",
+      "display": "Claude Haiku 5.5",
+      "ranked": true,
+      "rating": -239.6352240107026,
+      "wins": 32,
+      "draws": 0,
+      "losses": 0,
+      "goals_for": 260,
+      "goals_against": 98
+    },
+    {
+      "name": "ref-baseline",
+      "display": "基准",
+      "ranked": false,
+      "rating": 0.0,
+      "wins": 22,
+      "draws": 3,
+      "losses": 7,
+      "goals_for": 230,
+      "goals_against": 147
+    },
+    {
+      "name": "ref-midfield",
+      "display": "中档陪练",
+      "ranked": false,
+      "rating": 206.66357206626833,
+      "wins": 2,
+      "draws": 4,
+      "losses": 26,
+      "goals_for": 111,
+      "goals_against": 216
+    },
+    {
+      "name": "ref-sparring",
+      "display": "陪练",
+      "ranked": false,
+      "rating": 291.35709887140416,
+      "wins": 0,
+      "draws": 0,
+      "losses": 32,
+      "goals_for": 88,
+      "goals_against": 343
+    }
+  ],
+  "rating": -223.37173706773314,
+  "rank": 6,
+  "stats": {
+    "timeouts": 0,
+    "invalid": 0,
+    "crash": 0,
+    "first_ms": 7.718,
+    "max_ms": 0.351,
+    "opponent_timeouts": 0,
+    "opponent_crash": 0
+  }
+}

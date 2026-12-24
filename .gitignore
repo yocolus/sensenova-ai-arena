@@ -45,3 +45,4 @@ video_ep*/cards_raw/*.jpg
 video_ep*/cards_raw/*.jpeg
 video_ep*/cards_raw/*.webp
 art/guest_expressions/*/*.png
+*.mp4

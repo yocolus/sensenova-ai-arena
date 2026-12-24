@@ -1,0 +1,160 @@
+[tpu.py] 2026-12-23 17:25:57 开始：cd ~/work/train && python ppo.py --minutes 34 --games 256 --threads 8 --env-threads 10 --out-dir ~/work/run5 --mix 'self:0.45,baseline:0.1,midfield:0.15,sparring:0.3' --eval-every 6 --lr 2.5e-4 --ent 0.02 --resume ~/work/run4/last.pt
+mix [('self', 0.45), ('baseline', 0.1), ('midfield', 0.15), ('sparring', 0.3)]
+resumed /home/ubuntu/work/run4/last.pt
+[   0.4m] it    1 samples   888000  goals 543/761 pol -0.0017 vloss 0.0624 ent 0.0200 rate 41.3k/s
+    eval vs baseline: 10W 1D 1L  56:26
+    eval vs midfield: 11W 0D 1L  62:19
+    eval vs sparring: 0W 0D 12L  22:81
+    new best (score 1.79)
+[   0.8m] it    2 samples   878400  goals 538/839 pol -0.0014 vloss 0.0617 ent 0.0200 rate 18.6k/s
+[   1.1m] it    3 samples   880800  goals 507/818 pol -0.0014 vloss 0.0593 ent 0.0199 rate 13.0k/s
+[   1.5m] it    4 samples   909600  goals 531/661 pol -0.0015 vloss 0.0542 ent 0.0199 rate 10.4k/s
+[   1.8m] it    5 samples   888000  goals 513/812 pol -0.0014 vloss 0.0595 ent 0.0198 rate 8.2k/s
+[   2.1m] it    6 samples   888000  goals 564/759 pol -0.0015 vloss 0.0584 ent 0.0198 rate 6.9k/s
+    eval vs baseline: 11W 1D 0L  61:17
+    eval vs midfield: 12W 0D 0L  70:20
+    eval vs sparring: 0W 0D 12L  24:80
+    new best (score 1.96)
+[   2.6m] it    7 samples   856800  goals 569/906 pol -0.0012 vloss 0.0644 ent 0.0197 rate 5.6k/s
+[   2.9m] it    8 samples   861600  goals 635/815 pol -0.0013 vloss 0.0641 ent 0.0197 rate 4.9k/s
+[   3.2m] it    9 samples   890400  goals 583/708 pol -0.0012 vloss 0.0589 ent 0.0196 rate 4.6k/s
+[   3.6m] it   10 samples   924000  goals 508/639 pol -0.0013 vloss 0.0498 ent 0.0196 rate 4.3k/s
+[   3.9m] it   11 samples   909600  goals 489/753 pol -0.0012 vloss 0.0561 ent 0.0195 rate 3.9k/s
+[   4.3m] it   12 samples   885600  goals 570/726 pol -0.0011 vloss 0.0582 ent 0.0195 rate 3.5k/s
+    eval vs baseline: 10W 0D 2L  65:22
+    eval vs midfield: 11W 1D 0L  93:20
+    eval vs sparring: 0W 1D 11L  23:84
+[   4.7m] it   13 samples   888000  goals 576/762 pol -0.0014 vloss 0.0611 ent 0.0194 rate 3.2k/s
+[   5.0m] it   14 samples   904800  goals 513/753 pol -0.0014 vloss 0.0572 ent 0.0194 rate 3.0k/s
+[   5.4m] it   15 samples   897600  goals 513/766 pol -0.0013 vloss 0.0571 ent 0.0193 rate 2.8k/s
+[   5.7m] it   16 samples   861600  goals 549/844 pol -0.0015 vloss 0.0646 ent 0.0192 rate 2.5k/s
+[   6.1m] it   17 samples   914400  goals 499/688 pol -0.0012 vloss 0.0547 ent 0.0192 rate 2.5k/s
+[快照] 已存 /home/ubuntu/work/snapshots/snap_075.cpp（134429 / 262144 字符）
+[   6.4m] it   18 samples   928800  goals 519/623 pol -0.0012 vloss 0.0536 ent 0.0192 rate 2.4k/s
+    eval vs baseline: 12W 0D 0L  75:18
+    eval vs midfield: 9W 2D 1L  68:30
+    eval vs sparring: 0W 0D 12L  20:80
+[   6.8m] it   19 samples   876000  goals 531/821 pol -0.0014 vloss 0.0605 ent 0.0191 rate 2.1k/s
+[   7.2m] it   20 samples   878400  goals 562/771 pol -0.0013 vloss 0.0616 ent 0.0191 rate 2.0k/s
+[   7.5m] it   21 samples   871200  goals 546/794 pol -0.0013 vloss 0.0602 ent 0.0190 rate 1.9k/s
+[   7.8m] it   22 samples   856800  goals 624/750 pol -0.0013 vloss 0.0640 ent 0.0190 rate 1.8k/s
+[   8.2m] it   23 samples   859200  goals 571/771 pol -0.0015 vloss 0.0608 ent 0.0189 rate 1.8k/s
+[   8.5m] it   24 samples   854400  goals 625/721 pol -0.0012 vloss 0.0613 ent 0.0189 rate 1.7k/s
+    eval vs baseline: 9W 2D 1L  53:18
+    eval vs midfield: 11W 1D 0L  64:14
+    eval vs sparring: 0W 1D 11L  25:76
+[   8.9m] it   25 samples   892800  goals 524/702 pol -0.0013 vloss 0.0544 ent 0.0188 rate 1.7k/s
+[   9.3m] it   26 samples   931200  goals 484/644 pol -0.0013 vloss 0.0508 ent 0.0187 rate 1.7k/s
+[   9.6m] it   27 samples   902400  goals 510/728 pol -0.0010 vloss 0.0563 ent 0.0187 rate 1.6k/s
+[   9.9m] it   28 samples   914400  goals 503/654 pol -0.0013 vloss 0.0533 ent 0.0186 rate 1.5k/s
+[  10.3m] it   29 samples   876000  goals 577/730 pol -0.0013 vloss 0.0580 ent 0.0186 rate 1.4k/s
+[  10.6m] it   30 samples   916800  goals 517/670 pol -0.0014 vloss 0.0523 ent 0.0186 rate 1.4k/s
+    eval vs baseline: 8W 2D 2L  56:30
+    eval vs midfield: 10W 1D 1L  67:22
+    eval vs sparring: 1W 0D 11L  21:73
+[  11.0m] it   31 samples   873600  goals 570/751 pol -0.0013 vloss 0.0590 ent 0.0185 rate 1.3k/s
+[  11.4m] it   32 samples   890400  goals 558/728 pol -0.0014 vloss 0.0586 ent 0.0185 rate 1.3k/s
+[  11.7m] it   33 samples   883200  goals 609/711 pol -0.0014 vloss 0.0581 ent 0.0184 rate 1.3k/s
+[  12.1m] it   34 samples   940800  goals 483/659 pol -0.0013 vloss 0.0534 ent 0.0184 rate 1.3k/s
+[  12.4m] it   35 samples   912000  goals 547/696 pol -0.0014 vloss 0.0551 ent 0.0183 rate 1.2k/s
+[  12.7m] it   36 samples   892800  goals 559/724 pol -0.0014 vloss 0.0558 ent 0.0182 rate 1.2k/s
+    eval vs baseline: 10W 1D 1L  67:24
+    eval vs midfield: 12W 0D 0L  67:23
+    eval vs sparring: 0W 0D 12L  17:82
+[  13.2m] it   37 samples   888000  goals 581/703 pol -0.0013 vloss 0.0570 ent 0.0182 rate 1.1k/s
+[  13.5m] it   38 samples   873600  goals 593/747 pol -0.0014 vloss 0.0594 ent 0.0181 rate 1.1k/s
+[  13.8m] it   39 samples   868800  goals 588/778 pol -0.0016 vloss 0.0616 ent 0.0181 rate 1.0k/s
+[  14.2m] it   40 samples   868800  goals 579/724 pol -0.0014 vloss 0.0599 ent 0.0181 rate 1.0k/s
+[  14.5m] it   41 samples   890400  goals 583/722 pol -0.0015 vloss 0.0566 ent 0.0180 rate 1.0k/s
+[  14.8m] it   42 samples   871200  goals 575/717 pol -0.0014 vloss 0.0582 ent 0.0180 rate 1.0k/s
+    eval vs baseline: 12W 0D 0L  72:17
+    eval vs midfield: 12W 0D 0L  64:19
+    eval vs sparring: 0W 0D 12L  14:62
+    new best (score 2.00)
+[  15.3m] it   43 samples   866400  goals 589/733 pol -0.0014 vloss 0.0574 ent 0.0179 rate 0.9k/s
+[  15.6m] it   44 samples   907200  goals 554/696 pol -0.0013 vloss 0.0546 ent 0.0179 rate 1.0k/s
+[  15.9m] it   45 samples   878400  goals 528/772 pol -0.0013 vloss 0.0582 ent 0.0178 rate 0.9k/s
+[  16.3m] it   46 samples   878400  goals 540/733 pol -0.0014 vloss 0.0568 ent 0.0177 rate 0.9k/s
+[  16.6m] it   47 samples   854400  goals 529/810 pol -0.0014 vloss 0.0601 ent 0.0177 rate 0.9k/s
+[  16.9m] it   48 samples   885600  goals 517/743 pol -0.0015 vloss 0.0576 ent 0.0177 rate 0.9k/s
+    eval vs baseline: 12W 0D 0L  65:23
+    eval vs midfield: 11W 1D 0L  68:16
+    eval vs sparring: 1W 1D 10L  37:70
+    new best (score 2.21)
+[  17.4m] it   49 samples   902400  goals 502/702 pol -0.0014 vloss 0.0548 ent 0.0176 rate 0.9k/s
+[  17.7m] it   50 samples   907200  goals 501/667 pol -0.0015 vloss 0.0541 ent 0.0175 rate 0.9k/s
+[  18.1m] it   51 samples   866400  goals 561/785 pol -0.0015 vloss 0.0633 ent 0.0175 rate 0.8k/s
+[  18.4m] it   52 samples   876000  goals 589/769 pol -0.0015 vloss 0.0610 ent 0.0175 rate 0.8k/s
+[  18.7m] it   53 samples   873600  goals 568/738 pol -0.0015 vloss 0.0599 ent 0.0174 rate 0.8k/s
+[  19.1m] it   54 samples   900000  goals 559/703 pol -0.0014 vloss 0.0571 ent 0.0174 rate 0.8k/s
+    eval vs baseline: 12W 0D 0L  70:19
+    eval vs midfield: 11W 1D 0L  67:16
+    eval vs sparring: 0W 1D 11L  25:73
+[  19.5m] it   55 samples   864000  goals 552/765 pol -0.0014 vloss 0.0605 ent 0.0173 rate 0.7k/s
+[  19.8m] it   56 samples   883200  goals 551/726 pol -0.0015 vloss 0.0564 ent 0.0173 rate 0.7k/s
+[  20.2m] it   57 samples   873600  goals 643/718 pol -0.0014 vloss 0.0582 ent 0.0172 rate 0.7k/s
+[  20.5m] it   58 samples   907200  goals 525/724 pol -0.0015 vloss 0.0560 ent 0.0172 rate 0.7k/s
+[  20.8m] it   59 samples   895200  goals 584/720 pol -0.0015 vloss 0.0567 ent 0.0171 rate 0.7k/s
+[  21.2m] it   60 samples   888000  goals 538/746 pol -0.0014 vloss 0.0570 ent 0.0171 rate 0.7k/s
+[快照] 已存 /home/ubuntu/work/snapshots/snap_090.cpp（134429 / 262144 字符）
+    eval vs baseline: 9W 2D 1L  65:23
+    eval vs midfield: 10W 1D 1L  63:26
+    eval vs sparring: 1W 0D 11L  21:62
+[  21.6m] it   61 samples   871200  goals 633/711 pol -0.0014 vloss 0.0607 ent 0.0170 rate 0.7k/s
+[  21.9m] it   62 samples   885600  goals 557/708 pol -0.0016 vloss 0.0545 ent 0.0169 rate 0.7k/s
+[  22.3m] it   63 samples   873600  goals 548/781 pol -0.0014 vloss 0.0566 ent 0.0169 rate 0.7k/s
+[  22.6m] it   64 samples   933600  goals 484/635 pol -0.0015 vloss 0.0487 ent 0.0169 rate 0.7k/s
+[  22.9m] it   65 samples   919200  goals 538/660 pol -0.0015 vloss 0.0533 ent 0.0168 rate 0.7k/s
+[  23.3m] it   66 samples   876000  goals 580/767 pol -0.0013 vloss 0.0588 ent 0.0168 rate 0.6k/s
+    eval vs baseline: 12W 0D 0L  60:22
+    eval vs midfield: 11W 1D 0L  62:22
+    eval vs sparring: 0W 1D 11L  24:69
+[  23.7m] it   67 samples   866400  goals 515/795 pol -0.0015 vloss 0.0589 ent 0.0167 rate 0.6k/s
+[  24.0m] it   68 samples   885600  goals 614/658 pol -0.0013 vloss 0.0560 ent 0.0167 rate 0.6k/s
+[  24.4m] it   69 samples   885600  goals 576/704 pol -0.0012 vloss 0.0563 ent 0.0166 rate 0.6k/s
+[  24.7m] it   70 samples   892800  goals 537/718 pol -0.0015 vloss 0.0549 ent 0.0166 rate 0.6k/s
+[  25.0m] it   71 samples   873600  goals 585/697 pol -0.0015 vloss 0.0566 ent 0.0165 rate 0.6k/s
+[  25.3m] it   72 samples   904800  goals 487/679 pol -0.0016 vloss 0.0503 ent 0.0164 rate 0.6k/s
+    eval vs baseline: 10W 2D 0L  76:29
+    eval vs midfield: 10W 1D 1L  53:21
+    eval vs sparring: 1W 0D 11L  26:64
+[  25.8m] it   73 samples   864000  goals 564/757 pol -0.0016 vloss 0.0566 ent 0.0164 rate 0.6k/s
+[  26.1m] it   74 samples   904800  goals 541/677 pol -0.0013 vloss 0.0524 ent 0.0163 rate 0.6k/s
+[  26.4m] it   75 samples   837600  goals 631/746 pol -0.0017 vloss 0.0609 ent 0.0163 rate 0.5k/s
+[  26.8m] it   76 samples   866400  goals 592/709 pol -0.0014 vloss 0.0549 ent 0.0163 rate 0.5k/s
+[  27.1m] it   77 samples   883200  goals 543/713 pol -0.0013 vloss 0.0532 ent 0.0162 rate 0.5k/s
+[  27.5m] it   78 samples   895200  goals 529/652 pol -0.0013 vloss 0.0503 ent 0.0162 rate 0.5k/s
+    eval vs baseline: 11W 1D 0L  74:22
+    eval vs midfield: 12W 0D 0L  78:12
+    eval vs sparring: 2W 2D 8L  30:47
+    new best (score 2.46)
+[  27.9m] it   79 samples   907200  goals 501/661 pol -0.0014 vloss 0.0511 ent 0.0161 rate 0.5k/s
+[  28.2m] it   80 samples   909600  goals 523/621 pol -0.0014 vloss 0.0462 ent 0.0161 rate 0.5k/s
+[  28.6m] it   81 samples   902400  goals 530/655 pol -0.0014 vloss 0.0482 ent 0.0160 rate 0.5k/s
+[  28.9m] it   82 samples   888000  goals 545/630 pol -0.0014 vloss 0.0494 ent 0.0159 rate 0.5k/s
+[  29.2m] it   83 samples   861600  goals 554/702 pol -0.0015 vloss 0.0513 ent 0.0159 rate 0.5k/s
+[  29.6m] it   84 samples   895200  goals 528/653 pol -0.0012 vloss 0.0464 ent 0.0158 rate 0.5k/s
+    eval vs baseline: 8W 1D 3L  58:31
+    eval vs midfield: 10W 0D 2L  60:20
+    eval vs sparring: 3W 1D 8L  29:63
+[  30.0m] it   85 samples   904800  goals 577/592 pol -0.0013 vloss 0.0466 ent 0.0158 rate 0.5k/s
+[  30.4m] it   86 samples   883200  goals 522/653 pol -0.0015 vloss 0.0467 ent 0.0158 rate 0.5k/s
+[  30.7m] it   87 samples   847200  goals 619/705 pol -0.0015 vloss 0.0532 ent 0.0157 rate 0.5k/s
+[  31.0m] it   88 samples   914400  goals 522/593 pol -0.0014 vloss 0.0445 ent 0.0157 rate 0.5k/s
+[  31.4m] it   89 samples   902400  goals 610/557 pol -0.0015 vloss 0.0468 ent 0.0156 rate 0.5k/s
+[  31.7m] it   90 samples   897600  goals 524/640 pol -0.0013 vloss 0.0454 ent 0.0155 rate 0.5k/s
+    eval vs baseline: 11W 1D 0L  52:23
+    eval vs midfield: 10W 0D 2L  65:21
+    eval vs sparring: 0W 1D 11L  18:59
+[  32.1m] it   91 samples   904800  goals 485/628 pol -0.0016 vloss 0.0437 ent 0.0155 rate 0.5k/s
+[  32.5m] it   92 samples   904800  goals 526/620 pol -0.0014 vloss 0.0447 ent 0.0155 rate 0.5k/s
+[  32.8m] it   93 samples   871200  goals 632/631 pol -0.0015 vloss 0.0499 ent 0.0154 rate 0.4k/s
+[  33.2m] it   94 samples   871200  goals 588/673 pol -0.0015 vloss 0.0500 ent 0.0153 rate 0.4k/s
+[  33.5m] it   95 samples   907200  goals 494/612 pol -0.0014 vloss 0.0455 ent 0.0153 rate 0.5k/s
+[  33.8m] it   96 samples   904800  goals 523/606 pol -0.0015 vloss 0.0450 ent 0.0152 rate 0.4k/s
+    eval vs baseline: 11W 0D 1L  67:25
+    eval vs midfield: 10W 0D 2L  63:16
+    eval vs sparring: 0W 0D 12L  17:60
+[  34.3m] it   97 samples   890400  goals 526/664 pol -0.0014 vloss 0.0493 ent 0.0152 rate 0.4k/s
+done
+[tpu.py] 2026-12-23 18:00:17 结束，退出码 0

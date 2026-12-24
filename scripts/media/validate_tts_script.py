@@ -27,7 +27,7 @@ FORBIDDEN_SLOW_ZH = [
 
 ALLOWED_SPEAKERS = {
     "旁白", "SenseNova", "DeepSeek", "豆包", "Kimi", "Opus", "Astra", "Sol", "混元", "Grok",
-    "Hydrogen", "Fable", "Carbon", "GLM", "Qwen", "MiMo",
+    "Hydrogen", "Fable", "Carbon", "GLM", "Qwen", "MiMo", "千问", "文心",
 }
 
 REQUIRED_KEYS = [
