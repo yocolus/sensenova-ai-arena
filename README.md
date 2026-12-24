@@ -40,11 +40,11 @@
 
 ![Nova 娘视频用透明底表情总览](art/sensenova-chan/06_视频立绘与表情/预览_总览.jpg)
 
-按原赛第 11 集渲染器 `voxkit.py` 规范制作的专属体素小人（可直接接入 Blender 官方 3D 渲染器，见 [`art/sensenova-chan/05_体素小人/`](art/sensenova-chan/05_体素小人/README.md)）：
+按原仓 `voxkit.py` 规范制作的双高度专属体素小人（`v1` 标准高度 `hz=6` 适配第 10 集《纸上谈兵》主帅、`v2` 高挑双腿 `hz=9` 适配第 11 集回旋镖 / 第 13 集足球 / 第 15 集武林大会，均已对齐 `h=6` 清爽头身比与立绘细节，可直接接入 Blender 官方 3D 渲染器，见 [`art/sensenova-chan/05_体素小人/`](art/sensenova-chan/05_体素小人/README.md)）：
 
-![Nova 娘体素小人与官方角色对比](art/sensenova-chan/05_体素小人/sensenova_voxel_preview.png)
+![Nova 娘双高度体素小人多视角对比](art/sensenova-chan/05_体素小人/sensenova_v1_vs_v2_多视角对比.png)
 
-**Q 版二头身三视图 & 小立绘同框展示**（见 [`art/sensenova-chan/01_三视图/A04_三视图_Q版二头身.png`](art/sensenova-chan/01_三视图/A04_三视图_Q版二头身.png) 与 [`art/sensenova-chan/06_视频立绘与表情/portraits/SenseNova_小.png`](art/sensenova-chan/06_视频立绘与表情/portraits/SenseNova_小.png)）：
+**Q 版二头身三视图 & 小号常服 Q 立绘**（见 [`art/sensenova-chan/01_三视图/A04_三视图_Q版二头身.png`](art/sensenova-chan/01_三视图/A04_三视图_Q版二头身.png) 与 [`art/sensenova-chan/06_视频立绘与表情/portraits/SenseNova_小.png`](art/sensenova-chan/06_视频立绘与表情/portraits/SenseNova_小.png)）：
 
 <table>
   <tr>
@@ -53,8 +53,8 @@
       <sub>二头身 Q 版三视图（正面 / 左侧面 / 背面）</sub>
     </td>
     <td width="46%" align="center">
-      <img src="art/sensenova-chan/06_视频立绘与表情/SenseNova_小_官方同框对比.jpg" alt="Nova 娘小立绘与官方小角色同框对比" width="100%" /><br />
-      <sub>小号常服 Q 立绘与原赛角色同框画风对比</sub>
+      <img src="art/sensenova-chan/06_视频立绘与表情/portraits/SenseNova_小.png" alt="Nova 娘小号常服 Q 立绘" width="100%" /><br />
+      <sub>小号常服 Q 立绘（透明底）</sub>
     </td>
   </tr>
 </table>

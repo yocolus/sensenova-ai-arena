@@ -2,6 +2,8 @@
 
 按照 [`chen-006/meow-ai-arena`](https://github.com/chen-006/meow-ai-arena) 官方体素角色规范拼装的专属体素形象，现提供 **两套比例版本**，均已对齐 2D 基准立绘细节（**左额前 / 画面右侧 `+X` 绯红 `∞` 发卡**、右侧扫出的棕米环纹浣熊大尾、红袖白大褂、深紫背带短裤与鸳鸯袜）：
 
+![Nova 娘双高度体素小人多视角对比](sensenova_v1_vs_v2_多视角对比.png)
+
 | 文件 | 适用场景 | 核心特征 |
 |---|---|---|
 | `sensenova_v1_hz6.py` / `sensenova_voxel.json` / `sensenova_v1.glb` | **第 10 集《纸上谈兵》主帅** | 标准 `hz=6` 比例（头部收短至 `h=6` 清爽比例），适配 `battle/renderer/src/make_video.py --lord` |
