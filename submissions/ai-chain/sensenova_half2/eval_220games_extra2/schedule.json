@@ -1,0 +1,2529 @@
+{
+  "format": "ai-arena-tournament-1",
+  "created": "2026-12-19T13:59:52+00:00",
+  "game": "chain",
+  "mode": "chain",
+  "seed": 1,
+  "map": "all",
+  "players": [
+    4
+  ],
+  "combo_totals": {
+    "4": 220
+  },
+  "entrants": [
+    {
+      "id": "sol56-extra2",
+      "name": "Sol 5.6·下",
+      "kind": "folder",
+      "path": "/Users/zhoulin5/Downloads/siliconraven-ai-arena/games/ai-chain/entrants-extra/sol56-extra2",
+      "custom": false
+    },
+    {
+      "id": "fable5-extra2",
+      "name": "Fable 5·下",
+      "kind": "folder",
+      "path": "/Users/zhoulin5/Downloads/siliconraven-ai-arena/games/ai-chain/entrants-extra/fable5-extra2",
+      "custom": false
+    },
+    {
+      "id": "glm-extra2",
+      "name": "GLM 5.4·下",
+      "kind": "folder",
+      "path": "/Users/zhoulin5/Downloads/siliconraven-ai-arena/games/ai-chain/entrants-extra/glm-extra2",
+      "custom": false
+    },
+    {
+      "id": "minimax-extra2",
+      "name": "MiniMax M4·下",
+      "kind": "folder",
+      "path": "/Users/zhoulin5/Downloads/siliconraven-ai-arena/games/ai-chain/entrants-extra/minimax-extra2",
+      "custom": false
+    },
+    {
+      "id": "gemini38-extra2",
+      "name": "Gemini 3.8·下",
+      "kind": "folder",
+      "path": "/Users/zhoulin5/Downloads/siliconraven-ai-arena/games/ai-chain/entrants-extra/gemini38-extra2",
+      "custom": false
+    },
+    {
+      "id": "deepseek1017-extra2",
+      "name": "DeepSeek 1017·下",
+      "kind": "folder",
+      "path": "/Users/zhoulin5/Downloads/siliconraven-ai-arena/games/ai-chain/entrants-extra/deepseek1017-extra2",
+      "custom": false
+    },
+    {
+      "id": "step-extra2",
+      "name": "Step-5·下",
+      "kind": "folder",
+      "path": "/Users/zhoulin5/Downloads/siliconraven-ai-arena/games/ai-chain/entrants-extra/step-extra2",
+      "custom": false
+    },
+    {
+      "id": "qwen-extra2",
+      "name": "Qwen4·下",
+      "kind": "folder",
+      "path": "/Users/zhoulin5/Downloads/siliconraven-ai-arena/games/ai-chain/entrants-extra/qwen-extra2",
+      "custom": false
+    },
+    {
+      "id": "kimi-extra2",
+      "name": "Kimi K3.1·下",
+      "kind": "folder",
+      "path": "/Users/zhoulin5/Downloads/siliconraven-ai-arena/games/ai-chain/entrants-extra/kimi-extra2",
+      "custom": false
+    },
+    {
+      "id": "doubao-extra2",
+      "name": "豆包·下",
+      "kind": "folder",
+      "path": "/Users/zhoulin5/Downloads/siliconraven-ai-arena/games/ai-chain/entrants-extra/doubao-extra2",
+      "custom": false
+    },
+    {
+      "id": "deepseek1214-extra2",
+      "name": "DeepSeek 1214·下",
+      "kind": "folder",
+      "path": "/Users/zhoulin5/Downloads/siliconraven-ai-arena/games/ai-chain/entrants-extra/deepseek1214-extra2",
+      "custom": false
+    },
+    {
+      "id": "sol61-extra2",
+      "name": "Sol 6.1·下",
+      "kind": "folder",
+      "path": "/Users/zhoulin5/Downloads/siliconraven-ai-arena/games/ai-chain/entrants-extra/sol61-extra2",
+      "custom": false
+    },
+    {
+      "id": "custom:商汤小浣熊·下",
+      "name": "商汤小浣熊·下",
+      "kind": "folder",
+      "path": "/Users/zhoulin5/Downloads/链球/official_half2_backup/submission",
+      "custom": true
+    }
+  ],
+  "matches": [
+    {
+      "index": 1,
+      "seed": 1,
+      "map": "meadow_village",
+      "seats": [
+        "glm-extra2",
+        "kimi-extra2",
+        "sol61-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 2,
+      "seed": 2,
+      "map": "lake_isles",
+      "seats": [
+        "sol61-extra2",
+        "deepseek1017-extra2",
+        "gemini38-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 3,
+      "seed": 3,
+      "map": "snow_peaks",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "doubao-extra2",
+        "sol56-extra2",
+        "deepseek1017-extra2"
+      ]
+    },
+    {
+      "index": 4,
+      "seed": 4,
+      "map": "frozen_lake",
+      "seats": [
+        "deepseek1017-extra2",
+        "custom:商汤小浣熊·下",
+        "sol56-extra2",
+        "qwen-extra2"
+      ]
+    },
+    {
+      "index": 5,
+      "seed": 5,
+      "map": "desert_ruins",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "minimax-extra2",
+        "qwen-extra2",
+        "sol61-extra2"
+      ]
+    },
+    {
+      "index": 6,
+      "seed": 6,
+      "map": "forest_shrine",
+      "seats": [
+        "fable5-extra2",
+        "glm-extra2",
+        "sol61-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 7,
+      "seed": 7,
+      "map": "volcano_crater",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "step-extra2",
+        "fable5-extra2",
+        "deepseek1017-extra2"
+      ]
+    },
+    {
+      "index": 8,
+      "seed": 8,
+      "map": "harbor_town",
+      "seats": [
+        "gemini38-extra2",
+        "custom:商汤小浣熊·下",
+        "deepseek1214-extra2",
+        "deepseek1017-extra2"
+      ]
+    },
+    {
+      "index": 9,
+      "seed": 9,
+      "map": "meadow_village",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "gemini38-extra2",
+        "sol61-extra2",
+        "doubao-extra2"
+      ]
+    },
+    {
+      "index": 10,
+      "seed": 10,
+      "map": "lake_isles",
+      "seats": [
+        "kimi-extra2",
+        "deepseek1017-extra2",
+        "sol56-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 11,
+      "seed": 11,
+      "map": "snow_peaks",
+      "seats": [
+        "qwen-extra2",
+        "step-extra2",
+        "custom:商汤小浣熊·下",
+        "sol56-extra2"
+      ]
+    },
+    {
+      "index": 12,
+      "seed": 12,
+      "map": "frozen_lake",
+      "seats": [
+        "qwen-extra2",
+        "sol56-extra2",
+        "custom:商汤小浣熊·下",
+        "glm-extra2"
+      ]
+    },
+    {
+      "index": 13,
+      "seed": 13,
+      "map": "desert_ruins",
+      "seats": [
+        "minimax-extra2",
+        "kimi-extra2",
+        "gemini38-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 14,
+      "seed": 14,
+      "map": "forest_shrine",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "doubao-extra2",
+        "deepseek1017-extra2",
+        "gemini38-extra2"
+      ]
+    },
+    {
+      "index": 15,
+      "seed": 15,
+      "map": "volcano_crater",
+      "seats": [
+        "kimi-extra2",
+        "custom:商汤小浣熊·下",
+        "gemini38-extra2",
+        "sol61-extra2"
+      ]
+    },
+    {
+      "index": 16,
+      "seed": 16,
+      "map": "harbor_town",
+      "seats": [
+        "deepseek1017-extra2",
+        "sol56-extra2",
+        "custom:商汤小浣熊·下",
+        "glm-extra2"
+      ]
+    },
+    {
+      "index": 17,
+      "seed": 17,
+      "map": "meadow_village",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "minimax-extra2",
+        "qwen-extra2",
+        "deepseek1214-extra2"
+      ]
+    },
+    {
+      "index": 18,
+      "seed": 18,
+      "map": "lake_isles",
+      "seats": [
+        "minimax-extra2",
+        "glm-extra2",
+        "custom:商汤小浣熊·下",
+        "deepseek1017-extra2"
+      ]
+    },
+    {
+      "index": 19,
+      "seed": 19,
+      "map": "snow_peaks",
+      "seats": [
+        "minimax-extra2",
+        "gemini38-extra2",
+        "deepseek1017-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 20,
+      "seed": 20,
+      "map": "frozen_lake",
+      "seats": [
+        "deepseek1017-extra2",
+        "sol56-extra2",
+        "deepseek1214-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 21,
+      "seed": 21,
+      "map": "desert_ruins",
+      "seats": [
+        "kimi-extra2",
+        "custom:商汤小浣熊·下",
+        "deepseek1214-extra2",
+        "gemini38-extra2"
+      ]
+    },
+    {
+      "index": 22,
+      "seed": 22,
+      "map": "forest_shrine",
+      "seats": [
+        "kimi-extra2",
+        "doubao-extra2",
+        "custom:商汤小浣熊·下",
+        "gemini38-extra2"
+      ]
+    },
+    {
+      "index": 23,
+      "seed": 23,
+      "map": "volcano_crater",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "sol56-extra2",
+        "deepseek1214-extra2",
+        "step-extra2"
+      ]
+    },
+    {
+      "index": 24,
+      "seed": 24,
+      "map": "harbor_town",
+      "seats": [
+        "fable5-extra2",
+        "custom:商汤小浣熊·下",
+        "minimax-extra2",
+        "qwen-extra2"
+      ]
+    },
+    {
+      "index": 25,
+      "seed": 25,
+      "map": "meadow_village",
+      "seats": [
+        "fable5-extra2",
+        "custom:商汤小浣熊·下",
+        "step-extra2",
+        "sol61-extra2"
+      ]
+    },
+    {
+      "index": 26,
+      "seed": 26,
+      "map": "lake_isles",
+      "seats": [
+        "deepseek1214-extra2",
+        "custom:商汤小浣熊·下",
+        "deepseek1017-extra2",
+        "fable5-extra2"
+      ]
+    },
+    {
+      "index": 27,
+      "seed": 27,
+      "map": "snow_peaks",
+      "seats": [
+        "deepseek1017-extra2",
+        "doubao-extra2",
+        "minimax-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 28,
+      "seed": 28,
+      "map": "frozen_lake",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "qwen-extra2",
+        "deepseek1017-extra2",
+        "doubao-extra2"
+      ]
+    },
+    {
+      "index": 29,
+      "seed": 29,
+      "map": "desert_ruins",
+      "seats": [
+        "deepseek1214-extra2",
+        "custom:商汤小浣熊·下",
+        "deepseek1017-extra2",
+        "glm-extra2"
+      ]
+    },
+    {
+      "index": 30,
+      "seed": 30,
+      "map": "forest_shrine",
+      "seats": [
+        "step-extra2",
+        "sol56-extra2",
+        "custom:商汤小浣熊·下",
+        "glm-extra2"
+      ]
+    },
+    {
+      "index": 31,
+      "seed": 31,
+      "map": "volcano_crater",
+      "seats": [
+        "doubao-extra2",
+        "sol61-extra2",
+        "glm-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 32,
+      "seed": 32,
+      "map": "harbor_town",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "sol61-extra2",
+        "qwen-extra2",
+        "step-extra2"
+      ]
+    },
+    {
+      "index": 33,
+      "seed": 33,
+      "map": "meadow_village",
+      "seats": [
+        "minimax-extra2",
+        "sol56-extra2",
+        "custom:商汤小浣熊·下",
+        "gemini38-extra2"
+      ]
+    },
+    {
+      "index": 34,
+      "seed": 34,
+      "map": "lake_isles",
+      "seats": [
+        "kimi-extra2",
+        "fable5-extra2",
+        "glm-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 35,
+      "seed": 35,
+      "map": "snow_peaks",
+      "seats": [
+        "qwen-extra2",
+        "custom:商汤小浣熊·下",
+        "deepseek1017-extra2",
+        "fable5-extra2"
+      ]
+    },
+    {
+      "index": 36,
+      "seed": 36,
+      "map": "frozen_lake",
+      "seats": [
+        "doubao-extra2",
+        "kimi-extra2",
+        "custom:商汤小浣熊·下",
+        "minimax-extra2"
+      ]
+    },
+    {
+      "index": 37,
+      "seed": 37,
+      "map": "desert_ruins",
+      "seats": [
+        "gemini38-extra2",
+        "doubao-extra2",
+        "custom:商汤小浣熊·下",
+        "sol56-extra2"
+      ]
+    },
+    {
+      "index": 38,
+      "seed": 38,
+      "map": "forest_shrine",
+      "seats": [
+        "sol56-extra2",
+        "custom:商汤小浣熊·下",
+        "deepseek1017-extra2",
+        "minimax-extra2"
+      ]
+    },
+    {
+      "index": 39,
+      "seed": 39,
+      "map": "volcano_crater",
+      "seats": [
+        "kimi-extra2",
+        "custom:商汤小浣熊·下",
+        "glm-extra2",
+        "minimax-extra2"
+      ]
+    },
+    {
+      "index": 40,
+      "seed": 40,
+      "map": "harbor_town",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "minimax-extra2",
+        "sol61-extra2",
+        "kimi-extra2"
+      ]
+    },
+    {
+      "index": 41,
+      "seed": 41,
+      "map": "meadow_village",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "glm-extra2",
+        "deepseek1214-extra2",
+        "gemini38-extra2"
+      ]
+    },
+    {
+      "index": 42,
+      "seed": 42,
+      "map": "lake_isles",
+      "seats": [
+        "fable5-extra2",
+        "doubao-extra2",
+        "gemini38-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 43,
+      "seed": 43,
+      "map": "snow_peaks",
+      "seats": [
+        "sol56-extra2",
+        "gemini38-extra2",
+        "custom:商汤小浣熊·下",
+        "sol61-extra2"
+      ]
+    },
+    {
+      "index": 44,
+      "seed": 44,
+      "map": "frozen_lake",
+      "seats": [
+        "qwen-extra2",
+        "custom:商汤小浣熊·下",
+        "fable5-extra2",
+        "deepseek1214-extra2"
+      ]
+    },
+    {
+      "index": 45,
+      "seed": 45,
+      "map": "desert_ruins",
+      "seats": [
+        "step-extra2",
+        "custom:商汤小浣熊·下",
+        "glm-extra2",
+        "doubao-extra2"
+      ]
+    },
+    {
+      "index": 46,
+      "seed": 46,
+      "map": "forest_shrine",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "minimax-extra2",
+        "glm-extra2",
+        "sol56-extra2"
+      ]
+    },
+    {
+      "index": 47,
+      "seed": 47,
+      "map": "volcano_crater",
+      "seats": [
+        "deepseek1017-extra2",
+        "doubao-extra2",
+        "step-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 48,
+      "seed": 48,
+      "map": "harbor_town",
+      "seats": [
+        "glm-extra2",
+        "sol61-extra2",
+        "sol56-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 49,
+      "seed": 49,
+      "map": "meadow_village",
+      "seats": [
+        "glm-extra2",
+        "step-extra2",
+        "custom:商汤小浣熊·下",
+        "qwen-extra2"
+      ]
+    },
+    {
+      "index": 50,
+      "seed": 50,
+      "map": "lake_isles",
+      "seats": [
+        "doubao-extra2",
+        "custom:商汤小浣熊·下",
+        "qwen-extra2",
+        "fable5-extra2"
+      ]
+    },
+    {
+      "index": 51,
+      "seed": 51,
+      "map": "snow_peaks",
+      "seats": [
+        "gemini38-extra2",
+        "step-extra2",
+        "doubao-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 52,
+      "seed": 52,
+      "map": "frozen_lake",
+      "seats": [
+        "minimax-extra2",
+        "custom:商汤小浣熊·下",
+        "glm-extra2",
+        "sol61-extra2"
+      ]
+    },
+    {
+      "index": 53,
+      "seed": 53,
+      "map": "desert_ruins",
+      "seats": [
+        "step-extra2",
+        "custom:商汤小浣熊·下",
+        "fable5-extra2",
+        "doubao-extra2"
+      ]
+    },
+    {
+      "index": 54,
+      "seed": 54,
+      "map": "forest_shrine",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "step-extra2",
+        "fable5-extra2",
+        "kimi-extra2"
+      ]
+    },
+    {
+      "index": 55,
+      "seed": 55,
+      "map": "volcano_crater",
+      "seats": [
+        "kimi-extra2",
+        "custom:商汤小浣熊·下",
+        "glm-extra2",
+        "sol56-extra2"
+      ]
+    },
+    {
+      "index": 56,
+      "seed": 56,
+      "map": "harbor_town",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "glm-extra2",
+        "sol56-extra2",
+        "deepseek1214-extra2"
+      ]
+    },
+    {
+      "index": 57,
+      "seed": 57,
+      "map": "meadow_village",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "glm-extra2",
+        "fable5-extra2",
+        "deepseek1017-extra2"
+      ]
+    },
+    {
+      "index": 58,
+      "seed": 58,
+      "map": "lake_isles",
+      "seats": [
+        "minimax-extra2",
+        "sol61-extra2",
+        "custom:商汤小浣熊·下",
+        "step-extra2"
+      ]
+    },
+    {
+      "index": 59,
+      "seed": 59,
+      "map": "snow_peaks",
+      "seats": [
+        "sol61-extra2",
+        "kimi-extra2",
+        "custom:商汤小浣熊·下",
+        "deepseek1214-extra2"
+      ]
+    },
+    {
+      "index": 60,
+      "seed": 60,
+      "map": "frozen_lake",
+      "seats": [
+        "gemini38-extra2",
+        "step-extra2",
+        "custom:商汤小浣熊·下",
+        "sol56-extra2"
+      ]
+    },
+    {
+      "index": 61,
+      "seed": 61,
+      "map": "desert_ruins",
+      "seats": [
+        "sol61-extra2",
+        "qwen-extra2",
+        "custom:商汤小浣熊·下",
+        "deepseek1017-extra2"
+      ]
+    },
+    {
+      "index": 62,
+      "seed": 62,
+      "map": "forest_shrine",
+      "seats": [
+        "doubao-extra2",
+        "custom:商汤小浣熊·下",
+        "kimi-extra2",
+        "qwen-extra2"
+      ]
+    },
+    {
+      "index": 63,
+      "seed": 63,
+      "map": "volcano_crater",
+      "seats": [
+        "deepseek1017-extra2",
+        "step-extra2",
+        "custom:商汤小浣熊·下",
+        "gemini38-extra2"
+      ]
+    },
+    {
+      "index": 64,
+      "seed": 64,
+      "map": "harbor_town",
+      "seats": [
+        "sol56-extra2",
+        "custom:商汤小浣熊·下",
+        "fable5-extra2",
+        "sol61-extra2"
+      ]
+    },
+    {
+      "index": 65,
+      "seed": 65,
+      "map": "meadow_village",
+      "seats": [
+        "fable5-extra2",
+        "step-extra2",
+        "sol56-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 66,
+      "seed": 66,
+      "map": "lake_isles",
+      "seats": [
+        "gemini38-extra2",
+        "custom:商汤小浣熊·下",
+        "sol56-extra2",
+        "deepseek1214-extra2"
+      ]
+    },
+    {
+      "index": 67,
+      "seed": 67,
+      "map": "snow_peaks",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "qwen-extra2",
+        "minimax-extra2",
+        "step-extra2"
+      ]
+    },
+    {
+      "index": 68,
+      "seed": 68,
+      "map": "frozen_lake",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "sol56-extra2",
+        "minimax-extra2",
+        "kimi-extra2"
+      ]
+    },
+    {
+      "index": 69,
+      "seed": 69,
+      "map": "desert_ruins",
+      "seats": [
+        "doubao-extra2",
+        "custom:商汤小浣熊·下",
+        "gemini38-extra2",
+        "deepseek1214-extra2"
+      ]
+    },
+    {
+      "index": 70,
+      "seed": 70,
+      "map": "forest_shrine",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "step-extra2",
+        "deepseek1214-extra2",
+        "qwen-extra2"
+      ]
+    },
+    {
+      "index": 71,
+      "seed": 71,
+      "map": "volcano_crater",
+      "seats": [
+        "fable5-extra2",
+        "sol56-extra2",
+        "custom:商汤小浣熊·下",
+        "deepseek1017-extra2"
+      ]
+    },
+    {
+      "index": 72,
+      "seed": 72,
+      "map": "harbor_town",
+      "seats": [
+        "glm-extra2",
+        "step-extra2",
+        "custom:商汤小浣熊·下",
+        "minimax-extra2"
+      ]
+    },
+    {
+      "index": 73,
+      "seed": 73,
+      "map": "meadow_village",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "doubao-extra2",
+        "sol56-extra2",
+        "step-extra2"
+      ]
+    },
+    {
+      "index": 74,
+      "seed": 74,
+      "map": "lake_isles",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "gemini38-extra2",
+        "glm-extra2",
+        "kimi-extra2"
+      ]
+    },
+    {
+      "index": 75,
+      "seed": 75,
+      "map": "snow_peaks",
+      "seats": [
+        "deepseek1017-extra2",
+        "qwen-extra2",
+        "deepseek1214-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 76,
+      "seed": 76,
+      "map": "frozen_lake",
+      "seats": [
+        "fable5-extra2",
+        "kimi-extra2",
+        "sol61-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 77,
+      "seed": 77,
+      "map": "desert_ruins",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "doubao-extra2",
+        "minimax-extra2",
+        "glm-extra2"
+      ]
+    },
+    {
+      "index": 78,
+      "seed": 78,
+      "map": "forest_shrine",
+      "seats": [
+        "step-extra2",
+        "doubao-extra2",
+        "custom:商汤小浣熊·下",
+        "kimi-extra2"
+      ]
+    },
+    {
+      "index": 79,
+      "seed": 79,
+      "map": "volcano_crater",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "deepseek1017-extra2",
+        "step-extra2",
+        "minimax-extra2"
+      ]
+    },
+    {
+      "index": 80,
+      "seed": 80,
+      "map": "harbor_town",
+      "seats": [
+        "qwen-extra2",
+        "deepseek1017-extra2",
+        "custom:商汤小浣熊·下",
+        "minimax-extra2"
+      ]
+    },
+    {
+      "index": 81,
+      "seed": 81,
+      "map": "meadow_village",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "sol56-extra2",
+        "deepseek1214-extra2",
+        "doubao-extra2"
+      ]
+    },
+    {
+      "index": 82,
+      "seed": 82,
+      "map": "lake_isles",
+      "seats": [
+        "glm-extra2",
+        "qwen-extra2",
+        "custom:商汤小浣熊·下",
+        "deepseek1017-extra2"
+      ]
+    },
+    {
+      "index": 83,
+      "seed": 83,
+      "map": "snow_peaks",
+      "seats": [
+        "minimax-extra2",
+        "gemini38-extra2",
+        "step-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 84,
+      "seed": 84,
+      "map": "frozen_lake",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "step-extra2",
+        "kimi-extra2",
+        "qwen-extra2"
+      ]
+    },
+    {
+      "index": 85,
+      "seed": 85,
+      "map": "desert_ruins",
+      "seats": [
+        "sol61-extra2",
+        "deepseek1017-extra2",
+        "custom:商汤小浣熊·下",
+        "step-extra2"
+      ]
+    },
+    {
+      "index": 86,
+      "seed": 86,
+      "map": "forest_shrine",
+      "seats": [
+        "sol56-extra2",
+        "custom:商汤小浣熊·下",
+        "doubao-extra2",
+        "qwen-extra2"
+      ]
+    },
+    {
+      "index": 87,
+      "seed": 87,
+      "map": "volcano_crater",
+      "seats": [
+        "glm-extra2",
+        "fable5-extra2",
+        "doubao-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 88,
+      "seed": 88,
+      "map": "harbor_town",
+      "seats": [
+        "minimax-extra2",
+        "sol61-extra2",
+        "custom:商汤小浣熊·下",
+        "deepseek1017-extra2"
+      ]
+    },
+    {
+      "index": 89,
+      "seed": 89,
+      "map": "meadow_village",
+      "seats": [
+        "sol61-extra2",
+        "deepseek1214-extra2",
+        "sol56-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 90,
+      "seed": 90,
+      "map": "lake_isles",
+      "seats": [
+        "deepseek1017-extra2",
+        "step-extra2",
+        "custom:商汤小浣熊·下",
+        "deepseek1214-extra2"
+      ]
+    },
+    {
+      "index": 91,
+      "seed": 91,
+      "map": "snow_peaks",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "sol61-extra2",
+        "fable5-extra2",
+        "minimax-extra2"
+      ]
+    },
+    {
+      "index": 92,
+      "seed": 92,
+      "map": "frozen_lake",
+      "seats": [
+        "minimax-extra2",
+        "custom:商汤小浣熊·下",
+        "fable5-extra2",
+        "step-extra2"
+      ]
+    },
+    {
+      "index": 93,
+      "seed": 93,
+      "map": "desert_ruins",
+      "seats": [
+        "qwen-extra2",
+        "custom:商汤小浣熊·下",
+        "doubao-extra2",
+        "sol61-extra2"
+      ]
+    },
+    {
+      "index": 94,
+      "seed": 94,
+      "map": "forest_shrine",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "doubao-extra2",
+        "minimax-extra2",
+        "sol61-extra2"
+      ]
+    },
+    {
+      "index": 95,
+      "seed": 95,
+      "map": "volcano_crater",
+      "seats": [
+        "deepseek1214-extra2",
+        "kimi-extra2",
+        "custom:商汤小浣熊·下",
+        "glm-extra2"
+      ]
+    },
+    {
+      "index": 96,
+      "seed": 96,
+      "map": "harbor_town",
+      "seats": [
+        "doubao-extra2",
+        "custom:商汤小浣熊·下",
+        "sol56-extra2",
+        "kimi-extra2"
+      ]
+    },
+    {
+      "index": 97,
+      "seed": 97,
+      "map": "meadow_village",
+      "seats": [
+        "doubao-extra2",
+        "deepseek1214-extra2",
+        "deepseek1017-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 98,
+      "seed": 98,
+      "map": "lake_isles",
+      "seats": [
+        "minimax-extra2",
+        "gemini38-extra2",
+        "doubao-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 99,
+      "seed": 99,
+      "map": "snow_peaks",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "minimax-extra2",
+        "step-extra2",
+        "deepseek1214-extra2"
+      ]
+    },
+    {
+      "index": 100,
+      "seed": 100,
+      "map": "frozen_lake",
+      "seats": [
+        "gemini38-extra2",
+        "custom:商汤小浣熊·下",
+        "step-extra2",
+        "glm-extra2"
+      ]
+    },
+    {
+      "index": 101,
+      "seed": 101,
+      "map": "desert_ruins",
+      "seats": [
+        "deepseek1017-extra2",
+        "fable5-extra2",
+        "custom:商汤小浣熊·下",
+        "sol61-extra2"
+      ]
+    },
+    {
+      "index": 102,
+      "seed": 102,
+      "map": "forest_shrine",
+      "seats": [
+        "deepseek1214-extra2",
+        "doubao-extra2",
+        "custom:商汤小浣熊·下",
+        "sol61-extra2"
+      ]
+    },
+    {
+      "index": 103,
+      "seed": 103,
+      "map": "volcano_crater",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "deepseek1017-extra2",
+        "kimi-extra2",
+        "qwen-extra2"
+      ]
+    },
+    {
+      "index": 104,
+      "seed": 104,
+      "map": "harbor_town",
+      "seats": [
+        "kimi-extra2",
+        "qwen-extra2",
+        "sol56-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 105,
+      "seed": 105,
+      "map": "meadow_village",
+      "seats": [
+        "step-extra2",
+        "fable5-extra2",
+        "gemini38-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 106,
+      "seed": 106,
+      "map": "lake_isles",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "gemini38-extra2",
+        "step-extra2",
+        "kimi-extra2"
+      ]
+    },
+    {
+      "index": 107,
+      "seed": 107,
+      "map": "snow_peaks",
+      "seats": [
+        "doubao-extra2",
+        "deepseek1214-extra2",
+        "qwen-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 108,
+      "seed": 108,
+      "map": "frozen_lake",
+      "seats": [
+        "sol56-extra2",
+        "kimi-extra2",
+        "sol61-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 109,
+      "seed": 109,
+      "map": "desert_ruins",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "deepseek1214-extra2",
+        "sol61-extra2",
+        "step-extra2"
+      ]
+    },
+    {
+      "index": 110,
+      "seed": 110,
+      "map": "forest_shrine",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "minimax-extra2",
+        "fable5-extra2",
+        "deepseek1214-extra2"
+      ]
+    },
+    {
+      "index": 111,
+      "seed": 111,
+      "map": "volcano_crater",
+      "seats": [
+        "sol61-extra2",
+        "deepseek1214-extra2",
+        "custom:商汤小浣熊·下",
+        "deepseek1017-extra2"
+      ]
+    },
+    {
+      "index": 112,
+      "seed": 112,
+      "map": "harbor_town",
+      "seats": [
+        "minimax-extra2",
+        "doubao-extra2",
+        "custom:商汤小浣熊·下",
+        "fable5-extra2"
+      ]
+    },
+    {
+      "index": 113,
+      "seed": 113,
+      "map": "meadow_village",
+      "seats": [
+        "doubao-extra2",
+        "custom:商汤小浣熊·下",
+        "minimax-extra2",
+        "deepseek1214-extra2"
+      ]
+    },
+    {
+      "index": 114,
+      "seed": 114,
+      "map": "lake_isles",
+      "seats": [
+        "doubao-extra2",
+        "custom:商汤小浣熊·下",
+        "fable5-extra2",
+        "sol61-extra2"
+      ]
+    },
+    {
+      "index": 115,
+      "seed": 115,
+      "map": "snow_peaks",
+      "seats": [
+        "sol56-extra2",
+        "custom:商汤小浣熊·下",
+        "fable5-extra2",
+        "minimax-extra2"
+      ]
+    },
+    {
+      "index": 116,
+      "seed": 116,
+      "map": "frozen_lake",
+      "seats": [
+        "qwen-extra2",
+        "gemini38-extra2",
+        "sol56-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 117,
+      "seed": 117,
+      "map": "desert_ruins",
+      "seats": [
+        "gemini38-extra2",
+        "fable5-extra2",
+        "minimax-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 118,
+      "seed": 118,
+      "map": "forest_shrine",
+      "seats": [
+        "glm-extra2",
+        "custom:商汤小浣熊·下",
+        "doubao-extra2",
+        "deepseek1017-extra2"
+      ]
+    },
+    {
+      "index": 119,
+      "seed": 119,
+      "map": "volcano_crater",
+      "seats": [
+        "step-extra2",
+        "sol56-extra2",
+        "custom:商汤小浣熊·下",
+        "minimax-extra2"
+      ]
+    },
+    {
+      "index": 120,
+      "seed": 120,
+      "map": "harbor_town",
+      "seats": [
+        "deepseek1017-extra2",
+        "doubao-extra2",
+        "custom:商汤小浣熊·下",
+        "fable5-extra2"
+      ]
+    },
+    {
+      "index": 121,
+      "seed": 121,
+      "map": "meadow_village",
+      "seats": [
+        "kimi-extra2",
+        "sol56-extra2",
+        "custom:商汤小浣熊·下",
+        "deepseek1214-extra2"
+      ]
+    },
+    {
+      "index": 122,
+      "seed": 122,
+      "map": "lake_isles",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "deepseek1017-extra2",
+        "qwen-extra2",
+        "gemini38-extra2"
+      ]
+    },
+    {
+      "index": 123,
+      "seed": 123,
+      "map": "snow_peaks",
+      "seats": [
+        "minimax-extra2",
+        "custom:商汤小浣熊·下",
+        "kimi-extra2",
+        "deepseek1214-extra2"
+      ]
+    },
+    {
+      "index": 124,
+      "seed": 124,
+      "map": "frozen_lake",
+      "seats": [
+        "gemini38-extra2",
+        "custom:商汤小浣熊·下",
+        "fable5-extra2",
+        "sol61-extra2"
+      ]
+    },
+    {
+      "index": 125,
+      "seed": 125,
+      "map": "desert_ruins",
+      "seats": [
+        "deepseek1017-extra2",
+        "doubao-extra2",
+        "sol61-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 126,
+      "seed": 126,
+      "map": "forest_shrine",
+      "seats": [
+        "fable5-extra2",
+        "custom:商汤小浣熊·下",
+        "qwen-extra2",
+        "kimi-extra2"
+      ]
+    },
+    {
+      "index": 127,
+      "seed": 127,
+      "map": "volcano_crater",
+      "seats": [
+        "sol56-extra2",
+        "deepseek1017-extra2",
+        "custom:商汤小浣熊·下",
+        "sol61-extra2"
+      ]
+    },
+    {
+      "index": 128,
+      "seed": 128,
+      "map": "harbor_town",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "glm-extra2",
+        "gemini38-extra2",
+        "sol56-extra2"
+      ]
+    },
+    {
+      "index": 129,
+      "seed": 129,
+      "map": "meadow_village",
+      "seats": [
+        "doubao-extra2",
+        "sol61-extra2",
+        "step-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 130,
+      "seed": 130,
+      "map": "lake_isles",
+      "seats": [
+        "qwen-extra2",
+        "gemini38-extra2",
+        "custom:商汤小浣熊·下",
+        "doubao-extra2"
+      ]
+    },
+    {
+      "index": 131,
+      "seed": 131,
+      "map": "snow_peaks",
+      "seats": [
+        "glm-extra2",
+        "step-extra2",
+        "sol61-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 132,
+      "seed": 132,
+      "map": "frozen_lake",
+      "seats": [
+        "kimi-extra2",
+        "fable5-extra2",
+        "custom:商汤小浣熊·下",
+        "doubao-extra2"
+      ]
+    },
+    {
+      "index": 133,
+      "seed": 133,
+      "map": "desert_ruins",
+      "seats": [
+        "deepseek1017-extra2",
+        "minimax-extra2",
+        "deepseek1214-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 134,
+      "seed": 134,
+      "map": "forest_shrine",
+      "seats": [
+        "doubao-extra2",
+        "glm-extra2",
+        "custom:商汤小浣熊·下",
+        "deepseek1214-extra2"
+      ]
+    },
+    {
+      "index": 135,
+      "seed": 135,
+      "map": "volcano_crater",
+      "seats": [
+        "sol56-extra2",
+        "step-extra2",
+        "kimi-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 136,
+      "seed": 136,
+      "map": "harbor_town",
+      "seats": [
+        "deepseek1017-extra2",
+        "sol56-extra2",
+        "gemini38-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 137,
+      "seed": 137,
+      "map": "meadow_village",
+      "seats": [
+        "kimi-extra2",
+        "glm-extra2",
+        "doubao-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 138,
+      "seed": 138,
+      "map": "lake_isles",
+      "seats": [
+        "step-extra2",
+        "gemini38-extra2",
+        "custom:商汤小浣熊·下",
+        "deepseek1214-extra2"
+      ]
+    },
+    {
+      "index": 139,
+      "seed": 139,
+      "map": "snow_peaks",
+      "seats": [
+        "minimax-extra2",
+        "sol56-extra2",
+        "qwen-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 140,
+      "seed": 140,
+      "map": "frozen_lake",
+      "seats": [
+        "deepseek1214-extra2",
+        "fable5-extra2",
+        "kimi-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 141,
+      "seed": 141,
+      "map": "desert_ruins",
+      "seats": [
+        "qwen-extra2",
+        "custom:商汤小浣熊·下",
+        "sol61-extra2",
+        "fable5-extra2"
+      ]
+    },
+    {
+      "index": 142,
+      "seed": 142,
+      "map": "forest_shrine",
+      "seats": [
+        "sol56-extra2",
+        "custom:商汤小浣熊·下",
+        "step-extra2",
+        "sol61-extra2"
+      ]
+    },
+    {
+      "index": 143,
+      "seed": 143,
+      "map": "volcano_crater",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "deepseek1214-extra2",
+        "minimax-extra2",
+        "sol61-extra2"
+      ]
+    },
+    {
+      "index": 144,
+      "seed": 144,
+      "map": "harbor_town",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "glm-extra2",
+        "minimax-extra2",
+        "qwen-extra2"
+      ]
+    },
+    {
+      "index": 145,
+      "seed": 145,
+      "map": "meadow_village",
+      "seats": [
+        "glm-extra2",
+        "fable5-extra2",
+        "deepseek1214-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 146,
+      "seed": 146,
+      "map": "lake_isles",
+      "seats": [
+        "step-extra2",
+        "glm-extra2",
+        "custom:商汤小浣熊·下",
+        "kimi-extra2"
+      ]
+    },
+    {
+      "index": 147,
+      "seed": 147,
+      "map": "snow_peaks",
+      "seats": [
+        "deepseek1214-extra2",
+        "fable5-extra2",
+        "sol56-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 148,
+      "seed": 148,
+      "map": "frozen_lake",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "minimax-extra2",
+        "gemini38-extra2",
+        "glm-extra2"
+      ]
+    },
+    {
+      "index": 149,
+      "seed": 149,
+      "map": "desert_ruins",
+      "seats": [
+        "qwen-extra2",
+        "kimi-extra2",
+        "custom:商汤小浣熊·下",
+        "minimax-extra2"
+      ]
+    },
+    {
+      "index": 150,
+      "seed": 150,
+      "map": "forest_shrine",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "doubao-extra2",
+        "qwen-extra2",
+        "glm-extra2"
+      ]
+    },
+    {
+      "index": 151,
+      "seed": 151,
+      "map": "volcano_crater",
+      "seats": [
+        "step-extra2",
+        "custom:商汤小浣熊·下",
+        "minimax-extra2",
+        "kimi-extra2"
+      ]
+    },
+    {
+      "index": 152,
+      "seed": 152,
+      "map": "harbor_town",
+      "seats": [
+        "fable5-extra2",
+        "deepseek1017-extra2",
+        "custom:商汤小浣熊·下",
+        "gemini38-extra2"
+      ]
+    },
+    {
+      "index": 153,
+      "seed": 153,
+      "map": "meadow_village",
+      "seats": [
+        "deepseek1214-extra2",
+        "gemini38-extra2",
+        "custom:商汤小浣熊·下",
+        "fable5-extra2"
+      ]
+    },
+    {
+      "index": 154,
+      "seed": 154,
+      "map": "lake_isles",
+      "seats": [
+        "qwen-extra2",
+        "sol56-extra2",
+        "sol61-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 155,
+      "seed": 155,
+      "map": "snow_peaks",
+      "seats": [
+        "glm-extra2",
+        "sol61-extra2",
+        "custom:商汤小浣熊·下",
+        "qwen-extra2"
+      ]
+    },
+    {
+      "index": 156,
+      "seed": 156,
+      "map": "frozen_lake",
+      "seats": [
+        "qwen-extra2",
+        "gemini38-extra2",
+        "custom:商汤小浣熊·下",
+        "deepseek1214-extra2"
+      ]
+    },
+    {
+      "index": 157,
+      "seed": 157,
+      "map": "desert_ruins",
+      "seats": [
+        "glm-extra2",
+        "qwen-extra2",
+        "deepseek1214-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 158,
+      "seed": 158,
+      "map": "forest_shrine",
+      "seats": [
+        "fable5-extra2",
+        "qwen-extra2",
+        "custom:商汤小浣熊·下",
+        "step-extra2"
+      ]
+    },
+    {
+      "index": 159,
+      "seed": 159,
+      "map": "volcano_crater",
+      "seats": [
+        "kimi-extra2",
+        "qwen-extra2",
+        "custom:商汤小浣熊·下",
+        "sol61-extra2"
+      ]
+    },
+    {
+      "index": 160,
+      "seed": 160,
+      "map": "harbor_town",
+      "seats": [
+        "gemini38-extra2",
+        "fable5-extra2",
+        "custom:商汤小浣熊·下",
+        "kimi-extra2"
+      ]
+    },
+    {
+      "index": 161,
+      "seed": 161,
+      "map": "meadow_village",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "qwen-extra2",
+        "deepseek1214-extra2",
+        "sol56-extra2"
+      ]
+    },
+    {
+      "index": 162,
+      "seed": 162,
+      "map": "lake_isles",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "sol56-extra2",
+        "minimax-extra2",
+        "deepseek1214-extra2"
+      ]
+    },
+    {
+      "index": 163,
+      "seed": 163,
+      "map": "snow_peaks",
+      "seats": [
+        "gemini38-extra2",
+        "custom:商汤小浣熊·下",
+        "minimax-extra2",
+        "sol61-extra2"
+      ]
+    },
+    {
+      "index": 164,
+      "seed": 164,
+      "map": "frozen_lake",
+      "seats": [
+        "glm-extra2",
+        "custom:商汤小浣熊·下",
+        "deepseek1214-extra2",
+        "minimax-extra2"
+      ]
+    },
+    {
+      "index": 165,
+      "seed": 165,
+      "map": "desert_ruins",
+      "seats": [
+        "deepseek1017-extra2",
+        "custom:商汤小浣熊·下",
+        "qwen-extra2",
+        "step-extra2"
+      ]
+    },
+    {
+      "index": 166,
+      "seed": 166,
+      "map": "forest_shrine",
+      "seats": [
+        "gemini38-extra2",
+        "fable5-extra2",
+        "qwen-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 167,
+      "seed": 167,
+      "map": "volcano_crater",
+      "seats": [
+        "kimi-extra2",
+        "custom:商汤小浣熊·下",
+        "glm-extra2",
+        "deepseek1017-extra2"
+      ]
+    },
+    {
+      "index": 168,
+      "seed": 168,
+      "map": "harbor_town",
+      "seats": [
+        "gemini38-extra2",
+        "custom:商汤小浣熊·下",
+        "step-extra2",
+        "sol61-extra2"
+      ]
+    },
+    {
+      "index": 169,
+      "seed": 169,
+      "map": "meadow_village",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "qwen-extra2",
+        "gemini38-extra2",
+        "step-extra2"
+      ]
+    },
+    {
+      "index": 170,
+      "seed": 170,
+      "map": "lake_isles",
+      "seats": [
+        "step-extra2",
+        "custom:商汤小浣熊·下",
+        "fable5-extra2",
+        "deepseek1214-extra2"
+      ]
+    },
+    {
+      "index": 171,
+      "seed": 171,
+      "map": "snow_peaks",
+      "seats": [
+        "fable5-extra2",
+        "qwen-extra2",
+        "custom:商汤小浣熊·下",
+        "glm-extra2"
+      ]
+    },
+    {
+      "index": 172,
+      "seed": 172,
+      "map": "frozen_lake",
+      "seats": [
+        "gemini38-extra2",
+        "deepseek1214-extra2",
+        "minimax-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 173,
+      "seed": 173,
+      "map": "desert_ruins",
+      "seats": [
+        "kimi-extra2",
+        "deepseek1214-extra2",
+        "custom:商汤小浣熊·下",
+        "qwen-extra2"
+      ]
+    },
+    {
+      "index": 174,
+      "seed": 174,
+      "map": "forest_shrine",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "glm-extra2",
+        "doubao-extra2",
+        "gemini38-extra2"
+      ]
+    },
+    {
+      "index": 175,
+      "seed": 175,
+      "map": "volcano_crater",
+      "seats": [
+        "fable5-extra2",
+        "glm-extra2",
+        "gemini38-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 176,
+      "seed": 176,
+      "map": "harbor_town",
+      "seats": [
+        "glm-extra2",
+        "deepseek1214-extra2",
+        "custom:商汤小浣熊·下",
+        "sol61-extra2"
+      ]
+    },
+    {
+      "index": 177,
+      "seed": 177,
+      "map": "meadow_village",
+      "seats": [
+        "step-extra2",
+        "custom:商汤小浣熊·下",
+        "kimi-extra2",
+        "deepseek1017-extra2"
+      ]
+    },
+    {
+      "index": 178,
+      "seed": 178,
+      "map": "lake_isles",
+      "seats": [
+        "deepseek1017-extra2",
+        "gemini38-extra2",
+        "custom:商汤小浣熊·下",
+        "glm-extra2"
+      ]
+    },
+    {
+      "index": 179,
+      "seed": 179,
+      "map": "snow_peaks",
+      "seats": [
+        "fable5-extra2",
+        "minimax-extra2",
+        "custom:商汤小浣熊·下",
+        "glm-extra2"
+      ]
+    },
+    {
+      "index": 180,
+      "seed": 180,
+      "map": "frozen_lake",
+      "seats": [
+        "qwen-extra2",
+        "kimi-extra2",
+        "gemini38-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 181,
+      "seed": 181,
+      "map": "desert_ruins",
+      "seats": [
+        "step-extra2",
+        "sol61-extra2",
+        "custom:商汤小浣熊·下",
+        "kimi-extra2"
+      ]
+    },
+    {
+      "index": 182,
+      "seed": 182,
+      "map": "forest_shrine",
+      "seats": [
+        "gemini38-extra2",
+        "fable5-extra2",
+        "sol56-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 183,
+      "seed": 183,
+      "map": "volcano_crater",
+      "seats": [
+        "minimax-extra2",
+        "custom:商汤小浣熊·下",
+        "gemini38-extra2",
+        "qwen-extra2"
+      ]
+    },
+    {
+      "index": 184,
+      "seed": 184,
+      "map": "harbor_town",
+      "seats": [
+        "doubao-extra2",
+        "deepseek1214-extra2",
+        "custom:商汤小浣熊·下",
+        "step-extra2"
+      ]
+    },
+    {
+      "index": 185,
+      "seed": 185,
+      "map": "meadow_village",
+      "seats": [
+        "fable5-extra2",
+        "kimi-extra2",
+        "custom:商汤小浣熊·下",
+        "sol56-extra2"
+      ]
+    },
+    {
+      "index": 186,
+      "seed": 186,
+      "map": "lake_isles",
+      "seats": [
+        "sol56-extra2",
+        "qwen-extra2",
+        "fable5-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 187,
+      "seed": 187,
+      "map": "snow_peaks",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "doubao-extra2",
+        "kimi-extra2",
+        "sol61-extra2"
+      ]
+    },
+    {
+      "index": 188,
+      "seed": 188,
+      "map": "frozen_lake",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "fable5-extra2",
+        "kimi-extra2",
+        "deepseek1017-extra2"
+      ]
+    },
+    {
+      "index": 189,
+      "seed": 189,
+      "map": "desert_ruins",
+      "seats": [
+        "sol61-extra2",
+        "minimax-extra2",
+        "custom:商汤小浣熊·下",
+        "sol56-extra2"
+      ]
+    },
+    {
+      "index": 190,
+      "seed": 190,
+      "map": "forest_shrine",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "minimax-extra2",
+        "doubao-extra2",
+        "step-extra2"
+      ]
+    },
+    {
+      "index": 191,
+      "seed": 191,
+      "map": "volcano_crater",
+      "seats": [
+        "step-extra2",
+        "fable5-extra2",
+        "glm-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 192,
+      "seed": 192,
+      "map": "harbor_town",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "sol61-extra2",
+        "deepseek1214-extra2",
+        "gemini38-extra2"
+      ]
+    },
+    {
+      "index": 193,
+      "seed": 193,
+      "map": "meadow_village",
+      "seats": [
+        "minimax-extra2",
+        "kimi-extra2",
+        "custom:商汤小浣熊·下",
+        "fable5-extra2"
+      ]
+    },
+    {
+      "index": 194,
+      "seed": 194,
+      "map": "lake_isles",
+      "seats": [
+        "sol61-extra2",
+        "custom:商汤小浣熊·下",
+        "glm-extra2",
+        "gemini38-extra2"
+      ]
+    },
+    {
+      "index": 195,
+      "seed": 195,
+      "map": "snow_peaks",
+      "seats": [
+        "sol61-extra2",
+        "custom:商汤小浣熊·下",
+        "qwen-extra2",
+        "gemini38-extra2"
+      ]
+    },
+    {
+      "index": 196,
+      "seed": 196,
+      "map": "frozen_lake",
+      "seats": [
+        "glm-extra2",
+        "custom:商汤小浣熊·下",
+        "sol56-extra2",
+        "fable5-extra2"
+      ]
+    },
+    {
+      "index": 197,
+      "seed": 197,
+      "map": "desert_ruins",
+      "seats": [
+        "deepseek1017-extra2",
+        "custom:商汤小浣熊·下",
+        "sol61-extra2",
+        "kimi-extra2"
+      ]
+    },
+    {
+      "index": 198,
+      "seed": 198,
+      "map": "forest_shrine",
+      "seats": [
+        "qwen-extra2",
+        "custom:商汤小浣熊·下",
+        "sol61-extra2",
+        "deepseek1214-extra2"
+      ]
+    },
+    {
+      "index": 199,
+      "seed": 199,
+      "map": "volcano_crater",
+      "seats": [
+        "minimax-extra2",
+        "doubao-extra2",
+        "qwen-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 200,
+      "seed": 200,
+      "map": "harbor_town",
+      "seats": [
+        "gemini38-extra2",
+        "glm-extra2",
+        "custom:商汤小浣熊·下",
+        "qwen-extra2"
+      ]
+    },
+    {
+      "index": 201,
+      "seed": 201,
+      "map": "meadow_village",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "sol61-extra2",
+        "fable5-extra2",
+        "deepseek1214-extra2"
+      ]
+    },
+    {
+      "index": 202,
+      "seed": 202,
+      "map": "lake_isles",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "sol56-extra2",
+        "fable5-extra2",
+        "doubao-extra2"
+      ]
+    },
+    {
+      "index": 203,
+      "seed": 203,
+      "map": "snow_peaks",
+      "seats": [
+        "glm-extra2",
+        "step-extra2",
+        "custom:商汤小浣熊·下",
+        "deepseek1214-extra2"
+      ]
+    },
+    {
+      "index": 204,
+      "seed": 204,
+      "map": "frozen_lake",
+      "seats": [
+        "sol56-extra2",
+        "custom:商汤小浣熊·下",
+        "doubao-extra2",
+        "minimax-extra2"
+      ]
+    },
+    {
+      "index": 205,
+      "seed": 205,
+      "map": "desert_ruins",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "doubao-extra2",
+        "sol61-extra2",
+        "sol56-extra2"
+      ]
+    },
+    {
+      "index": 206,
+      "seed": 206,
+      "map": "forest_shrine",
+      "seats": [
+        "doubao-extra2",
+        "custom:商汤小浣熊·下",
+        "qwen-extra2",
+        "step-extra2"
+      ]
+    },
+    {
+      "index": 207,
+      "seed": 207,
+      "map": "volcano_crater",
+      "seats": [
+        "doubao-extra2",
+        "deepseek1214-extra2",
+        "custom:商汤小浣熊·下",
+        "fable5-extra2"
+      ]
+    },
+    {
+      "index": 208,
+      "seed": 208,
+      "map": "harbor_town",
+      "seats": [
+        "kimi-extra2",
+        "gemini38-extra2",
+        "custom:商汤小浣熊·下",
+        "deepseek1017-extra2"
+      ]
+    },
+    {
+      "index": 209,
+      "seed": 209,
+      "map": "meadow_village",
+      "seats": [
+        "deepseek1017-extra2",
+        "custom:商汤小浣熊·下",
+        "sol61-extra2",
+        "glm-extra2"
+      ]
+    },
+    {
+      "index": 210,
+      "seed": 210,
+      "map": "lake_isles",
+      "seats": [
+        "glm-extra2",
+        "deepseek1017-extra2",
+        "step-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 211,
+      "seed": 211,
+      "map": "snow_peaks",
+      "seats": [
+        "doubao-extra2",
+        "custom:商汤小浣熊·下",
+        "kimi-extra2",
+        "deepseek1017-extra2"
+      ]
+    },
+    {
+      "index": 212,
+      "seed": 212,
+      "map": "frozen_lake",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "glm-extra2",
+        "kimi-extra2",
+        "qwen-extra2"
+      ]
+    },
+    {
+      "index": 213,
+      "seed": 213,
+      "map": "desert_ruins",
+      "seats": [
+        "gemini38-extra2",
+        "sol56-extra2",
+        "kimi-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 214,
+      "seed": 214,
+      "map": "forest_shrine",
+      "seats": [
+        "fable5-extra2",
+        "minimax-extra2",
+        "deepseek1017-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 215,
+      "seed": 215,
+      "map": "volcano_crater",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "glm-extra2",
+        "doubao-extra2",
+        "sol56-extra2"
+      ]
+    },
+    {
+      "index": 216,
+      "seed": 216,
+      "map": "harbor_town",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "deepseek1214-extra2",
+        "kimi-extra2",
+        "deepseek1017-extra2"
+      ]
+    },
+    {
+      "index": 217,
+      "seed": 217,
+      "map": "meadow_village",
+      "seats": [
+        "deepseek1214-extra2",
+        "custom:商汤小浣熊·下",
+        "kimi-extra2",
+        "step-extra2"
+      ]
+    },
+    {
+      "index": 218,
+      "seed": 218,
+      "map": "lake_isles",
+      "seats": [
+        "deepseek1214-extra2",
+        "doubao-extra2",
+        "kimi-extra2",
+        "custom:商汤小浣熊·下"
+      ]
+    },
+    {
+      "index": 219,
+      "seed": 219,
+      "map": "snow_peaks",
+      "seats": [
+        "deepseek1017-extra2",
+        "minimax-extra2",
+        "custom:商汤小浣熊·下",
+        "kimi-extra2"
+      ]
+    },
+    {
+      "index": 220,
+      "seed": 220,
+      "map": "frozen_lake",
+      "seats": [
+        "custom:商汤小浣熊·下",
+        "sol56-extra2",
+        "deepseek1017-extra2",
+        "step-extra2"
+      ]
+    }
+  ]
+}
