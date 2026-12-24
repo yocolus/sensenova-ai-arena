@@ -193,7 +193,7 @@ https://github.com/chen-006/meow-ai-arena （MIT License）
 ```
 
 ## 4. 置顶评论建议
-> 为保证严谨，我们最初跑 416 局单挑赢过 Kimi 后又在 GitHub Actions 开了 `--full` 跑满 **1,664 局**（每位对手 96 局单挑 + 96 局混战），结果既看到了单挑回归 42-54 的真实均值，也意外发现 298 行在**四人混战里飙到了 -59.0 冲进全榜前十**！完整源码和报告都在 `github.com/yocolus/sensenova-ai-arena`，下一期直接上纯 Python 的第 14 集《电梯埋雷》第二阶段找雷！
+> 为保证严谨，我们最初跑 416 局单挑赢过 Kimi 后又在 GitHub Actions 开了 `--full` 跑满 **1,664 局**（每位对手 96 局单挑 + 96 局混战），结果既看到了单挑回归 42-54 的真实均值，也意外发现 298 行在**四人混战里飙到了 -59.0 冲进全榜前十**！完整源码和报告都在 `github.com/yocolus/sensenova-ai-arena`，欢迎来仓库复现或期待下一期！
 """
 
 

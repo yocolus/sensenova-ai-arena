@@ -12,7 +12,8 @@
 - **第 11 集 · 第 2 期（[B 站正片 `BV1a9U9z1EUM`](https://www.bilibili.com/video/BV1a9U9z1EUM/)）**：Windows `--full` 1,664 局（`-105.9`，第 12/14 名 · 298 行全榜最短 · 1.02 ms 零超时 · 四人混战 `-59.0` 冲进全榜前十，正赢 Hydrogen / DeepSeek / Kimi）
 - **第 10 集 · 第 3 期（[B 站正片 `BV1hcShz2EZx`](https://www.bilibili.com/video/BV1hcShz2EZx/) · Windows 官方 `war.exe` 终验）**：正赛 545 场（总分 `31.1`，参照第 9/10 · **对抗 `48.0` 第 5 / 1v1 `65.3` 季军横扫五家国产、单步最高 `0.28 ms` 零超时**）+ 试跑彩蛋（12 行空壳自走棋 `32.8` / 坏表 L4 雪球 `330` 过关 `96.0` 分），正片 `EP10《纸上谈兵 · 十号插班生》`（57 句 / `7 分 23.9 秒`）已归档于 [`video_ep10/`](video_ep10/README.md)。
 - **第 8 集 + 第 13 集合并篇 · 预计第 4 期（策划中）**：串联 EP08 手写踢球（480 局个人榜 BT `-223.4` · 参照第 6/13）与 EP13《训练 AI 踢足球》双轨实测（22,000 局 14 席联合总榜：手写对照 `+49` 第 11 vs TPU 训练 `-51` 第 13），档案已归档于 [`submissions/soccer/`](submissions/soccer/) 与 [`submissions/soccer-train/`](submissions/soccer-train/)。
-- **第 15 集 · 后续规划**：《武林大会》已完成初版 + 二刷及 23 人联合总榜拟合（113,172 局：二刷 `-67.7` 第 16 / 初版 `-123.3` 第 17，直接内战 `42-0-18` 胜 Kimi K3.2 Flash，归档于 [`submissions/fight/`](submissions/fight/)）；另有《AI 链球大战》后续规划。
+- **后续规划 · 第 15 集《武林大会》**：已完成初版 + 二刷及 23 人联合总榜拟合（113,172 局：二刷 `-67.7` 第 16 / 初版 `-123.3` 第 17，直接内战 `42-0-18` 胜 Kimi K3.2 Flash），档案见 [`submissions/fight/`](submissions/fight/)。
+- **后续规划 · 《AI 链球大战》**：参考 `@硅鸦` 正片（`BV1uAyuzME81`）与番外（`BV12xmmz2Ejq`），基于 `SiliconRaven/ai-arena`（`games/ai-chain`）同口径实测。
 
 > 详细规范见 [`docs/PROJECT_SPEC.md`](docs/PROJECT_SPEC.md)。
 
@@ -67,6 +68,7 @@
 | **第 11 集** | 《回旋镖大作战》 | 61 分 00 秒 · 限时免费 | 个人实力值 **-105.9**（一对一 **-152.8** · 四人局 **-59.0**） | **第 12 / 14 名**（混战第 10） | 上集被时间表吓出后遗症，这集手搓了 `clock.json`，48 分钟定稿、最后 12 分钟狂刷加测卡点凑满 60 分钟。298 行代码 1,664 局零超时，单步最高 1.02 ms；四人混战冲进前十正赢 Hydrogen/DeepSeek/Kimi，稳压 MiMo 与豆包。 |
 | **第 8 + 13 集**（预计第 4 期） | 《训练 AI 踢足球》合并篇 | EP08 + EP13 双轨实测 | EP08 BT **-223.4**；EP13 手写 **+49** / TPU **-51** | EP08 参照第 **6/13**；EP13 联合榜 **第 11** & **第 13/14** | EP08 480 局 `0.351 ms` 零超时压过 DeepSeek/Haiku/豆包；EP13 22,000 局联合榜手写对照（+49）反在内战中 `80-7-1` 血洗自家 TPU 训练组（-51，TPU 组 `0.336 ms` 零故障）。 |
 | **第 15 集**（后续规划） | 《武林大会》 | 初版 + 二刷实测 | 二刷 **-67.7**（1v1 `-21.4` / 混战 `-114.0`）；初版 **-123.3** | **第 16 / 23** & **第 17 / 23** 名 | 113,172 局 23 人联合总榜；二刷「无影客」直接内战 `42-0-18`（**70.0%**）击败 Kimi K3.2 Flash，远超 Mistral 5 Flash（`-280.3`）。 |
+| **链球专题**（后续规划） | 《AI 链球大战》 | 待实测 | 参考 `@硅鸦` 正片 / 番外口径 | 规划中 | 计划基于 `SiliconRaven/ai-arena`（`games/ai-chain`）补全 SenseNova 同口径实测与独立成片。 |
 
 ### 第 9 集《造桥大赛》亮点（Linux 官方内核实测）
 
@@ -108,7 +110,7 @@
 | `art/guest_expressions/` | 同步自原仓 MIT 与社区规范归档的 12 位客串 AI 娘透明差分表情与头像池（含合规署名说明） |
 | `submissions/bridge/`、`battle/`、`boomerang/`、`fight/`、`soccer/` & `soccer-train/` | 造桥、纸上谈兵、回旋镖、武林大会、2v2 足球及训练足球等各期参赛源码、思考档案与同口径联合榜评测结果 |
 | `analysis/ep09/`、`ep10/` & `ep11/` | 各集深度代码剖析、对阵矩阵与统计 CSV/JSON 数据报告 |
-| `video_ep09/`、`video_ep10/` & `video_ep11/` | 三集独立正片代码化流水线（`README.md`、`PUBLISH_GUIDE.md`、`01`–`04` 脚本与 `03_tts_lines.json`） |
+| `video_ep09/`、`video_ep10/`、`video_ep11/` & `video_ep08_ep13/` | 三期已投稿正片与第 4 期合并篇代码化流水线（`README.md`、`PUBLISH_GUIDE.md`、`01`–`04` 脚本与 `03_tts_lines.json`） |
 | `scripts/media/` | 共用媒体工具库（Mixkit 跨集缓存、1080p 卡片与动效渲染、EP14 级 TTS/混音、封面与发布文案生成） |
 | `bridge/`、`battle/` & `boomerang/` | 官方物理内核、裁判源码/工具、地图与全部原赛选手作品（`battle/` 已精简去回放与大体积逐局日志） |
 | `.github/workflows/` | GitHub Actions 自动评测工作流（Linux 造桥 + Windows 纸上谈兵 + Windows 回旋镖 416 / 1,664 局） |

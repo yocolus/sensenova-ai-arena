@@ -1,1315 +1,1640 @@
 #!/usr/bin/env python3
-"""第 9 集《造桥大赛》1080p 30fps Playwright HTML/CSS/JS 动效引擎。
-
-将 EP09 全部 21 组 [动效数据] / [终端实录] / [华丽登场PV] 场景渲染为确定性、零掉帧的
-1920×1080 30fps MP4（输出至 video_ep09/cards_rendered/<card_id>.mp4），供粗剪合成器直接叠加。
+"""EP09 V5.2 视频美学全面升级动效渲染器：
+核心美学原则：
+1. 彻底告别「正中间一个暗色方块写字」：18 张动效各自采用独立版式（斜切光带、无框全身杂志封面、全幅预算曲线、侧滑终端、全幅双轨 90 分钟时间轴、蓝图线框+手写纸条、倾斜便签、全幅对角分屏海报、大字报数据、水平时间脉搏、暖色夕阳海湾全身立绘收尾）。
+2. 真 3D 实时动态底片：凡在关卡间隙出现的转场/时间轴/纸条/终端/收尾，均通过透明 PNG 管线直接叠加在当前对应关卡的真实运动 3D 视频之上（严禁剧透后关画面）。
+3. 极简文字纪律：零多余小字解释、零括号与中点堆砌，只留观众一眼能读懂的核心数字与视觉对比。
+4. 结尾右侧放置原版 SenseNova 全身透明立绘（SenseNova.png）无框站立于暖色夕阳海湾远景。
 """
 from __future__ import annotations
 
-import argparse
 import base64
+import io
 import json
-import mimetypes
-import os
 import subprocess
 import sys
-import time
 from pathlib import Path
-from urllib.parse import unquote, urlparse
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 OUT_DIR = ROOT / "video_ep09" / "cards_rendered"
-ORIGIN = "http://motion.local"
+CARDS_RAW = ROOT / "video_ep09" / "cards_raw"
+RENDERS_DIR = ROOT / "video_ep09" / "renders"
 
-# Map character names to local avatar files
-AVATAR_MAP = {
-    "Sol": "art/guest_expressions/Sol/头像_圆.png",
-    "Opus": "art/guest_expressions/Opus/头像.png",
-    "Astra": "art/guest_expressions/Astra/头像_圆.png",
-    "Gemini": "art/guest_expressions/Gemini/头像.png",
-    "Grok": "art/guest_expressions/Grok/头像.png",
-    "Kimi": "art/guest_expressions/Kimi/头像.png",
-    "混元": "art/guest_expressions/混元/头像_圆.png",
-    "豆包": "art/guest_expressions/豆包/常态.png",
-    "DeepSeek": "art/guest_expressions/DeepSeek/头像.png",
-    "Qwen": "art/guest_expressions/Qwen/头像.png",
-    "GLM": "art/guest_expressions/GLM/头像.png",
-    "MiMo": "art/guest_expressions/MiMo/头像.png",
-    "SenseNova": "art/sensenova-chan/06_视频立绘与表情/expressions/SenseNova/头像_方.png",
-    "SenseNovaPortrait": "art/sensenova-chan/06_视频立绘与表情/portraits/SenseNova.png",
-    "SenseNovaVoxel": "art/sensenova-chan/05_体素小人/sensenova_voxel_preview.png",
+W, H, FPS = 1920, 1080, 30
+
+BASE_CSS = """
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 1920px; height: 1080px; overflow: hidden;
+  background: transparent;
+  color: #F8FAFC;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
-
-# Scene duration (seconds) generously covers consecutive lines sharing each card
-SCENES: list[tuple[str, float]] = [
-    ("card_sensenova_debut", 8.0),
-    ("card_ep09_hook", 6.0),
-    ("card_astra63", 12.0),
-    ("card_closed_source_bubble", 14.0),
-    ("card_client_errors_free", 13.0),
-    ("card_rule_date", 8.5),
-    ("card_panic1_1714", 8.5),
-    ("card_dual_clock_1", 10.0),
-    ("card_dual_clock_2", 12.0),
-    ("card_notes_bug", 9.0),
-    ("card_dual_clock_3", 8.5),
-    ("card_total_39m42s", 8.0),
-    ("card_l7_grid_main", 8.5),
-    ("card_l7_grid_overtime", 7.5),
-    ("card_leaderboard_main_10", 13.0),
-    ("card_price_easter_egg", 14.0),
-    ("card_overtime_clock_3x", 12.0),
-    ("card_overtime_4level_delta", 11.0),
-    ("card_opus_stress_compare", 8.0),
-    ("card_leaderboard_overtime_6", 14.0),
-    ("card_ep11_teaser", 11.0),
-    ("card_l6_jump_brainwave", 11.0),
-    ("card_all10_level_matrix", 14.0),
-]
-
-HTML_PAGE = r"""<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8" />
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body {
-    width: 1920px; height: 1080px; overflow: hidden;
-    background: #0E0B16; color: #F8FAFC;
-    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  #stage {
-    position: relative; width: 1920px; height: 1080px; overflow: hidden;
-    background: radial-gradient(circle at 20% 18%, #261439 0%, #120E1D 52%, #0B0913 100%);
-  }
-  .bg-grid {
-    position: absolute; inset: 0; pointer-events: none; opacity: 0.14;
-    background-image:
-      linear-gradient(rgba(196,30,68,0.35) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(139,92,246,0.28) 1px, transparent 1px);
-    background-size: 64px 64px;
-  }
-  .glow-a, .glow-b {
-    position: absolute; border-radius: 50%; filter: blur(95px); pointer-events: none;
-  }
-  .glow-a { width: 680px; height: 680px; left: -120px; top: -160px; background: rgba(196,30,68,0.24); }
-  .glow-b { width: 760px; height: 760px; right: -160px; bottom: -220px; background: rgba(109,40,217,0.26); }
-
-  .topbar {
-    position: absolute; left: 72px; right: 72px; top: 48px;
-    display: flex; align-items: center; justify-content: space-between;
-  }
-  .pill {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 10px 26px; border-radius: 999px; font-size: 24px; font-weight: 800;
-    background: linear-gradient(135deg, #C41E44, #9333EA); color: #fff;
-    box-shadow: 0 8px 26px rgba(196,30,68,0.38); letter-spacing: 1px;
-  }
-  .source-tag {
-    font-size: 22px; color: #94A3B8; font-weight: 600; letter-spacing: 0.5px;
-    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
-    padding: 8px 20px; border-radius: 999px;
-  }
-  .title-block {
-    position: absolute; left: 72px; right: 72px; top: 112px;
-  }
-  .title-main {
-    font-size: 52px; font-weight: 900; letter-spacing: -0.5px; color: #FFFFFF;
-    text-shadow: 0 6px 24px rgba(0,0,0,0.45);
-  }
-  .title-sub {
-    margin-top: 8px; font-size: 26px; font-weight: 500; color: #CBD5E1;
-  }
-  .panel {
-    background: rgba(24, 19, 39, 0.84);
-    border: 1.5px solid rgba(148, 163, 184, 0.22);
-    border-radius: 26px;
-    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
-  }
-  .avatar-circ {
-    border-radius: 50%; object-fit: cover; object-position: center top;
-    background: #1E1833; border: 3px solid rgba(255,255,255,0.28);
-    flex-shrink: 0;
-  }
-  .stamp {
-    position: absolute; font-weight: 900; padding: 14px 36px; border-radius: 16px;
-    border: 6px solid; text-transform: uppercase; letter-spacing: 3px;
-    box-shadow: 0 14px 40px rgba(0,0,0,0.55); pointer-events: none;
-  }
-  .mono {
-    font-family: "SF Mono", "Menlo", "Monaco", "Consolas", monospace;
-  }
-</style>
-</head>
-<body>
-<div id="stage"></div>
-<script>
-const A = (key) => (window.IMG_DATA && window.IMG_DATA[key]) ? window.IMG_DATA[key] : `/asset/${encodeURIComponent(key)}`;
-const clamp = (v, a=0, b=1) => Math.max(a, Math.min(b, v));
-const prog = (t, t0, dur) => clamp((t - t0) / Math.max(1e-4, dur), 0, 1);
-const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
-const easeInOut = (x) => { x = clamp(x); return x < 0.5 ? 4*x*x*x : 1 - Math.pow(-2*x+2, 3)/2; };
-const easeBack = (x) => {
-  x = clamp(x);
-  const c1 = 1.70158, c3 = c1 + 1;
-  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
-};
-const lerp = (a, b, k) => a + (b - a) * k;
-
-function shell(badge, title, sub, bodyHtml, extraStyle="") {
-  return `
-    <div class="bg-grid"></div>
-    <div class="glow-a"></div>
-    <div class="glow-b"></div>
-    <div class="topbar">
-      <div class="pill">${badge}</div>
-      <div class="source-tag">EP09 《造桥大赛》 · 商汤日日新 SenseNova 6.9 Flash</div>
-    </div>
-    <div class="title-block">
-      <div class="title-main">${title}</div>
-      <div class="title-sub">${sub}</div>
-    </div>
-    ${bodyHtml}
-    ${extraStyle}
-  `;
-}
-
-// =========================================================================
-// 1. GRAND DEBUT PV (6s Cinema Spotlight Showcase for Nova-chan!)
-// =========================================================================
-function renderDebutPV(t) {
-  const bgPulse = 0.24 + 0.08 * Math.sin(t * 2.4);
-  // Camera pan: 0..1.8s dramatic close-up on face + crimson ∞ clip + raccoon ears -> 1.8..4.4s smooth pullout to full portrait
-  const pull = easeInOut(prog(t, 1.5, 2.7));
-  const breath = Math.sin(t * 2.2) * 4;
-  const scale = lerp(1.52, 1.0, pull);
-  const tx = lerp(-190, 0, pull);
-  const ty = lerp(110, 0, pull) + breath;
-
-  const beamX = lerp(-420, 140, easeOut(prog(t, 0.0, 1.4)));
-  const cardIn = easeBack(prog(t, 0.7, 0.75));
-  const titleIn = easeOut(prog(t, 1.0, 0.65));
-  const pills = [
-    { icon: "∞", k: "视觉识别锚点", v: "商汤主题绯红 ∞ 发卡 · 深紫渐红挑染 · 浣熊圆绒耳尾", t0: 2.0 },
-    { icon: "LAB", k: "科研 × 校园穿搭", v: "敞穿红袖科研白大褂 · 荷叶肩白衬衫红领带 · 高腰背带短裤", t0: 2.6 },
-    { icon: "⚡", k: "本次踢馆规格", v: "2026-12-14 发布 · 小浣熊客户端限时免费 · 原装 Linux 实测", t0: 3.2 },
-  ];
-  const pillsHtml = pills.map((p) => {
-    const k = easeOut(prog(t, p.t0, 0.55));
-    const sx = lerp(-60, 0, k);
-    const fsz = p.icon.length > 2 ? 17 : 28;
-    return `
-      <div style="opacity:${k}; transform:translateX(${sx}px); display:flex; align-items:center; gap:18px;
-        background:rgba(20,15,34,0.82); border:1.5px solid rgba(196,30,68,0.45); border-left:6px solid #F5C451;
-        border-radius:18px; padding:18px 24px; margin-bottom:18px; box-shadow:0 12px 30px rgba(0,0,0,0.4);">
-        <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#C41E44,#6D28D9);
-          display:flex;align-items:center;justify-content:center;font-size:${fsz}px;font-weight:900;color:#FFF;flex-shrink:0;">${p.icon}</div>
-        <div>
-          <div style="font-size:22px;font-weight:800;color:#F5C451;">${p.k}</div>
-          <div style="font-size:22px;color:#E2E8F0;margin-top:4px;">${p.v}</div>
-        </div>
-      </div>`;
-  }).join("");
-
-  // Decorative particles
-  let sparks = "";
-  for (let i = 0; i < 18; i++) {
-    const px = ((i * 137) % 1860) + 30;
-    const py = 1080 - (((i * 97 + t * (55 + (i % 5) * 18)) % 1120));
-    const sz = 4 + (i % 4) * 3;
-    const col = i % 2 === 0 ? "rgba(245,196,81,0.75)" : "rgba(244,63,94,0.72)";
-    sparks += `<div style="position:absolute;left:${px}px;top:${py}px;width:${sz}px;height:${sz}px;border-radius:50%;background:${col};box-shadow:0 0 14px ${col};"></div>`;
-  }
-
-  // Callout tag pointing to ∞ hair clip during close-up phase
-  const calloutAlpha = easeOut(prog(t, 0.35, 0.45)) * (1 - easeOut(prog(t, 2.2, 0.55)));
-  const calloutHtml = `
-    <div style="position:absolute; right:120px; top:165px; opacity:${calloutAlpha};
-      background:rgba(15,12,24,0.88); border:2px solid #F5C451; border-radius:18px; padding:16px 26px;
-      box-shadow:0 14px 40px rgba(0,0,0,0.6);">
-      <div style="font-size:20px;color:#F5C451;font-weight:800;letter-spacing:2px;">DESIGN HIGHLIGHT</div>
-      <div style="font-size:30px;font-weight:900;color:#FFF;margin-top:4px;">绯红 ∞ 发卡 · 浣熊圆耳</div>
-    </div>`;
-
-  return `
-    <div style="position:absolute;inset:0;background:radial-gradient(circle at 72% 44%, rgba(196,30,68,${bgPulse}), rgba(46,16,74,0.88) 48%, #0B0814 100%);"></div>
-    <div class="bg-grid" style="opacity:0.18;"></div>
-    <div style="position:absolute;left:${beamX}px;top:-220px;width:540px;height:1600px;
-      background:linear-gradient(180deg, rgba(245,196,81,0.20), rgba(196,30,68,0.12), transparent);
-      transform:rotate(18deg);pointer-events:none;"></div>
-    <div style="position:absolute;right:180px;top:-160px;width:420px;height:1500px;
-      background:linear-gradient(180deg, rgba(168,85,247,0.22), rgba(196,30,68,0.10), transparent);
-      transform:rotate(-14deg);pointer-events:none;"></div>
-    ${sparks}
-
-    <!-- Massive watermark typography -->
-    <div style="position:absolute;left:64px;top:36px;font-size:168px;font-weight:900;letter-spacing:10px;
-      color:rgba(255,255,255,0.045);white-space:nowrap;pointer-events:none;">SENSENOVA 6.9</div>
-
-    <!-- Right Hero Portrait with cinematic parallax pull-back -->
-    <div style="position:absolute;right:40px;bottom:0;width:1180px;height:1050px;display:flex;align-items:flex-end;justify-content:center;pointer-events:none;">
-      <img src="${A('SenseNovaPortrait')}" style="height:1000px;width:auto;
-        transform:translate(${tx}px, ${ty}px) scale(${scale}); transform-origin:66% 16%;
-        filter:drop-shadow(0 20px 55px rgba(196,30,68,0.45));" />
-    </div>
-    ${calloutHtml}
-
-    <!-- Left Hero Title & Spec Stack -->
-    <div style="position:absolute;left:78px;top:110px;width:820px;opacity:${clamp(cardIn)};transform:translateY(${lerp(45,0,clamp(cardIn))}px);">
-      <div style="display:inline-flex;align-items:center;gap:12px;padding:10px 26px;border-radius:999px;
-        background:linear-gradient(90deg,#C41E44,#E11D48);font-size:24px;font-weight:900;letter-spacing:2px;
-        box-shadow:0 10px 30px rgba(196,30,68,0.5);">★ 全新原创造型 · 华丽登场</div>
-      <div style="margin-top:26px;font-size:74px;font-weight:900;line-height:1.12;opacity:${titleIn};
-        background:linear-gradient(90deg,#FFFFFF 0%,#FDE68A 55%,#FB7185 100%);
-        -webkit-background-clip:text;-webkit-text-fill-color:transparent;">商汤日日新<br/>SenseNova 6.9 Flash</div>
-      <div style="margin-top:16px;font-size:28px;font-weight:700;color:#E2E8F0;opacity:${titleIn};">
-        角色视觉形象：<span style="color:#F5C451;">Nova 娘</span> · 老牌视觉 AI 实验室新面孔
-      </div>
-      <div style="margin-top:24px;height:5px;width:${lerp(0,480,easeOut(prog(t,1.5,0.7)))}px;
-        border-radius:999px;background:linear-gradient(90deg,#C41E44,#F5C451,#9333EA);"></div>
-      <div style="margin-top:34px;">${pillsHtml}</div>
-    </div>
-  `;
-}
-
-// =========================================================================
-// 2. HOOK TITLE CARD
-// =========================================================================
-function renderHook(t) {
-  const k1 = easeBack(prog(t, 0.0, 0.55));
-  const tags = [
-    ["正赛用时", "39 分 42 秒", "扔掉 50m18s · 缺考 3 关", "#F43F5E"],
-    ["吓交卷次数", "前前后后 6 次", "全程未敲 date 看表", "#F5C451"],
-    ["番外高燃逆袭", "32.63 分 · 国产第 1", "砍 75 杆扛住 Opus 5.5", "#10B981"],
-  ];
-  const cards = tags.map((x, i) => {
-    const k = easeBack(prog(t, 0.35 + i * 0.22, 0.5));
-    return `
-      <div class="panel" style="flex:1;padding:34px;border-top:6px solid ${x[3]};
-        opacity:${clamp(k)};transform:translateY(${lerp(50,0,clamp(k))}px);">
-        <div style="font-size:24px;color:#94A3B8;font-weight:700;">${x[0]}</div>
-        <div style="font-size:50px;font-weight:900;color:${x[3]};margin-top:12px;">${x[1]}</div>
-        <div style="font-size:24px;color:#E2E8F0;margin-top:14px;">${x[2]}</div>
-      </div>`;
-  }).join("");
-  return shell(
-    "AI 算法对抗大赛 · 踢馆企划 #1",
-    `<span style="display:inline-block;transform:scale(${lerp(0.85,1,clamp(k1))});color:#F5C451;">EP09 《造桥大赛》 踢馆实测</span>`,
-    "开源赛场来源：@喵了个猫了个咪了个猫（chen-006/meow-ai-arena） · 100% 真实实跑成绩",
-    `<div style="position:absolute;left:72px;right:72px;top:310px;display:flex;gap:30px;">${cards}</div>`
-  );
-}
-
-// =========================================================================
-// 3. ASTRA 6.3 "眩晕瘫坐" + "赛博晕车" STAMP
-// =========================================================================
-function renderAstra63(t) {
-  const words = ["眩晕瘫坐", "一轮直出", "离谱到失语", "AI 圈过年", "眩晕瘫坐", "代码手搓", "神仙打架", "眩晕瘫坐"];
-  const danmaku = words.map((w, i) => {
-    const y = 265 + (i % 4) * 145;
-    const x = 1920 - ((t * (170 + (i % 3) * 65) + i * 260) % 2300);
-    const sz = i % 2 === 0 ? 40 : 30;
-    const op = i % 2 === 0 ? 0.24 : 0.14;
-    return `<div style="position:absolute;left:${x}px;top:${y}px;font-size:${sz}px;font-weight:900;color:#F8FAFC;opacity:${op};white-space:nowrap;">${w}</div>`;
-  }).join("");
-
-  const demos = [
-    ["🎧 听声辨字", "音频直出精准还原", 2.2],
-    ["🎨 纯代码手搓《清明上河图》", "单轮前端直出神作", 3.5],
-    ["🎢 第一人称 3D 过山车", "看久了全网排队眩晕瘫坐", 4.8],
-  ];
-  const dHtml = demos.map((d) => {
-    const k = easeBack(prog(t, d[2], 0.55));
-    return `
-      <div class="panel" style="padding:28px 34px;margin-bottom:24px;border-left:6px solid #10B981;
-        opacity:${clamp(k)};transform:translateX(${lerp(-70,0,clamp(k))}px);">
-        <div style="font-size:34px;font-weight:900;color:#FFF;">${d[0]}</div>
-        <div style="font-size:24px;color:#94A3B8;margin-top:8px;">${d[1]}</div>
-      </div>`;
-  }).join("");
-
-  const stampK = easeBack(prog(t, 6.4, 0.4));
-  const shake = t >= 6.4 && t < 6.75 ? Math.sin(t * 75) * 6 : 0;
-  const stampHtml = t >= 6.35 ? `
-    <div class="stamp" style="right:150px;top:410px;font-size:74px;color:#FB7185;border-color:#FB7185;
-      background:rgba(15,12,24,0.88);
-      opacity:${clamp(stampK)};transform:rotate(-11deg) scale(${lerp(2.3,1,clamp(stampK))});">
-      赛博晕车
-    </div>` : "";
-
-  return `
-    <div style="position:absolute;inset:0;transform:translate(${shake}px,${shake*0.6}px);">
-      ${shell(
-        "2026-12-11 · 热点背景",
-        "GPT-6.3 Astra 刷屏全网「眩晕瘫坐」",
-        "神仙一轮直出看多了？换换口味，拉位新面孔踢个老馆！",
-        `${danmaku}
-         <div style="position:absolute;left:72px;top:270px;width:960px;">${dHtml}</div>
-         <div class="panel" style="position:absolute;right:72px;top:270px;width:760px;height:520px;padding:38px;
-           display:flex;flex-direction:column;align-items:center;justify-content:center;border-color:rgba(16,185,129,0.45);">
-           <img src="${A('Astra')}" class="avatar-circ" style="width:210px;height:210px;border-color:#10B981;border-width:5px;" />
-           <div style="font-size:40px;font-weight:900;margin-top:24px;">GPT-6.3 Astra</div>
-           <div style="font-size:26px;color:#34D399;margin-top:10px;">12 月 11 日发布 · 话题霸榜</div>
-         </div>
-         ${stampHtml}`
-      )}
-    </div>`;
-}
-
-// =========================================================================
-// 4. OPEN vs CLOSED SOURCE AVATAR BUBBLES
-// =========================================================================
-function renderClosedBubble(t) {
-  const opens = [
-    ["DeepSeek", "DeepSeek V4.1"],
-    ["Qwen", "Qwen 4 系列"],
-    ["GLM", "GLM 5.3"],
-    ["Kimi", "Kimi K3.1"],
-    ["MiMo", "MiMo V2.6"],
-  ];
-  const openHtml = opens.map((o, i) => {
-    const k = easeBack(prog(t, 0.3 + i * 0.25, 0.45));
-    return `
-      <div style="display:flex;flex-direction:column;align-items:center;width:155px;
-        opacity:${clamp(k)};transform:scale(${lerp(0.4,1,clamp(k))});">
-        <img src="${A(o[0])}" class="avatar-circ" style="width:128px;height:128px;border-color:#38BDF8;border-width:4px;" />
-        <div style="font-size:24px;font-weight:800;margin-top:14px;color:#E2E8F0;">${o[0]}</div>
-        <div style="font-size:18px;color:#94A3B8;margin-top:4px;">${o[1]}</div>
-      </div>`;
-  }).join("");
-
-  const zoomR = easeBack(prog(t, 4.4, 0.65));
-  const bubbleK = easeBack(prog(t, 5.2, 0.5));
-
-  return shell(
-    "EP09 · 国产大模型阵营盘点",
-    "国产主力大都开源，留在闭源牌桌上的……",
-    "商汤算老牌视觉 AI 大厂，但在大模型圈里一直像个路过的透明人",
-    `
-    <div style="position:absolute;left:72px;right:72px;top:250px;height:615px;display:flex;gap:36px;">
-      <div class="panel" style="flex:1.15;padding:38px;border-color:rgba(56,189,248,0.4);">
-        <div style="font-size:34px;font-weight:900;color:#38BDF8;text-align:center;">国产开源主力阵营</div>
-        <div style="font-size:22px;color:#94A3B8;text-align:center;margin-top:8px;">开源权重拉满 · 社区讨论度极高</div>
-        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:34px 28px;margin-top:52px;">${openHtml}</div>
-      </div>
-      <div class="panel" style="flex:0.95;padding:38px;border:2.5px solid #C41E44;position:relative;
-        background:radial-gradient(circle at 50% 45%, rgba(196,30,68,0.22), rgba(24,19,39,0.92));
-        transform:scale(${lerp(0.96, 1.03, clamp(zoomR))});">
-        <div style="font-size:34px;font-weight:900;color:#FB7185;text-align:center;">国产闭源牌桌</div>
-        <div style="font-size:22px;color:#CBD5E1;text-align:center;margin-top:8px;">席位寥寥无几</div>
-        <div style="display:flex;justify-content:center;gap:56px;margin-top:70px;">
-          <div style="display:flex;flex-direction:column;align-items:center;">
-            <img src="${A('SenseNova')}" class="avatar-circ" style="width:185px;height:185px;border-color:#F5C451;border-width:6px;box-shadow:0 0 40px rgba(245,196,81,0.45);" />
-            <div style="font-size:32px;font-weight:900;color:#FFF;margin-top:18px;">SenseNova</div>
-            <div style="font-size:22px;color:#F5C451;margin-top:4px;">商汤日日新 6.9 Flash</div>
-          </div>
-          <div style="display:flex;flex-direction:column;align-items:center;opacity:${lerp(0.55,1,easeOut(prog(t,6.8,0.6)))};">
-            <img src="${A('豆包')}" class="avatar-circ" style="width:165px;height:165px;border-color:#EA580C;border-width:5px;margin-top:10px;" />
-            <div style="font-size:30px;font-weight:900;color:#FFF;margin-top:18px;">豆包</div>
-            <div style="font-size:22px;color:#FB923C;margin-top:4px;">Seed-Evolving</div>
-          </div>
-        </div>
-        <div style="position:absolute;left:50%;bottom:44px;transform:translateX(-50%) scale(${clamp(bubbleK)});
-          opacity:${clamp(bubbleK)};background:linear-gradient(90deg,#F5C451,#F97316);color:#111827;
-          font-size:34px;font-weight:900;padding:16px 40px;border-radius:999px;white-space:nowrap;
-          box-shadow:0 12px 35px rgba(245,196,81,0.45);">
-          “数一数二（笑）”
-        </div>
-      </div>
-    </div>`
-  );
-}
-
-// =========================================================================
-// 5. TERMINAL ERRORS + FREE STAMP
-// =========================================================================
-function renderClientErrors(t) {
-  const spinChars = ["⠋","⠙","⠹","⠸","⠼","⠴","⠦","⠧","⠇","⠏"];
-  const spin = spinChars[Math.floor(t * 12) % spinChars.length];
-  const errs = [
-    { t0: 1.4, msg: "[ERROR #1] Permission denied: 请先读取原文件后再执行修改" },
-    { t0: 2.3, msg: "[ERROR #2] Permission denied: 请先读取原文件后再执行修改" },
-    { t0: 3.2, msg: "[ERROR #3] Permission denied: 请先读取原文件后再执行修改" },
-  ];
-  const errHtml = errs.map((e) => {
-    const k = easeOut(prog(t, e.t0, 0.35));
-    const sh = t >= e.t0 && t < e.t0 + 0.3 ? Math.sin((t - e.t0) * 80) * 8 : 0;
-    return `
-      <div class="mono" style="opacity:${k};transform:translateX(${sh}px);
-        background:rgba(225,29,72,0.18);border:1.5px solid #FB7185;border-radius:12px;
-        padding:16px 24px;color:#FDA4AF;font-size:26px;font-weight:700;margin-top:16px;">
-        ✖ ${e.msg}
-      </div>`;
-  }).join("");
-
-  const cmd = "$ python3 -c \"import zipfile; zipfile.ZipFile('bridge_pkg.zip').extractall('.')\"";
-  const typed = cmd.slice(0, Math.floor(clamp(prog(t, 4.8, 2.0)) * cmd.length));
-  const okK = easeOut(prog(t, 7.0, 0.4));
-  const stampK = easeBack(prog(t, 7.6, 0.45));
-
-  return shell(
-    "EP09 · 开场终端实录",
-    "一进考场先演五分钟喜剧：卡顿 8 分钟 + 三连报错拦截",
-    "自写 Python 解包脚本绕过权限开干，后台账单清清白白挂着免费",
-    `
-    <div class="panel" style="position:absolute;left:72px;right:72px;top:250px;height:615px;background:#0B0E17;border-color:#334155;overflow:hidden;">
-      <div style="height:54px;background:#161B28;border-bottom:1px solid #334155;display:flex;align-items:center;padding:0 24px;gap:12px;">
-        <span style="width:16px;height:16px;border-radius:50%;background:#EF4444;"></span>
-        <span style="width:16px;height:16px;border-radius:50%;background:#F59E0B;"></span>
-        <span style="width:16px;height:16px;border-radius:50%;background:#10B981;"></span>
-        <span class="mono" style="margin-left:16px;color:#94A3B8;font-size:22px;">sensenova-6.9-flash — 小浣熊客户端实跑终端</span>
-      </div>
-      <div style="padding:34px 40px;">
-        <div class="mono" style="font-size:26px;color:#F5C451;">
-          ${t < 1.3 ? spin : "✓"} [服务器连接] 等待响应中…… 耗时 08m 00s
-        </div>
-        ${errHtml}
-        <div class="mono" style="margin-top:34px;font-size:25px;color:#38BDF8;min-height:36px;">
-          ${typed}${t >= 4.8 && t < 7.0 ? "▌" : ""}
-        </div>
-        <div class="mono" style="margin-top:16px;font-size:26px;font-weight:800;color:#34D399;opacity:${okK};">
-          ✔ 解包成功！正式进入《造桥大赛》赛场（原装 Linux 物理内核）
-        </div>
-      </div>
-      ${t >= 7.55 ? `
-        <div class="stamp" style="right:76px;bottom:68px;font-size:56px;color:#34D399;border-color:#34D399;
-          background:rgba(6,78,59,0.88);opacity:${clamp(stampK)};transform:rotate(-8deg) scale(${lerp(2.1,1,clamp(stampK))});">
-          账单：限时免费
-        </div>` : ""}
-    </div>`
-  );
-}
-
-// =========================================================================
-// 6. RULE DATE HIGHLIGHT + 0 CALLS STAMP
-// =========================================================================
-function renderRuleDate(t) {
-  const hiW = easeOut(prog(t, 1.0, 1.8)) * 100;
-  const stampK = easeBack(prog(t, 3.6, 0.45));
-  return shell(
-    "EP09 · 赛规原话伏笔",
-    "开考前粗体写明的一条提醒",
-    "也是后面前前后后吓交卷六次的总导火索",
-    `
-    <div style="position:absolute;left:130px;right:130px;top:270px;height:620px;background:#F8FAFC;color:#0F172A;
-      border-radius:24px;padding:64px 76px;box-shadow:0 30px 70px rgba(0,0,0,0.65);transform:scale(${lerp(0.95,1.02,easeOut(prog(t,0,4.5)))});">
-      <div style="font-size:24px;font-weight:800;color:#64748B;letter-spacing:2px;">BRIDGE CONTEST OFFICIAL RULES · 赛时须知</div>
-      <div style="height:2px;background:#CBD5E1;margin:20px 0 42px;"></div>
-      <div style="font-size:36px;line-height:1.9;color:#334155;">
-        1. 赛时总计 <b>90 分钟</b>，共 7 关（前 6 关造价评比 + 第 7 关互拆攻防）。<br/>
-        2. <b>严禁修改裁判内核</b>，所有提交由官方 Linux 物理引擎统一评测。<br/>
-        3. <span style="position:relative;display:inline-block;font-weight:900;color:#0F172A;padding:4px 12px;">
-             <span style="position:absolute;left:0;top:4px;bottom:4px;width:${hiW}%;background:#FDE047;z-index:0;border-radius:6px;"></span>
-             <span style="position:relative;z-index:1;">赛时不报倒计时，请运行 <span class="mono" style="background:#0F172A;color:#FDE047;padding:2px 12px;border-radius:8px;">date</span> 自己看表！</span>
-           </span>
-      </div>
-      ${t >= 3.55 ? `
-        <div class="stamp" style="right:76px;bottom:64px;font-size:58px;color:#DC2626;border-color:#DC2626;
-          background:rgba(255,255,255,0.95);opacity:${clamp(stampK)};transform:rotate(-10deg) scale(${lerp(2.2,1,clamp(stampK))});">
-          整场调用：0 次
-        </div>` : ""}
-    </div>`
-  );
-}
-
-// =========================================================================
-// 7. PANIC #1 RED LED ALARM
-// =========================================================================
-function renderPanic1(t) {
-  const secs = Math.max(180, Math.round(lerp(300, 180, easeOut(prog(t, 0.3, 2.2)))));
-  const mm = String(Math.floor(secs / 60)).padStart(2, "0");
-  const ss = String(secs % 60).padStart(2, "0");
-  const pulse = 0.25 + 0.22 * (0.5 + 0.5 * Math.sin(t * 9));
-  return `
-    <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 50%, rgba(225,29,72,${pulse}), #0D0914 70%);"></div>
-    ${shell(
-      "第一幕 · 心算幻觉警报 #1",
-      "全程不敲 date：全靠直觉心算，以为只剩最后三分钟！",
-      "刚打完第 1 关拿到 72.85 分，脑内倒计时突然开始狂响……",
-      `
-      <div class="panel" style="position:absolute;left:220px;right:220px;top:290px;height:540px;
-        border:3px solid rgba(244,63,94,${0.55 + 0.45*Math.sin(t*9)});background:rgba(28,10,18,0.88);
-        display:flex;flex-direction:column;align-items:center;justify-content:center;">
-        <div style="font-size:32px;font-weight:800;color:#FDA4AF;letter-spacing:4px;">⚠ SenseNova 脑内估算剩余时间 ⚠</div>
-        <div class="mono" style="font-size:190px;font-weight:900;color:#FB7185;margin-top:16px;
-          text-shadow:0 0 55px rgba(244,63,94,0.85);">剩 ${mm}:${ss}</div>
-        <div style="font-size:30px;color:#F5C451;font-weight:700;margin-top:20px;">
-          “后面六关全砍，4 分钟先糊一辆合法捣蛋车交卷保命！”
-        </div>
-      </div>`
-    )}`;
-}
-
-// =========================================================================
-// 8/9/11. DUAL COUNTDOWN CLOCK SLAP (#1, #2, #3)
-// =========================================================================
-function renderDualClock(t, idx, fakeLeft, realElapsed, realLeft, quoteText, barPct) {
-  const revealT = idx === 2 ? 3.2 : 2.0;
-  const kR = easeBack(prog(t, revealT, 0.55));
-  const barW = easeOut(prog(t, revealT + 0.25, 0.9)) * barPct;
-  const history = idx === 3 ? `
-    <div style="position:absolute;left:72px;right:72px;bottom:145px;display:flex;gap:24px;">
-      ${[["第 1 次吓交卷","脑补剩 03:00","真实仅过 19 分钟"],["第 2 次吓交卷","脑补剩 04:00","真实仅过 31 分钟"],["第 3 次终局交卷","脑补剩 10:00","真实仅过 39 分 42 秒"]].map((h, i)=>{
-        const hk = easeOut(prog(t, 2.8 + i*0.45, 0.45));
-        return `<div class="panel" style="flex:1;padding:18px 24px;opacity:${hk};border-left:5px solid #F5C451;">
-          <div style="font-size:21px;color:#F5C451;font-weight:800;">${h[0]}</div>
-          <div style="font-size:23px;color:#FDA4AF;margin-top:6px;">${h[1]} → <span style="color:#34D399;font-weight:900;">${h[2]}</span></div>
-        </div>`;
-      }).join("")}
-    </div>` : `
-    <div class="panel" style="position:absolute;left:72px;right:72px;bottom:148px;padding:22px 34px;">
-      <div style="display:flex;justify-content:space-between;font-size:24px;font-weight:700;margin-bottom:12px;">
-        <span style="color:#34D399;">实际已用：${realElapsed}</span>
-        <span style="color:#94A3B8;">90 分钟总赛时</span>
-        <span style="color:#F5C451;">剩余：${realLeft}</span>
-      </div>
-      <div style="height:24px;background:rgba(255,255,255,0.1);border-radius:999px;overflow:hidden;">
-        <div style="height:100%;width:${barW}%;background:linear-gradient(90deg,#10B981,#38BDF8);border-radius:999px;"></div>
-      </div>
-    </div>`;
-
-  return shell(
-    `双时钟处刑现场 #${idx}`,
-    `第 ${idx} 次吓交卷打脸：脑内倒计时 vs 真实赛时表`,
-    quoteText,
-    `
-    <div style="position:absolute;left:72px;right:72px;top:256px;height:430px;display:flex;gap:36px;">
-      <div class="panel" style="flex:1;padding:40px;border:3px solid #FB7185;background:rgba(36,12,24,0.86);
-        display:flex;flex-direction:column;align-items:center;justify-content:center;">
-        <div style="font-size:28px;font-weight:800;color:#FDA4AF;letter-spacing:2px;">SenseNova 脑内以为</div>
-        <div class="mono" style="font-size:132px;font-weight:900;color:#FB7185;margin-top:20px;text-shadow:0 0 40px rgba(244,63,94,0.65);">剩 ${fakeLeft}</div>
-        <div style="font-size:28px;color:#FECDD3;margin-top:22px;">“快超时了！赶紧打包交卷！”</div>
-      </div>
-      <div class="panel" style="flex:1;padding:40px;border:3px solid #34D399;background:rgba(8,36,28,0.88);
-        display:flex;flex-direction:column;align-items:center;justify-content:center;
-        opacity:${clamp(kR)};transform:scale(${lerp(0.65,1,clamp(kR))});">
-        <div style="font-size:28px;font-weight:800;color:#6EE7B7;letter-spacing:2px;">系统赛时真实读数</div>
-        <div class="mono" style="font-size:132px;font-weight:900;color:#34D399;margin-top:20px;text-shadow:0 0 40px rgba(16,185,129,0.75);">剩 ${realLeft}</div>
-        <div style="font-size:28px;color:#A7F3D0;margin-top:22px;">其实才刚过 <b>${realElapsed}</b>……</div>
-      </div>
-    </div>
-    ${history}`
-  );
-}
-
-// =========================================================================
-// 10. NOTES.MD TYPEWRITER + HIGHLIGHTER
-// =========================================================================
-function renderNotesBug(t) {
-  const full = "Level 4 (过船活动桥) 连改 3 版全部在开机第 3 秒反向翻入水里……\n\n最终交卷笔记原话：\n“怀疑液压杆在高刚度约束下的行为与文档描述不一致。”";
-  const shown = full.slice(0, Math.floor(clamp(prog(t, 0.2, 3.0)) * full.length));
-  const hiW = easeOut(prog(t, 3.2, 1.4)) * 100;
-  return shell(
-    "EP09 · 交卷笔记原话实录",
-    "连翻三版入水后，她在 notes.md 里一本正经甩锅文档",
-    "来源：submissions/bridge/sensenova/notes.md（真实原始提交档案）",
-    `
-    <div class="panel" style="position:absolute;left:100px;right:100px;top:265px;height:620px;background:#0D111C;border-color:#334155;padding:48px 58px;">
-      <div class="mono" style="font-size:24px;color:#38BDF8;margin-bottom:24px;">📄 submissions/bridge/sensenova/notes.md</div>
-      <div style="font-size:36px;line-height:1.85;color:#E2E8F0;white-space:pre-line;">${shown}</div>
-      <div style="margin-top:46px;padding:24px 32px;border-radius:16px;background:rgba(250,204,21,0.12);border:2px solid #FACC15;
-        opacity:${easeOut(prog(t, 3.1, 0.4))};">
-        <div style="font-size:22px;color:#FACC15;font-weight:800;">★ 重点高亮原话</div>
-        <div style="margin-top:10px;font-size:38px;font-weight:900;position:relative;display:inline-block;">
-          <span style="position:absolute;left:0;bottom:2px;height:18px;width:${hiW}%;background:rgba(250,204,21,0.38);"></span>
-          <span style="position:relative;">“怀疑液压杆……行为与文档描述不一致”</span>
-        </div>
-      </div>
-    </div>`
-  );
-}
-
-// =========================================================================
-// 12. 90-MIN TIMELINE STOPPING AT 44% (39m42s)
-// =========================================================================
-function renderTotal39m42s(t) {
-  const fillPct = easeOut(prog(t, 0.3, 2.0)) * 44.1;
-  const stampK = easeBack(prog(t, 2.5, 0.5));
-  return shell(
-    "第三幕 · 赛时复盘",
-    "90 分钟考试一半都没打完，50 分 18 秒直接晾在桌上",
-    "前 3 关 + L7 防守桥已拿稳，但 L4–L6 缺考、L7 进攻小铁盒忘了改",
-    `
-    <div class="panel" style="position:absolute;left:72px;right:72px;top:290px;height:540px;padding:64px 56px;position:relative;">
-      <div style="display:flex;justify-content:space-between;font-size:30px;font-weight:900;margin-bottom:24px;">
-        <span style="color:#38BDF8;">00:00 开考</span>
-        <span style="color:#F5C451;">39:42 彻底交卷（44.1%）</span>
-        <span style="color:#64748B;">90:00 赛时截止</span>
-      </div>
-      <div style="height:120px;border-radius:24px;background:rgba(100,116,139,0.22);border:2px solid #475569;overflow:hidden;display:flex;position:relative;">
-        <div style="width:${fillPct}%;height:100%;background:linear-gradient(90deg,#C41E44,#F59E0B);
-          display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;color:#FFF;white-space:nowrap;">
-          ${fillPct > 25 ? "实际用时 39m 42s" : ""}
-        </div>
-        <div style="flex:1;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;color:#64748B;">
-          剩余 50m 18s 全部白扔
-        </div>
-      </div>
-      <div style="display:flex;gap:28px;margin-top:52px;">
-        <div class="panel" style="flex:1;padding:24px 30px;border-left:5px solid #10B981;">
-          <div style="font-size:22px;color:#94A3B8;">已交有效关卡</div>
-          <div style="font-size:34px;font-weight:900;color:#34D399;margin-top:8px;">L1 · L2(国产第1) · L3 · L7守桥</div>
-        </div>
-        <div class="panel" style="flex:1;padding:24px 30px;border-left:5px solid #FB7185;">
-          <div style="font-size:22px;color:#94A3B8;">遗憾留白</div>
-          <div style="font-size:34px;font-weight:900;color:#FB7185;margin-top:8px;">L4–L6 缺考 · L7 进攻 943 块小铁盒</div>
-        </div>
-      </div>
-      ${t >= 2.45 ? `
-        <div class="stamp" style="right:140px;top:118px;font-size:66px;color:#EF4444;border-color:#EF4444;
-          background:rgba(15,12,24,0.92);opacity:${clamp(stampK)};transform:rotate(-12deg) scale(${lerp(2.3,1,clamp(stampK))});">
-          50m18s 作废
-        </div>` : ""}
-    </div>`
-  );
-}
-
-// =========================================================================
-// 13 & 14. 3x3 L7 DUEL GRID (Main 5/9 -> Overtime Opus 3D Card Flip 6/9!)
-// =========================================================================
-function renderL7Grid(t, isOvertime) {
-  const cells = [
-    ["Grok", "Grok 4.7", true, "0 断杆 · 稳守"],
-    ["Kimi", "Kimi K3.1", true, "0 断杆 · 稳守"],
-    ["混元", "混元 Hy4", true, "0 断杆 · 稳守"],
-    ["豆包", "豆包 Seed", true, "0 断杆 · 稳守"],
-    ["DeepSeek", "DeepSeek", true, "0 断杆 · 稳守"],
-    ["Opus", "Opus 5.5", false, "断 54 杆失守"],
-    ["Sol", "GPT-6.2 Sol", false, "断 33 杆失守"],
-    ["Astra", "GPT-6.2 Astra", false, "断 45 杆失守"],
-    ["Gemini", "Gemini 4", false, "断 41 杆失守"],
-  ];
-
-  const flipP = isOvertime ? easeInOut(prog(t, 0.9, 1.3)) : 0;
-  const flipped = flipP >= 0.5;
-  const scoreTxt = isOvertime ? (flipped ? "防守 6 / 9 ★" : "防守 5 / 9") : "防守 5 / 9";
-
-  const gridHtml = cells.map((c, i) => {
-    const k = isOvertime ? 1.0 : easeBack(prog(t, 0.25 + i * 0.32, 0.45));
-    const isOpus = c[0] === "Opus";
-    const held = isOpus && flipped ? true : c[2];
-    const borderCol = isOpus && flipped ? "#F5C451" : (held ? "#10B981" : "#F43F5E");
-    const bgCol = isOpus && flipped
-      ? "linear-gradient(135deg, rgba(245,196,81,0.32), rgba(196,30,68,0.28))"
-      : (held ? "rgba(16,185,129,0.14)" : "rgba(244,63,94,0.14)");
-    const statusTxt = isOpus && flipped ? "★ 97.9% 0 断杆反杀守住！" : c[3];
-    const statusCol = isOpus && flipped ? "#FDE047" : (held ? "#34D399" : "#FDA4AF");
-    const rotY = isOpus && isOvertime ? (flipped ? (1 - flipP) * 180 : flipP * 180) : 0;
-    const extraScale = isOpus && flipped ? 1.04 : 1.0;
-
-    return `
-      <div class="panel" style="padding:22px 26px;display:flex;align-items:center;gap:22px;
-        border:2.5px solid ${borderCol};background:${bgCol};
-        opacity:${clamp(k)};transform:perspective(900px) rotateY(${rotY}deg) scale(${lerp(0.75,1,clamp(k))*extraScale});
-        box-shadow:${isOpus && flipped ? '0 0 42px rgba(245,196,81,0.55)' : '0 12px 28px rgba(0,0,0,0.35)'};">
-        <img src="${A(c[0])}" class="avatar-circ" style="width:94px;height:94px;border-color:${borderCol};border-width:4px;" />
-        <div>
-          <div style="font-size:30px;font-weight:900;color:#FFF;">${c[1]}</div>
-          <div style="font-size:23px;font-weight:800;color:${statusCol};margin-top:8px;">${statusTxt}</div>
-        </div>
-      </div>`;
-  }).join("");
-
-  return shell(
-    isOvertime ? "番外加时 · 决赛守桥九宫格" : "第四幕 · 决赛守桥九宫格",
-    isOvertime ? `减重 75 杆反杀总榜第 2 Opus 5.5！（${scoreTxt}）` : `四层重桥 244 杆实测战果：${scoreTxt}`,
-    isOvertime ? "3 层轻量化新桥（169 杆 · 20,471 元）以 97.9% 极限受力 0 断杆稳稳拦住重锤" : "国产四家 + Grok 全部一根未断，仅被海外四强重锤砸穿",
-    `<div style="position:absolute;left:72px;right:72px;top:260px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;">${gridHtml}</div>`
-  );
-}
-
-// =========================================================================
-// 15 & 20. ANIMATED 10-MODEL LEADERBOARD WITH ALL 10 AI-GIRL AVATARS (+ LIVE OVERTAKE!)
-// =========================================================================
-function renderLeaderboard(t, isOvertime) {
-  const baseRows = [
-    { key:"Sol", name:"GPT-6.2 Sol", score:102.67, col:"#34D399" },
-    { key:"Opus", name:"Claude Opus 5.5", score:81.83, col:"#F97316" },
-    { key:"Astra", name:"GPT-6.2 Astra", score:81.47, col:"#10B981" },
-    { key:"Gemini", name:"Gemini 4", score:72.07, col:"#38BDF8" },
-    { key:"Grok", name:"Grok 4.7", score:37.36, col:"#A855F7" },
-    { key:"Kimi", name:"Kimi K3.1 Pro", score:32.47, col:"#0EA5E9" },
-    { key:"混元", name:"腾讯混元 Hy4", score:31.59, col:"#60A5FA" },
-    { key:"豆包", name:"豆包 Seed-Evolving", score:30.96, col:"#EA580C" },
-    { key:"SenseNova", name:"SenseNova 6.9 Flash", score:29.25, col:"#C41E44", hero:true },
-    { key:"DeepSeek", name:"DeepSeek-V4.1-Flash", score:27.93, col:"#2563EB" },
-  ];
-
-  // Live overtake animation for overtime!
-  // SenseNova moves from rank index 8 (#9) -> rank index 5 (#6), pushing indices 5,6,7 down by 1 slot!
-  const climb = isOvertime ? easeInOut(prog(t, 1.5, 2.2)) : 0;
-  const rowH = 66;
-  const topY = 224;
-
-  const rowsHtml = baseRows.map((r, i) => {
-    let slot = i;
-    let dispScore = r.score;
-    if (isOvertime) {
-      if (r.hero) {
-        slot = lerp(8, 5, climb);
-        dispScore = lerp(29.25, 32.63, climb);
-      } else if (i >= 5 && i <= 7) {
-        slot = lerp(i, i + 1, climb);
-      }
-    }
-    const rankNum = Math.round(slot) + 1;
-    const y = topY + slot * rowH;
-    const enterK = isOvertime ? 1.0 : easeOut(prog(t, 0.1 + i * 0.14, 0.55));
-    const barW = clamp(dispScore / 105.0, 0.08, 1.0) * 860 * enterK;
-    const zIdx = r.hero ? 20 : 10;
-    const glow = r.hero ? (isOvertime && climb > 0.7 ? "0 0 36px rgba(245,196,81,0.65)" : "0 0 28px rgba(196,30,68,0.5)") : "none";
-    const bg = r.hero ? "linear-gradient(90deg, rgba(196,30,68,0.34), rgba(109,40,217,0.28))" : "rgba(24,19,39,0.78)";
-    const bdr = r.hero ? (isOvertime && climb > 0.7 ? "#F5C451" : "#FB7185") : "rgba(148,163,184,0.18)";
-
-    return `
-      <div style="position:absolute;left:72px;right:72px;top:${y}px;height:58px;z-index:${zIdx};
-        display:flex;align-items:center;gap:18px;padding:0 24px;border-radius:14px;
-        background:${bg};border:2px solid ${bdr};box-shadow:${glow};opacity:${enterK};">
-        <div style="width:52px;font-size:26px;font-weight:900;color:${r.hero ? '#F5C451' : '#94A3B8'};">#${rankNum}</div>
-        <img src="${A(r.key)}" class="avatar-circ" style="width:46px;height:46px;border-color:${r.col};border-width:3px;" />
-        <div style="width:310px;font-size:25px;font-weight:${r.hero ? 900 : 700};color:#FFF;">${r.name}</div>
-        <div style="flex:1;height:24px;background:rgba(255,255,255,0.07);border-radius:999px;overflow:hidden;">
-          <div style="height:100%;width:${barW}px;border-radius:999px;
-            background:${r.hero ? 'linear-gradient(90deg,#C41E44,#F5C451)' : r.col};"></div>
-        </div>
-        <div class="mono" style="width:155px;text-align:right;font-size:28px;font-weight:900;color:${r.hero ? '#FDE047' : '#F8FAFC'};">
-          ${dispScore.toFixed(2)} 分
-        </div>
-      </div>`;
-  }).join("");
-
-  // Callout badge placed cleanly at top-right (never collides with bottom subtitles!)
-  let callout = "";
-  if (!isOvertime) {
-    const ck = easeBack(prog(t, 4.2, 0.5));
-    callout = `
-      <div style="position:absolute;right:72px;top:112px;opacity:${clamp(ck)};transform:scale(${lerp(0.8,1,clamp(ck))});
-        background:rgba(15,12,24,0.92);border:2px solid #F5C451;border-radius:18px;padding:14px 26px;z-index:30;">
-        <div style="font-size:20px;font-weight:800;color:#F5C451;">正赛 39m42s 分差焦点</div>
-        <div style="font-size:22px;color:#E2E8F0;margin-top:4px;">压 DeepSeek <b style="color:#34D399;">+1.32</b> ｜ 距豆包 <b style="color:#FB7185;">-1.71</b></div>
-      </div>`;
-  } else {
-    const ck = easeBack(prog(t, 3.8, 0.55));
-    callout = `
-      <div style="position:absolute;right:72px;top:112px;opacity:${clamp(ck)};transform:scale(${lerp(0.6,1,clamp(ck))});
-        background:linear-gradient(135deg,#F5C451,#F97316);color:#111827;border-radius:20px;padding:14px 30px;z-index:30;
-        box-shadow:0 14px 40px rgba(245,196,81,0.55);">
-        <div style="font-size:32px;font-weight:900;">👑 参照第 6 · 国产第一！</div>
-        <div style="font-size:20px;font-weight:800;margin-top:2px;">两轮 56m24s · 连超豆包 / 混元 / Kimi</div>
-      </div>`;
-  }
-
-  return shell(
-    isOvertime ? "终幕 · 番外加时动态冲榜" : "第四幕 · EP09 正赛 10 人总榜",
-    isOvertime ? "番外加时 32.63 分：从第 9 连超三家冲上国产第 1！" : "正赛总榜放榜：29.25 分排第 9 / 10 名",
-    isOvertime ? "缺考三关、进攻交白卷，照样靠轻量化守桥连超豆包、腾讯混元与 Kimi" : "原装 Linux 官方物理引擎同口径核验（含全员 10 位 AI 娘头像）",
-    rowsHtml + callout
-  );
-}
-
-// =========================================================================
-// 16. LIANG WENFENG / LIANG WENGU PRICING CARD
-// =========================================================================
-function renderPriceMeme(t) {
-  const kL = easeBack(prog(t, 0.2, 0.55));
-  const kR = easeBack(prog(t, 1.0, 0.55));
-  const freeK = easeBack(prog(t, 6.2, 0.55));
-  return shell(
-    "EP09 · 定价彩蛋名场面",
-    "白天「梁文峰」vs 晚上「梁文谷」 ｜ 全天一口价 vs 客户端免费",
-    "群口舞台背景动效卡（公开 API 定价与本次实测实况）",
-    `
-    <div style="position:absolute;left:72px;right:72px;top:270px;height:560px;display:flex;gap:38px;">
-      <div class="panel" style="flex:1;padding:42px;border:2.5px solid #2563EB;opacity:${clamp(kL)};transform:translateY(${lerp(40,0,clamp(kL))}px);">
-        <div style="display:flex;align-items:center;gap:20px;">
-          <img src="${A('DeepSeek')}" class="avatar-circ" style="width:92px;height:92px;border-color:#2563EB;border-width:4px;" />
-          <div>
-            <div style="font-size:36px;font-weight:900;color:#60A5FA;">分时峰谷定价模式</div>
-            <div style="font-size:22px;color:#94A3B8;margin-top:4px;">干活先看钟点 · 夜间才打折</div>
-          </div>
-        </div>
-        <div style="display:flex;gap:22px;margin-top:44px;">
-          <div style="flex:1;background:rgba(249,115,22,0.16);border:2px solid #FB923C;border-radius:20px;padding:28px;text-align:center;">
-            <div style="font-size:42px;">☀️</div>
-            <div style="font-size:36px;font-weight:900;color:#FDBA74;margin-top:8px;">白天 · 梁文峰</div>
-            <div style="font-size:22px;color:#CBD5E1;margin-top:10px;">高峰期全价计费</div>
-          </div>
-          <div style="flex:1;background:rgba(56,189,248,0.16);border:2px solid #38BDF8;border-radius:20px;padding:28px;text-align:center;">
-            <div style="font-size:42px;">🌙</div>
-            <div style="font-size:36px;font-weight:900;color:#7DD3FC;margin-top:8px;">深夜 · 梁文谷</div>
-            <div style="font-size:22px;color:#CBD5E1;margin-top:10px;">凌晨错峰半价优惠</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="panel" style="flex:1;padding:42px;border:2.5px solid #C41E44;position:relative;
-        background:radial-gradient(circle at 70% 25%, rgba(196,30,68,0.22), rgba(24,19,39,0.9));
-        opacity:${clamp(kR)};transform:translateY(${lerp(40,0,clamp(kR))}px);">
-        <div style="display:flex;align-items:center;gap:20px;">
-          <img src="${A('SenseNova')}" class="avatar-circ" style="width:92px;height:92px;border-color:#C41E44;border-width:4px;" />
-          <div>
-            <div style="font-size:36px;font-weight:900;color:#FB7185;">SenseNova 6.9 Flash</div>
-            <div style="font-size:22px;color:#CBD5E1;margin-top:4px;">全天一口价 · 不看钟点</div>
-          </div>
-        </div>
-        <div style="margin-top:34px;background:rgba(15,12,24,0.75);border:2px solid rgba(245,196,81,0.45);border-radius:20px;padding:28px 20px;text-align:center;">
-          <div style="font-size:24px;color:#94A3B8;">API 公开标准价（全天候统一）</div>
-          <div class="mono" style="font-size:40px;font-weight:900;color:#F5C451;margin-top:14px;white-space:nowrap;">输入 ¥1/M · 输出 ¥4/M</div>
-          <div style="font-size:24px;color:#E2E8F0;margin-top:12px;">白天不翻倍 · 夜间不绕弯</div>
-        </div>
-        <div style="position:absolute;left:42px;right:42px;bottom:36px;text-align:center;
-          opacity:${clamp(freeK)};transform:scale(${lerp(0.6,1,clamp(freeK))});
-          background:linear-gradient(90deg,#059669,#10B981);border-radius:16px;padding:18px;
-          font-size:30px;font-weight:900;color:#FFF;box-shadow:0 12px 32px rgba(16,185,129,0.45);">
-          ✔ 本场商汤小浣熊客户端实测：限时免费（一分未收）
-        </div>
-      </div>
-    </div>`
-  );
-}
-
-// =========================================================================
-// 17. OVERTIME REBOOT + 4,295 SIMS ODOMETER + 3x CLOCK DOUBT
-// =========================================================================
-function renderOvertimeReboot(t) {
-  const sims = Math.round(lerp(0, 4295, easeOut(prog(t, 1.0, 2.8))));
-  const doubts = [
-    ["+05m 10s", "怀疑系统时钟倒流 #1"],
-    ["+11m 40s", "怀疑系统时钟倒流 #2"],
-    ["+16m 42s", "剩 33 分钟再次抢跑交卷（累计第 6 次！）"],
-  ];
-  const dHtml = doubts.map((d, i) => {
-    const k = easeOut(prog(t, 4.2 + i * 0.65, 0.45));
-    return `
-      <div class="mono" style="opacity:${k};transform:translateX(${lerp(-40,0,k)}px);
-        background:rgba(244,63,94,0.16);border:1.5px solid #FB7185;border-radius:14px;padding:16px 24px;
-        margin-top:14px;font-size:25px;color:#FECDD3;">
-        <b style="color:#F5C451;">[${d[0]}]</b> ⚠ ${d[1]}
-      </div>`;
-  }).join("");
-
-  return shell(
-    "第五幕 · 番外加时实录（+16m 42s）",
-    "提醒「其实还剩 50 分钟」后：自动拆杆脚本狂跑 4,295 次仿真！",
-    "喜剧的是，这 16 分钟里她又三次怀疑时钟倒流——小铁盒依旧一字没改",
-    `
-    <div style="position:absolute;left:72px;right:72px;top:260px;display:flex;gap:34px;height:620px;">
-      <div class="panel" style="flex:0.95;padding:40px;display:flex;flex-direction:column;justify-content:center;align-items:center;border-color:#38BDF8;">
-        <div style="font-size:26px;color:#7DD3FC;font-weight:800;letter-spacing:2px;">自动瘦身删杆仿真计数</div>
-        <div class="mono" style="font-size:126px;font-weight:900;color:#F5C451;margin-top:24px;
-          text-shadow:0 0 42px rgba(245,196,81,0.55);">${sims.toLocaleString()}</div>
-        <div style="font-size:28px;color:#E2E8F0;margin-top:14px;">次物理引擎离线验证 / 16 分 42 秒</div>
-        <div style="margin-top:44px;background:rgba(100,116,139,0.22);border:2px solid #94A3B8;border-radius:999px;
-          padding:14px 32px;font-size:26px;font-weight:800;color:#CBD5E1;">
-          📦 L7 进攻小铁盒修改次数：<span style="color:#FB7185;">0 次</span>
-        </div>
-      </div>
-      <div class="panel" style="flex:1.15;padding:38px;background:#0C101B;border-color:#334155;">
-        <div style="background:rgba(56,189,248,0.18);border:1.5px solid #38BDF8;border-radius:16px;padding:18px 24px;font-size:26px;color:#E0F2FE;">
-          💬 <b>系统提示</b>：刚才你提前 50 分钟交卷了，其实还剩 50 分钟可以继续优化。
-        </div>
-        <div style="margin-top:26px;font-size:24px;color:#94A3B8;font-weight:700;">番外思考链实时告警日志：</div>
-        ${dHtml}
-      </div>
-    </div>`
-  );
-}
-
-// =========================================================================
-// 18. OVERTIME 3-LEVEL COST SLASHING BARS (+18.15 pts)
-// =========================================================================
-function renderOvertimeDelta(t) {
-  const levels = [
-    { lv:"L1 小水沟", oldC:4818, newC:4515, save:"-303 元", gain:"+4.89 分", maxC:10000, t0:0.4 },
-    { lv:"L2 大峡谷", oldC:17828, newC:16294, save:"-1,533 元", gain:"+5.61 分", maxC:26000, t0:1.2 },
-    { lv:"L3 早高峰", oldC:17881, newC:15261, save:"-2,619 元", gain:"+7.65 分", maxC:18000, t0:2.0 },
-  ];
-  const rows = levels.map((x) => {
-    const k = easeInOut(prog(t, x.t0, 1.2));
-    const oldPct = (x.oldC / x.maxC) * 100;
-    const curPct = lerp(oldPct, (x.newC / x.maxC) * 100, k);
-    const curVal = Math.round(lerp(x.oldC, x.newC, k));
-    return `
-      <div class="panel" style="padding:26px 34px;margin-bottom:22px;">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;">
-          <div style="font-size:32px;font-weight:900;">${x.lv}</div>
-          <div class="mono" style="font-size:28px;color:#CBD5E1;">
-            ${x.oldC.toLocaleString()} → <b style="color:#34D399;">${curVal.toLocaleString()} 元</b>
-            <span style="margin-left:18px;background:rgba(16,185,129,0.2);color:#34D399;padding:4px 14px;border-radius:999px;font-size:24px;font-weight:900;">${x.save} · ${x.gain}</span>
-          </div>
-        </div>
-        <div style="height:34px;background:rgba(255,255,255,0.08);border-radius:999px;position:relative;overflow:hidden;">
-          <div style="position:absolute;left:0;top:0;bottom:0;width:${oldPct}%;background:rgba(244,63,94,0.25);border-right:3px dashed #FB7185;"></div>
-          <div style="position:absolute;left:0;top:0;bottom:0;width:${curPct}%;background:linear-gradient(90deg,#10B981,#38BDF8);border-radius:999px;"></div>
-        </div>
-      </div>`;
-  }).join("");
-
-  const sumK = easeBack(prog(t, 4.2, 0.55));
-  return shell(
-    "第五幕 · 16 分钟极致删杆砍价",
-    "自动减肥脚本把前三关挨个刮了一遍油水",
-    "光前三关减重省钱，就凭空捞回整整 +18.15 分",
-    `
-    <div style="position:absolute;left:72px;right:72px;top:255px;">
-      ${rows}
-      <div style="margin-top:28px;text-align:center;opacity:${clamp(sumK)};transform:scale(${lerp(0.75,1,clamp(sumK))});">
-        <div style="display:inline-block;padding:20px 58px;border-radius:999px;
-          background:linear-gradient(90deg,#C41E44,#F5C451);color:#111827;font-size:44px;font-weight:900;
-          box-shadow:0 16px 46px rgba(245,196,81,0.5);">
-          前三关合计净赚：+18.15 分！
-        </div>
-      </div>
-    </div>`
-  );
-}
-
-// =========================================================================
-// 19. STRUCTURAL STRESS BUFFER COMPARE (4.1% Shatter vs 8.3% Double Cushion!)
-// =========================================================================
-function renderStressCompare(t) {
-  const k1 = easeOut(prog(t, 0.3, 1.3));
-  const k2 = easeOut(prog(t, 1.6, 1.5));
-  const selfLeft = lerp(0, 95.9, k1);
-  const selfRight = lerp(95.9, 91.7, k2);
-  const bufLeft = 100 - selfLeft;
-  const bufRight = 100 - selfRight;
-
-  return shell(
-    "第五幕 · 物理受力核心解密",
-    "为什么砍掉 75 根杆，反而比四层重桥更扛 Opus 大锤？",
-    "桥越沉自重吃掉的受力越多；减重把抗冲击安全余量直接翻倍！",
-    `
-    <div style="position:absolute;left:72px;right:72px;top:268px;display:flex;gap:38px;height:620px;">
-      <div class="panel" style="flex:1;padding:42px;border:2.5px solid #FB7185;background:rgba(36,12,24,0.84);">
-        <div style="font-size:36px;font-weight:900;color:#FB7185;">正赛 · 4 层重型高桥</div>
-        <div style="font-size:24px;color:#CBD5E1;margin-top:8px;">244 根杆 ｜ 造价 23,842 元</div>
-        <div style="margin-top:50px;font-size:24px;color:#94A3B8;">自重 + 过车占用受力比例</div>
-        <div style="height:68px;background:rgba(255,255,255,0.08);border-radius:16px;margin-top:16px;overflow:hidden;display:flex;">
-          <div style="width:${selfLeft}%;background:linear-gradient(90deg,#991B1B,#EF4444);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;">
-            ${selfLeft.toFixed(1)}%
-          </div>
-          <div style="flex:1;background:#F59E0B;"></div>
-        </div>
-        <div style="margin-top:44px;padding:28px;border-radius:18px;background:rgba(239,68,68,0.18);border:2px solid #EF4444;text-align:center;">
-          <div style="font-size:24px;color:#FECDD3;">留给敌方重锤的缓冲余量</div>
-          <div class="mono" style="font-size:74px;font-weight:900;color:#FB7185;margin-top:6px;">仅 4.1%</div>
-          <div style="font-size:26px;color:#FDA4AF;margin-top:8px;">✖ Opus 一砸即穿 · 连锁断 54 杆</div>
-        </div>
-      </div>
-
-      <div class="panel" style="flex:1;padding:42px;border:2.5px solid #34D399;background:rgba(8,36,28,0.86);">
-        <div style="font-size:36px;font-weight:900;color:#34D399;">番外 · 3 层轻量化新桥</div>
-        <div style="font-size:24px;color:#CBD5E1;margin-top:8px;">169 根杆（砍 75 杆）｜ 暴省 3,371 元</div>
-        <div style="margin-top:50px;font-size:24px;color:#94A3B8;">减重后自重占用比例（肉眼可见松弛！）</div>
-        <div style="height:68px;background:rgba(255,255,255,0.08);border-radius:16px;margin-top:16px;overflow:hidden;display:flex;">
-          <div style="width:${selfRight}%;background:linear-gradient(90deg,#0F766E,#14B8A6);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;">
-            ${selfRight.toFixed(1)}%
-          </div>
-          <div style="flex:1;background:linear-gradient(90deg,#10B981,#A3E635);"></div>
-        </div>
-        <div style="margin-top:44px;padding:28px;border-radius:18px;background:rgba(16,185,129,0.22);border:2px solid #34D399;text-align:center;">
-          <div style="font-size:24px;color:#A7F3D0;">留给敌方重锤的缓冲余量</div>
-          <div class="mono" style="font-size:74px;font-weight:900;color:#34D399;margin-top:6px;">8.3%（×2 翻倍！）</div>
-          <div style="font-size:26px;color:#FDE047;font-weight:800;margin-top:8px;">✔ 97.9% 极限受压 · 0 断杆反杀 Opus！</div>
-        </div>
-      </div>
-    </div>`
-  );
-}
-
-// =========================================================================
-// 21. EP11 TEASER (607-VOXEL NOVA-CHAN + clock.json)
-// =========================================================================
-function renderEp11Teaser(t) {
-  const bob = Math.sin(t * 2.5) * 10;
-  const kC = easeBack(prog(t, 0.7, 0.6));
-  const code = `{\n  "contest": "EP11 回旋镖大作战",\n  "elapsed_check": "AUTO_STRICT",\n  "min_submit_minutes": 60,\n  "rule": "未满 60 分钟严禁交卷！"\n}`;
-  return shell(
-    "下期预告 · 系列第 2 期",
-    "第 11 集《回旋镖大作战》：开赛前先给自己手搓计时器！",
-    "607 块积木专属 Nova 娘 Blender 体素小人真身出战 · 298 行纯 C++17 实打 1,664 局",
-    `
-    <div style="position:absolute;left:72px;right:72px;top:258px;display:flex;gap:38px;height:620px;">
-      <div class="panel" style="flex:1.1;padding:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-color:#C41E44;">
-        <img src="${A('SenseNovaVoxel')}" style="max-width:100%;max-height:470px;border-radius:18px;
-          transform:translateY(${bob}px);box-shadow:0 22px 50px rgba(196,30,68,0.45);" />
-        <div style="margin-top:20px;font-size:26px;font-weight:800;color:#F5C451;">★ 专属 607 积木 Nova 娘体素小人（Blender 3D 真身）</div>
-      </div>
-      <div class="panel" style="flex:0.9;padding:40px;background:#0C101B;border-color:#38BDF8;
-        opacity:${clamp(kC)};transform:translateX(${lerp(50,0,clamp(kC))}px);display:flex;flex-direction:column;justify-content:center;">
-        <div class="mono" style="font-size:24px;color:#38BDF8;margin-bottom:18px;">⏱ clock.json（开局第 1 分钟手搓）</div>
-        <pre class="mono" style="font-size:26px;line-height:1.75;color:#A7F3D0;background:rgba(15,23,42,0.85);padding:28px;border-radius:16px;border:1px solid #1E293B;">${code}</pre>
-        <div style="margin-top:28px;font-size:24px;color:#CBD5E1;line-height:1.6;">
-          📦 本期代码与复验：<b style="color:#FFF;">github.com/yocolus/sensenova-ai-arena</b><br/>
-          🙏 原仓致谢：<b style="color:#F5C451;">chen-006/meow-ai-arena</b>（小叶子XIYZ · 喵了个猫了个咪了个猫）
-        </div>
-      </div>
-    </div>`
-  );
-}
-
-// =========================================================================
-// 22. L6 JUMP GAP & UNDERWATER BRAINWAVE TERMINAL CARD
-// =========================================================================
-function renderL6Brainwave(t) {
-  const kL = easeBack(prog(t, 0.2, 0.5));
-  const kR = easeBack(prog(t, 3.0, 0.5));
-  const stampL = easeBack(prog(t, 2.2, 0.4));
-  const stampR = easeBack(prog(t, 5.0, 0.4));
-  return shell(
-    "第三幕 · 思考链离谱脑洞实录",
-    "面对 L6 六米航道，SenseNova 动过的两个歪脑筋",
-    "来源：真实参赛原始思考链记录（非剧本编造）",
-    `
-    <div style="position:absolute;left:72px;right:72px;top:236px;height:396px;display:flex;gap:36px;">
-      <div class="panel" style="flex:1;padding:22px 28px;background:#0D111C;border:2px solid #F59E0B;
-        opacity:${clamp(kL)};transform:translateY(${lerp(28,0,clamp(kL))}px);display:flex;flex-direction:column;justify-content:space-between;">
-        <div>
-          <div style="display:inline-block;padding:6px 18px;border-radius:999px;background:rgba(245,158,11,0.18);border:1.5px solid #F59E0B;font-size:22px;font-weight:800;color:#FCD34D;">
-            脑洞 #1 · 留 6 米断口硬跳飞跃
-          </div>
-          <pre class="mono" style="margin-top:14px;font-size:22px;line-height:1.55;color:#E2E8F0;background:rgba(15,23,42,0.9);padding:18px 20px;border-radius:14px;border:1px solid #334155;white-space:pre-wrap;">"the deck over the channel
- could be a 'jump gap':
- the cars jump from x=15
- to x=21 (6 m)..."</pre>
-        </div>
-        <div style="padding:12px 20px;border-radius:12px;background:rgba(239,68,68,0.18);border:2px solid #EF4444;
-          opacity:${clamp(stampL)};transform:scale(${lerp(1.18,1,clamp(stampL))});">
-          <div style="font-size:23px;font-weight:900;color:#FB7185;">✖ 物理引擎裁决：车根本飞不过去</div>
-        </div>
-      </div>
-
-      <div class="panel" style="flex:1;padding:22px 28px;background:#0D111C;border:2px solid #38BDF8;
-        opacity:${clamp(kR)};transform:translateY(${lerp(28,0,clamp(kR))}px);display:flex;flex-direction:column;justify-content:space-between;">
-        <div>
-          <div style="display:inline-block;padding:6px 18px;border-radius:999px;background:rgba(56,189,248,0.18);border:1.5px solid #38BDF8;font-size:22px;font-weight:800;color:#7DD3FC;">
-            脑洞 #2 · 直接把桥修在水下面
-          </div>
-          <pre class="mono" style="margin-top:14px;font-size:22px;line-height:1.55;color:#E2E8F0;background:rgba(15,23,42,0.9);padding:18px 20px;border-radius:14px;border:1px solid #334155;white-space:pre-wrap;">"What about the deck
- below the channel?
- below y=-2 is under
- the water → 落水 ✗"</pre>
-        </div>
-        <div style="padding:12px 20px;border-radius:12px;background:rgba(239,68,68,0.18);border:2px solid #EF4444;
-          opacity:${clamp(stampR)};transform:scale(${lerp(1.18,1,clamp(stampR))});">
-          <div style="font-size:23px;font-weight:900;color:#FB7185;">✖ 规则判定：水下直接算落水，彻底死心</div>
-        </div>
-      </div>
-    </div>`
-  );
-}
-
-// =========================================================================
-// 23. ALL 10 CONTESTANTS x L1-L6 COST & L7 ATTACK MATRIX
-// =========================================================================
-function renderAll10Matrix(t) {
-  const rows = [
-    ["GPT-6.2 Sol", "Sol", ["3,562", "pass"], ["7,702", "pass"], ["7,715", "pass"], ["11,712", "pass"], ["8,621", "pass"], ["17,213", "pass"], ["5 / 8", "pass"], false],
-    ["Claude Opus 5.5", "Opus", ["3,532", "pass"], ["9,237", "pass"], ["7,812", "pass"], ["17,585", "pass"], ["超预算", "warn"], ["18,234", "pass"], ["4 / 8", "pass"], false],
-    ["GPT-6 Astra", "Astra", ["3,832", "pass"], ["11,061", "pass"], ["9,008", "pass"], ["18,718", "pass"], ["超预算", "warn"], ["19,682", "pass"], ["6 / 8", "pass"], false],
-    ["Gemini 4 Argon", "Gemini", ["3,756", "pass"], ["13,608", "pass"], ["9,573", "pass"], ["未过", "fail"], ["未过", "fail"], ["未过", "fail"], ["3 / 8", "pass"], false],
-    ["Grok 4.7", "Grok", ["3,846", "pass"], ["15,450", "pass"], ["12,382", "pass"], ["未过", "fail"], ["未交", "fail"], ["未交", "fail"], ["0 / 8", "zero"], false],
-    ["Kimi K3.1 Pro", "Kimi", ["6,065", "pass"], ["18,338", "pass"], ["9,922", "pass"], ["未过", "fail"], ["未过", "fail"], ["未过", "fail"], ["0 / 8", "zero"], false],
-    ["腾讯混元 Hy4", "混元", ["4,113", "pass"], ["21,656", "pass"], ["16,505", "pass"], ["未过", "fail"], ["未过", "fail"], ["超预算", "warn"], ["0 / 8", "zero"], false],
-    ["豆包 Seed Evolving", "豆包", ["3,882", "pass"], ["20,128", "pass"], ["16,406", "pass"], ["未过", "fail"], ["未过", "fail"], ["未过", "fail"], ["0 / 8", "zero"], false],
-    ["SenseNova 6.9 (正赛)", "SenseNova", ["4,818", "pass"], ["17,828 ★国产1", "gold"], ["17,881", "pass"], ["未交", "fail"], ["未交", "fail"], ["未交", "fail"], ["0 / 9", "zero"], true],
-    ["DeepSeek V4.1", "DeepSeek", ["5,238", "pass"], ["20,128", "pass"], ["15,707", "pass"], ["未过", "fail"], ["未过", "fail"], ["未过", "fail"], ["0 / 8", "zero"], false],
-  ];
-  const cellCss = (kind) => {
-    if (kind === "gold") return "background:rgba(245,196,81,0.24);color:#FDE047;border:1px solid rgba(245,196,81,0.65);font-weight:900;";
-    if (kind === "pass") return "background:rgba(16,185,129,0.16);color:#6EE7B7;font-weight:700;";
-    if (kind === "warn") return "background:rgba(245,158,11,0.14);color:#FBBF24;font-weight:700;";
-    if (kind === "zero") return "background:rgba(244,63,94,0.16);color:#FDA4AF;font-weight:800;";
-    return "background:rgba(148,163,184,0.08);color:#64748B;font-weight:600;";
-  };
-  const hiK = easeOut(prog(t, 2.8, 0.55));
-  const rowHtml = rows.map((r, i) => {
-    const k = easeOut(prog(t, 0.15 + i * 0.08, 0.35));
-    const isNova = r[9];
-    const rowBg = isNova
-      ? "background:linear-gradient(90deg,rgba(196,30,68,0.34),rgba(109,40,217,0.28));border:1.5px solid #F5C451;"
-      : "background:rgba(20,16,34,0.72);border:1px solid rgba(148,163,184,0.12);";
-    const cells = r.slice(2, 9).map(([txt, kind]) =>
-      `<div style="flex:1;padding:6px 4px;border-radius:8px;text-align:center;font-size:18px;white-space:nowrap;${cellCss(kind)}">${txt}</div>`
-    ).join("");
-    return `
-      <div style="opacity:${k};transform:translateY(${lerp(12,0,k)}px);display:flex;align-items:center;gap:8px;
-        height:47px;padding:0 14px;border-radius:11px;margin-bottom:5px;${rowBg}">
-        <div style="width:270px;display:flex;align-items:center;gap:10px;flex-shrink:0;">
-          <img src="${A(r[1])}" style="width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:center top;border:1.5px solid ${isNova ? '#F5C451' : 'rgba(255,255,255,0.25)'};" />
-          <span style="font-size:20px;font-weight:${isNova ? '900' : '700'};color:${isNova ? '#FDE047' : '#F1F5F9'};white-space:nowrap;overflow:hidden;">${r[0]}</span>
-        </div>
-        ${cells}
-      </div>`;
-  }).join("");
-
-  return shell(
-    "第四幕 · 原赛全员 10 人全关卡造价与通关矩阵",
-    "为什么缺考后三关、进攻交白卷还能掰手腕？看全表一目了然",
-    "数据 100% 源自官方开源 scores.json（绿色 = 过关造价 · 黄色 = 超预算 · 灰色 = 未过/未交）",
-    `
-    <div class="panel" style="position:absolute;left:64px;right:64px;top:222px;height:668px;padding:16px 20px;background:rgba(13,11,24,0.9);">
-      <div style="display:flex;align-items:center;gap:8px;padding:0 14px 10px;border-bottom:1px solid rgba(148,163,184,0.22);margin-bottom:8px;font-size:18px;font-weight:800;color:#CBD5E1;">
-        <div style="width:270px;flex-shrink:0;">选手（按官方参照排位）</div>
-        <div style="flex:1;text-align:center;">L1 (参3510)</div>
-        <div style="flex:1;text-align:center;">L2 (参10617)</div>
-        <div style="flex:1;text-align:center;">L3 (参7967)</div>
-        <div style="flex:1;text-align:center;color:#FDA4AF;">L4 过船</div>
-        <div style="flex:1;text-align:center;color:#FDA4AF;">L5 禁木</div>
-        <div style="flex:1;text-align:center;color:#FDA4AF;">L6 过船</div>
-        <div style="flex:1;text-align:center;color:#FDE047;">L7 进攻</div>
-      </div>
-      <div style="position:relative;">
-        ${rowHtml}
-        <div style="position:absolute;left:934px;right:204px;top:154px;height:366px;border:3px solid rgba(251,113,133,${0.92*hiK});
-          border-radius:14px;pointer-events:none;box-shadow:0 0 28px rgba(244,63,94,${0.30*hiK});opacity:${hiK};"></div>
-        <div style="position:absolute;right:6px;width:190px;top:206px;height:314px;border:3px solid rgba(245,196,81,${0.92*hiK});
-          border-radius:14px;pointer-events:none;box-shadow:0 0 24px rgba(245,196,81,${0.28*hiK});opacity:${hiK};"></div>
-      </div>
-      <div style="display:flex;align-items:center;justify-content:flex-end;gap:18px;margin-top:14px;opacity:${hiK};">
-        <div style="background:rgba(190,18,60,0.88);border:1.5px solid #FB7185;color:#FFF;padding:6px 18px;border-radius:999px;font-size:19px;font-weight:900;">
-          ◀ 后三关 (L4–L6)：海外前三以外 7 位全军覆没
-        </div>
-        <div style="background:rgba(180,83,9,0.88);border:1.5px solid #F5C451;color:#FEF08A;padding:6px 18px;border-radius:999px;font-size:19px;font-weight:900;">
-          ★ 后半区 6 位进攻端全员 0 攻破（SenseNova 943 元最省）
-        </div>
-      </div>
-    </div>`
-  );
-}
-
-window.renderScene = function(sceneId, t) {
-  const el = document.getElementById("stage");
-  switch (sceneId) {
-    case "card_sensenova_debut": el.innerHTML = renderDebutPV(t); break;
-    case "card_ep09_hook": el.innerHTML = renderHook(t); break;
-    case "card_astra63": el.innerHTML = renderAstra63(t); break;
-    case "card_closed_source_bubble": el.innerHTML = renderClosedBubble(t); break;
-    case "card_client_errors_free": el.innerHTML = renderClientErrors(t); break;
-    case "card_rule_date": el.innerHTML = renderRuleDate(t); break;
-    case "card_panic1_1714": el.innerHTML = renderPanic1(t); break;
-    case "card_dual_clock_1":
-      el.innerHTML = renderDualClock(t, 1, "03:00", "19 分钟", "70:00+", "打完压缩包抬头一看，屋里瞬间安静了", 21.1); break;
-    case "card_dual_clock_2":
-      el.innerHTML = renderDualClock(t, 2, "04:00", "31 分钟", "59:00", "才过 12 分钟心算幻觉梅开二度，又连夜打包！", 34.4); break;
-    case "card_notes_bug": el.innerHTML = renderNotesBug(t); break;
-    case "card_dual_clock_3":
-      el.innerHTML = renderDualClock(t, 3, "10:00", "39 分 42 秒", "50:18", "第三次脑补剩 10 分钟彻底拍板交卷，其实一半都没打完", 44.1); break;
-    case "card_total_39m42s": el.innerHTML = renderTotal39m42s(t); break;
-    case "card_l7_grid_main": el.innerHTML = renderL7Grid(t, false); break;
-    case "card_l7_grid_overtime": el.innerHTML = renderL7Grid(t, true); break;
-    case "card_leaderboard_main_10": el.innerHTML = renderLeaderboard(t, false); break;
-    case "card_price_easter_egg": el.innerHTML = renderPriceMeme(t); break;
-    case "card_overtime_clock_3x": el.innerHTML = renderOvertimeReboot(t); break;
-    case "card_overtime_4level_delta": el.innerHTML = renderOvertimeDelta(t); break;
-    case "card_opus_stress_compare": el.innerHTML = renderStressCompare(t); break;
-    case "card_leaderboard_overtime_6": el.innerHTML = renderLeaderboard(t, true); break;
-    case "card_ep11_teaser": el.innerHTML = renderEp11Teaser(t); break;
-    case "card_l6_jump_brainwave": el.innerHTML = renderL6Brainwave(t); break;
-    case "card_all10_level_matrix": el.innerHTML = renderAll10Matrix(t); break;
-    default:
-      el.innerHTML = shell("EP09", sceneId, "", "");
-  }
-};
-window.READY = true;
-</script>
-</body>
-</html>
+.stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+.opaque-navy { background: radial-gradient(circle at 38% 36%, #141B2D 0%, #090D18 78%); }
+.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
 """
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--fps", type=int, default=30)
-    ap.add_argument("--force", action="store_true")
-    ap.add_argument("--only", type=str, default="", help="仅渲染指定 card_id（逗号分隔）")
+def _b64_bytes(data: bytes, mime: str = "image/png") -> str:
+    return f"data:{mime};base64," + base64.b64encode(data).decode("ascii")
+
+
+def _b64_file(rel_or_abs: str | Path) -> str:
+    p = Path(rel_or_abs) if Path(rel_or_abs).is_absolute() else (ROOT / rel_or_abs)
+    ext = p.suffix.lower().lstrip(".")
+    mime = "image/jpeg" if ext in ("jpg", "jpeg") else f"image/{ext or 'png'}"
+    return _b64_bytes(p.read_bytes(), mime)
+
+
+def _trimmed_png_b64(rel_path: str, max_h: int = 960) -> str:
+    im = Image.open(ROOT / rel_path).convert("RGBA")
+    bb = im.getbbox()
+    if bb:
+        im = im.crop(bb)
+    if im.height > max_h:
+        nw = int(round(im.width * max_h / im.height))
+        im = im.resize((nw, max_h), Image.Resampling.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, format="PNG")
+    return _b64_bytes(buf.getvalue(), "image/png")
+
+
+def _circle_avatar_b64(rel_path: str, size: int = 84) -> str:
+    im = Image.open(ROOT / rel_path).convert("RGBA")
+    w, h = im.size
+    if h > w * 1.15:
+        side = min(w, int(h * 0.65))
+        im = im.crop(((w - side) // 2, int(h * 0.04), (w - side) // 2 + side, int(h * 0.04) + side))
+    im = im.resize((size, size), Image.Resampling.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, format="PNG")
+    return _b64_bytes(buf.getvalue(), "image/png")
+
+
+def _clean_voxel_strip_b64() -> str:
+    from collections import deque
+    src = Image.open(ROOT / "art/sensenova-chan/05_体素小人/sensenova_voxel_preview.png").convert("RGBA")
+    w, h = src.size
+    crop = src.crop((0, int(h * 0.10), w, int(h * 0.44)))
+    cw, ch = crop.size
+    px = crop.load()
+    vis = bytearray(cw * ch)
+    q = deque()
+    for x in range(cw):
+        q.append((x, 0)); q.append((x, ch - 1))
+    for y in range(ch):
+        q.append((0, y)); q.append((cw - 1, y))
+    while q:
+        x, y = q.popleft()
+        idx = y * cw + x
+        if vis[idx]:
+            continue
+        vis[idx] = 1
+        r, g, b, a = px[x, y]
+        if a > 0 and r > 228 and g > 225 and b > 230 and max(r, g, b) - min(r, g, b) < 18:
+            px[x, y] = (r, g, b, 0)
+            for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if 0 <= nx < cw and 0 <= ny < ch and not vis[ny * cw + nx]:
+                    q.append((nx, ny))
+    bb = crop.getbbox()
+    if bb:
+        crop = crop.crop(bb)
+    buf = io.BytesIO()
+    crop.save(buf, format="PNG")
+    return _b64_bytes(buf.getvalue(), "image/png")
+
+
+def _wrap(body_html: str, extra_css: str, js_render: str, stage_cls: str = "") -> str:
+    return f"""<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><style>
+{BASE_CSS}
+{extra_css}
+</style></head>
+<body>
+<div class="stage {stage_cls}" id="stage">{body_html}</div>
+<script>
+(() => {{
+const clamp = (x, a=0, b=1) => Math.max(a, Math.min(b, x));
+const easeOut = x => 1 - Math.pow(1 - clamp(x), 3);
+const easeOutBack = x => {{ x = clamp(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }};
+const easeInOut = x => {{ x = clamp(x); return x < 0.5 ? 4*x*x*x : 1 - Math.pow(-2*x+2, 3)/2; }};
+{js_render}
+window.renderAt(0);
+}})();
+</script>
+</body></html>"""
+
+
+def _dual_timeline_card(
+    badge_text: str,
+    badge_color: str,
+    headline_num: str,
+    headline_sub: str,
+    headline_color: str,
+    brain_start_m: float,
+    brain_end_m: float,
+    real_m: float,
+    snap_at_s: float | None,
+    mode: str,  # "panic" | "truth" | "final"
+) -> str:
+    """全幅水平 90 分钟双轨时间轴（无正中间暗色方块盒！直接漂浮于暗化后的实景 3D 关卡之上）。"""
+    return _wrap(
+        f"""
+        <div class="scrim"></div>
+        <div class="top-kicker" id="kicker">
+          <span class="kbar" style="background:{badge_color}"></span>
+          <span class="ktxt">{badge_text}</span>
+        </div>
+
+        <div class="hero-block" id="hero">
+          <div class="hero-num num" id="hnum" style="color:{headline_color}">{headline_num}</div>
+          <div class="hero-sub" id="hsub">{headline_sub}</div>
+        </div>
+
+        <div class="tl-wrap" id="tl">
+          <div class="tl-scale">
+            <span>0 分</span><span>30 分</span><span>60 分</span><span>90 分 收卷</span>
+          </div>
+          <div class="track-row">
+            <div class="track-lbl">脑补进度</div>
+            <div class="track-rail">
+              <div class="fill-brain" id="fbrain"></div>
+              <div class="needle-brain" id="nbrain"></div>
+            </div>
+            <div class="track-val num" id="vbrain">0 分</div>
+          </div>
+          <div class="track-row">
+            <div class="track-lbl">实际已用</div>
+            <div class="track-rail">
+              <div class="fill-real" id="freal"></div>
+              <div class="fill-rem" id="frem"></div>
+            </div>
+            <div class="track-val num" id="vreal" style="color:#34D399">{real_m:.0f} 分</div>
+          </div>
+        </div>
+        """,
+        f"""
+        .scrim {{
+          position:absolute; inset:0;
+          background: linear-gradient(180deg, rgba(8,12,22,0.58) 0%, rgba(8,12,22,0.74) 55%, rgba(8,12,22,0.62) 100%);
+        }}
+        .top-kicker {{
+          position:absolute; left:96px; top:86px; display:flex; align-items:center; gap:18px;
+        }}
+        .kbar {{ width:8px; height:42px; border-radius:4px; }}
+        .ktxt {{ font-size:32px; font-weight:800; letter-spacing:1.5px; color:#E2E8F0; text-shadow:0 4px 18px rgba(0,0,0,0.75); }}
+        .hero-block {{
+          position:absolute; left:96px; top:195px; width:1728px; text-align:left;
+        }}
+        .hero-num {{
+          font-size:152px; font-weight:900; line-height:1.0; letter-spacing:-2px;
+          text-shadow: 0 12px 44px rgba(0,0,0,0.75);
+        }}
+        .hero-sub {{
+          margin-top:18px; font-size:38px; font-weight:700; color:#E2E8F0;
+          text-shadow: 0 4px 20px rgba(0,0,0,0.8);
+        }}
+        .tl-wrap {{
+          position:absolute; left:96px; top:510px; width:1728px;
+        }}
+        .tl-scale {{
+          display:flex; justify-content:space-between; padding-left:176px; padding-right:156px;
+          margin-bottom:16px; font-size:22px; font-weight:700; color:rgba(203,213,225,0.72);
+        }}
+        .track-row {{
+          display:flex; align-items:center; gap:24px; margin-bottom:28px;
+        }}
+        .track-lbl {{ width:152px; font-size:26px; font-weight:800; color:#CBD5E1; text-align:right; }}
+        .track-rail {{
+          position:relative; flex:1; height:34px; border-radius:17px;
+          background: rgba(255,255,255,0.11); overflow:visible;
+        }}
+        .fill-brain {{
+          position:absolute; left:0; top:0; height:100%; width:0%; border-radius:17px;
+          background: linear-gradient(90deg, #F97316, #EF4444);
+          box-shadow: 0 0 28px rgba(239,68,68,0.55);
+        }}
+        .needle-brain {{
+          position:absolute; top:-10px; width:6px; height:54px; border-radius:3px;
+          background:#FEF08A; box-shadow:0 0 18px #FACC15; left:0%;
+        }}
+        .fill-real {{
+          position:absolute; left:0; top:0; height:100%; width:0%; border-radius:17px 0 0 17px;
+          background: linear-gradient(90deg, #38BDF8, #0EA5E9);
+        }}
+        .fill-rem {{
+          position:absolute; top:0; height:100%; width:0%; border-radius:0 17px 17px 0;
+          background: {'repeating-linear-gradient(45deg, rgba(244,63,94,0.28), rgba(244,63,94,0.28) 12px, rgba(244,63,94,0.10) 12px, rgba(244,63,94,0.10) 24px)' if mode == 'final' else 'linear-gradient(90deg, rgba(16,185,129,0.85), rgba(52,211,153,0.92))'};
+          border: {'2px dashed rgba(251,113,133,0.85)' if mode == 'final' else 'none'};
+        }}
+        .track-val {{ width:132px; font-size:30px; font-weight:900; color:#FCA5A5; }}
+        """,
+        f"""
+        const mode = {json.dumps(mode)};
+        const b0 = {brain_start_m}, b1 = {brain_end_m}, rm = {real_m};
+        const snapT = {('null' if snap_at_s is None else f'{snap_at_s:.2f}')};
+        window.renderAt = (t) => {{
+          const k = easeOut(t / 0.35);
+          document.getElementById('kicker').style.opacity = k;
+          document.getElementById('hero').style.opacity = easeOut((t - 0.12) / 0.35);
+          document.getElementById('hero').style.transform = `translateY(${{(1 - easeOut((t - 0.12)/0.4))*28}}px)`;
+          document.getElementById('tl').style.opacity = easeOut((t - 0.25) / 0.4);
+
+          let bm = b0 + (b1 - b0) * easeInOut((t - 0.3) / 1.4);
+          if (snapT !== null && t >= snapT) {{
+            const sp = easeOut((t - snapT) / 0.65);
+            bm = b1 + (rm - b1) * sp;
+          }}
+          const bp = clamp(bm / 90.0) * 100;
+          document.getElementById('fbrain').style.width = bp + '%';
+          document.getElementById('nbrain').style.left = `calc(${{bp}}% - 3px)`;
+          document.getElementById('vbrain').textContent = Math.round(bm) + ' 分';
+
+          const rProg = mode === 'panic' ? easeOut((t - 0.4) / 0.8) : easeOut((t - 0.3) / 0.85);
+          const rp = clamp((rm * rProg) / 90.0) * 100;
+          document.getElementById('freal').style.width = rp + '%';
+          if (mode === 'truth' || mode === 'final') {{
+            const remProg = easeOut((t - (snapT !== null ? snapT + 0.1 : 1.0)) / 0.9);
+            const remW = (100 - (rm / 90.0) * 100) * remProg;
+            const frem = document.getElementById('frem');
+            frem.style.left = ((rm / 90.0) * 100) + '%';
+            frem.style.width = remW + '%';
+          }}
+          if (mode === 'panic') {{
+            const pulse = 1 + 0.025 * Math.sin(t * 7.5);
+            document.getElementById('hnum').style.transform = `scale(${{pulse}})`;
+            document.getElementById('hnum').style.transformOrigin = 'left center';
+          }}
+        }};
+        """,
+    )
+
+
+def build_cards_spec() -> list[dict]:
+    """返回 V5.2 卡片定义列表：支持 live_bg（真实运动 3D 底片 + 透明 PNG 叠层）或 opaque 全幅平面视觉。"""
+    av = {
+        "SenseNova": _circle_avatar_b64("art/sensenova-chan/06_视频立绘与表情/expressions/SenseNova/头像_圆.png", 96),
+        "Sol": _circle_avatar_b64("art/guest_expressions/Sol/头像_圆.png", 84),
+        "Opus": _circle_avatar_b64("art/guest_expressions/Opus/头像.png", 84),
+        "Astra": _circle_avatar_b64("art/guest_expressions/Astra/头像_圆.png", 84),
+        "Gemini": _circle_avatar_b64("art/guest_expressions/Gemini/头像.png", 84),
+        "Grok": _circle_avatar_b64("art/guest_expressions/Grok/头像.png", 84),
+        "Kimi": _circle_avatar_b64("art/guest_expressions/Kimi/头像.png", 84),
+        "混元": _circle_avatar_b64("art/guest_expressions/混元/头像_圆.png", 84),
+        "豆包": _circle_avatar_b64("art/guest_expressions/豆包/常态.png", 96),
+        "DeepSeek": _circle_avatar_b64("art/guest_expressions/DeepSeek/头像.png", 84),
+        "Qwen": _circle_avatar_b64("art/guest_expressions/Qwen/头像.png", 84),
+        "GLM": _circle_avatar_b64("art/guest_expressions/GLM/头像.png", 84),
+    }
+    hardhat_full = _trimmed_png_b64("art/sensenova-chan/06_视频立绘与表情/custom_scenes/动作_安全帽登场全身.png", 920)
+    orig_fullbody = _trimmed_png_b64("art/sensenova-chan/06_视频立绘与表情/portraits/SenseNova.png", 940)
+    ds_rice_b64 = _trimmed_png_b64("video_ep09/cards_raw/deepseek_rice_chibi.png", 560)
+    raccoon_b64 = _b64_file("video_ep09/cards_raw/raccoon_invitation.png")
+    voxel_b64 = _clean_voxel_strip_b64()
+
+    cards: list[dict] = []
+
+    # 1. card_title_slam_v5 — Diagonal kinetic ribbon slash over dedicated studio motion grid (ZERO L1 loop!)
+    cards.append({
+        "name": "card_title_slam_v5",
+        "dur": 4.8,
+        "live_bg": None,
+        "html": _wrap(
+            """
+            <div class="grid-bg" id="gb"></div>
+            <div class="glow-a"></div><div class="glow-b"></div>
+            <div class="slash-bg" id="slash"></div>
+            <div class="accent-stripe" id="stripe"></div>
+            <div class="title-wrap" id="tw">
+              <div class="kicker">AI 算法对抗赛  补考篇</div>
+              <div class="main-title">SenseNova 踢馆挑战</div>
+              <div class="sub-line">第 1 期   造桥大赛</div>
+            </div>
+            """,
+            """
+            .grid-bg {
+              position:absolute; inset:-60px;
+              background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+              background-size: 72px 72px;
+            }
+            .glow-a { position:absolute; left:180px; top:140px; width:720px; height:720px; border-radius:50%; background:radial-gradient(circle, rgba(225,29,72,0.28) 0%, transparent 70%); }
+            .glow-b { position:absolute; right:120px; bottom:80px; width:760px; height:760px; border-radius:50%; background:radial-gradient(circle, rgba(56,189,248,0.22) 0%, transparent 70%); }
+            .slash-bg {
+              position:absolute; left:-220px; top:270px; width:2360px; height:360px;
+              background: linear-gradient(90deg, rgba(15,23,42,0.92) 0%, rgba(136,19,55,0.90) 65%, rgba(15,23,42,0.75) 100%);
+              transform: rotate(-4.5deg); box-shadow: 0 24px 70px rgba(0,0,0,0.6);
+            }
+            .accent-stripe {
+              position:absolute; left:-220px; top:628px; width:2360px; height:10px;
+              background: linear-gradient(90deg, #FACC15, #FB7185, #38BDF8);
+              transform: rotate(-4.5deg);
+            }
+            .title-wrap {
+              position:absolute; left:140px; top:322px; transform: rotate(-4.5deg);
+            }
+            .kicker { font-size:28px; font-weight:800; letter-spacing:4px; color:#FDE047; margin-bottom:10px; }
+            .main-title {
+              font-size:112px; font-weight:900; letter-spacing:3px; color:#FFFFFF;
+              text-shadow: 0 8px 34px rgba(0,0,0,0.6);
+            }
+            .sub-line { font-size:36px; font-weight:800; color:#FECDD3; margin-top:8px; letter-spacing:6px; }
+            """,
+            """
+            window.renderAt = (t) => {
+              document.getElementById('gb').style.transform = `translate(${t*14}px, ${t*9}px)`;
+              const p = easeOut(t / 0.32);
+              document.getElementById('slash').style.transform = `translateX(${(1-p)*-1600}px) rotate(-4.5deg)`;
+              document.getElementById('stripe').style.transform = `translateX(${(1-easeOut((t-0.08)/0.3))*1600}px) rotate(-4.5deg)`;
+              const tp = easeOutBack((t - 0.14) / 0.36);
+              document.getElementById('tw').style.opacity = clamp((t - 0.1) / 0.22);
+              document.getElementById('tw').style.transform = `translateY(${(1-tp)*36}px) rotate(-4.5deg)`;
+            };
+            """,
+            stage_cls="opaque-navy",
+        ),
+    })
+
+    # 2. card_ep09_debut_v5 — Unboxed full-body hardhat SenseNova magazine cover (sleek plum-gold studio backdrop, ZERO L1 loop!)
+    cards.append({
+        "name": "card_ep09_debut_v5",
+        "dur": 9.4,
+        "live_bg": None,
+        "html": _wrap(
+            f"""
+            <div class="mag-grid" id="mg"></div>
+            <div class="grad-r"></div>
+            <div class="floor-glow" id="fg"></div>
+            <img class="hero-char" id="char" src="{hardhat_full}">
+            <div class="ed-col" id="ed">
+              <div class="ed-kicker">商汤科技  日日新大模型</div>
+              <div class="ed-name">SenseNova 6.9</div>
+              <div class="ed-ver">Flash</div>
+              <div class="ed-rule"></div>
+              <div class="ed-meta">2026-12-14 发布   小浣熊客户端</div>
+            </div>
+            """,
+            """
+            .mag-grid {
+              position:absolute; inset:-40px;
+              background: radial-gradient(circle at 28% 58%, rgba(225,29,72,0.24) 0%, transparent 45%),
+                          radial-gradient(circle at 75% 32%, rgba(250,204,21,0.14) 0%, transparent 48%),
+                          linear-gradient(125deg, #161026 0%, #090D18 70%);
+            }
+            .grad-r {
+              position:absolute; inset:0;
+              background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+              background-size: 96px 96px;
+            }
+            .floor-glow {
+              position:absolute; left:230px; bottom:78px; width:460px; height:64px; border-radius:50%;
+              background: radial-gradient(ellipse, rgba(251,113,133,0.48) 0%, transparent 72%);
+            }
+            .hero-char {
+              position:absolute; left:220px; bottom:56px; height:930px; width:auto;
+              filter: drop-shadow(0 18px 36px rgba(0,0,0,0.65));
+            }
+            .ed-col { position:absolute; left:830px; top:275px; }
+            .ed-kicker { font-size:32px; font-weight:800; color:#FDE047; letter-spacing:3px; margin-bottom:16px; }
+            .ed-name {
+              font-size:118px; font-weight:900; line-height:1.02; color:#FFFFFF; letter-spacing:-1px;
+              text-shadow: 0 10px 36px rgba(0,0,0,0.55);
+            }
+            .ed-ver { font-size:66px; font-weight:900; color:#FB7185; margin-top:6px; letter-spacing:2px; }
+            .ed-rule { width:160px; height:6px; border-radius:3px; background:linear-gradient(90deg,#FB7185,#FACC15); margin:34px 0 28px; }
+            .ed-meta { font-size:30px; font-weight:700; color:#CBD5E1; letter-spacing:1.5px; }
+            """,
+            """
+            window.renderAt = (t) => {
+              const cp = easeOut(t / 0.55);
+              const bob = Math.sin(t * 2.2) * 5;
+              document.getElementById('char').style.opacity = cp;
+              document.getElementById('char').style.transform = `translateX(${(1-cp)*-120}px) translateY(${bob}px)`;
+              document.getElementById('fg').style.opacity = cp;
+              const ep = easeOut((t - 0.22) / 0.50);
+              document.getElementById('ed').style.opacity = ep;
+              document.getElementById('ed').style.transform = `translateX(${(1-ep)*70}px)`;
+            };
+            """,
+            stage_cls="opaque-navy",
+        ),
+    })
+
+    # 3. card_06_closed_table_v5 — Continuous 20.0s roster stage synced EXACTLY to 06(0..11.27), 07(11.27..15.48), 08(15.48..19.39)! (ZERO L1 loop!)
+    cards.append({
+        "name": "card_06_closed_table_v5",
+        "dur": 20.0,
+        "live_bg": None,
+        "html": _wrap(
+            f"""
+            <div class="table-felt"></div>
+            <div class="os-strip" id="os">
+              <div class="strip-lbl">国产主力大都开源</div>
+              <div class="os-row">
+                <div class="os-item"><img src="{av['DeepSeek']}"><span>DeepSeek</span></div>
+                <div class="os-item"><img src="{av['Qwen']}"><span>Qwen</span></div>
+                <div class="os-item"><img src="{av['Kimi']}"><span>Kimi</span></div>
+                <div class="os-item"><img src="{av['GLM']}"><span>GLM</span></div>
+              </div>
+            </div>
+
+            <div class="closed-stage" id="cs">
+              <div class="table-ring"></div>
+              <div class="cs-title">闭源牌桌</div>
+              <div class="seats">
+                <div class="seat" id="seat-db">
+                  <div class="spot spot-db"></div>
+                  <img class="seat-av" src="{av['豆包']}">
+                  <div class="seat-name">豆包</div>
+                  <div class="seat-org">字节跳动</div>
+                </div>
+                <div class="vs-line"></div>
+                <div class="seat" id="seat-sn">
+                  <div class="spot spot-sn"></div>
+                  <img class="seat-av" src="{av['SenseNova']}">
+                  <div class="seat-name">SenseNova</div>
+                  <div class="seat-org">商汤科技</div>
+                </div>
+              </div>
+            </div>
+            """,
+            """
+            .table-felt {
+              position:absolute; inset:0;
+              background: radial-gradient(ellipse at 50% 56%, #1B2542 0%, #0A0E1A 74%);
+            }
+            .os-strip {
+              position:absolute; left:0; top:0; width:max-content;
+              transform-origin:0 0; z-index:2;
+            }
+            .strip-lbl { font-size:30px; font-weight:800; color:#94A3B8; letter-spacing:3px; margin-bottom:26px; }
+            .os-row { display:flex; gap:56px; align-items:center; }
+            .os-item { display:flex; align-items:center; gap:18px; }
+            .os-item img { width:76px; height:76px; border-radius:50%; border:3px solid rgba(148,163,184,0.55); }
+            .os-item span { font-size:34px; font-weight:800; color:#E2E8F0; }
+
+            .closed-stage {
+              position:absolute; left:0; top:270px; width:1920px; height:520px;
+              display:flex; flex-direction:column; align-items:center; justify-content:center;
+              z-index:1;
+            }
+            .table-ring {
+              position:absolute; left:50%; top:50%; width:1220px; height:470px;
+              transform:translate(-50%, -50%); border-radius:50%; z-index:0;
+              background: radial-gradient(ellipse at 50% 50%, rgba(30,41,78,0.52) 0%, rgba(15,23,42,0.16) 72%, transparent 100%);
+              border:2.5px solid rgba(250,204,21,0.24);
+              box-shadow: inset 0 0 100px rgba(225,29,72,0.12), 0 0 60px rgba(10,14,26,0.45);
+            }
+            .cs-title { position:relative; z-index:1; font-size:36px; font-weight:900; letter-spacing:8px; color:#FDE047; margin-bottom:34px; }
+            .seats { position:relative; z-index:1; display:flex; justify-content:center; align-items:center; gap:140px; }
+            .seat { position:relative; width:340px; display:flex; flex-direction:column; align-items:center; }
+            .spot { position:absolute; top:-40px; width:320px; height:320px; border-radius:50%; filter:blur(55px); opacity:0.42; z-index:0; }
+            .spot-db { background:#EA580C; }
+            .spot-sn { background:#E11D48; }
+            .seat-av { position:relative; z-index:1; width:144px; height:144px; border-radius:50%; border:5px solid #FFFFFF; box-shadow:0 16px 42px rgba(0,0,0,0.55); }
+            .seat-name { position:relative; z-index:1; margin-top:20px; font-size:44px; font-weight:900; color:#FFFFFF; }
+            .seat-org { position:relative; z-index:1; margin-top:4px; font-size:24px; font-weight:700; color:#CBD5E1; }
+            .vs-line { width:2px; height:210px; background:linear-gradient(180deg, transparent, rgba(255,255,255,0.35), transparent); }
+            """,
+            """
+            const osEl = document.getElementById('os');
+            const csEl = document.getElementById('cs');
+            let osW = 0, osH = 0;
+            const easeIO = (u) => {
+              const x = clamp(u);
+              return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+            };
+            window.renderAt = (t) => {
+              if (!osW) {
+                osW = osEl.offsetWidth || 1050;
+                osH = osEl.offsetHeight || 130;
+              }
+              // Exact audio sync:
+              //   0.00..7.55s: Open-source row dead-center (closed table hidden)
+              //   7.55..8.33s: Open-source glides cleanly up-left as narration hits "还坐在闭源牌桌上的"
+              //   7.85..8.50s: Centered oval table + Doubao & SenseNova emerge symmetrically
+              //  11.20..15.45s: Doubao active spotlight; 15.45+: SenseNova active spotlight
+              const osIn = easeOut(t / 0.55);
+              const moveP = easeIO((t - 7.55) / 0.78);
+              const s0 = 1.24, s1 = 0.88;
+              const x0 = (1920 - osW * s0) / 2, y0 = (960 - osH * s0) / 2;
+              const x1 = 110, y1 = 76;
+              const s = s0 + (s1 - s0) * moveP;
+              const x = x0 + (x1 - x0) * moveP;
+              const y = y0 + (y1 - y0) * moveP + (1 - osIn) * 26;
+              osEl.style.opacity = osIn * (1 - 0.56 * moveP);
+              osEl.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${s.toFixed(4)})`;
+
+              const csIn = easeOut((t - 7.85) / 0.65);
+              csEl.style.opacity = csIn;
+              csEl.style.transform = `translateY(${((1 - csIn) * 34).toFixed(1)}px) scale(${(0.95 + 0.05 * csIn).toFixed(4)})`;
+
+              const sDb = document.getElementById('seat-db');
+              const sSn = document.getElementById('seat-sn');
+              if (t >= 11.2 && t < 15.45) {
+                sDb.style.transform = 'scale(1.09)'; sDb.style.opacity = '1';
+                sSn.style.transform = 'scale(0.95)'; sSn.style.opacity = '0.52';
+              } else if (t >= 15.45) {
+                sDb.style.transform = 'scale(1.02)'; sDb.style.opacity = '0.94';
+                sSn.style.transform = 'scale(1.09)'; sSn.style.opacity = '1';
+              } else {
+                sDb.style.transform = 'scale(0.98)'; sDb.style.opacity = '0.82';
+                sSn.style.transform = 'scale(1.04)'; sSn.style.opacity = '1';
+              }
+            };
+            """,
+            stage_cls="opaque-navy",
+        ),
+    })
+
+    # 4. card_rules_budget_v5 — Full-bleed editorial budget curve (NO box borders! Directly inspired by 原片 f_03!)
+    cards.append({
+        "name": "card_rules_budget_v5",
+        "dur": 12.2,
+        "live_bg": None,
+        "html": _wrap(
+            """
+            <div class="hdr"><span class="bar"></span><span class="htxt">前 6 关预算占参考造价比例</span></div>
+            <svg class="chart" viewBox="0 0 1160 660">
+              <defs>
+                <linearGradient id="areaG" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#34D399" stop-opacity="0.38"/>
+                  <stop offset="100%" stop-color="#34D399" stop-opacity="0.02"/>
+                </linearGradient>
+              </defs>
+              <line x1="90" y1="530" x2="1110" y2="530" stroke="rgba(248,113,113,0.72)" stroke-width="3" stroke-dasharray="10 8"/>
+              <text x="1106" y="514" fill="#FCA5A5" font-size="22" font-weight="800" text-anchor="end">100% 参考造价基线</text>
+              <path id="area" d="M 140 110 L 325 198 L 510 240 L 695 292 L 880 478 L 1065 484 L 1065 530 L 140 530 Z" fill="url(#areaG)"/>
+              <path id="line" d="M 140 110 L 325 198 L 510 240 L 695 292 L 880 478 L 1065 484" fill="none" stroke="#FACC15" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              <g id="pts">
+                <circle cx="140" cy="110" r="9" fill="#FEF08A"/><text x="140" y="84" fill="#FFF" font-size="30" font-weight="900" text-anchor="middle">285%</text><text x="140" y="580" fill="#94A3B8" font-size="24" font-weight="700" text-anchor="middle">第 1 关</text>
+                <circle cx="325" cy="198" r="9" fill="#FEF08A"/><text x="325" y="172" fill="#FFF" font-size="30" font-weight="900" text-anchor="middle">245%</text><text x="325" y="580" fill="#94A3B8" font-size="24" font-weight="700" text-anchor="middle">第 2 关</text>
+                <circle cx="510" cy="240" r="9" fill="#FEF08A"/><text x="510" y="214" fill="#FFF" font-size="30" font-weight="900" text-anchor="middle">226%</text><text x="510" y="580" fill="#94A3B8" font-size="24" font-weight="700" text-anchor="middle">第 3 关</text>
+                <circle cx="695" cy="292" r="9" fill="#FEF08A"/><text x="695" y="266" fill="#FFF" font-size="30" font-weight="900" text-anchor="middle">203%</text><text x="695" y="580" fill="#94A3B8" font-size="24" font-weight="700" text-anchor="middle">第 4 关</text>
+                <circle cx="880" cy="478" r="9" fill="#FB7185"/><text x="880" y="450" fill="#FDA4AF" font-size="32" font-weight="900" text-anchor="middle">122%</text><text x="880" y="580" fill="#94A3B8" font-size="24" font-weight="700" text-anchor="middle">第 5 关</text>
+                <circle cx="1065" cy="484" r="9" fill="#FB7185"/><text x="1065" y="456" fill="#FDA4AF" font-size="32" font-weight="900" text-anchor="middle">120%</text><text x="1065" y="580" fill="#94A3B8" font-size="24" font-weight="700" text-anchor="middle">第 6 关</text>
+              </g>
+              <path id="br20" d="M 880 416 L 880 400 L 1065 400 L 1065 416 M 972 400 L 972 380" fill="none" stroke="#FB7185" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
+            </svg>
+            <div class="stamp-tight" id="st">只多 20%</div>
+
+            <div class="right-rules" id="rr">
+              <div class="r-item" id="r1">
+                <div class="r-big num">90 分钟  7 道题</div>
+                <div class="r-sub">前 6 关  越省钱分越高</div>
+              </div>
+              <div class="r-div"></div>
+              <div class="r-item" id="r2">
+                <div class="r-big" style="color:#FB7185">第 7 关  攻防互拆</div>
+                <div class="r-sub">1 座守桥 + 1 辆捣蛋车  不比省钱</div>
+              </div>
+            </div>
+            """,
+            """
+            .hdr { position:absolute; left:92px; top:86px; display:flex; align-items:center; gap:18px; }
+            .bar { width:8px; height:40px; border-radius:4px; background:#FACC15; }
+            .htxt { font-size:36px; font-weight:900; color:#F8FAFC; }
+            .chart { position:absolute; left:46px; top:190px; width:1160px; height:660px; }
+            .stamp-tight {
+              position:absolute; left:922px; top:492px; padding:10px 26px; border-radius:12px;
+              background:#DC2626; color:#FFFFFF; font-size:38px; font-weight:900;
+              transform:rotate(-5deg); box-shadow:0 12px 30px rgba(220,38,38,0.45);
+            }
+            .right-rules { position:absolute; left:1265px; top:275px; width:560px; }
+            .r-big { font-size:52px; font-weight:900; color:#F8FAFC; line-height:1.15; }
+            .r-sub { font-size:28px; font-weight:700; color:#94A3B8; margin-top:14px; }
+            .r-div { width:120px; height:3px; background:rgba(148,163,184,0.3); margin:54px 0; }
+            """,
+            """
+            const line = document.getElementById('line');
+            const totalLen = line.getTotalLength();
+            line.style.strokeDasharray = totalLen;
+            window.renderAt = (t) => {
+              const p = easeOut((t - 0.15) / 2.2);
+              line.style.strokeDashoffset = totalLen * (1 - p);
+              document.getElementById('area').style.opacity = p;
+              document.getElementById('pts').style.opacity = easeOut((t - 0.6) / 1.2);
+              const sp = easeOutBack((t - 2.3) / 0.4);
+              document.getElementById('st').style.opacity = clamp((t - 2.3) / 0.2);
+              document.getElementById('st').style.transform = `scale(${0.6 + 0.4*sp}) rotate(-5deg)`;
+              document.getElementById('br20').setAttribute('opacity', String(clamp((t - 2.3) / 0.25)));
+              document.getElementById('r1').style.opacity = easeOut((t - 0.4) / 0.5);
+              document.getElementById('r2').style.opacity = easeOut((t - 4.2) / 0.55);
+              document.getElementById('r2').style.transform = `translateY(${(1-easeOut((t-4.2)/0.55))*26}px)`;
+            };
+            """,
+            stage_cls="opaque-navy",
+        ),
+    })
+
+    # 5. card_rules_date_v5 — Asymmetric translucent terminal sliding over DEDICATED non-looping bg_date_l1_overtime_v53!
+    cards.append({
+        "name": "card_rules_date_v5",
+        "dur": 8.4,
+        "live_bg": "bg_date_l1_overtime_v53",
+        "bg_fx": "eq=brightness=-0.10:saturation=1.0",
+        "html": _wrap(
+            """
+            <div class="right-drawer" id="dr">
+              <div class="dots"><i style="background:#EF4444"></i><i style="background:#F59E0B"></i><i style="background:#10B981"></i><span>RULES.md</span></div>
+              <div class="rule-h">全程不报倒计时</div>
+              <div class="rule-p">请用 <code>date</code> 自己看表</div>
+              <div class="term-box">
+                <div class="cmd"><span class="prompt">$</span> <span id="typed"></span><span class="cur" id="cur"></span></div>
+                <div class="res" id="res"># 全场调用次数  <strong class="zero">0 次</strong></div>
+              </div>
+            </div>
+            """,
+            """
+            .right-drawer {
+              position:absolute; right:0; top:0; width:960px; height:1080px;
+              background: linear-gradient(90deg, rgba(9,13,24,0.0) 0%, rgba(9,13,24,0.88) 12%, rgba(9,13,24,0.96) 100%);
+              padding: 190px 96px 120px 160px;
+            }
+            .dots { display:flex; align-items:center; gap:10px; margin-bottom:54px; }
+            .dots i { display:inline-block; width:14px; height:14px; border-radius:50%; }
+            .dots span { margin-left:14px; font-family:Menlo,monospace; font-size:22px; color:#94A3B8; }
+            .rule-h { font-size:66px; font-weight:900; color:#FCA5A5; letter-spacing:1px; margin-bottom:24px; }
+            .rule-p { font-size:42px; font-weight:800; color:#F8FAFC; margin-bottom:66px; }
+            .rule-p code {
+              font-family:Menlo,monospace; padding:4px 18px; border-radius:10px;
+              background:rgba(250,204,21,0.18); color:#FDE047; border:2px solid rgba(250,204,21,0.55);
+            }
+            .term-box { border-left:5px solid #38BDF8; padding:20px 0 20px 30px; }
+            .cmd { font-family:Menlo,monospace; font-size:44px; font-weight:700; color:#E2E8F0; }
+            .prompt { color:#38BDF8; }
+            .cur { display:inline-block; width:18px; height:40px; background:#FDE047; vertical-align:middle; margin-left:6px; }
+            .res { margin-top:30px; font-family:Menlo,monospace; font-size:36px; color:#94A3B8; }
+            .zero { font-size:64px; color:#EF4444; font-weight:900; margin-left:8px; }
+            """,
+            """
+            const fullCmd = 'date';
+            window.renderAt = (t) => {
+              const p = easeOut(t / 0.45);
+              document.getElementById('dr').style.transform = `translateX(${(1-p)*220}px)`;
+              document.getElementById('dr').style.opacity = p;
+              const nChars = Math.min(fullCmd.length, Math.floor(Math.max(0, (t - 1.6) * 6)));
+              document.getElementById('typed').textContent = fullCmd.slice(0, nChars);
+              document.getElementById('cur').style.opacity = (Math.floor(t * 2.5) % 2 === 0) ? 1 : 0;
+              const rp = easeOut((t - 4.0) / 0.45);
+              document.getElementById('res').style.opacity = rp;
+              document.getElementById('res').style.transform = `translateY(${(1-rp)*18}px)`;
+            };
+            """,
+        ),
+    })
+
+    # 6. card_clock_p1_v5 — Full-width 90-min dual-track timeline on clean dark ambient backdrop (ZERO L1 loop!)
+    cards.append({
+        "name": "card_clock_p1_v5",
+        "dur": 13.5,
+        "live_bg": None,
+        "html": _dual_timeline_card(
+            badge_text="第 1 次心算幻觉  未敲 date",
+            badge_color="#EF4444",
+            headline_num="剩 3 分钟",
+            headline_sub="靠数跑了几轮脚本盲猜时间",
+            headline_color="#F87171",
+            brain_start_m=22.0,
+            brain_end_m=87.0,
+            real_m=19.0,
+            snap_at_s=None,
+            mode="panic",
+        ).replace('class="stage "', 'class="stage opaque-navy"'),
+    })
+
+    # 7. card_l1_mystery_box_v5 — Floating blueprint wireframe crate + tilted cream sticky note (13.6s seamless for 17+18, ZERO L1 loop!)
+    cards.append({
+        "name": "card_l1_mystery_box_v5",
+        "dur": 13.6,
+        "live_bg": None,
+        "html": _wrap(
+            """
+            <div class="scrim"></div>
+            <div class="bp-col" id="bp">
+              <div class="bp-file">submission / saboteur.json</div>
+              <svg class="wire" viewBox="0 0 560 320">
+                <g stroke="#38BDF8" stroke-width="4" fill="none" stroke-dasharray="10 6" opacity="0.9">
+                  <rect x="80" y="65" width="400" height="170" rx="8"/>
+                  <line x1="80" y1="65" x2="480" y2="235"/>
+                  <line x1="480" y1="65" x2="80" y2="235"/>
+                  <circle cx="155" cy="250" r="36"/>
+                  <circle cx="405" cy="250" r="36"/>
+                </g>
+              </svg>
+              <div class="bp-price num">¥943</div>
+              <div class="wax-seal" id="seal">第 7 关揭晓</div>
+            </div>
+
+            <div class="note-paper" id="note">
+              <div class="note-tape"></div>
+              <div class="note-head">思考链原话</div>
+              <div class="note-body">反正撞不坏东西，<br><mark>至少合法不扣分</mark>，<br>打包准备下班。</div>
+            </div>
+            """,
+            """
+            .scrim { position:absolute; inset:0; background-image: linear-gradient(rgba(56,189,248,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(56,189,248,0.06) 1px, transparent 1px); background-size: 64px 64px; background-color: #091224; }
+            .bp-col { position:absolute; left:150px; top:195px; width:640px; }
+            .bp-file { font-family:Menlo,monospace; font-size:26px; font-weight:700; color:#7DD3FC; margin-bottom:16px; }
+            .wire { width:560px; height:320px; filter:drop-shadow(0 0 18px rgba(56,189,248,0.45)); }
+            .bp-price { font-size:84px; font-weight:900; color:#F8FAFC; margin-top:6px; }
+            .wax-seal {
+              position:absolute; left:165px; top:168px; padding:14px 36px; border-radius:14px;
+              background:rgba(190,18,60,0.92); border:4px solid #FDA4AF; color:#FFFFFF;
+              font-size:44px; font-weight:900; transform:rotate(-10deg);
+              box-shadow:0 16px 40px rgba(0,0,0,0.6);
+            }
+            .note-paper {
+              position:absolute; left:920px; top:230px; width:620px; padding:54px 56px;
+              background:#FEF9E7; color:#1E293B; border-radius:6px;
+              transform:rotate(2.6deg); box-shadow:0 26px 65px rgba(0,0,0,0.58);
+            }
+            .note-tape {
+              position:absolute; left:240px; top:-18px; width:140px; height:34px;
+              background:rgba(251,191,36,0.55); transform:rotate(-3deg);
+            }
+            .note-head { font-size:26px; font-weight:800; color:#94A3B8; margin-bottom:22px; }
+            .note-body { font-size:44px; font-weight:900; line-height:1.55; color:#0F172A; }
+            .note-body mark { background:#FDE047; color:#0F172A; padding:2px 10px; border-radius:6px; }
+            """,
+            """
+            window.renderAt = (t) => {
+              const p1 = easeOut(t / 0.45);
+              document.getElementById('bp').style.opacity = p1;
+              document.getElementById('bp').style.transform = `translateY(${(1-p1)*30}px)`;
+              const sp = easeOutBack((t - 1.2) / 0.35);
+              document.getElementById('seal').style.opacity = clamp((t - 1.2) / 0.18);
+              document.getElementById('seal').style.transform = `scale(${1.5 - 0.5*sp}) rotate(-10deg)`;
+              const p2 = easeOut((t - 6.4) / 0.5);
+              document.getElementById('note').style.opacity = p2;
+              document.getElementById('note').style.transform = `translateY(${(1-p2)*50}px) rotate(2.6deg)`;
+            };
+            """,
+        ),
+    })
+
+    # 8. card_clock_truth1_v5 — Timeline violently snaps back from 87m to 19m (clean emerald ambient backdrop, ZERO L1 loop!)
+    cards.append({
+        "name": "card_clock_truth1_v5",
+        "dur": 11.5,
+        "live_bg": None,
+        "html": _dual_timeline_card(
+            badge_text="打包时间戳真相",
+            badge_color="#10B981",
+            headline_num="实剩 70 分钟",
+            headline_sub="其实才过去 19 分钟",
+            headline_color="#34D399",
+            brain_start_m=87.0,
+            brain_end_m=87.0,
+            real_m=19.0,
+            snap_at_s=1.2,
+            mode="truth",
+        ).replace('class="stage "', 'class="stage opaque-navy"'),
+    })
+
+    # 9. card_clock_p2_v5 — Round 2 clock panic on clean amber ambient backdrop (ZERO L3 loop!)
+    cards.append({
+        "name": "card_clock_p2_v5",
+        "dur": 8.6,
+        "live_bg": None,
+        "html": _dual_timeline_card(
+            badge_text="第 2 次心算幻觉  梅开二度",
+            badge_color="#F59E0B",
+            headline_num="实剩 59 分钟",
+            headline_sub="第 31 分钟再次脑补剩 4 分钟",
+            headline_color="#FBBF24",
+            brain_start_m=86.0,
+            brain_end_m=86.0,
+            real_m=31.0,
+            snap_at_s=3.4,
+            mode="truth",
+        ).replace('class="stage "', 'class="stage opaque-navy"'),
+    })
+
+    # 10. card_l4_notes_v5 — Tilted warm cream sticky-note on deep nautical slate (ZERO L4 clip04b loop!)
+    cards.append({
+        "name": "card_l4_notes_v5",
+        "dur": 8.4,
+        "live_bg": None,
+        "html": _wrap(
+            """
+            <div class="paper" id="paper">
+              <div class="tape"></div>
+              <div class="p-author">SenseNova  交卷笔记</div>
+              <div class="p-quote">“怀疑你们液压杆的实际行为，</div>
+              <div class="p-hi-wrap"><span class="p-hi-bg" id="hibg"></span><span class="p-hi-txt">跟文档写的不一致。”</span></div>
+            </div>
+            """,
+            """
+            .paper {
+              position:absolute; left:360px; top:220px; width:1180px; padding:74px 86px 84px;
+              background: linear-gradient(180deg, #FFFDF5 0%, #FBF5E1 100%);
+              border-radius:8px; transform:rotate(-2.2deg);
+              box-shadow:0 32px 80px rgba(0,0,0,0.62);
+            }
+            .tape {
+              position:absolute; left:510px; top:-22px; width:160px; height:40px;
+              background:rgba(248,113,113,0.52); transform:rotate(3deg);
+            }
+            .p-author { font-size:28px; font-weight:800; color:#94A3B8; margin-bottom:34px; letter-spacing:1.5px; }
+            .p-quote { font-size:56px; font-weight:900; color:#0F172A; line-height:1.45; }
+            .p-hi-wrap { position:relative; display:inline-block; margin-top:16px; }
+            .p-hi-bg {
+              position:absolute; left:-8px; top:6px; height:76px; width:0%;
+              background:#FDE047; border-radius:6px; z-index:0;
+            }
+            .p-hi-txt { position:relative; z-index:1; font-size:58px; font-weight:900; color:#0F172A; }
+            """,
+            """
+            window.renderAt = (t) => {
+              const p = easeOutBack(t / 0.48);
+              document.getElementById('paper').style.opacity = clamp(t / 0.25);
+              document.getElementById('paper').style.transform = `translateY(${(1-p)*70}px) rotate(-2.2deg)`;
+              const hp = easeInOut((t - 2.6) / 1.1);
+              document.getElementById('hibg').style.width = (hp * 103) + '%';
+            };
+            """,
+            stage_cls="opaque-navy",
+        ),
+    })
+
+    # 11. card_clock_p3_final_v5 — Full-width 90-min final split on clean dark crimson-slate backdrop (ZERO L6 loop!)
+    cards.append({
+        "name": "card_clock_p3_final_v5",
+        "dur": 11.6,
+        "live_bg": None,
+        "html": _dual_timeline_card(
+            badge_text="第 3 次吓交卷  正赛收工",
+            badge_color="#E11D48",
+            headline_num="39 分 42 秒",
+            headline_sub="生生扔掉整整 50 分钟",
+            headline_color="#FB7185",
+            brain_start_m=80.0,
+            brain_end_m=80.0,
+            real_m=39.7,
+            snap_at_s=3.2,
+            mode="final",
+        ).replace('class="stage "', 'class="stage opaque-navy"'),
+    })
+
+    # 12. card_all10_matrix_v5 — Clean right-aligned 10x7 matrix (leaves x=0..495 open for 460px left leaderboard!)
+    rows_m = [
+        ("GPT-6.2 Sol", "98.5", "137.9", "103.3", "105.4", "95.3", "97.1", "8/8", "5/8", False),
+        ("Claude Opus 5.5", "99.4", "114.9", "102.0", "70.2", "0", "91.6", "8/8", "4/8", False),
+        ("GPT-6 Astra", "91.6", "96.0", "88.5", "65.9", "0", "84.9", "8/8", "6/8", False),
+        ("Gemini 4 Argon", "93.5", "78.0", "83.2", "0", "0", "0", "7/8", "3/8", False),
+        ("Grok 4.7", "91.3", "68.7", "64.4", "0", "0", "0", "4/8", "0/8", False),
+        ("Kimi K3.1 Pro", "57.9", "57.9", "80.3", "0", "0", "0", "5/8", "0/8", False),
+        ("腾讯混元 Hy4", "85.3", "49.0", "48.3", "0", "0", "0", "6/8", "0/8", False),
+        ("豆包 Seed Evolving", "90.4", "52.8", "48.6", "0", "0", "0", "4/8", "0/8", False),
+        ("SenseNova 6.9 Flash", "72.9", "59.6", "44.6", "0", "0", "0", "5/9", "0/9", True),
+        ("DeepSeek V4.1 Flash", "67.0", "52.8", "50.7", "0", "0", "0", "4/8", "0/8", False),
+    ]
+    trs = []
+    for idx_r, (nm, l1, l2, l3, l4, l5, l6, d7, a7, is_sn) in enumerate(rows_m):
+        cls = "sn-row" if is_sn else ("dom-row" if idx_r >= 5 else "")
+        zcls = "zcell dom-z" if idx_r >= 5 else "zcell"
+        trs.append(
+            f"<tr class='{cls}' id='mr{idx_r}'>"
+            f"<td class='nm'>{nm}</td>"
+            f"<td>{l1}</td><td>{l2}</td><td>{l3}</td>"
+            f"<td class='{zcls if l4=='0' else 'okcell'}'>{l4}</td>"
+            f"<td class='{zcls if l5=='0' else 'okcell'}'>{l5}</td>"
+            f"<td class='{zcls if l6=='0' else 'okcell'}'>{l6}</td>"
+            f"<td>{d7}</td><td class='{zcls if a7.startswith('0/') else 'okcell'}'>{a7}</td></tr>"
+        )
+    cards.append({
+        "name": "card_all10_matrix_v5",
+        "dur": 10.5,
+        "live_bg": None,
+        "html": _wrap(
+            f"""
+            <div class="mx-glow" id="mxg"></div>
+            <div class="mx-wrap" id="mxwrap">
+              <div class="mx-head">
+                <span class="mx-title">十人全关得分矩阵</span>
+                <span class="mx-callout" id="call">国产五家后三关全为 0</span>
+              </div>
+              <table>
+                <colgroup><col style="width:290px"><col style="width:135px"><col style="width:135px"><col style="width:135px"><col style="width:135px"><col style="width:135px"><col style="width:135px"><col style="width:135px"><col style="width:135px"></colgroup>
+                <thead><tr><th>模型</th><th>L1</th><th>L2</th><th>L3</th><th>L4</th><th>L5</th><th>L6</th><th>L7 守</th><th>L7 攻</th></tr></thead>
+                <tbody>{"".join(trs)}</tbody>
+              </table>
+              <div class="zero-box" id="zbox"></div>
+            </div>
+            """,
+            """
+            .mx-glow {
+              position:absolute; inset:-40px;
+              background: radial-gradient(circle at 72% 48%, rgba(56,189,248,0.12) 0%, transparent 56%);
+            }
+            .mx-wrap { position:absolute; left:506px; top:112px; width:1370px; }
+            .mx-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; }
+            .mx-title { font-size:38px; font-weight:900; color:#F8FAFC; }
+            .mx-callout {
+              padding:8px 24px; border-radius:8px; background:rgba(250,204,21,0.18);
+              border-left:5px solid #FACC15; color:#FDE047; font-size:26px; font-weight:800;
+            }
+            table { width:100%; table-layout:fixed; border-collapse:separate; border-spacing:0 8px; }
+            th { font-size:22px; font-weight:800; color:#94A3B8; padding:10px 8px; text-align:center; }
+            th:first-child { text-align:left; padding-left:20px; }
+            td {
+              font-size:24px; font-weight:800; text-align:center; padding:14px 8px;
+              background:rgba(30,41,59,0.52); color:#E2E8F0; font-variant-numeric:tabular-nums;
+            }
+            td:first-child { text-align:left; padding-left:20px; border-radius:10px 0 0 10px; }
+            td:last-child { border-radius:0 10px 10px 0; }
+            .okcell { color:#34D399; }
+            .zcell { color:#64748B; }
+            .dom-z { color:#FCA5A5; background:rgba(127,29,29,0.28); }
+            .sn-row td { background:rgba(159,18,57,0.52); color:#FFFFFF; }
+            .sn-row td:first-child { border-left:5px solid #FACC15; color:#FEF08A; }
+            .zero-box {
+              position:absolute; left:692px; top:444px; width:411px; height:326px;
+              border:3px solid #FACC15; border-radius:12px; pointer-events:none;
+              box-shadow:0 0 28px rgba(250,204,21,0.34);
+            }
+            """,
+            """
+            (() => {
+              const wr = document.getElementById('mxwrap').getBoundingClientRect();
+              const cStart = document.getElementById('mr5').children[4].getBoundingClientRect();
+              const cEnd = document.getElementById('mr9').children[6].getBoundingClientRect();
+              const zb = document.getElementById('zbox');
+              zb.style.left = (cStart.left - wr.left - 4) + 'px';
+              zb.style.top = (cStart.top - wr.top - 4) + 'px';
+              zb.style.width = (cEnd.right - cStart.left + 8) + 'px';
+              zb.style.height = (cEnd.bottom - cStart.top + 8) + 'px';
+            })();
+            window.renderAt = (t) => {
+              document.getElementById('mxg').style.transform = `translate(${Math.sin(t*0.6)*18}px, ${Math.cos(t*0.5)*12}px)`;
+              for (let i = 0; i < 10; i++) {
+                const el = document.getElementById('mr' + i);
+                const p = easeOut((t - i * 0.08) / 0.35);
+                el.style.opacity = p;
+                el.style.transform = `translateX(${(1-p)*28}px)`;
+              }
+              const zp = easeOut((t - 2.6) / 0.45);
+              document.getElementById('zbox').style.opacity = zp;
+              document.getElementById('call').style.opacity = zp;
+            };
+            """,
+            stage_cls="opaque-navy",
+        ),
+    })
+
+    # 13. card_price_peak_valley_v5 — Full-bleed diagonal day/night split poster! (ZERO card box!)
+    cards.append({
+        "name": "card_price_peak_valley_v5",
+        "dur": 10.6,
+        "live_bg": None,
+        "html": _wrap(
+            f"""
+            <div class="half-day" id="day">
+              <div class="d-tag">白天原价</div>
+              <div class="d-title">梁文峰</div>
+              <div class="d-price num">输入 ¥2  输出 ¥8</div>
+            </div>
+            <div class="half-night" id="night">
+              <div class="n-tag">夜间打折</div>
+              <div class="n-title">梁文谷</div>
+              <div class="n-price num">输入 ¥1  输出 ¥4</div>
+            </div>
+            <div class="seam"></div>
+            <img class="chibi" id="chibi" src="{ds_rice_b64}">
+            <div class="foot-note">DeepSeek API 峰谷计价</div>
+            """,
+            """
+            .half-day {
+              position:absolute; inset:0;
+              background: linear-gradient(135deg, #9A3412 0%, #EA580C 52%, #7C2D12 100%);
+              clip-path: polygon(0 0, 56% 0, 44% 100%, 0 100%);
+              padding: 190px 0 0 140px;
+            }
+            .half-night {
+              position:absolute; inset:0;
+              background: linear-gradient(135deg, #1E1B4B 0%, #312E81 55%, #0F172A 100%);
+              clip-path: polygon(56% 0, 100% 0, 100% 100%, 44% 100%);
+              padding: 190px 140px 0 0; text-align:right;
+            }
+            .d-tag, .n-tag { font-size:34px; font-weight:800; letter-spacing:4px; opacity:0.88; margin-bottom:14px; }
+            .d-tag { color:#FED7AA; }
+            .n-tag { color:#A5B4FC; }
+            .d-title, .n-title { font-size:126px; font-weight:900; color:#FFFFFF; text-shadow:0 12px 36px rgba(0,0,0,0.45); }
+            .d-price, .n-price { font-size:40px; font-weight:900; margin-top:22px; letter-spacing:1px; text-shadow:0 6px 20px rgba(0,0,0,0.4); }
+            .d-price { color:#FEF08A; }
+            .n-price { color:#A5F3FC; }
+            .seam {
+              position:absolute; left:954px; top:-60px; width:10px; height:1200px;
+              background:#FDE047; transform:rotate(12.2deg); box-shadow:0 0 28px rgba(250,204,21,0.7);
+            }
+            .chibi {
+              position:absolute; left:745px; top:390px; width:430px; height:auto;
+              filter: drop-shadow(0 20px 36px rgba(0,0,0,0.55));
+            }
+            .foot-note {
+              position:absolute; left:50%; top:84px; transform:translateX(-50%);
+              font-size:28px; font-weight:800; letter-spacing:3px; color:#FEF08A;
+              text-shadow:0 4px 16px rgba(0,0,0,0.6);
+            }
+            """,
+            """
+            window.renderAt = (t) => {
+              const p1 = easeOut(t / 0.45);
+              document.getElementById('day').style.transform = `translateX(${(1-p1)*-140}px)`;
+              document.getElementById('night').style.transform = `translateX(${(1-p1)*140}px)`;
+              const cp = easeOutBack((t - 0.35) / 0.45);
+              const bob = Math.sin(t * 4.5) * 8;
+              document.getElementById('chibi').style.opacity = clamp((t - 0.3) / 0.2);
+              document.getElementById('chibi').style.transform = `scale(${0.7 + 0.3*cp}) translateY(${bob}px)`;
+            };
+            """,
+            stage_cls="opaque-navy",
+        ),
+    })
+
+    # 14. card_price_ds_24_v5 — Full-bleed unified RMB ¥2.4 split! (ZERO $ contradiction, ZERO box!)
+    cards.append({
+        "name": "card_price_ds_24_v5",
+        "dur": 7.6,
+        "live_bg": None,
+        "html": _wrap(
+            f"""
+            <div class="bg-glow"></div>
+            <img class="chibi-l" id="chibi" src="{ds_rice_b64}">
+            <div class="num-col" id="nc">
+              <div class="kicker">原赛 4,000 万 Token</div>
+              <div class="hero-rmb num">¥2.4</div>
+              <div class="sub-fx">折合原赛 0.33 美元</div>
+            </div>
+            """,
+            """
+            .bg-glow {
+              position:absolute; inset:0;
+              background: radial-gradient(circle at 68% 45%, rgba(37,99,235,0.40) 0%, #090D18 68%);
+            }
+            .chibi-l {
+              position:absolute; left:300px; top:200px; width:470px; height:auto;
+              filter: drop-shadow(0 24px 48px rgba(0,0,0,0.6));
+            }
+            .num-col { position:absolute; left:880px; top:240px; }
+            .kicker { font-size:36px; font-weight:800; color:#93C5FD; letter-spacing:2px; margin-bottom:10px; }
+            .hero-rmb {
+              font-size:210px; font-weight:900; line-height:1.0; color:#FACC15;
+              text-shadow: 0 12px 50px rgba(250,204,21,0.38);
+            }
+            .sub-fx { font-size:32px; font-weight:700; color:#CBD5E1; margin-top:22px; letter-spacing:1.5px; }
+            """,
+            """
+            window.renderAt = (t) => {
+              const p = easeOutBack(t / 0.45);
+              document.getElementById('chibi').style.transform = `translateY(${Math.sin(t*4.2)*8}px) scale(${0.85+0.15*p})`;
+              const np = easeOut((t - 0.15) / 0.45);
+              document.getElementById('nc').style.opacity = np;
+              document.getElementById('nc').style.transform = `translateX(${(1-np)*60}px)`;
+            };
+            """,
+            stage_cls="opaque-navy",
+        ),
+    })
+
+    # 15. card_price_raccoon_free_v5 — Full-bleed emerald-plum editorial split with ¥0 + API price subline (ZERO box!)
+    cards.append({
+        "name": "card_price_raccoon_free_v5",
+        "dur": 7.6,
+        "live_bg": None,
+        "html": _wrap(
+            f"""
+            <div class="bg-glow" id="bgw"></div>
+            <img class="invite" id="inv" src="{raccoon_b64}">
+            <div class="free-col" id="fc">
+              <div class="kicker">商汤小浣熊客户端</div>
+              <div class="hero-zero num">¥0</div>
+              <div class="sub">限时免费  一分没收</div>
+              <div class="api-note num">API 公开价：<span class="api-hi">输入 ¥1 · 输出 ¥4 · 缓存 ¥0.1</span> / 百万 Token（全天一口价）</div>
+              <div class="stamp" id="st">纯属自用  绝无恰饭</div>
+            </div>
+            """,
+            """
+            .bg-glow {
+              position:absolute; inset:-40px;
+              background: radial-gradient(circle at 66% 45%, rgba(16,185,129,0.28) 0%, #090D18 68%);
+            }
+            .invite {
+              position:absolute; left:290px; top:160px; width:430px; height:auto; border-radius:26px;
+              transform:rotate(-3.5deg); box-shadow:0 28px 65px rgba(0,0,0,0.65);
+            }
+            .free-col { position:absolute; left:835px; top:195px; width:960px; }
+            .kicker { font-size:34px; font-weight:800; color:#FDA4AF; letter-spacing:2px; }
+            .hero-zero {
+              font-size:205px; font-weight:900; line-height:1.0; color:#34D399;
+              text-shadow: 0 12px 50px rgba(52,211,153,0.40);
+            }
+            .sub { font-size:40px; font-weight:800; color:#F8FAFC; margin-top:10px; }
+            .api-note {
+              margin-top:18px; font-size:24px; font-weight:700; color:#CBD5E1; letter-spacing:0.5px;
+            }
+            .api-hi { color:#FDE047; font-weight:800; }
+            .stamp {
+              display:inline-block; margin-top:26px; padding:10px 28px; border-radius:10px;
+              border:3px solid #FDE047; color:#FEF08A; font-size:28px; font-weight:900;
+              transform:rotate(-3deg);
+            }
+            """,
+            """
+            window.renderAt = (t) => {
+              document.getElementById('bgw').style.transform = `translate(${Math.sin(t*0.7)*18}px, ${Math.cos(t*0.6)*12}px)`;
+              const p = easeOut(t / 0.45);
+              document.getElementById('inv').style.opacity = p;
+              document.getElementById('inv').style.transform = `translateY(${(1-p)*40}px) rotate(-3.5deg)`;
+              const fp = easeOut((t - 0.15) / 0.45);
+              document.getElementById('fc').style.opacity = fp;
+              document.getElementById('fc').style.transform = `translateX(${(1-fp)*60}px)`;
+              document.getElementById('st').style.opacity = easeOut((t - 1.2) / 0.35);
+            };
+            """,
+            stage_cls="opaque-navy",
+        ),
+    })
+
+    # 16. card_overtime_leaderboard_v5 — Full-bleed animated 10-row rank climb with full official versions & costs!
+    lb_rows = [
+        ("#1", "GPT-6.2 Sol", "过 6 关  总造价 ¥55,213", 102.67, "Sol", False),
+        ("#2", "Claude Opus 5.5", "过 5 关  总造价 ¥63,816", 79.02, "Opus", False),
+        ("#3", "GPT-6 Astra", "过 5 关  总造价 ¥85,122", 73.48, "Astra", False),
+        ("#4", "Gemini 4 Argon", "过 3 关  总造价 ¥52,140", 45.31, "Gemini", False),
+        ("#5", "Grok 4.7", "过 3 关  总造价 ¥55,355", 35.62, "Grok", False),
+        ("#6", "SenseNova 6.9 Flash", "加时 3 关  桥 ¥56,541", 32.63, "SenseNova", True),
+        ("#7", "Kimi K3.1 Pro", "过 3 关  总造价 ¥58,365", 32.47, "Kimi", False),
+        ("#8", "腾讯混元 Hy4", "过 3 关  总造价 ¥65,209", 31.45, "混元", False),
+        ("#9", "豆包 Seed Evolving", "过 3 关  总造价 ¥59,441", 30.96, "豆包", False),
+        ("#10", "DeepSeek V4.1 Flash", "过 3 关  总造价 ¥60,412", 27.93, "DeepSeek", False),
+    ]
+    lb_html = []
+    for idx_r, (rk, nm, sub, sc, avk, is_sn) in enumerate(lb_rows):
+        pct = min(100.0, sc / 102.67 * 100.0)
+        cls = "lb-row sn" if is_sn else "lb-row"
+        tag = "<span class='dom1'>参照榜国产第 1</span>" if is_sn else ""
+        lb_html.append(
+            f"<div class='{cls}' id='lb{idx_r}'>"
+            f"<div class='rk num'>{rk}</div>"
+            f"<img class='lav' src='{av[avk]}'>"
+            f"<div class='linfo'><div class='lnm'>{nm}{tag}</div><div class='lsub'>{sub}</div>"
+            f"<div class='ltrack'><div class='lbar' style='width:{pct:.1f}%'></div></div></div>"
+            f"<div class='lsc num'>{sc:.2f}</div></div>"
+        )
+    cards.append({
+        "name": "card_overtime_leaderboard_v5",
+        "dur": 12.8,
+        "live_bg": None,
+        "html": _wrap(
+            f"""
+            <div class="lb-hdr">
+              <div class="lh-l"><span class="lbar-a"></span>加时赛参照总榜</div>
+              <div class="lh-r num">29.25 → <span style="color:#FDE047">32.63</span></div>
+            </div>
+            <div class="lb-grid">{"".join(lb_html)}</div>
+            """,
+            """
+            .lb-hdr {
+              position:absolute; left:92px; top:76px; width:1736px;
+              display:flex; justify-content:space-between; align-items:center;
+            }
+            .lh-l { display:flex; align-items:center; gap:18px; font-size:44px; font-weight:900; color:#FFFFFF; }
+            .lbar-a { width:8px; height:44px; border-radius:4px; background:#FB7185; }
+            .lh-r { font-size:40px; font-weight:900; color:#94A3B8; }
+            .lb-grid {
+              position:absolute; left:92px; top:166px; width:1736px;
+              display:grid; grid-template-columns:1fr 1fr; gap:18px 42px;
+            }
+            .lb-row {
+              display:flex; align-items:center; gap:18px; padding:16px 24px; border-radius:14px;
+              background:rgba(30,41,59,0.52);
+            }
+            .lb-row.sn {
+              background:linear-gradient(90deg, rgba(159,18,57,0.72), rgba(136,19,55,0.42));
+              outline:3px solid #FACC15; box-shadow:0 10px 32px rgba(225,29,72,0.38);
+            }
+            .rk { width:56px; font-size:28px; font-weight:900; color:#94A3B8; }
+            .sn .rk { color:#FDE047; }
+            .lav { width:62px; height:62px; border-radius:50%; border:2px solid rgba(255,255,255,0.45); }
+            .linfo { flex:1; }
+            .lnm { font-size:26px; font-weight:900; color:#F8FAFC; display:flex; align-items:center; gap:12px; }
+            .dom1 { font-size:18px; padding:2px 12px; border-radius:6px; background:#FACC15; color:#111827; font-weight:900; }
+            .lsub { font-size:19px; font-weight:700; color:#94A3B8; margin:3px 0 8px; }
+            .sn .lsub { color:#FECDD3; }
+            .ltrack { height:8px; border-radius:4px; background:rgba(255,255,255,0.12); overflow:hidden; }
+            .lbar { height:100%; border-radius:4px; background:#38BDF8; }
+            .sn .lbar { background:linear-gradient(90deg, #FB7185, #FACC15); }
+            .lsc { width:112px; text-align:right; font-size:34px; font-weight:900; color:#E2E8F0; }
+            .sn .lsc { color:#FEF08A; }
+            """,
+            """
+            window.renderAt = (t) => {
+              for (let i = 0; i < 10; i++) {
+                const el = document.getElementById('lb' + i);
+                const p = easeOut((t - i * 0.10) / 0.42);
+                el.style.opacity = p;
+                el.style.transform = `translateY(${(1-p)*22}px)`;
+              }
+              if (t > 1.8) {
+                const sn = document.getElementById('lb5');
+                const pulse = 1 + 0.016 * Math.sin((t - 1.8) * 5.0);
+                sn.style.transform = `scale(${pulse})`;
+              }
+            };
+            """,
+            stage_cls="opaque-navy",
+        ),
+    })
+
+    # 17. card_overtime_016_zoom_v5 — Airy score-delta spotlight (leaves bottom open for unboxed Doubao + SenseNova!)
+    cards.append({
+        "name": "card_overtime_016_zoom_v5",
+        "dur": 6.5,
+        "live_bg": None,
+        "html": _wrap(
+            f"""
+            <div class="spot-row" id="sr">
+              <div class="side-a">
+                <img src="{av['SenseNova']}">
+                <div class="s-rk" style="color:#FDE047">#6</div>
+                <div class="s-nm">SenseNova 6.9 Flash</div>
+                <div class="s-sc num" style="color:#FB7185">32.63</div>
+              </div>
+              <div class="delta" id="dl">
+                <div class="d-num num">+0.16</div>
+                <div class="d-lbl">登顶国产第 1</div>
+              </div>
+              <div class="side-b">
+                <img src="{av['Kimi']}">
+                <div class="s-rk" style="color:#94A3B8">#7</div>
+                <div class="s-nm">Kimi K3.1 Pro</div>
+                <div class="s-sc num" style="color:#38BDF8">32.47</div>
+              </div>
+            </div>
+            """,
+            """
+            .spot-row {
+              position:absolute; left:140px; top:165px; width:1640px;
+              display:flex; align-items:center; justify-content:space-between;
+            }
+            .side-a, .side-b { width:560px; text-align:center; }
+            .side-a img, .side-b img { width:126px; height:126px; border-radius:50%; border:4px solid #FFFFFF; }
+            .s-rk { font-size:36px; font-weight:900; margin-top:16px; }
+            .s-nm { font-size:34px; font-weight:800; color:#E2E8F0; margin-top:6px; }
+            .s-sc { font-size:112px; font-weight:900; line-height:1.08; margin-top:8px; }
+            .delta { text-align:center; }
+            .d-num {
+              font-size:96px; font-weight:900; color:#FACC15;
+              text-shadow:0 8px 34px rgba(250,204,21,0.45);
+            }
+            .d-lbl { font-size:30px; font-weight:800; color:#FEF08A; margin-top:8px; letter-spacing:3px; }
+            """,
+            """
+            window.renderAt = (t) => {
+              const p = easeOut(t / 0.45);
+              document.getElementById('sr').style.opacity = p;
+              const dp = easeOutBack((t - 0.35) / 0.45);
+              const pulse = 1 + 0.02 * Math.sin(t * 3.5);
+              document.getElementById('dl').style.transform = `scale(${(0.7 + 0.3*dp) * pulse})`;
+            };
+            """,
+            stage_cls="opaque-navy",
+        ),
+    })
+
+    # 18. card_6panic_montage_v5 — Full 0–90 min timeline bar: RED used (0..56m24s, 62.7%) + GRAY unused (33m36s), 6 panic stamps on RED!
+    panic_pts = [
+        (21.11, "above", "第 1 次 · 19 分", "正赛首惊"),
+        (34.44, "below", "第 2 次 · 31 分", "梅开二度"),
+        (44.11, "above", "第 3 次 · 39:42", "正赛提前交"),
+        (49.80, "below", "第 4 次", "加时再疑表"),
+        (56.20, "above", "第 5 次", "加时五度慌"),
+        (62.67, "below", "第 6 次 · 56:24", "全剧终统计"),
+    ]
+    p_html = []
+    for i, (pct, pos, lbl, sub_l) in enumerate(panic_pts):
+        p_html.append(
+            f"<div class='p-mk {pos}' id='pm{i}' style='left:{pct:.2f}%'>"
+            f"<div class='p-stem'></div>"
+            f"<div class='p-dot'></div>"
+            f"<div class='p-tag'><span class='p-main num'>{lbl}</span></div>"
+            f"</div>"
+        )
+    cards.append({
+        "name": "card_6panic_montage_v5",
+        "dur": 7.2,
+        "live_bg": None,
+        "html": _wrap(
+            f"""
+            <div class="m-glow" id="mgw"></div>
+            <div class="m-top">
+              <div class="m-hdr"><span class="m-bar"></span>全场吓交卷 6 次全记录</div>
+              <div class="m-stat num">90 分钟赛制 · 累计仅用 <span style="color:#FB7185">56 分 24 秒</span></div>
+            </div>
+
+            <div class="tl90">
+              <div class="rail-gray" id="rgray">
+                <div class="gray-lbl num" id="glbl">剩余 33 分 36 秒 未用</div>
+              </div>
+              <div class="rail-red" id="rred">
+                <div class="red-main"></div>
+                <div class="red-ot"></div>
+              </div>
+              <div class="main-end-tick" id="mtick"></div>
+              <div class="end-cap" id="ecap"><span>90 分 终点</span></div>
+              {"".join(p_html)}
+              <div class="scale-row">
+                <span style="left:0%">0 分</span>
+                <span style="left:33.33%">30 分</span>
+                <span style="left:66.67%">60 分</span>
+                <span style="left:100%">90 分</span>
+              </div>
+            </div>
+
+            <div class="legend-row">
+              <span class="leg"><i style="background:#EF4444"></i>红色：已用时间（吓交卷均发生在此段）</span>
+              <span class="leg"><i style="background:rgba(148,163,184,0.45)"></i>灰色：剩余未用时间</span>
+            </div>
+            """,
+            """
+            .m-glow {
+              position:absolute; inset:-40px;
+              background: radial-gradient(circle at 36% 52%, rgba(225,29,72,0.16) 0%, transparent 55%);
+            }
+            .m-top {
+              position:absolute; left:120px; top:128px; width:1680px;
+              display:flex; justify-content:space-between; align-items:center;
+            }
+            .m-hdr { display:flex; align-items:center; gap:18px; font-size:52px; font-weight:900; color:#FFFFFF; }
+            .m-bar { width:9px; height:48px; border-radius:4px; background:#EF4444; }
+            .m-stat {
+              padding:10px 26px; border-radius:10px; background:rgba(30,41,59,0.7);
+              border:1px solid rgba(148,163,184,0.3); font-size:28px; font-weight:800; color:#E2E8F0;
+            }
+            .tl90 {
+              position:absolute; left:140px; top:480px; width:1640px; height:32px;
+            }
+            .rail-gray {
+              position:absolute; left:0; top:0; width:100%; height:32px; border-radius:16px;
+              background:rgba(148,163,184,0.32); border:2px solid rgba(203,213,225,0.42);
+              display:flex; align-items:center; justify-content:flex-end; padding-right:115px;
+            }
+            .gray-lbl {
+              font-size:22px; font-weight:800; color:#CBD5E1; letter-spacing:1px;
+              text-shadow:0 2px 8px rgba(0,0,0,0.6);
+            }
+            .rail-red {
+              position:absolute; left:0; top:0; width:62.67%; height:32px; border-radius:16px 0 0 16px;
+              overflow:hidden;
+            }
+            .red-main {
+              position:absolute; left:0; top:0; width:70.39%; height:100%; border-radius:16px 0 0 16px;
+              background:linear-gradient(90deg, #B91C1C, #EF4444);
+              box-shadow:0 0 26px rgba(239,68,68,0.45);
+            }
+            .red-ot {
+              position:absolute; left:70.39%; top:0; width:29.61%; height:100%;
+              background:linear-gradient(90deg, #EF4444, #FB7185);
+              border-right:3px solid #FEF08A;
+              box-shadow:0 0 24px rgba(251,113,133,0.45);
+            }
+            .main-end-tick {
+              position:absolute; left:44.11%; top:-38px; height:108px; width:0;
+              border-left:2px dashed rgba(253,224,71,0.55); z-index:3;
+            }
+            .main-end-tick span {
+              position:absolute; top:-26px; left:6px; white-space:nowrap;
+              font-size:17px; font-weight:800; color:rgba(253,224,71,0.85);
+            }
+            .end-cap {
+              position:absolute; right:0; top:-10px; width:4px; height:52px; border-radius:2px; background:#E2E8F0;
+            }
+            .end-cap span {
+              position:absolute; right:0; top:-36px; white-space:nowrap;
+              font-size:22px; font-weight:900; color:#E2E8F0;
+            }
+            .p-mk { position:absolute; top:16px; width:0; height:0; }
+            .p-dot {
+              position:absolute; left:-13px; top:-13px; width:26px; height:26px; border-radius:50%;
+              background:#DC2626; border:4px solid #FEF08A; box-shadow:0 0 18px rgba(250,204,21,0.85);
+              z-index:4;
+            }
+            .p-stem {
+              position:absolute; left:-1.5px; width:3px; background:#FEF08A; z-index:2;
+            }
+            .p-mk.above .p-stem { bottom:12px; height:58px; }
+            .p-mk.below .p-stem { top:12px; height:58px; }
+            .p-tag {
+              position:absolute; transform:translateX(-50%); white-space:nowrap;
+              padding:7px 18px; border-radius:10px; background:rgba(153,27,27,0.92);
+              border:2px solid #FCA5A5; box-shadow:0 10px 26px rgba(0,0,0,0.55); z-index:5;
+            }
+            .p-mk.above .p-tag { bottom:72px; }
+            .p-mk.below .p-tag { top:72px; }
+            .p-main { font-size:25px; font-weight:900; color:#FFFFFF; }
+            .scale-row {
+              position:absolute; left:0; top:168px; width:100%; height:28px;
+              border-top:1px solid rgba(148,163,184,0.28);
+            }
+            .scale-row span {
+              position:absolute; top:8px; transform:translateX(-50%);
+              font-size:20px; font-weight:700; color:#94A3B8; white-space:nowrap;
+            }
+            .legend-row {
+              position:absolute; left:140px; top:735px; display:flex; gap:56px;
+            }
+            .leg { display:flex; align-items:center; gap:12px; font-size:24px; font-weight:700; color:#CBD5E1; }
+            .leg i { display:inline-block; width:28px; height:14px; border-radius:4px; }
+            """,
+            """
+            window.renderAt = (t) => {
+              document.getElementById('mgw').style.transform = `translate(${Math.sin(t*0.7)*16}px, 0px)`;
+              const rp = easeInOut(t / 1.85);
+              document.getElementById('rred').style.clipPath = `inset(0 ${((1 - rp) * 100).toFixed(2)}% 0 0)`;
+              document.getElementById('mtick').style.opacity = easeOut((rp - 0.68) / 0.22);
+              document.getElementById('glbl').style.opacity = easeOut((t - 1.4) / 0.55);
+              for (let i = 0; i < 6; i++) {
+                const el = document.getElementById('pm' + i);
+                const trigger = 0.28 + i * 0.25;
+                const p = easeOutBack((t - trigger) / 0.34);
+                el.style.opacity = clamp((t - trigger) / 0.14);
+                el.style.transform = `scale(${0.6 + 0.4*p})`;
+              }
+            };
+            """,
+            stage_cls="opaque-navy",
+        ),
+    })
+
+    # 19. card_ending_v5 — Warm sunset live 3D bay wide orbit + ORIGINAL FULL-BODY SenseNova standee on right!
+    all10 = ["Sol", "Opus", "Astra", "Gemini", "Grok", "SenseNova", "Kimi", "混元", "豆包", "DeepSeek"]
+    lamps = "".join(f"<img class='lamp{' sn-l' if k=='SenseNova' else ''}' src='{av[k]}'>" for k in all10)
+    cards.append({
+        "name": "card_ending_v5",
+        "dur": 21.5,
+        "live_bg": "clip_ending_bay_sunset_v5",
+        "bg_fx": "eq=brightness=-0.06:saturation=1.06",
+        "html": _wrap(
+            f"""
+            <div class="warm-scrim"></div>
+            <img class="orig-standee" id="standee" src="{orig_fullbody}">
+
+            <div class="left-p1" id="p1">
+              <div class="next-k">下期预告  开源赛场</div>
+              <div class="next-t">回旋镖大作战</div>
+              <div class="vox-col">
+                <img class="vox" src="{voxel_b64}">
+                <div class="clk-cmd"><span class="cmd-code">$ clock.json</span>  <span class="cmd-desc">进场先手搓计时器</span></div>
+              </div>
+            </div>
+
+            <div class="left-p2" id="p2">
+              <div class="ask-t">哪座桥最让你开眼？</div>
+              <div class="ask-s">弹幕告诉我  喜欢记得一键三连</div>
+              <div class="lamps">{lamps}</div>
+              <div class="see-u">SenseNova 踢馆挑战   下期见</div>
+            </div>
+            """,
+            """
+            .warm-scrim {
+              position:absolute; inset:0;
+              background: linear-gradient(90deg, rgba(10,14,24,0.82) 0%, rgba(10,14,24,0.52) 55%, rgba(10,14,24,0.12) 100%);
+            }
+            .orig-standee {
+              position:absolute; right:92px; bottom:46px; height:935px; width:auto;
+            }
+            .left-p1, .left-p2 { position:absolute; left:112px; top:195px; width:960px; }
+            .next-k { font-size:32px; font-weight:800; color:#FDE047; letter-spacing:4px; margin-bottom:14px; }
+            .next-t {
+              font-size:102px; font-weight:900; color:#FFFFFF; letter-spacing:2px;
+              text-shadow:0 10px 36px rgba(0,0,0,0.55);
+            }
+            .vox-col { display:flex; flex-direction:column; align-items:flex-start; gap:26px; margin-top:34px; }
+            .vox { height:158px; width:auto; }
+            .clk-cmd { display:flex; align-items:baseline; gap:18px; }
+            .cmd-code { font-family:Menlo,monospace; font-size:40px; font-weight:800; color:#34D399; }
+            .cmd-desc { font-family:"PingFang SC",sans-serif; font-size:32px; color:#E2E8F0; font-weight:700; }
+
+            .ask-t { font-size:82px; font-weight:900; color:#FFFFFF; text-shadow:0 8px 30px rgba(0,0,0,0.55); }
+            .ask-s { font-size:38px; font-weight:800; color:#FDE047; margin-top:18px; letter-spacing:2px; }
+            .lamps { display:flex; gap:16px; margin-top:52px; align-items:center; }
+            .lamp { width:66px; height:66px; border-radius:50%; border:3px solid rgba(255,255,255,0.6); box-shadow:0 8px 18px rgba(0,0,0,0.45); }
+            .sn-l { width:78px; height:78px; border-color:#FACC15; box-shadow:0 0 22px rgba(250,204,21,0.7); }
+            .see-u { font-size:32px; font-weight:800; color:#CBD5E1; margin-top:42px; letter-spacing:3px; }
+            """,
+            """
+            window.renderAt = (t) => {
+              const sp = easeOut(t / 0.65);
+              const bob = Math.sin(t * 2.0) * 5;
+              document.getElementById('standee').style.opacity = sp;
+              document.getElementById('standee').style.transform = `translateX(${(1-sp)*90}px) translateY(${bob}px)`;
+
+              // Phase 1 (0..8.0s): EP11 teaser + voxel + clock.json
+              // Phase 2 (8.2s..end): interactive sign-off + 10 AI avatar lamps
+              const p1In = easeOut(t / 0.45);
+              const p1Out = t > 7.7 ? 1 - easeOut((t - 7.7) / 0.45) : 1;
+              document.getElementById('p1').style.opacity = p1In * p1Out;
+              document.getElementById('p1').style.transform = `translateY(${(1-p1In)*26}px)`;
+
+              const p2In = easeOut((t - 8.1) / 0.55);
+              document.getElementById('p2').style.opacity = p2In;
+              document.getElementById('p2').style.transform = `translateY(${(1-p2In)*32}px)`;
+            };
+            """,
+        ),
+    })
+
+    return cards
+
+
+def main() -> None:
+    import argparse
+    from playwright.sync_api import sync_playwright
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dry-test", action="store_true")
+    ap.add_argument("--only", nargs="*", help="仅渲染指定卡片")
     args = ap.parse_args()
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    only_set = {x.strip() for x in args.only.split(",") if x.strip()}
-    jobs = [(sid, dur) for sid, dur in SCENES if not only_set or sid in only_set]
-
-    # Preload asset bytes as data URIs so Chromium renders every <img> with ZERO async decode blink
-    asset_cache: dict[str, tuple[bytes, str]] = {}
-    img_data_uris: dict[str, str] = {}
-    for k, rel in AVATAR_MAP.items():
-        p = ROOT / rel
-        if p.is_file():
-            mt = mimetypes.guess_type(str(p))[0] or "image/png"
-            raw = p.read_bytes()
-            asset_cache[k] = (raw, mt)
-            img_data_uris[k] = f"data:{mt};base64,{base64.b64encode(raw).decode('ascii')}"
-        else:
-            print(f"⚠️ Missing asset {k}: {p}")
-
-    def serve(route):
-        path = unquote(urlparse(route.request.url).path)
-        if path in ("/", "/index.html"):
-            route.fulfill(status=200, body=HTML_PAGE.encode("utf-8"), headers={"Content-Type": "text/html; charset=utf-8"})
-            return
-        if path.startswith("/asset/"):
-            key = path[len("/asset/"):]
-            if key in asset_cache:
-                data, mt = asset_cache[key]
-                route.fulfill(status=200, body=data, headers={"Content-Type": mt, "Cache-Control": "max-age=3600"})
-                return
-        route.fulfill(status=404, body=b"not found")
-
-    from playwright.sync_api import sync_playwright
+    specs = build_cards_spec()
+    if args.only:
+        specs = [s for s in specs if s["name"] in set(args.only)]
 
     with sync_playwright() as pw:
         br = pw.chromium.launch(headless=True)
-        pg = br.new_page(viewport={"width": 1920, "height": 1080}, device_scale_factor=1)
-        pg.route(ORIGIN + "/**", serve)
-        pg.goto(ORIGIN + "/index.html")
-        pg.wait_for_function("window.READY === true", timeout=30000)
-        # Inject all preloaded data URIs and warm Chromium's decoded image cache once
-        pg.evaluate("""async (imgMap) => {
-            window.IMG_DATA = imgMap;
-            window._PRELOADED = [];
-            await Promise.all(Object.values(imgMap).map(src => new Promise(res => {
-                const im = new Image();
-                im.onload = () => im.decode().catch(()=>0).finally(res);
-                im.onerror = res;
-                im.src = src;
-                window._PRELOADED.push(im);
-            })));
-        }""", img_data_uris)
-        cdp = pg.context.new_cdp_session(pg)
+        for spec in specs:
+            name = spec["name"]
+            dur_s = float(spec["dur"])
+            html_str = spec["html"]
+            live_bg = spec.get("live_bg")
+            bg_fx = spec.get("bg_fx", "")
+            bg_ss = float(spec.get("bg_ss", 0.0))
 
-        for sid, dur in jobs:
-            out_mp4 = OUT_DIR / f"{sid}.mp4"
-            if not args.force and out_mp4.is_file() and out_mp4.stat().st_size > 50_000:
-                print(f"[跳过已渲染动效] {out_mp4.name}")
-                continue
-            n_frames = int(round(dur * args.fps))
-            t0 = time.time()
-            ff = subprocess.Popen([
-                "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
-                "-f", "image2pipe", "-framerate", str(args.fps), "-c:v", "mjpeg", "-i", "-",
-                "-vf", "format=yuv420p",
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "17",
-                "-movflags", "+faststart", str(out_mp4),
-            ], stdin=subprocess.PIPE)
-            assert ff.stdin is not None
-            for fi in range(n_frames):
-                t_sec = fi / args.fps
-                pg.evaluate(
-                    "async ([s, t]) => { window.renderScene(s, t); await Promise.all([...document.images].map(i => i.complete ? 0 : i.decode().catch(()=>0))); }",
-                    [sid, t_sec],
-                )
-                shot = cdp.send("Page.captureScreenshot", {"format": "jpeg", "quality": 93, "optimizeForSpeed": True})
-                ff.stdin.write(base64.b64decode(shot["data"]))
-            ff.stdin.close()
-            rc = ff.wait()
-            if rc != 0:
-                raise RuntimeError(f"ffmpeg failed on {sid} (rc={rc})")
-            print(f"✅ [动效 30fps] {out_mp4.name} ({n_frames} 帧 / {dur:.1f}s, 耗时 {time.time() - t0:.1f}s)", flush=True)
+            pg = br.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
+            errs: list[str] = []
+            pg.on("pageerror", lambda err, e=errs: e.append(str(err)))
+            try:
+                pg.set_content(html_str, wait_until="load")
+                pg.evaluate("() => document.fonts.ready")
+                if args.dry_test:
+                    for t in (0.0, dur_s * 0.35, dur_s * 0.75, max(0.0, dur_s - 0.1)):
+                        pg.evaluate(f"window.renderAt({t:.4f})")
+                    assert not errs, f"{name} pageerror: {errs}"
+                    print(f"OK: {name} ({dur_s:.1f}s, live_bg={live_bg})")
+                    continue
 
+                out_mp4 = OUT_DIR / f"{name}.mp4"
+                n_frames = int(round(dur_s * FPS))
+                bg_mp4 = (RENDERS_DIR / f"{live_bg}.mp4") if live_bg else None
+
+                if bg_mp4 is not None and bg_mp4.is_file():
+                    fx_chain = f",{bg_fx}" if bg_fx else ""
+                    seek_args = ["-ss", f"{bg_ss:.2f}"] if bg_ss > 0 else []
+                    # STRICT ZERO-LOOP: assert live_bg clip covers full duration natively!
+                    bg_dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", str(bg_mp4)]).strip())
+                    if bg_ss + dur_s > bg_dur + 0.15:
+                        raise RuntimeError(f"禁止背景循环 ({name}): {bg_mp4.name} 时长 {bg_dur:.2f}s < {bg_ss:.2f}s + {dur_s:.2f}s")
+                    cmd = [
+                        "ffmpeg", "-y", "-v", "error",
+                        *seek_args, "-i", str(bg_mp4),
+                        "-f", "image2pipe", "-vcodec", "png", "-framerate", str(FPS), "-i", "-",
+                        "-filter_complex", f"[0:v]scale=1920:1080,fps={FPS}{fx_chain}[bg];[bg][1:v]overlay=0:0:shortest=1[v]",
+                        "-map", "[v]", "-t", f"{dur_s:.3f}",
+                        "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+                        str(out_mp4),
+                    ]
+                    shot_kwargs = {"type": "png", "omit_background": True}
+                else:
+                    cmd = [
+                        "ffmpeg", "-y", "-v", "error",
+                        "-f", "image2pipe", "-vcodec", "mjpeg", "-framerate", str(FPS), "-i", "-",
+                        "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+                        str(out_mp4),
+                    ]
+                    shot_kwargs = {"type": "jpeg", "quality": 93}
+
+                proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+                assert proc.stdin is not None
+                try:
+                    for fi in range(n_frames):
+                        t = fi / float(FPS)
+                        pg.evaluate(f"window.renderAt({t:.4f})")
+                        buf = pg.screenshot(**shot_kwargs)
+                        proc.stdin.write(buf)
+                finally:
+                    proc.stdin.close()
+                rc = proc.wait()
+                if rc != 0 or errs:
+                    raise RuntimeError(f"Failed {name} rc={rc} errs={errs}")
+                print(f"✅ Rendered {out_mp4.name} ({dur_s:.1f}s, {n_frames}f, live_bg={live_bg})")
+            finally:
+                pg.close()
         br.close()
-    print(f"\n🎬 全部 {len(jobs)} 组 EP09 1080p 30fps 动效 MP4 渲染完成 -> {OUT_DIR}")
 
 
 if __name__ == "__main__":

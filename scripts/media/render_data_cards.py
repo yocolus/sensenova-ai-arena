@@ -833,18 +833,6 @@ def render_ep11(out_dir: Path):
         yy += rh
     cards["card_leaderboard_14"] = img
 
-    cards["card_ep14_teaser"] = card_quote_or_hero(
-        "第 3 期 · 下期预告", "纯 Python 赛题：EP14《电梯埋雷》第二阶段",
-        "去给原赛 8 份匿名屎山“找雷 + 写干净版”，75 分钟同口径冲榜！",
-        "35 颗雷", "8 份匿名代码 · 120 个隐藏写字楼场景",
-        [
-            ("为何选第二阶段", "原赛 8 份屎山、35 颗真雷与 120 个测试场景全在仓库里，100% 客观排“找雷大王”。"),
-            ("开源复现仓库", "github.com/yocolus/sensenova-ai-arena（欢迎 Star 与用 Actions 复测）。"),
-            ("MIT 与音乐署名", "设计参考：小叶子XIYZ ｜ 美术制作：喵了个猫了个咪了个猫 ｜ 音乐：Mixkit。"),
-        ],
-        accent=CRIMSON,
-    )
-
     for cname, im in cards.items():
         save_card(im, out_dir / f"{cname}.png")
     print(f"✅ EP11 已渲染 {len(cards)} 张 1080p 卡片 -> {out_dir}")

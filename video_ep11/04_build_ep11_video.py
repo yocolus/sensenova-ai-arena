@@ -11,9 +11,9 @@
 5. 下期预告：真实 3D《纸上谈兵》实机（无 HUD）→ 半透明深灰幕布 + 巨型问号 `?`（零剧透）。
 
 用法：
-  .venv/bin/python3 video_ep11/build_ep11_v10.py --preflight   # 预检 75 镜 / 素材 / 字幕零截断
-  .venv/bin/python3 video_ep11/build_ep11_v10.py --check       # 渲染全量 QA 抽帧接触表
-  .venv/bin/python3 video_ep11/build_ep11_v10.py --render      # 渲染 EP11_final_v10.mp4 + CSV
+  .venv/bin/python3 video_ep11/04_build_ep11_video.py --preflight   # 预检 75 镜 / 素材 / 字幕零截断
+  .venv/bin/python3 video_ep11/04_build_ep11_video.py --check       # 渲染全量 QA 抽帧接触表
+  .venv/bin/python3 video_ep11/04_build_ep11_video.py --render      # 渲染 EP11_final_v10.mp4 + CSV
 """
 from __future__ import annotations
 
