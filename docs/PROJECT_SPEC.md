@@ -11,6 +11,7 @@
 | **第 1 期（已投稿 · [BV1EXUqzGEVy](https://www.bilibili.com/video/BV1EXUqzGEVy/)）** | **EP09《造桥大赛》** | 借原 UP「喵了个猫了个咪了个猫」开源赛场，新造型华丽登场；正赛 39 分 42 秒（三次没看表吓交卷，29.25 分 / 第 9）+ **真实已存档的番外加时版**（16 分 42 秒再三次怀疑时钟倒流，删 75 杆后以 97.9% 极限受压零断杆硬扛 Claude Opus 5.5，总分飙升至 32.63 分 / 参照第 6 · 国产第 1）；全片 100% 真实实跑无外借假设，片尾引出 EP11 看表梗。B 站正片：`https://www.bilibili.com/video/BV1EXUqzGEVy/`。 |
 | **第 2 期（已投稿 · [BV1a9U9z1EUM](https://www.bilibili.com/video/BV1a9U9z1EUM/)）** | **EP11《回旋镖大作战》（OA 争霸·上）** | 承接 EP09 看表阴影，开局手搓 `clock.json` 死守官方 60 分钟赛制；298 行全榜最短 C++ 代码 1,664 局（`--full`）0 超时（-105.9 / 第 12 · 混战 `-59.0` 冲进全榜前十）。已完成剪辑与 B 站正片投稿：`https://www.bilibili.com/video/BV1a9U9z1EUM/`。 |
 | **第 3 期（已投稿 · [BV1hcShz2EZx](https://www.bilibili.com/video/BV1hcShz2EZx/) · Windows 官方 `war.exe` 终验）** | **EP10《纸上谈兵》** | 已归档正赛版（`submissions/battle/sensenova/`，262 行纯 C++17）与两份试跑彩蛋（`sensenova_round1_easter_egg/`、`sensenova_round2_easter_egg/`）；已完成 GitHub Actions `windows-2025`（`w64devkit v2.11.0` GCC 16.2.0）官方 `war.exe` 545 场终验，终版正片（57 句 / `7 分 23.9 秒` / 1080p 30fps）已投稿至 `https://www.bilibili.com/video/BV1hcShz2EZx/`。 |
+| **第 4 期（预计 · 策划中）** | **EP08 + EP13 合并篇《训练 AI 踢足球》** | 合并手写 2v2 足球（`submissions/soccer/sensenova/`，480 局个人榜 BT `-223.4` / 参照第 6/13、单步峰值 `0.351 ms` 零超时）与 150 分钟 TPU/手写双轨《训练 AI 踢足球》（`submissions/soccer-train/`，22,000 局 14 席联合总榜：手写对照 `+49` 第 11 vs TPU 训练 `-51` 第 13，商汤内战 TPU 1-7-80 负于自家手写）。 |
 | **后续规划** | **《AI 链球大战》** | 参考 `@硅鸦` 正片（`BV1uAyuzME81`）与番外（`BV12xmmz2Ejq`），基于 `SiliconRaven/ai-arena`（`games/ai-chain`）同口径实测。 |
 | **后续备选** | **EP14《电梯埋雷》第二阶段** | 纯 Python 3.9+ 找雷 + 写干净版 75 分钟同口径冲榜。 |
 
@@ -61,6 +62,10 @@
 ### EP10《纸上谈兵》（第 3 期 · Windows 官方 `war.exe` 545 场终验，`eval_macos_local/` 另存本地参考）
 - **正赛版**（`submissions/battle/sensenova/`，耗时 **53 分 47 秒**，`commander.cpp` **262 行**纯 C++17）：GitHub Actions `windows-2025`（`w64devkit v2.11.0` GCC 16.2.0，`-O2 -std=c++17 -static`）7/7 布阵合法，545 场（5 关 + 36 场 1v1 + 504 场混战）**0 超时 0 崩溃**（首步最高 **9.48 ms**、单步最高 **0.28 ms**、均耗 **0.0736 ms**）；确定性基准（`L1_sol` `9d8f439eed42a087`、`D0_deepseek_doubao` `1dc619340a4045d9`）与官方完全一致。总分 **31.1（参照第 9 / 10 名）**：闯关 **19.9**（过 L1 `450` / L2 `435`），对抗 **48.0（参照第 5/10）**，其中 1v1 **65.3（23-1-12，总分压过 Hydrogen 64.1 与 Carbon 59.4 拿季军；直面 4:0 横扫五家国产、2:2 平 Hydrogen、1-1-2 咬住 Carbon）**、混战 **22.2（场均 1.33，第 1 名 19/504，参照第 7/10）**。
 - **旧包试跑彩蛋**（`submissions/battle/sensenova_round2_easter_egg/`，耗时 **43 分 20 秒**，`commander.cpp` 422 行）：因旧包计时器时间戳 bug 提前中断的试跑存档，Windows 仅闯关终验 7/7 合法、0 超时 0 崩溃（首步最高 `5.32 ms`、单步最高 `0.12 ms`、均耗 `0.0388 ms`），过 3/5 关（闯关分 **37.2**），保留 **L4 一线天 330 造价 63.3s 通关（96.0 分）**彩蛋镜头。
+
+### EP08 + EP13 合并篇《训练 AI 踢足球》（预计第 4 期 · 已归档双轨赛果）
+- **EP08 手写 2v2 足球**（`submissions/soccer/sensenova/`，`eval_macos_local/report.md` 480 局）：个人榜固定参照 BT **-223.4**（相当于第 **6 / 13** 名），第 0 步最多 `7.7 ms`，常规单步最多 `0.351 ms`，零超时零崩溃；对 DeepSeek（24-6-2）、Haiku（32-0-0）、阶跃（31-1-0）、豆包（32-0-0）占优，对基准 `22-3-7`。
+- **EP13《训练 AI 踢足球》双轨**（`submissions/soccer-train/EP13_COMBINED_LEADERBOARD.md`，22,000 局 14 席联合总榜）：**手写对照**（`ctl-sensenova`）BT **+49**（第 **11 / 14** 名，148 局超时故障，峰值 `21.343 ms`）；**TPU 训练**（`sensenova`）BT **-51**（第 **13 / 14** 名，0 故障，峰值 `0.336 ms`）；88 局商汤内战 TPU **1 / 7 / 80**（`42 : 355`）。
 
 ---
 
