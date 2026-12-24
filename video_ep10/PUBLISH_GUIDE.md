@@ -1,5 +1,6 @@
 # EP10《纸上谈兵 · 十号插班生》B 站发布指南
 
+> B 站正片：https://www.bilibili.com/video/BV1hcShz2EZx/  
 > 终版成片：`output/EP10_纸上谈兵_终版.mp4`（`1920×1080` 30fps CFR / `48kHz` 立体声 / `7 分 23.9 秒`）  
 > 横版封面：`output/EP10_cover_16x9.png`  
 > 精确时间轴：`output/EP10_timeline.csv`  

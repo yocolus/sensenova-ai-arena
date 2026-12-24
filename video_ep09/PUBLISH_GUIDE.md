@@ -1,5 +1,6 @@
 # 《SenseNova 踢馆挑战》第 1 期 ·《造桥大赛》B 站最终投稿方案
 
+> - **B 站正片**：https://www.bilibili.com/video/BV1EXUqzGEVy/
 > - **正片文件**：`video_ep09/output/EP09_final_preview.mp4`（1080p 30fps CFR，`07:38`）
 > - **唯一封面**：`video_ep09/output/EP09_cover_16x9.png`（1920×1080，得意黑 Smiley Sans 零方框大字版 · 半透 3D 扛锤实机 + 放大哭泣 Opus + `Opus 拆桥梦碎` + `国模第一？` + `少用50分钟 / 少花¥3300反杀!` + 叉腰 `:3` SenseNova）
 
